@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parcial 3 — Introducción | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../src/style.css?v=2" />
+  <style>
+    .quiz-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .quiz-header {
+      margin-bottom: 1.25rem;
+    }
+    .quiz-header h1 {
+      font-size: 1.75rem;
+      margin: 0.4rem 0 0.25rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 0.85rem;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: #fff;
+      color: #444;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .pill:hover {
+      border-color: #1b4965;
+      color: #1b4965;
+    }
+    .pill.active {
+      background: #1b4965;
+      border-color: #1b4965;
+      color: #fff;
+      font-weight: 500;
+    }
+    .score-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      background: #f0f6fa;
+      color: #1b4965;
+      border: 1px solid #cfe0ec;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e9eef2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #1b4965;
+      transition: width 0.2s ease;
+    }
+    .q-card {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #666;
+      margin-bottom: 0.6rem;
+    }
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.13);
+      background: #fcfbfa;
+      color: #222;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      font-family: inherit;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: #1b4965;
+      background: #f4f9fc;
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-btn.correct {
+      border-color: #1e7e34;
+      background: #edf7ef;
+      color: #155724;
+      font-weight: 500;
+    }
+    .opt-btn.wrong {
+      border-color: #c82333;
+      background: #fdf0f1;
+      color: #721c24;
+    }
+    .opt-btn.dimmed {
+      opacity: 0.6;
+    }
+    .opt-letter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .feedback {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      border: 1px solid;
+    }
+    .feedback.ok {
+      background: #edf7ef;
+      border-color: #b7dfb9;
+      color: #155724;
+    }
+    .feedback.ko {
+      background: #fdf0f1;
+      border-color: #f1b8be;
+      color: #721c24;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .btn-primary {
+      background: #1b4965;
+      color: #fff;
+      border: 1px solid #1b4965;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .btn-warn {
+      background: #fff8e7;
+      color: #8a5a00;
+      border: 1px solid #d99b26;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a Introducción
+    </a>
+
+    <header class="quiz-header">
+      <h1>Parcial 3</h1>
+      <p class="subtitle">48 preguntas de Aprendizaje (Clásico, Instrumental, Castigo y Observacional) y Emoción (3 alternativas · sin penalización, todo suma)</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Aciertos: 0/0 · Nota: 0.00/10</span>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 48</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar fallos (0)</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "ans": 1,
+    "block": "Cond. Clásico",
+    "exp": "En el condicionamiento clásico se asocian estímulos (un estímulo neutro anticipa a otro significativo), mientras que en el instrumental se asocian conductas con sus consecuencias.",
+    "id": 1,
+    "opts": [
+      "Se asocia la observación de conductas ajenas con sus efectos posteriores.",
+      "Se asocia un estímulo neutro previo con otro estímulo significativo.",
+      "Se asocia una conducta voluntaria emitida con sus consecuencias ambientales."
+    ],
+    "q": "¿Qué se asocia en el aprendizaje mediante condicionamiento clásico frente al condicionamiento instrumental?"
+  },
+  {
+    "ans": 0,
+    "block": "Cond. Clásico",
+    "exp": "La conducta respondiente tiene carácter reflejo y es elicitada por estímulos previos (como ruborizarse o salivar al oler comida), a diferencia de la conducta operante (encender la TV o hacer el desayuno).",
+    "id": 2,
+    "opts": [
+      "Ruborizarse al escuchar que llevas la bragueta desabrochada.",
+      "Encender la televisión al llegar a casa después de clase.",
+      "Preparar el desayuno por la mañana antes de estudiar."
+    ],
+    "q": "Según la distinción entre conducta respondiente y operante, ¿cuál de los siguientes es un ejemplo de conducta respondiente?"
+  },
+  {
+    "ans": 2,
+    "block": "Cond. Clásico",
+    "exp": "Pavlov observó casualmente que los perros salivaban antes de recibir la comida al percibir estímulos relacionados con ella, fenómeno que inicialmente consideró un estorbo para sus estudios digestivos.",
+    "id": 3,
+    "opts": [
+      "Observó que los perros dejaban de salivar cuando la comida tardaba varios minutos en aparecer.",
+      "Comprobó que los perros solo salivaban cuando la comida entraba en contacto directo con su boca.",
+      "Advirtió que los perros empezaban a salivar antes de recibir la comida ante estímulos asociados."
+    ],
+    "q": "¿Cómo descubrió Iván Pavlov el condicionamiento clásico mientras investigaba el sistema digestivo?"
+  },
+  {
+    "ans": 0,
+    "block": "Cond. Clásico",
+    "exp": "En el Caso Sue, la palabra «grande» pasa de estímulo neutro (EN) a estímulo condicionado (EC) tras emparejarse con la descarga eléctrica y el ruido fuerte (EI), provocando ansiedad como RC.",
+    "id": 4,
+    "opts": [
+      "Estímulo condicionado (EC), que elicita ansiedad por sí sola.",
+      "Estímulo incondicionado (EI), que genera una descarga automática.",
+      "Respuesta condicionada (RC), que altera la respuesta dermogalvánica."
+    ],
+    "q": "En el Caso Sue trabajado en clase, ¿qué papel cumple la palabra «grande» una vez completado el condicionamiento?"
+  },
+  {
+    "ans": 2,
+    "block": "Cond. Clásico",
+    "exp": "En el condicionamiento excitatorio aversivo, el EC predice la aparición de un EI desagradable o aversivo, como una descarga eléctrica o un ruido fuerte.",
+    "id": 5,
+    "opts": [
+      "El EC predice la retirada de un estímulo agradable como comida o agua.",
+      "El EC se presenta siempre aislado para eliminar una respuesta refleja previa.",
+      "El EC va seguido de un EI desagradable, como una descarga o un ruido fuerte."
+    ],
+    "q": "¿Qué caracteriza al condicionamiento excitatorio aversivo?"
+  },
+  {
+    "ans": 1,
+    "block": "Cond. Clásico",
+    "exp": "En el Paso 4 del experimento, Albert generalizó el miedo condicionado a la rata blanca (EC original) hacia estímulos similares como un conejo o un abrigo de piel.",
+    "id": 6,
+    "opts": [
+      "La recuperación espontánea del miedo tras un periodo de descanso.",
+      "La generalización de la respuesta condicionada a estímulos similares al EC.",
+      "La discriminación entre la rata blanca y otros objetos parecidos."
+    ],
+    "q": "En el experimento del «Pequeño Albert» (Watson y Rayner, 1920), ¿qué demostró el Paso 4 cuando el niño mostró miedo ante un conejo o un abrigo de piel?"
+  },
+  {
+    "ans": 2,
+    "block": "Cond. Clásico",
+    "exp": "Mary Cover Jones aplicó el contracondicionamiento presentando el EC temido acompañado de estímulos apetitivos (galletas, caramelos) para extinguir el miedo, mientras que la relajación con jerarquía corresponde a Joseph Wolpe.",
+    "id": 7,
+    "opts": [
+      "En entrenar al niño en relajación profunda antes de imaginar el estímulo en una jerarquía graduada.",
+      "En impedir cualquier contacto con el estímulo temido hasta que la ansiedad desaparezca con el tiempo.",
+      "En presentar el EC temido junto con estímulos apetitivos agradables, como galletas o caramelos."
+    ],
+    "q": "¿En qué consiste el contracondicionamiento empleado por Mary Cover Jones (1924) para tratar una fobia infantil?"
+  },
+  {
+    "ans": 0,
+    "block": "Cond. Clásico",
+    "exp": "La aversión al sabor se adquiere con muy pocos ensayos (incluso uno), resiste intervalos de varias horas acordes a la digestión y presenta un carácter irracional centrado selectivamente en sabores y olores.",
+    "id": 8,
+    "opts": [
+      "Puede adquirirse con un solo ensayo e intervalos de varias horas entre sabor y malestar.",
+      "Requiere numerosos emparejamientos breves y desaparece cuando se comprende su causa real.",
+      "Se asocia con la misma facilidad a luces, sonidos ambientales o sabores poco habituales."
+    ],
+    "q": "¿Cuál de las siguientes afirmaciones describe correctamente la aversión condicionada al sabor frente al condicionamiento clásico estándar?"
+  },
+  {
+    "ans": 1,
+    "block": "Cond. Clásico",
+    "exp": "La inhibición latente dificulta condicionar un estímulo familiar presentado muchas veces sin consecuencias previas (el pan), por lo que la aversión recae sobre el estímulo menos habitual (el salmón).",
+    "id": 9,
+    "opts": [
+      "La discriminación gustativa por refuerzo diferencial del pan.",
+      "La inhibición latente debida a la exposición previa segura al pan.",
+      "La extinción acelerada de la respuesta aversiva hacia el pan."
+    ],
+    "q": "Si comemos pan (alimento diario) y salmón (poco habitual), sufrimos malestar y solo desarrollamos aversión al salmón, ¿qué fenómeno lo explica?"
+  },
+  {
+    "ans": 2,
+    "block": "Cond. Clásico",
+    "exp": "La extinción se produce al presentar repetidamente el EC sin el EI, haciendo que la RC disminuya hasta desaparecer; no basta con el mero paso del tiempo.",
+    "id": 10,
+    "opts": [
+      "Dejar transcurrir un periodo prolongado de descanso sin exponer al organismo ni al EC ni al EI.",
+      "Presentar el EI de forma repetida sin emparejarlo previamente con ningún estímulo neutro.",
+      "Presentar de forma repetida el EC en solitario, sin que vaya seguido de la aparición del EI."
+    ],
+    "q": "¿Qué procedimiento produce la extinción de una respuesta condicionada en la dinámica del condicionamiento clásico?"
+  },
+  {
+    "ans": 0,
+    "block": "Cond. Clásico",
+    "exp": "La recuperación espontánea —reaparición debilitada de la RC al presentar el EC tras una pausa posterior a la extinción— prueba que la extinción no borra definitivamente el aprendizaje.",
+    "id": 11,
+    "opts": [
+      "Que la extinción no borra de forma definitiva el aprendizaje previo de la asociación.",
+      "Que el EC ha vuelto a convertirse en un estímulo neutro sin capacidad de respuesta.",
+      "Que la respuesta condicionada reaparece con mayor intensidad que en la adquisición."
+    ],
+    "q": "¿Qué demuestra el fenómeno de la recuperación espontánea tras la extinción de una respuesta condicionada?"
+  },
+  {
+    "ans": 1,
+    "block": "Cond. Clásico",
+    "exp": "La discriminación consiste en aprender a emitir la RC únicamente ante el EC específico asociado al EI, inhibiendo la respuesta ante estímulos parecidos que no van seguidos del EI.",
+    "id": 12,
+    "opts": [
+      "El organismo emite la RC ante cualquier estímulo que guarde cierto parecido con el EC.",
+      "El organismo solo emite la RC ante el EC específico asociado al EI e inhibe los similares.",
+      "El organismo responde con la RI únicamente cuando el EC se combina con un estímulo nuevo."
+    ],
+    "q": "En la dimensión de similitud del condicionamiento clásico, ¿qué ocurre durante la discriminación?"
+  },
+  {
+    "ans": 1,
+    "block": "Cond. Instrumental",
+    "exp": "El condicionamiento instrumental es el proceso mediante el cual cambia la probabilidad futura de emisión de una conducta según las consecuencias que genera en el ambiente.",
+    "id": 13,
+    "opts": [
+      "La asociación pasiva entre dos estímulos externos con independencia de la respuesta del sujeto.",
+      "El cambio en la probabilidad futura de una conducta en función de las consecuencias que produce.",
+      "La adquisición súbita de una solución mediante razonamiento sin necesidad de repetir ensayos."
+    ],
+    "q": "¿Qué define fundamentalmente al condicionamiento instrumental u operante?"
+  },
+  {
+    "ans": 0,
+    "block": "Cond. Instrumental",
+    "exp": "Thorndike propuso que el animal aprende una asociación E–R (estímulos de la caja–respuesta); las consecuencias satisfactorias solo fortalecen esa conexión desde fuera sin integrarse en ella.",
+    "id": 14,
+    "opts": [
+      "Una asociación E–R entre los estímulos de la caja y la respuesta, fortalecida desde fuera por las consecuencias.",
+      "Una asociación R–Consecuencia directa entre su propia conducta y la recompensa obtenida tras escapar de la caja.",
+      "Una asociación E–E entre los elementos visuales de la puerta cerrada y la comida colocada en el exterior de la caja."
+    ],
+    "q": "Según la interpretación de Edward Thorndike sobre la Ley del Efecto, ¿qué asociación aprende el animal en la caja-problema?"
+  },
+  {
+    "ans": 2,
+    "block": "Cond. Instrumental",
+    "exp": "La disminución progresiva y sin caída brusca de las latencias llevó a Thorndike a interpretar el proceso como un aprendizaje gradual por ensayo y error sin participación del razonamiento.",
+    "id": 15,
+    "opts": [
+      "Que los animales comprendían súbitamente el mecanismo de la puerta mediante razonamiento e insight.",
+      "Que la respuesta de escape era una conducta refleja provocada automáticamente por el cierre de la caja.",
+      "Que el aprendizaje se producía de forma progresiva por ensayo y error sin intervención del razonamiento."
+    ],
+    "q": "¿Qué concluyó Edward Thorndike al observar que la latencia de escape de los gatos disminuía de forma gradual sin una caída brusca?"
+  },
+  {
+    "ans": 1,
+    "block": "Cond. Instrumental",
+    "exp": "Para Skinner, las conductas operantes se emiten «desde adentro» sobre el entorno y el organismo aprende explícitamente la asociación directa entre la respuesta y su consecuencia (R–Consecuencia).",
+    "id": 16,
+    "opts": [
+      "Skinner sostiene que las consecuencias solo actúan como pegamento externo de una conexión E–R previa.",
+      "Skinner plantea que el organismo aprende directamente la relación R–Consecuencia entre conducta y resultado.",
+      "Skinner defiende que la conducta operante es una respuesta refleja desencadenada por un estímulo externo."
+    ],
+    "q": "¿En qué se diferencia la propuesta de B. F. Skinner respecto a la de Thorndike en cuanto a lo que aprende el organismo?"
+  },
+  {
+    "ans": 0,
+    "block": "Cond. Instrumental",
+    "exp": "Tanto el condicionamiento clásico como el operante implican aprender relaciones entre eventos simples cuya fuerza aumenta con el número de emparejamientos y que se extinguen al eliminarlos.",
+    "id": 17,
+    "opts": [
+      "En ambos aumenta la fuerza del aprendizaje con más emparejamientos y ocurre extinción si se eliminan.",
+      "En ambos la consecuencia o estímulo incondicionado aparece con independencia de lo que haga el sujeto.",
+      "En ambos se aprende principalmente una asociación entre dos estímulos externos previa a una respuesta."
+    ],
+    "q": "¿Qué tienen en común el condicionamiento clásico y el condicionamiento operante según los principios básicos de aprendizaje?"
+  },
+  {
+    "ans": 2,
+    "block": "Cond. Instrumental",
+    "exp": "Aunque en la Skinner box una rata emite conductas típicas como empinarse o acicalarse, el aparato está diseñado para registrar de forma automática y sistemática la presión de palanca.",
+    "id": 18,
+    "opts": [
+      "El acicalamiento espontáneo y la exploración visual de las luces de señalización.",
+      "El tiempo que tarda la rata en escapar de la caja abriendo un lazo de alambre.",
+      "La respuesta de presión de palanca registrada mecánicamente por el aparato."
+    ],
+    "q": "En la caja de condicionamiento operante (Skinner box), ¿qué conducta se registra sistemáticamente como medida operante estándar en ratas?"
+  },
+  {
+    "ans": 0,
+    "block": "Cond. Instrumental",
+    "exp": "El moldeamiento instaura conductas complejas que no aparecen inicialmente reforzando de forma gradual aproximaciones sucesivas cada vez más cercanas a la conducta meta y extinguiendo los pasos previos.",
+    "id": 19,
+    "opts": [
+      "En reforzar conductas cada vez más parecidas a la conducta meta mientras se ignoran los pasos anteriores.",
+      "En presentar un estímulo aversivo cada vez que el organismo emite una respuesta alejada de la meta.",
+      "En repetir ensayos discretos en una caja cerrada hasta que el animal descubra la meta por azar."
+    ],
+    "q": "¿En qué consiste la técnica del moldeamiento (shaping) o método de las aproximaciones sucesivas?"
+  },
+  {
+    "ans": 2,
+    "block": "Cond. Instrumental",
+    "exp": "Cuando ejecutar una conducta provoca la retirada o no presentación de un estímulo apetitivo, se trata de entrenamiento de omisión o castigo negativo, cuyo efecto es disminuir la conducta.",
+    "id": 20,
+    "opts": [
+      "El reforzamiento negativo, cuyo efecto es aumentar la probabilidad futura de la conducta.",
+      "El castigo positivo, cuyo efecto es disminuir la conducta al presentar un estímulo molesto.",
+      "El entrenamiento de omisión o castigo negativo, cuyo efecto es disminuir la conducta."
+    ],
+    "q": "En la matriz 2×2 del condicionamiento instrumental, ¿qué procedimiento combina una contingencia negativa con una consecuencia apetitiva?"
+  },
+  {
+    "ans": 1,
+    "block": "Cond. Instrumental",
+    "exp": "Ambos son subtipos de reforzamiento negativo que incrementan la conducta, pero en el escape la respuesta interrumpe un estímulo aversivo ya presente y en la evitación impide que llegue a aparecer.",
+    "id": 21,
+    "opts": [
+      "En el escape se suprime la conducta mediante castigo, mientras que en la evitación se refuerza.",
+      "En el escape la conducta interrumpe un estímulo aversivo ya presente; en la evitación impide que aparezca.",
+      "En el escape se retira un estímulo apetitivo agradable; en la evitación se presenta un estímulo neutro."
+    ],
+    "q": "Dentro del reforzamiento negativo, ¿qué distingue exactamente un procedimiento de escape de uno de evitación?"
+  },
+  {
+    "ans": 0,
+    "block": "Cond. Instrumental",
+    "exp": "En este episodio bidireccional, llorar se mantiene por reforzamiento positivo en el bebé (recibe compañía y consuelo) y acogerlo se mantiene por reforzamiento negativo en los padres (cesa el llanto).",
+    "id": 22,
+    "opts": [
+      "Reforzamiento positivo para el bebé (obtiene compañía) y reforzamiento negativo para los padres (cesa el llanto).",
+      "Reforzamiento negativo para el bebé (evita estar solo) y castigo positivo para los padres (pierden horas de sueño).",
+      "Entrenamiento de omisión para el bebé (deja de llorar) y reforzamiento positivo para los padres (calman al niño)."
+    ],
+    "q": "Un bebé llora de noche y sus padres lo llevan a su cama para que deje de llorar. Según el análisis bidireccional de contingencias, ¿qué ocurre en cada parte?"
+  },
+  {
+    "ans": 2,
+    "block": "Cond. Instrumental",
+    "exp": "Durante la fase de intervención del diseño AB, la madre reforzó positivamente cualquier conducta cooperativa de Darren e ignoró por completo (extinción) sus conductas autoritarias.",
+    "id": 23,
+    "opts": [
+      "Aplicó castigo positivo ante cada conducta autoritaria y retiró toda atención ante las conductas cooperativas.",
+      "Mantuvo las mismas instrucciones de la línea base para observar si la cooperación aumentaba de forma espontánea.",
+      "Reforzó positivamente con entusiasmo la conducta cooperativa e ignoró por completo la conducta autoritaria."
+    ],
+    "q": "En el estudio del Caso Darren (diseño AB), ¿qué procedimiento aplicó la madre en las sesiones de intervención para aumentar la conducta cooperativa?"
+  },
+  {
+    "ans": 1,
+    "block": "Cond. Instrumental",
+    "exp": "En el escape, el estímulo aversivo precede a la respuesta, se elimina tras ella y la conducta aumenta; en el castigo, no está presente antes, aparece tras la respuesta y la conducta disminuye.",
+    "id": 24,
+    "opts": [
+      "En el escape el estímulo aversivo aparece tras la respuesta y la reduce; en el castigo desaparece tras ella.",
+      "En el escape el estímulo aversivo ya está presente antes y aumenta la conducta; en el castigo aparece después y la reduce.",
+      "En ambos procedimientos el estímulo aversivo está presente antes de la respuesta, aunque solo el castigo logra suprimirla."
+    ],
+    "q": "¿Cuál es una diferencia clave entre el escape (reforzamiento negativo) y el castigo respecto al estímulo aversivo y su efecto conductual?"
+  },
+  {
+    "ans": 0,
+    "block": "Castigo y Observacional",
+    "exp": "En el laboratorio no se parte de cero: primero se establece la respuesta objetivo mediante reforzamiento positivo (línea de base) y después se sobrepone el castigo.",
+    "id": 25,
+    "opts": [
+      "Se instaura primero la conducta mediante reforzamiento positivo para fijar la línea de base y luego se sobrepone el castigo.",
+      "Se aplica el estímulo aversivo sobre una conducta inexistente y después se introduce el reforzamiento positivo como control.",
+      "Se extingue por completo la conducta previa del sujeto y se mide únicamente la tasa de respuestas tras retirar el castigo."
+    ],
+    "q": "¿Cómo se estudia el castigo en el paradigma experimental de laboratorio para evaluar su eficacia?"
+  },
+  {
+    "ans": 1,
+    "block": "Castigo y Observacional",
+    "exp": "La sobrecorrección es un castigo positivo que exige corregir el daño e ir más allá, mientras que el tiempo fuera es un castigo negativo que extrae al sujeto de donde obtiene reforzadores.",
+    "id": 26,
+    "opts": [
+      "La sobrecorrección retira un estímulo deseado, mientras que el tiempo fuera introduce un estímulo físico desagradable.",
+      "La sobrecorrección exige reparar el error (castigo positivo) y el tiempo fuera aparta de los reforzadores (castigo negativo).",
+      "La sobrecorrección actúa de forma demorada tras la conducta y el tiempo fuera impide la habituación al estímulo aversivo."
+    ],
+    "q": "¿En qué se diferencian las técnicas de sobrecorrección y de tiempo fuera aplicadas para reducir conductas?"
+  },
+  {
+    "ans": 2,
+    "block": "Castigo y Observacional",
+    "exp": "Según Skinner (1938), cuando actúan simultáneamente refuerzo y castigo sobre una misma conducta, el castigo pierde eficacia y la conducta reforzada apenas se ve afectada.",
+    "id": 27,
+    "opts": [
+      "El castigo suprime de forma inmediata la conducta y anula por completo el efecto del programa de reforzamiento previo.",
+      "Ambas contingencias se equilibran entre sí y mantienen la frecuencia de respuesta exactamente en su nivel de línea de base.",
+      "El castigo pierde eficacia de manera notable y las respuestas reforzadas apenas se ven afectadas por su aplicación."
+    ],
+    "q": "Según las investigaciones clásicas de Skinner (1938) sobre contingencias simultáneas, ¿qué ocurre al aplicar refuerzo y castigo a la vez sobre la misma respuesta?"
+  },
+  {
+    "ans": 0,
+    "block": "Castigo y Observacional",
+    "exp": "Empezar con un castigo suave y escalarlo favorece la habituación al aversivo; para ser eficaz, el castigo debe ser novedoso e intenso desde el primer momento.",
+    "id": 28,
+    "opts": [
+      "Porque el sujeto se adapta al estímulo por habituación, siendo mucho más efectivo un castigo intenso y novedoso desde el inicio.",
+      "Porque los estímulos novedosos producen indefensión aprendida de inmediato y bloquean cualquier asociación con la conducta.",
+      "Porque un castigo intenso inicial genera recuperación espontánea, mientras que el incremento gradual garantiza la extinción."
+    ],
+    "q": "Respecto a los factores de intensidad y familiaridad del castigo, ¿por qué resulta poco eficaz comenzar con un castigo leve e ir aumentándolo progresivamente?"
+  },
+  {
+    "ans": 1,
+    "block": "Castigo y Observacional",
+    "exp": "El castigo debe aplicarse de forma continua y consistente hasta extinguir la conducta; si se interrumpe de forma prematura, suele producirse su recuperación.",
+    "id": 29,
+    "opts": [
+      "Se consolida una supresión permanente gracias al efecto del castigo parcial sobre la respuesta.",
+      "Suele producirse una recuperación de la conducta, pues el castigo continuo es mucho más eficaz.",
+      "El sujeto desarrolla de inmediato conductas alternativas deseables sin necesidad de refuerzo."
+    ],
+    "q": "¿Qué consecuencia suele producirse respecto a la persistencia de la contingencia si se deja de castigar antes de eliminar por completo la conducta indeseada?"
+  },
+  {
+    "ans": 2,
+    "block": "Castigo y Observacional",
+    "exp": "El castigo debe ser contingente a la respuesta; el castigo aleatorio suele ser menos eficaz y resulta muy probable que genere conductas patológicas como la indefensión aprendida.",
+    "id": 30,
+    "opts": [
+      "El aprendizaje acelerado de respuestas alternativas reforzadas positivamente por el entorno.",
+      "Una habituación rápida que convierte el estímulo aversivo en un reforzador secundario eficaz.",
+      "Una menor eficacia supresiva y una alta probabilidad de generar indefensión aprendida."
+    ],
+    "q": "¿Qué riesgo clínico o conductual se asocia especialmente con la aplicación de un castigo aleatorio o no contingente a la respuesta?"
+  },
+  {
+    "ans": 0,
+    "block": "Castigo y Observacional",
+    "exp": "Si la conducta castigada es la única vía de refuerzo, el castigo pierde eficacia; ofrecer una respuesta alternativa reforzada positivamente incrementa notablemente la supresión.",
+    "id": 31,
+    "opts": [
+      "Aumenta considerablemente el efecto supresor del castigo frente a situaciones donde la conducta castigada es el único refuerzo.",
+      "Reduce el efecto supresor del castigo porque el refuerzo alternativo compite directamente con la contingencia aversiva.",
+      "No modifica la eficacia del castigo, ya que la supresión depende exclusivamente de la intensidad y la inmediatez del estímulo."
+    ],
+    "q": "¿Cómo influye en la eficacia del castigo la disponibilidad de fuentes alternativas de reforzamiento positivo?"
+  },
+  {
+    "ans": 1,
+    "block": "Castigo y Observacional",
+    "exp": "Aunque autores como Guess et al. (1986) rechazan infligir dolor, Favell et al. (1982) y Linscheid et al. (1990, 1994) hallaron que algunas conductas autolesivas graves en personas con retraso cognitivo solo se suprimen con castigo doloroso.",
+    "id": 32,
+    "opts": [
+      "Su uso sistemático en el ámbito escolar cuando los métodos positivos demoran más de una semana en mostrar efectos.",
+      "Su aplicación en conductas autolesivas muy graves en ciertas personas con retraso cognitivo que solo ceden ante él.",
+      "Su empleo rutinario en niños con trastornos emocionales leves para evitar la aparición de miedo generalizado."
+    ],
+    "q": "En el debate ético y clínico sobre el uso del castigo doloroso, ¿qué excepción recogen estudios como los de Favell et al. (1982) y Linscheid et al. (1990, 1994)?"
+  },
+  {
+    "ans": 2,
+    "block": "Castigo y Observacional",
+    "exp": "Uno de los cinco efectos secundarios del castigo es que las personas y contextos vinculados al estímulo aversivo se convierten en castigos condicionados, llevando al sujeto a escapar o evitarlos.",
+    "id": 33,
+    "opts": [
+      "Porque el castigo instaura conductas alternativas incompatibles que sustituyen de inmediato el contacto social.",
+      "Porque los estímulos aversivos eliminan la línea de base y suprimen toda motivación para responder al entorno.",
+      "Porque las personas y situaciones asociadas al estímulo aversivo terminan convirtiéndose en castigos condicionados."
+    ],
+    "q": "Entre los efectos dañinos del castigo, ¿por qué provoca con frecuencia comportamientos de escape y evitación hacia el entorno educativo o terapéutico?"
+  },
+  {
+    "ans": 0,
+    "block": "Castigo y Observacional",
+    "exp": "En el estudio de Bandura (1961), tras observar a un adulto golpear al muñeco y experimentar posteriormente frustración, los niños mostraron una mayor probabilidad de imitar la agresión.",
+    "id": 34,
+    "opts": [
+      "Experimentar una situación de frustración después de haber observado al adulto golpear repetidamente al muñeco.",
+      "Recibir previamente un castigo positivo físico cada vez que intentaban dibujar en la habitación experimental.",
+      "Observación exclusiva de refuerzos materiales entregados al adulto antes de que los niños entraran en la sala."
+    ],
+    "q": "En el experimento clásico del Muñeco Bobo de Albert Bandura (1961), ¿qué condición favoreció que los niños imitaran la agresión del adulto?"
+  },
+  {
+    "ans": 1,
+    "block": "Castigo y Observacional",
+    "exp": "El aprendizaje vicario es mayor cuando el modelo se percibe como similar, con éxito o digno de admiración, y al verlo recibir refuerzo se activan áreas cerebrales del refuerzo en el observador.",
+    "id": 35,
+    "opts": [
+      "Percibir al modelo como distante y desconocido, lo que evita la activación de las regiones cerebrales del dolor.",
+      "Percibir al modelo como similar, exitoso o admirable, activándose áreas del refuerzo al verlo ser reforzado.",
+      "Percibir al modelo como punitivo y frustrado, lo que bloquea el desarrollo de expectativas de refuerzo vicario."
+    ],
+    "q": "¿Qué características del modelo potencian el aprendizaje observacional según la evidencia conductual y de neuroimagen?"
+  },
+  {
+    "ans": 2,
+    "block": "Castigo y Observacional",
+    "exp": "Rizzolatti descubrió por azar en zonas motoras de la corteza frontal de monos que las neuronas espejo se activan tanto al ejecutar una acción como al observar a otro realizarla, sustentando la imitación.",
+    "id": 36,
+    "opts": [
+      "Las identificó en el hipocampo humano, activándose únicamente cuando el sujeto imagina recibir un castigo vicario.",
+      "Las halló en el cerebelo de roedores, respondiendo solo cuando el animal evita un estímulo aversivo no contingente.",
+      "Las halló por azar en la corteza frontal motora de monos, activándose al ejecutar una acción y al observarla en otro."
+    ],
+    "q": "¿Qué descubrió Giacomo Rizzolatti respecto a las neuronas espejo y cuál es su patrón característico de activación?"
+  },
+  {
+    "ans": 1,
+    "block": "Emoción",
+    "exp": "Según los apuntes, el estado de ánimo dura horas, días o semanas, presenta intensidad baja o moderada y su causa es difusa, a diferencia de la emoción.",
+    "id": 37,
+    "opts": [
+      "Dura de segundos a horas, presenta una intensidad alta y responde siempre a una causa externa clara.",
+      "Dura de horas a semanas, presenta intensidad baja o moderada y tiene una causa a menudo difusa.",
+      "Cumple una función inmediata de defensa urgente y carece de componente cognitivo o conductual."
+    ],
+    "q": "¿Qué características distinguen al estado de ánimo frente a una emoción?"
+  },
+  {
+    "ans": 0,
+    "block": "Emoción",
+    "exp": "La teoría de James-Lange invierte la postura del sentido común y propone que la activación fisiológica antecede a la emoción consciente, que surge al percibir dichos cambios corporales.",
+    "id": 38,
+    "opts": [
+      "Primero ocurren los cambios fisiológicos corporales y al percibirlos surge la experiencia emocional consciente.",
+      "Primero aparece la experiencia consciente de la emoción y después se desencadena la activación corporal periférica.",
+      "El estímulo activa de manera simultánea e independiente la respuesta autonómica y la vivencia emocional."
+    ],
+    "q": "¿Qué secuencia causal propone la teoría de James-Lange frente al sentido común?"
+  },
+  {
+    "ans": 2,
+    "block": "Emoción",
+    "exp": "Cannon-Bard sostiene que la activación del tálamo envía señales paralelas e independientes a la amígdala (experiencia emocional) y al sistema nervioso autónomo (cambios corporales).",
+    "id": 39,
+    "opts": [
+      "La corteza prefrontal etiqueta primero el arousal periférico y después transmite la señal a la amígdala.",
+      "La percepción consciente de los cambios musculares retroalimenta al tálamo para producir la emoción.",
+      "El tálamo envía señales simultáneas e independientes a la amígdala y al sistema nervioso autónomo."
+    ],
+    "q": "En la teoría de Cannon-Bard, ¿qué mecanismo explica la relación entre activación fisiológica y emoción?"
+  },
+  {
+    "ans": 2,
+    "block": "Emoción",
+    "exp": "Quienes sujetaron el lápiz entre los dientes activaron los músculos de la sonrisa y dieron las puntuaciones de humor más altas (~5,1), frente a la mano (~4,8) y los labios (~4,3).",
+    "id": 40,
+    "opts": [
+      "Quienes sujetaban el lápiz con la mano como condición control sin alterar la musculatura facial.",
+      "Quienes sujetaban el lápiz con los labios, inhibiendo mecánicamente los músculos de la sonrisa.",
+      "Quienes sujetaban el lápiz entre los dientes, activando los músculos implicados en la sonrisa."
+    ],
+    "q": "En el experimento de Strack, Martin y Stepper (1988) sobre el feedback facial, ¿qué grupo valoró las viñetas como más divertidas?"
+  },
+  {
+    "ans": 0,
+    "block": "Emoción",
+    "exp": "Para Schachter y Singer (1962), un arousal fisiológico indiferenciado aporta la intensidad emocional, mientras que el etiquetado cognitivo del contexto define su cualidad.",
+    "id": 41,
+    "opts": [
+      "El arousal aporta la intensidad de la emoción y la interpretación del contexto determina su cualidad.",
+      "El arousal determina la cualidad emocional específica y el contexto regula únicamente su duración.",
+      "El etiquetado cognitivo produce la activación simpática y la amígdala aporta el tono afectivo neutro."
+    ],
+    "q": "Según la teoría de los dos factores de Schachter y Singer (1962), ¿qué aporta cada componente a la emoción?"
+  },
+  {
+    "ans": 1,
+    "block": "Emoción",
+    "exp": "Al carecer de explicación física válida para los síntomas de la epinefrina, los grupos No Informado y Mal Informado interpretaron su activación según el contexto del cómplice, mientras el Informado lo ignoró.",
+    "id": 42,
+    "opts": [
+      "Únicamente los participantes del grupo Informado que conocían los efectos reales de la epinefrina.",
+      "Los grupos No Informado y Mal Informado, al carecer de una explicación física válida de su agitación.",
+      "Todos los participantes que recibieron placebo salino al no experimentar síntomas autonómicos reales."
+    ],
+    "q": "En el experimento del «Suproxin» de Schachter y Singer (1962), ¿qué grupos mostraron «contagio» emocional ante el cómplice?"
+  },
+  {
+    "ans": 0,
+    "block": "Emoción",
+    "exp": "Por el arousal residual sumado al enfado inicial y atribuido al contexto posterior, la intensidad de las descargas siguió el orden: película erótica > película agresiva > película neutral.",
+    "id": 43,
+    "opts": [
+      "Tras la película erótica, por encima de la película agresiva y de la neutral.",
+      "Tras la película agresiva, por encima de la película erótica y de la neutral.",
+      "Tras la película neutral, debido al contraste afectivo con la provocación previa."
+    ],
+    "q": "En el paradigma de transferencia de excitación de Zillmann (1971), ¿tras qué película aplicaron los participantes descargas más intensas al cómplice?"
+  },
+  {
+    "ans": 2,
+    "block": "Emoción",
+    "exp": "La vía baja (speedy low road) conecta directamente el tálamo con la amígdala sin pasar por la corteza, permitiendo reacciones rápidas como el miedo antes de la valoración consciente.",
+    "id": 44,
+    "opts": [
+      "Mediante la vía alta, donde la corteza prefrontal analiza el estímulo antes de activar la amígdala.",
+      "Mediante esquemas racionales deliberados que siempre preceden a cualquier activación subcortical.",
+      "Mediante la vía baja, un atajo rápido del tálamo directo a la amígdala sin pasar por la corteza."
+    ],
+    "q": "¿Cómo explica el modelo de doble ruta de Zajonc y LeDoux reacciones rápidas y simples como un miedo súbito?"
+  },
+  {
+    "ans": 1,
+    "block": "Emoción",
+    "exp": "Lazarus (1982) sostiene que toda emoción exige una valoración cognitiva previa como condición necesaria y suficiente, aclarando que esta puede operar mediante esquemas automáticos inconscientes.",
+    "id": 45,
+    "opts": [
+      "Que la cognición equivale siempre a pensamiento lógico deliberado y aparece después de la emoción.",
+      "Que toda emoción requiere valoración cognitiva previa, aunque opere de forma automática e inconsciente.",
+      "Que las reacciones de miedo y disgusto carecen de componente cognitivo al circular por la vía baja."
+    ],
+    "q": "En el debate frente a Zajonc, ¿qué defiende Lazarus (1982) sobre la relación entre cognición y emoción?"
+  },
+  {
+    "ans": 2,
+    "block": "Emoción",
+    "exp": "A solas mostraron expresiones innatas similares, pero en presencia de un observador las display rules llevaron a los participantes japoneses a ocultar su malestar con sonrisas mucho más que los estadounidenses.",
+    "id": 46,
+    "opts": [
+      "Tanto a solas como en público, los participantes japoneses mostraron expresiones de asco más intensas.",
+      "En privado los estadounidenses sonrieron para ocultar el desagrado, pero en público mostraron rechazo.",
+      "A solas ambos grupos tuvieron expresiones similares, pero en público los japoneses ocultaron más su malestar."
+    ],
+    "q": "En el estudio sobre reglas de expresión emocional (display rules) con películas desagradables en japoneses y estadounidenses, ¿qué se observó?"
+  },
+  {
+    "ans": 1,
+    "block": "Emoción",
+    "exp": "El círculo del afecto básico de Russell (2003) es un modelo dimensional continuo que sitúa las emociones según su valencia (positiva/negativa) y su arousal o activación (alto/bajo).",
+    "id": 47,
+    "opts": [
+      "Cuatro pares de emociones primarias opuestas organizadas en torno a un eje vertical de intensidad.",
+      "La valencia (de positiva a negativa) y el arousal o activación (de alto a bajo).",
+      "Seis emociones básicas discretas que se combinan por adyacencia para formar estados secundarios."
+    ],
+    "q": "¿Qué dos dimensiones continuas ortogonales utiliza el círculo del afecto básico de Russell (2003)?"
+  },
+  {
+    "ans": 0,
+    "block": "Emoción",
+    "exp": "A diferencia de los participantes sanos, quienes tienen lesión prefrontal ventromedial presentan una conductancia de la piel anticipatoria reducida ante las barajas desventajosas A y B y deciden peor.",
+    "id": 48,
+    "opts": [
+      "Muestran una conductancia de la piel anticipatoria reducida ante las barajas A y B y deciden peor.",
+      "Presentan una activación anticipatoria exagerada que bloquea por completo el razonamiento consciente.",
+      "Evitan desde el inicio las barajas desventajosas A y B sin generar ninguna señal somática previa."
+    ],
+    "q": "En la Iowa Gambling Task (IGT), ¿qué ocurre en los pacientes con lesión prefrontal ventromedial respecto al marcador somático?"
+  }
+];
+
+    let currentBlock = 'Todos';
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let answers = {};
+    let reviewMistakesMode = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+    const blocks = ['Todos', 'Cond. Clásico', 'Cond. Instrumental', 'Castigo y Observacional', 'Emoción'];
+
+    function getMistakes() {
+      return QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.ans);
+    }
+
+    function updateStats() {
+      const ids = Object.keys(answers);
+      const correct = ids.filter(id => {
+        const q = QUESTIONS.find(x => x.id === Number(id));
+        return q && answers[id] === q.ans;
+      }).length;
+      const grade10 = ((correct / QUESTIONS.length) * 10).toFixed(2);
+      elScore.textContent = `Aciertos: ${correct}/${ids.length} · Nota: ${grade10}/10`;
+
+      const mistakes = getMistakes();
+      if (mistakes.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar fallos (${mistakes.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      blocks.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      const q = deck[idx];
+      const chosen = answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const letters = ['a', 'b', 'c'];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      meta.innerHTML = `<span>Bloque: <strong>${q.block}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+        let cls = 'opt-btn';
+        if (isAnswered) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        btn.className = cls;
+        btn.innerHTML = `<span class="opt-letter">${letters[i]})</span><span>${optText}</span>`;
+        btn.onclick = () => {
+          answers[q.id] = i;
+          render();
+        };
+        optsWrap.appendChild(btn);
+      });
+      card.appendChild(optsWrap);
+
+      if (isAnswered) {
+        const ok = chosen === q.ans;
+        const fb = document.createElement('div');
+        fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+        fb.innerHTML = `<strong>${ok ? 'Correcta.' : `Incorrecta (era la ${letters[q.ans]}).`}</strong> ${q.exp}`;
+        card.appendChild(fb);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      const answeredInDeck = deck.filter(q => answers[q.id] !== undefined);
+      const correctInDeck = answeredInDeck.filter(q => answers[q.id] === q.ans).length;
+      const mistakesInDeck = answeredInDeck.filter(q => answers[q.id] !== q.ans);
+      const pct = deck.length ? Math.round((correctInDeck / deck.length) * 100) : 0;
+      const nota10 = deck.length ? ((correctInDeck / deck.length) * 10).toFixed(2) : '0.00';
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.6rem;">
+            <strong>Resultado (${reviewMistakesMode ? 'Repaso de fallos' : currentBlock})</strong>
+            <span class="score-pill">Nota: ${nota10} / 10 (${correctInDeck}/${deck.length} · ${pct}%)</span>
+          </div>
+          <p style="font-size:0.9rem;color:#555;margin-bottom:0.9rem;">Sin penalización (todo suma): ${correctInDeck} acierto(s) de ${deck.length} preguntas (${answeredInDeck.length} respondidas, ${mistakesInDeck.length} fallo(s)).</p>
+          <div class="pill-group">
+            ${mistakesInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${mistakesInDeck.length} fallo(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = mistakesInDeck;
+          mistakesInDeck.forEach(q => delete answers[q.id]);
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnMistakes.onclick = () => {
+      const m = getMistakes();
+      if (!m.length) return;
+      reviewMistakesMode = true;
+      deck = [...m];
+      m.forEach(q => delete answers[q.id]);
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      answers = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      render();
+    };
+
+    render();
+  </script>
+</body>
+</html>
