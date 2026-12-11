@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipo test Ordinaria — Introducción | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../src/style.css?v=2" />
+  <style>
+    .quiz-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .quiz-header {
+      margin-bottom: 1.25rem;
+    }
+    .quiz-header h1 {
+      font-size: 1.75rem;
+      margin: 0.4rem 0 0.25rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 0.85rem;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: #fff;
+      color: #444;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .pill:hover {
+      border-color: #1b4965;
+      color: #1b4965;
+    }
+    .pill.active {
+      background: #1b4965;
+      border-color: #1b4965;
+      color: #fff;
+      font-weight: 500;
+    }
+    .score-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      background: #f0f6fa;
+      color: #1b4965;
+      border: 1px solid #cfe0ec;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e9eef2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #1b4965;
+      transition: width 0.2s ease;
+    }
+    .q-card {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #666;
+      margin-bottom: 0.6rem;
+    }
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.13);
+      background: #fcfbfa;
+      color: #222;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      font-family: inherit;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: #1b4965;
+      background: #f4f9fc;
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-btn.correct {
+      border-color: #1e7e34;
+      background: #edf7ef;
+      color: #155724;
+      font-weight: 500;
+    }
+    .opt-btn.wrong {
+      border-color: #c82333;
+      background: #fdf0f1;
+      color: #721c24;
+    }
+    .opt-btn.dimmed {
+      opacity: 0.6;
+    }
+    .opt-letter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .feedback {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      border: 1px solid;
+    }
+    .feedback.ok {
+      background: #edf7ef;
+      border-color: #b7dfb9;
+      color: #155724;
+    }
+    .feedback.ko {
+      background: #fdf0f1;
+      border-color: #f1b8be;
+      color: #721c24;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .btn-primary {
+      background: #1b4965;
+      color: #fff;
+      border: 1px solid #1b4965;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .btn-warn {
+      background: #fff8e7;
+      color: #8a5a00;
+      border: 1px solid #d99b26;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a Introducción
+    </a>
+
+    <header class="quiz-header">
+      <h1>Tipo test — Ordinaria</h1>
+      <p class="subtitle">60 preguntas inéditas de Temas 1, 2 y 3 completos (3 alternativas · sin penalización, todo suma)</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Aciertos: 0/0 · Nota: 0.00/10</span>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 60</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar fallos (0)</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "ans": 1,
+    "block": "Tema 1: Historia y Ciencia",
+    "exp": "La psicología comenzó centrada en el alma, pasó a la mente y la experiencia consciente, luego a la conducta observable y finalmente integró los procesos mentales desde el enfoque cognitivo.",
+    "id": 1,
+    "opts": [
+      "De la conducta observable al alma, después a la mente consciente y finalmente al inconsciente.",
+      "Del alma a la mente y la experiencia consciente, luego a la conducta observable y después a los procesos mentales.",
+      "De los procesos mentales cognitivos al inconsciente, más tarde a la conducta y por último al alma."
+    ],
+    "q": "¿Qué secuencia refleja correctamente cómo evolucionó el objeto de estudio de la psicología a lo largo de su historia?"
+  },
+  {
+    "ans": 0,
+    "block": "Tema 1: Historia y Ciencia",
+    "exp": "Al centrarse en la función adaptativa de la conducta, el funcionalismo abrió la puerta al método comparativo, al estudio de niños y animales y al análisis de las diferencias individuales.",
+    "id": 2,
+    "opts": [
+      "El método comparativo y el estudio de niños, animales y diferencias individuales.",
+      "El análisis exclusivo de sensaciones, imágenes y sentimientos en sujetos adultos.",
+      "La interpretación clínica de los sueños mediante la técnica de asociación libre."
+    ],
+    "q": "Frente a las limitaciones de la introspección de Wundt y del estructuralismo, ¿qué campo de estudio abrió el funcionalismo?"
+  },
+  {
+    "ans": 2,
+    "block": "Tema 1: Historia y Ciencia",
+    "exp": "El psicoanálisis incluye una concepción energética de la personalidad y la homeostasis, explicando la conducta desde impulsos inconscientes en conflicto con las normas sociales.",
+    "id": 3,
+    "opts": [
+      "Un sistema perceptivo global que organiza la experiencia inmediata siguiendo leyes innatas.",
+      "Una secuencia rígida de necesidades conscientes orientadas exclusivamente hacia la autorrealización.",
+      "Una concepción energética y homeostática marcada por el conflicto entre impulsos inconscientes y normas sociales."
+    ],
+    "q": "Además del papel del inconsciente, ¿qué plantea el modelo psicoanalítico de Freud sobre la estructura dinámica de la personalidad?"
+  },
+  {
+    "ans": 1,
+    "block": "Tema 1: Historia y Ciencia",
+    "exp": "El conductismo dejaba fuera la memoria, la atención o los pensamientos como una «caja negra», mientras que el cognitivismo estudia los procesos mentales usando la conducta como evidencia.",
+    "id": 4,
+    "opts": [
+      "Porque rechaza cualquier medición objetiva de la conducta externa y se basa en la introspección cualitativa.",
+      "Porque emplea la conducta observable como evidencia experimental para estudiar procesos mentales como la memoria.",
+      "Porque asume que la mente es una caja negra inaccesible y se limita a reforzar respuestas motoras externas."
+    ],
+    "q": "En un experimento se mide el tiempo que tarda una persona en recordar una lista de palabras tras una demora para inferir cómo almacena la información. ¿Por qué este estudio encaja en la psicología cognitiva y no en el conductismo clásico?"
+  },
+  {
+    "ans": 0,
+    "block": "Tema 1: Historia y Ciencia",
+    "exp": "Pese a sus aportaciones sobre la organización perceptiva y el insight, a la Gestalt se le criticó su falta de precisión conceptual, su escaso valor predictivo y su dificultad de formalización.",
+    "id": 5,
+    "opts": [
+      "Falta de precisión conceptual, escaso valor predictivo y dificultad de formalización.",
+      "Reducir la experiencia consciente a átomos sensoriales estáticos e independientes.",
+      "Autoconfirmarse siempre al interpretar cualquier desacuerdo del sujeto como represión."
+    ],
+    "q": "La escuela de la Gestalt (Wertheimer, Köhler y Koffka) recibió críticas en el ámbito científico principalmente por:"
+  },
+  {
+    "ans": 2,
+    "block": "Tema 1: Historia y Ciencia",
+    "exp": "El humanismo dejó fuera el inconsciente y recibió críticas por su escasa investigación; actualmente la pirámide de Maslow no está avalada científicamente, aunque se aplique en empresa.",
+    "id": 6,
+    "opts": [
+      "Integra el análisis del inconsciente freudiano y cuenta con pleno respaldo empírico para la pirámide de Maslow.",
+      "Se centra en el condicionamiento operante de laboratorio y evita analizar la experiencia de crecimiento personal.",
+      "Excluye el inconsciente y la jerarquía de Maslow carece hoy de aval científico, aunque se aplique en empresa."
+    ],
+    "q": "En relación con la psicología humanista de Maslow y Rogers, ¿qué afirmación describe correctamente su planteamiento y valoración actual?"
+  },
+  {
+    "ans": 0,
+    "block": "Tema 1: Historia y Ciencia",
+    "exp": "En 1960 Jerome Bruner y George Miller impulsaron el centro de estudios cognitivos, adoptando la metáfora del ordenador influida por la máquina de Turing.",
+    "id": 7,
+    "opts": [
+      "El centro de estudios cognitivos fundado por Bruner y Miller en 1960 y la metáfora del ordenador influida por Alan Turing.",
+      "El laboratorio experimental fundado por Wundt en 1879 y la teoría de la evolución biológica formulada por Charles Darwin.",
+      "La presidencia de la APA en 1905 por Mary Whiton Calkins y los estudios sobre reflejos condicionados de Ivan Pavlov."
+    ],
+    "q": "¿Qué hito institucional y qué influencia teórica impulsaron el desarrollo de la psicología cognitiva?"
+  },
+  {
+    "ans": 2,
+    "block": "Tema 1: Historia y Ciencia",
+    "exp": "La falacia de conjunción consiste en creer que dos sucesos combinados son más probables que uno solo por separado, vulnerando la regla P(A ∩ B) ≤ P(A).",
+    "id": 8,
+    "opts": [
+      "Que toda correlación estadística positiva implica necesariamente una relación causal directa entre variables.",
+      "Que una descripción ambigua solo resulta válida cuando se acompaña de una definición operacional estricta.",
+      "Que la probabilidad conjunta de dos sucesos nunca puede superar la de uno solo por separado."
+    ],
+    "q": "Tras leer una descripción de Linda como joven comprometida con la justicia social, alguien concluye que es más probable que sea «cajera y feminista» que «solo cajera». ¿Qué principio probabilístico vulnera este juicio?"
+  },
+  {
+    "ans": 1,
+    "block": "Tema 1: Historia y Ciencia",
+    "exp": "El sesgo de confirmación lleva a buscar e interpretar solo información que apoya nuestras creencias previas, ignorando o evitando los datos que podrían contradecirlas.",
+    "id": 9,
+    "opts": [
+      "La reactividad ante la presencia de un observador externo en el entorno natural.",
+      "El sesgo de confirmación al buscar únicamente casos que respaldan la hipótesis previa.",
+      "El efecto Forer al aceptar como propia una regla matemática vaga y general."
+    ],
+    "q": "En la tarea de descubrir una regla numérica a partir de la serie «2-4-6», un participante sospecha que la norma es «sumar de dos en dos» y solo propone tríos como «8-10-12» o «14-16-18» sin probar ejemplos que la contradigan. ¿Qué ilustra este comportamiento?"
+  },
+  {
+    "ans": 0,
+    "block": "Tema 1: Historia y Ciencia",
+    "exp": "El efecto Forer (o Barnum) explica que aceptemos descripciones vagas y generales como específicas y personales, siendo la base de los horóscopos y pseudociencias.",
+    "id": 10,
+    "opts": [
+      "El efecto Forer o Barnum, que hace aceptar descripciones vagas como específicas y personales.",
+      "La falacia de conjunción, al combinar dos rasgos independientes en una misma categoría.",
+      "La deseabilidad social, al responder un cuestionario buscando proyectar una buena imagen."
+    ],
+    "q": "Un alumno lee un perfil psicológico de una web que afirma: «A veces dudas de tus decisiones, pero valoras la sinceridad y tienes capacidades sin explotar», y cree que lo retrata con exactitud. ¿Qué fenómeno explica su impresión?"
+  },
+  {
+    "ans": 2,
+    "block": "Tema 1: Historia y Ciencia",
+    "exp": "Una definición operacional concreta exactamente cómo se manipula o mide una variable abstracta para obtener evidencia empírica objetiva.",
+    "id": 11,
+    "opts": [
+      "Una variable de confusión para equilibrar las diferencias previas entre condiciones.",
+      "Un diseño cuasi-experimental basado en grupos naturales sin asignación aleatoria.",
+      "Una definición operacional que concreta cómo se mide una variable abstracta."
+    ],
+    "q": "Un equipo quiere investigar si el descanso mejora el «rendimiento cognitivo» y decide medirlo exactamente como «el número de aciertos en una prueba lógica durante 10 minutos». ¿Qué acaba de establecer?"
+  },
+  {
+    "ans": 2,
+    "block": "Tema 1: Historia y Ciencia",
+    "exp": "Aunque sus resultados no son representativos ni generalizables, el estudio de caso ofrece gran detalle sobre un individuo o situación y permite generar hipótesis.",
+    "id": 12,
+    "opts": [
+      "Generalizar automáticamente sus conclusiones a toda la población adulta sana.",
+      "Demostrar causalidad estricta mediante asignación aleatoria y doble ciego.",
+      "Aportar un análisis en gran profundidad sobre un caso singular y generar hipótesis."
+    ],
+    "q": "El célebre análisis de Phineas Gage ilustra la principal utilidad metodológica del estudio de caso, que consiste en:"
+  },
+  {
+    "ans": 1,
+    "block": "Tema 1: Historia y Ciencia",
+    "exp": "Las encuestas están expuestas a tres riesgos principales: muestras no representativas, preguntas sesgadas y deseabilidad social.",
+    "id": 13,
+    "opts": [
+      "Sesgo del observador y ausencia de principio activo en la condición placebo.",
+      "Muestra no representativa y formulación de preguntas claramente sesgadas.",
+      "Problema de la direccionalidad y pérdida de validez interna por ciego simple."
+    ],
+    "q": "Una revista lanza un cuestionario en sus redes sociales preguntando: «¿No cree que el uso abusivo del móvil perjudica gravemente la atención?». Además de la deseabilidad social, ¿qué dos problemas de las encuestas ilustra este ejemplo?"
+  },
+  {
+    "ans": 0,
+    "block": "Tema 1: Historia y Ciencia",
+    "exp": "En el coeficiente de Pearson (-1 a +1), el signo indica la dirección y el valor absoluto la fuerza: cuanto más cerca está de |1|, más intensa es la relación lineal.",
+    "id": 14,
+    "opts": [
+      "La de estrés y horas de sueño, porque el valor absoluto |-0,82| está más próximo a 1.",
+      "La de ejercicio y bienestar, porque cualquier correlación positiva resulta más intensa.",
+      "Ambas tienen exactamente la misma fuerza, porque solo dependen del valor p observado."
+    ],
+    "q": "Un estudio obtiene una correlación de Pearson r = -0,82 entre estrés y horas de sueño, y otra de r = +0,45 entre ejercicio y bienestar. ¿Qué relación lineal es más fuerte?"
+  },
+  {
+    "ans": 1,
+    "block": "Tema 1: Historia y Ciencia",
+    "exp": "El problema de la direccionalidad implica que en una correlación no se sabe si X causa Y o si es Y la que causa X.",
+    "id": 15,
+    "opts": [
+      "El problema de la tercera variable, por la existencia de una variable oculta Z.",
+      "El problema de la direccionalidad, propio de los estudios correlacionales.",
+      "La amenaza a la replicación directa por cambiar el instrumento de medida."
+    ],
+    "q": "Se observa una correlación positiva entre autoestima alta y buen rendimiento académico, pero los datos no permiten saber si la autoestima mejora las notas o si sacar buenas notas eleva la autoestima. ¿Qué limitación refleja esto?"
+  },
+  {
+    "ans": 2,
+    "block": "Tema 1: Historia y Ciencia",
+    "exp": "El problema de la tercera variable aparece cuando una variable oculta Z es la causa real que hace variar simultáneamente a X e Y.",
+    "id": 16,
+    "opts": [
+      "El sesgo del observador al registrar dos conductas espontáneas en su entorno natural.",
+      "Una definición operacional de la variable independiente manipulada por el equipo.",
+      "El problema de la tercera variable, donde una variable Z hace variar a X e Y a la vez."
+    ],
+    "q": "En una ciudad se detecta una correlación positiva entre la venta de helados y el número de insolaciones. En realidad, ambas aumentan porque en verano suben las temperaturas. ¿Qué fenómeno ilustra la temperatura?"
+  },
+  {
+    "ans": 1,
+    "block": "Tema 1: Historia y Ciencia",
+    "exp": "El grupo experimental recibe la manipulación activa de la variable independiente, mientras que el grupo de control actúa como línea de comparación sin manipulación.",
+    "id": 17,
+    "opts": [
+      "Actuar como grupo experimental aplicando la manipulación activa de la variable independiente.",
+      "Funcionar como grupo de control para ofrecer una línea de comparación sin manipulación.",
+      "Garantizar la generalización poblacional sustituyendo la necesidad de muestreo aleatorio."
+    ],
+    "q": "Para probar si un nuevo taller de lectura mejora la comprensión lectora, un grupo realiza el taller y otro mantiene su rutina habitual sin intervención. ¿Qué función cumple este segundo grupo?"
+  },
+  {
+    "ans": 1,
+    "block": "Tema 1: Historia y Ciencia",
+    "exp": "El muestreo aleatorio permite generalizar los resultados a la población, mientras que la asignación aleatoria reparte entre condiciones para asegurar la validez interna.",
+    "id": 18,
+    "opts": [
+      "Asignación aleatoria, destinada exclusivamente a igualar las condiciones experimentales.",
+      "Muestreo aleatorio, orientado a permitir la generalización de los resultados a la población.",
+      "Replicación conceptual, orientada a comprobar la misma hipótesis con medidas distintas."
+    ],
+    "q": "Un investigador necesita que las conclusiones de su estudio sobre hábitos de estudio puedan generalizarse a todo el alumnado universitario de su país, por lo que selecciona a los participantes al azar de entre toda esa población. ¿Qué procedimiento está aplicando?"
+  },
+  {
+    "ans": 2,
+    "block": "Tema 1: Historia y Ciencia",
+    "exp": "En el ciego simple solo el participante desconoce su grupo, mientras que el doble ciego oculta la condición tanto a participantes como a investigadores para eliminar las expectativas de ambos.",
+    "id": 19,
+    "opts": [
+      "Las expectativas de los participantes al recibir una cápsula con apariencia idéntica.",
+      "La ausencia de un grupo de control con el que comparar el efecto medido en el estudio.",
+      "Las expectativas de los investigadores, que sí conocen a qué condición pertenece cada sujeto."
+    ],
+    "q": "En un ensayo clínico con ciego simple frente a uno con doble ciego, ¿qué posible fuente de sesgo sigue sin quedar controlada en el diseño de ciego simple?"
+  },
+  {
+    "ans": 0,
+    "block": "Tema 1: Historia y Ciencia",
+    "exp": "El diseño cuasi-experimental compara grupos preexistentes (como personas con vs. sin esquizofrenia) sin asignación aleatoria, por lo que no permite concluir causalidad de forma tajante.",
+    "id": 20,
+    "opts": [
+      "Un diseño cuasi-experimental, porque compara grupos preexistentes sin asignación aleatoria.",
+      "Un experimento puro con validez interna completa y causalidad concluyente entre variables.",
+      "Una observación naturalista pura, ya que nunca se registra ninguna variable dependiente."
+    ],
+    "q": "Un estudio compara la atención sostenida de personas diagnosticadas de esquizofrenia frente a personas sin diagnóstico. Como el investigador no puede asignar al azar quién tiene el trastorno, ¿qué diseño está empleando?"
+  },
+  {
+    "ans": 1,
+    "block": "Tema 2: Perc., Atenc. y Memoria",
+    "exp": "Según la Ley de Weber, el incremento necesario para notar un cambio es proporcional a la intensidad del estímulo inicial.",
+    "id": 21,
+    "opts": [
+      "El umbral absoluto, que aumenta conforme disminuye la sensibilidad de los receptores.",
+      "La Ley de Weber, porque el cambio detectable es proporcional a la intensidad inicial.",
+      "El procesamiento top-down, que ignora los cambios irrelevantes en objetos pesados."
+    ],
+    "q": "Si percibes fácilmente la diferencia al añadir 10 gramos a una bolsa de 200 gramos, pero no notas nada al añadir esos mismos 10 gramos a una maleta de 20 kilos, ¿qué principio lo explica?"
+  },
+  {
+    "ans": 0,
+    "block": "Tema 2: Perc., Atenc. y Memoria",
+    "exp": "En el espectro visible (400–700 nm), las longitudes de onda cercanas a 400 nm corresponden al violeta y las cercanas a 700 nm al rojo.",
+    "id": 22,
+    "opts": [
+      "Violeta en torno a los 400 nm y rojo en torno a los 700 nm.",
+      "Rojo en torno a los 400 nm y violeta en torno a los 700 nm.",
+      "Azul en torno a los 400 nm y verde en torno a los 700 nm."
+    ],
+    "q": "Dentro del espectro de luz visible para el ojo humano (400 a 700 nm), ¿a qué colores corresponden respectivamente los extremos de longitud de onda más corta y más larga?"
+  },
+  {
+    "ans": 2,
+    "block": "Tema 2: Perc., Atenc. y Memoria",
+    "exp": "En el procesamiento retiniano, los fotorreceptores (bastones y conos) conectan con las células bipolares y estas, a su vez, con las células ganglionares.",
+    "id": 23,
+    "opts": [
+      "Las células detectoras de características del área V1.",
+      "Las fibras cruzadas del quiasma óptico y el tálamo.",
+      "Las células bipolares situadas en la propia retina."
+    ],
+    "q": "En el recorrido inicial de la señal visual dentro de la retina, ¿qué neuronas conectan directamente los bastones y conos con las células ganglionares?"
+  },
+  {
+    "ans": 1,
+    "block": "Tema 2: Perc., Atenc. y Memoria",
+    "exp": "La teoría compuesta propone que los conos codifican el color de forma tricromática, mientras que las células posteriores al receptor (ganglionares, tálamo y corteza) lo hacen por proceso oponente.",
+    "id": 24,
+    "opts": [
+      "Los conos operan mediante proceso oponente y la corteza visual aplica el código tricromático.",
+      "Los conos procesan el color de forma tricromática y las células posteriores por proceso oponente.",
+      "Los bastones usan el sistema tricromático de noche y los conos el oponente de día."
+    ],
+    "q": "Según la teoría compuesta de la visión del color, ¿cómo se combinan la teoría tricromática y la del proceso oponente?"
+  },
+  {
+    "ans": 0,
+    "block": "Tema 2: Perc., Atenc. y Memoria",
+    "exp": "En el procesamiento modular, el área V4 procesa el color y los detalles finos de la forma, mientras que el giro fusiforme reconoce rostros y V1 detecta bordes básicos.",
+    "id": 25,
+    "opts": [
+      "El color y los detalles finos de la forma.",
+      "El reconocimiento global de rostros familiares.",
+      "La disparidad retiniana y la convergencia ocular."
+    ],
+    "q": "Un paciente con una lesión cerebral localizada en el área V4 mantiene intacta la percepción del movimiento y la detección básica de bordes, pero presentará dificultades específicas para procesar:"
+  },
+  {
+    "ans": 2,
+    "block": "Tema 2: Perc., Atenc. y Memoria",
+    "exp": "El vaso de Rubin es una ilusión de ambigüedad figura–fondo en la que la percepción resulta reversible según adónde se dirija la atención.",
+    "id": 26,
+    "opts": [
+      "La constancia de forma ante cambios en la proyección retiniana.",
+      "El principio de cierre al completar fragmentos ausentes del contorno.",
+      "La organización reversible entre figura y fondo en la percepción."
+    ],
+    "q": "En la ilusión del vaso de Rubin, una misma imagen puede percibirse alternativamente como una copa o como dos perfiles enfrentados según adónde dirijamos la atención. ¿Qué principio ilustra?"
+  },
+  {
+    "ans": 0,
+    "block": "Tema 2: Perc., Atenc. y Memoria",
+    "exp": "En la ilusión de las mesas de Roger Shepard, el sistema visual interpreta la escena en tres dimensiones y corrige automáticamente la perspectiva, alterando la forma percibida.",
+    "id": 27,
+    "opts": [
+      "Interpreta la escena en tres dimensiones y corrige automáticamente la perspectiva.",
+      "Procesa cada tablero en un hemisferio distinto antes del quiasma óptico.",
+      "Aplica el principio de proximidad agrupando las patas más cercanas entre sí."
+    ],
+    "q": "En la ilusión de las mesas de Roger Shepard, dos tableros exactamente iguales se perciben con formas y tamaños diferentes porque el sistema visual:"
+  },
+  {
+    "ans": 1,
+    "block": "Tema 2: Perc., Atenc. y Memoria",
+    "exp": "En escucha dicótica apenas se recuerda contenido semántico del oído no atendido, pero una excepción clara ocurre cuando los cambios mantienen la continuidad semántica.",
+    "id": 28,
+    "opts": [
+      "El oyente ignora por completo el cambio porque el filtro rígido bloquea toda palabra.",
+      "El cambio capta la atención porque mantiene la continuidad semántica del mensaje.",
+      "El oyente solo detecta cambios físicos de tono, pero nunca la continuidad del discurso."
+    ],
+    "q": "En un experimento de escucha dicótica (shadowing), mientras la persona repite el mensaje del oído derecho, la frase coherente continúa de pronto por el oído izquierdo (no atendido). Según los estudios sobre atención selectiva, ¿qué suele ocurrir?"
+  },
+  {
+    "ans": 0,
+    "block": "Tema 2: Perc., Atenc. y Memoria",
+    "exp": "Kahneman (1973) explica que la capacidad atencional es limitada y aparece interferencia cuando la demanda total de las tareas simultáneas supera los recursos disponibles.",
+    "id": 29,
+    "opts": [
+      "La demanda conjunta supera la capacidad atencional limitada disponible en ese momento.",
+      "Las tareas verbales y motoras se bloquean siempre en un filtro rígido temprano.",
+      "La práctica previa aumenta el consumo de recursos necesarios para retener dígitos."
+    ],
+    "q": "Según el modelo de capacidad de Kahneman, recordar una secuencia de 7 dígitos mientras se responde a una segunda tarea genera mucha más interferencia que recordar solo 2 dígitos porque:"
+  },
+  {
+    "ans": 2,
+    "block": "Tema 2: Perc., Atenc. y Memoria",
+    "exp": "La orientación espacial endógena es voluntaria, guiada por metas o expectativas y activada por señales centrales como una flecha, a diferencia de la exógena (involuntaria y periférica).",
+    "id": 30,
+    "opts": [
+      "La búsqueda preatencional automática por característica distintiva.",
+      "La orientación espacial exógena por captura periférica involuntaria.",
+      "La orientación espacial endógena guiada por metas y expectativas."
+    ],
+    "q": "Un participante mantiene la mirada fija en el centro de la pantalla y, tras ver una flecha central que apunta a la izquierda, dirige voluntariamente su atención hacia ese lado esperando el estímulo. Este proceso corresponde a:"
+  },
+  {
+    "ans": 0,
+    "block": "Tema 2: Perc., Atenc. y Memoria",
+    "exp": "Según Treisman, la búsqueda por característica distintiva (pop-out) es preatencional, automática y en paralelo, por lo que el tiempo de reacción es casi independiente del número de distractores.",
+    "id": 31,
+    "opts": [
+      "La búsqueda por característica distintiva (pop-out) es preatencional y opera en paralelo.",
+      "La conjunción de características requiere explorar cada elemento de forma serial.",
+      "El efecto Stroop acelera la detección cromática cuando hay muchos distractores."
+    ],
+    "q": "Al buscar un punto rojo brillante entre cientos de puntos verdes idénticos, el tiempo de reacción apenas varía aunque aumente mucho el número de distractores. Según Anne Treisman, esto ocurre porque:"
+  },
+  {
+    "ans": 1,
+    "block": "Tema 2: Perc., Atenc. y Memoria",
+    "exp": "Aprender una tarea nueva exige procesamiento controlado (consciente, voluntario y costoso en recursos), mientras que la práctica lo convierte en procesamiento automático (bajo consumo de recursos).",
+    "id": 32,
+    "opts": [
+      "Una orientación encubierta endógena a un mecanismo de filtro tardío tras análisis semántico.",
+      "Un procesamiento controlado y costoso a un procesamiento automático por efecto de la práctica.",
+      "Un procesamiento de arriba a abajo (top-down) a una transducción retiniana sin atención."
+    ],
+    "q": "Quien está aprendiendo a conducir necesita concentrarse conscientemente en cada pedal y marcha, mientras que un conductor experimentado realiza esos cambios casi sin esfuerzo mientras conversa. Esta diferencia refleja el paso de:"
+  },
+  {
+    "ans": 2,
+    "block": "Tema 2: Perc., Atenc. y Memoria",
+    "exp": "En el modelo de tres redes atencionales de Posner, el control ejecutivo resuelve conflictos entre respuestas e inhibe distractores, frente a la alerta (vigilancia) y la orientación (selección espacial).",
+    "id": 33,
+    "opts": [
+      "La red de alerta, responsable de la vigilancia general.",
+      "La red de orientación, centrada en la localización espacial.",
+      "La red de control ejecutivo, encargada de regular el conflicto."
+    ],
+    "q": "Dentro de las tres redes atencionales descritas por Posner, ¿cuál se encarga específicamente de resolver conflictos entre respuestas competidoras e inhibir estímulos distractores?"
+  },
+  {
+    "ans": 1,
+    "block": "Tema 2: Perc., Atenc. y Memoria",
+    "exp": "La amnesia retrógrada consiste en la incapacidad para recordar información previa a la lesión o trastorno, mientras que la anterógrada impide consolidar nuevos recuerdos.",
+    "id": 34,
+    "opts": [
+      "Amnesia anterógrada, por fallo de consolidación en la memoria a largo plazo.",
+      "Amnesia retrógrada, por pérdida de acceso a información anterior a la lesión.",
+      "Amnesia procedimental, por afectación selectiva de hábitos motores automatizados."
+    ],
+    "q": "Tras sufrir una lesión cerebral, un paciente conserva intacta la capacidad de aprender datos y vivencias nuevas cada día, pero no logra recordar los acontecimientos ocurridos durante los años previos al accidente. Este cuadro corresponde a:"
+  },
+  {
+    "ans": 1,
+    "block": "Tema 2: Perc., Atenc. y Memoria",
+    "exp": "La memoria sensorial o icónica dura menos de un segundo y permite la integración temporal de dos patrones separados por menos de 1 s en una unidad significativa.",
+    "id": 35,
+    "opts": [
+      "La repetición de mantenimiento en la memoria a corto plazo.",
+      "La integración temporal propia de la memoria sensorial o icónica.",
+      "El efecto de primacía por transferencia directa a la memoria semántica."
+    ],
+    "q": "Si se muestran dos patrones visuales breves separados por menos de un segundo y el observador los percibe integrados como una única figura con sentido, ¿qué propiedad de la memoria sensorial interviene?"
+  },
+  {
+    "ans": 0,
+    "block": "Tema 2: Perc., Atenc. y Memoria",
+    "exp": "En la tarea distractora de Brown-Peterson, contar hacia atrás impide el repaso activo, provocando que la información de la MCP decaiga en cuestión de segundos (< 30 s).",
+    "id": 36,
+    "opts": [
+      "Impide el repaso activo necesario para mantener la información en la MCP.",
+      "Destruye los recuerdos episódicos consolidados previamente en la memoria a largo plazo.",
+      "Satura la memoria icónica antes de que ocurra la transducción auditiva."
+    ],
+    "q": "En la tarea distractora de Brown-Peterson, pedir al participante que cuente hacia atrás de tres en tres inmediatamente después de escuchar unas letras provoca un rápido olvido porque:"
+  },
+  {
+    "ans": 2,
+    "block": "Tema 2: Perc., Atenc. y Memoria",
+    "exp": "El priming (repetition priming) es un subtipo de memoria implícita o no declarativa en el que la exposición previa facilita automáticamente el procesamiento posterior sin recuerdo consciente.",
+    "id": 37,
+    "opts": [
+      "La memoria episódica explícita ligada al contexto espacial.",
+      "El condicionamiento clásico de respuestas fisiológicas aprendidas.",
+      "El priming como manifestación automática de memoria implícita."
+    ],
+    "q": "Una persona lee una lista de palabras y, minutos después, completa con mayor rapidez y facilidad el fragmento «C A _ A» como «CASA» frente a quienes no leyeron la lista, aunque no recuerde conscientemente haberla visto. Este fenómeno ilustra:"
+  },
+  {
+    "ans": 1,
+    "block": "Tema 2: Perc., Atenc. y Memoria",
+    "exp": "El principio de especificidad de codificación distingue el contexto ambiental (lugar), la memoria dependiente del estado (fisiológico) y la dependiente del estado de ánimo (emocional).",
+    "id": 38,
+    "opts": [
+      "Dependiente del contexto ambiental, como en el estudio con buzos.",
+      "Dependiente del estado fisiológico interno en el que se codificó.",
+      "Dependiente de la repetición de mantenimiento en la memoria icónica."
+    ],
+    "q": "Dentro del principio de especificidad de codificación, si un estudiante rinde mejor en una prueba al encontrarse en la misma condición fisiológica interna en la que estudió (por ejemplo, tras tomar cafeína), estamos ante una memoria:"
+  },
+  {
+    "ans": 0,
+    "block": "Tema 2: Perc., Atenc. y Memoria",
+    "exp": "En la interferencia proactiva, la información antigua dificulta recordar la nueva; en la retroactiva, en cambio, es lo nuevo lo que interfiere sobre lo antiguo.",
+    "id": 39,
+    "opts": [
+      "Interferencia proactiva, porque la información antigua dificulta recordar la nueva.",
+      "Interferencia retroactiva, porque la información nueva borra la información antigua.",
+      "Fallo de codificación o pseudo-olvido, porque la contraseña nunca se atendió."
+    ],
+    "q": "Tras cambiar la contraseña de tu correo electrónico, sigues tecleando sin querer la contraseña antigua y te cuesta recordar la nueva. ¿Qué tipo de fallo de recuperación se produce?"
+  },
+  {
+    "ans": 2,
+    "block": "Tema 2: Perc., Atenc. y Memoria",
+    "exp": "En «La guerra de los fantasmas», Bartlett (1932) demostró que los esquemas reconstruyen el recuerdo mediante reducción, normalización cultural y adiciones.",
+    "id": 40,
+    "opts": [
+      "Codificación estructural, repetición de mantenimiento y consolidación literal.",
+      "Filtro rígido temprano, atenuación semántica y priming perceptivo.",
+      "Reducción de información, normalización cultural y adiciones."
+    ],
+    "q": "En el estudio clásico de Bartlett (1932) con el relato «La guerra de los fantasmas», los participantes acortaban la historia, adaptaban elementos sobrenaturales a su cultura e incluían detalles coherentes que no estaban en el texto original. Estos cambios muestran que los esquemas reconstruyen el recuerdo mediante:"
+  },
+  {
+    "ans": 0,
+    "block": "Tema 3: Aprendizaje y Emoción",
+    "exp": "Aunque la RI y la RC suelen ser similares en forma, difieren en cómo se elicitan: de modo automático e innato ante el EI en la RI, frente a aprendido tras el condicionamiento ante el EC en la RC.",
+    "id": 41,
+    "opts": [
+      "Suelen ser similares en su forma, pero la RI es automática ante el EI y la RC es aprendida ante el EC.",
+      "La RI aparece siempre tras múltiples ensayos previos, mientras que la RC surge de forma innata ante el EN.",
+      "La RI constituye una conducta operante voluntaria, mientras que la RC es un reflejo biológico invariable."
+    ],
+    "q": "En el condicionamiento clásico, ¿en qué se diferencian principalmente la respuesta incondicionada (RI) y la respuesta condicionada (RC)?"
+  },
+  {
+    "ans": 1,
+    "block": "Tema 3: Aprendizaje y Emoción",
+    "exp": "En el ejemplo trabajado en clase, el beso actúa como EI y la cebolla pasa de EN a EC; la aceleración del corazón al presentarse solo la cebolla constituye la respuesta condicionada (RC).",
+    "id": 42,
+    "opts": [
+      "Una respuesta incondicionada (RI), porque el ritmo cardíaco depende del sistema nervioso autónomo.",
+      "Una respuesta condicionada (RC), porque ahora la elicita un estímulo originalmente neutro.",
+      "Un estímulo condicionado (EC), porque anticipa la aparición inminente de un estímulo apetitivo."
+    ],
+    "q": "En el ejemplo de clase «cebolla + beso», si tras varios emparejamientos la simple presencia de la cebolla acelera el corazón, ¿qué elemento es esa aceleración cardíaca?"
+  },
+  {
+    "ans": 2,
+    "block": "Tema 3: Aprendizaje y Emoción",
+    "exp": "La desensibilización sistemática de Joseph Wolpe entrena primero la relajación profunda, construye una jerarquía graduada de ansiedad y expone al paciente paso a paso sin avanzar hasta dominar la relajación en el escalón previo.",
+    "id": 43,
+    "opts": [
+      "Exposición directa al estímulo más temido desde el inicio, seguida de descanso y análisis racional.",
+      "Emparejamiento inmediato del estímulo temido con comida agradable hasta extinguir la respuesta previa.",
+      "Entrenamiento en relajación profunda, jerarquía graduada de ansiedad y exposición progresiva por escalones."
+    ],
+    "q": "En la desensibilización sistemática propuesta por Joseph Wolpe para tratar fobias, ¿qué secuencia de pasos sigue el paciente?"
+  },
+  {
+    "ans": 0,
+    "block": "Tema 3: Aprendizaje y Emoción",
+    "exp": "El aprendizaje cognitivo se basa en procesos como el razonamiento, la memoria y el lenguaje, permitiendo formar conocimientos y representaciones mentales sin necesidad de experiencia directa.",
+    "id": 44,
+    "opts": [
+      "Adquirir conocimientos y representaciones mentales mediante razonamiento, memoria y lenguaje sin experiencia directa.",
+      "Modificar la frecuencia futura de una conducta voluntaria en función de los reforzadores o castigos que produce.",
+      "Adquirir conductas nuevas observando las acciones de un modelo y anticipando las consecuencias que este recibe."
+    ],
+    "q": "Entre los cuatro mecanismos principales de aprendizaje, ¿qué caracteriza específicamente al aprendizaje cognitivo?"
+  },
+  {
+    "ans": 1,
+    "block": "Tema 3: Aprendizaje y Emoción",
+    "exp": "Por pertinencia o relevancia selectiva EC–EI, el malestar digestivo se asocia preferentemente con claves gustativas y olfativas (sabores y olores) y no con cualquier estímulo del entorno.",
+    "id": 45,
+    "opts": [
+      "A la necesidad de repetir el emparejamiento durante semanas para que el organismo discrimine el alimento.",
+      "A la tendencia evolutiva a asociar el malestar con sabores u olores más que con otros estímulos ambientales.",
+      "A la desaparición inmediata de la aversión cuando la persona comprende racionalmente qué causó el malestar."
+    ],
+    "q": "En la aversión condicionada al sabor, ¿a qué hace referencia el concepto de pertinencia o relevancia selectiva EC–EI?"
+  },
+  {
+    "ans": 2,
+    "block": "Tema 3: Aprendizaje y Emoción",
+    "exp": "En condicionamiento operante, «positivo» significa sumar o presentar un estímulo y «negativo» significa restar o retirar un estímulo; el aumento o descenso de la conducta lo determinan los términos «reforzamiento» y «castigo».",
+    "id": 46,
+    "opts": [
+      "Indican la valoración moral de la consecuencia: positivo equivale a agradable y negativo a desagradable o punitivo.",
+      "Indican la dirección del cambio conductual: positivo aumenta la frecuencia futura y negativo siempre la disminuye.",
+      "Indican si tras la respuesta se añade o presenta un estímulo (positivo) o si se retira o resta un estímulo (negativo)."
+    ],
+    "q": "En la terminología del condicionamiento operante, ¿qué indican exactamente los términos «positivo» y «negativo» (a menudo confundidos, como en The Big Bang Theory)?"
+  },
+  {
+    "ans": 0,
+    "block": "Tema 3: Aprendizaje y Emoción",
+    "exp": "Al interrumpir un estímulo aversivo que ya está sonando (el pitido), se trata de un reforzamiento negativo en su modalidad de escape, lo que incrementa la conducta de abrocharse el cinturón.",
+    "id": 47,
+    "opts": [
+      "Reforzamiento negativo por escape, porque la respuesta interrumpe un estímulo aversivo ya presente y aumenta esa conducta.",
+      "Castigo negativo u omisión, porque la conducta elimina un estímulo del entorno y reduce la probabilidad de repetirla.",
+      "Reforzamiento negativo por evitación, porque la respuesta impide que el pitido llegue a iniciarse en ningún momento."
+    ],
+    "q": "Un conductor se abrocha el cinturón de seguridad justo cuando empieza a sonar el pitido molesto del coche para que este se detenga. ¿Qué procedimiento opera sobre su conducta?"
+  },
+  {
+    "ans": 1,
+    "block": "Tema 3: Aprendizaje y Emoción",
+    "exp": "En el moldeamiento, conforme se avanza hacia la conducta meta, se extingue el refuerzo de los pasos anteriores y se exige la aproximación siguiente hasta reforzar únicamente la presión completa.",
+    "id": 48,
+    "opts": [
+      "Seguir reforzando indefinidamente cada simple acercamiento a la zona de la palanca para consolidar la motivación.",
+      "Dejar de reforzar el simple contacto y entregar la comida únicamente cuando presiona la palanca por completo.",
+      "Aplicar una descarga breve en la rejilla cuando la rata se acicala para forzar que descubra la palanca por azar."
+    ],
+    "q": "Al aplicar el moldeamiento para que una rata presione la palanca en la Skinner box, una vez que ya toca la barra con frecuencia, ¿qué paso sigue?"
+  },
+  {
+    "ans": 0,
+    "block": "Tema 3: Aprendizaje y Emoción",
+    "exp": "En la línea base del Caso Darren (sesiones 1 y 2, de 20 minutos), se indicó a la madre que jugara como en casa y se registraron operativamente las conductas autoritarias y cooperativas antes de intervenir.",
+    "id": 49,
+    "opts": [
+      "Se instruyó a la madre para que jugara con Darren como en casa mientras se registraban conductas autoritarias y cooperativas.",
+      "Se pidió a la madre que ignorara las órdenes del niño durante 20 minutos para evaluar la recuperación espontánea.",
+      "Se reforzó con entusiasmo cualquier pregunta amable de Darren antes de definir operativamente las conductas objetivo."
+    ],
+    "q": "En el estudio del Caso Darren (diseño AB), ¿cómo se llevó a cabo la fase de línea base durante las dos primeras sesiones?"
+  },
+  {
+    "ans": 2,
+    "block": "Tema 3: Aprendizaje y Emoción",
+    "exp": "En el condicionamiento clásico el EI se presenta con independencia de la conducta del organismo, mientras que en el condicionamiento operante la aparición de la consecuencia depende directamente de que se emita la respuesta.",
+    "id": 50,
+    "opts": [
+      "En el condicionamiento clásico el EI depende de la respuesta emitida, mientras que en el operante surge al azar.",
+      "En ambos paradigmas el estímulo significativo o consecuencia se presenta con independencia de lo que haga el sujeto.",
+      "En el condicionamiento clásico el EI aparece haga lo que haga el sujeto; en el operante la consecuencia depende de su respuesta."
+    ],
+    "q": "Respecto a la dependencia de la respuesta del sujeto, ¿qué diferencia al condicionamiento clásico del condicionamiento operante?"
+  },
+  {
+    "ans": 1,
+    "block": "Tema 3: Aprendizaje y Emoción",
+    "exp": "Las asimetrías en condiciones de operante múltiple evidencian que las conductas recompensadas aumentan de modo mucho más rápido y eficaz de lo que decrecen las conductas sometidas a castigo.",
+    "id": 51,
+    "opts": [
+      "Las conductas castigadas desaparecen más rápido y de forma más duradera que el incremento producido por el refuerzo.",
+      "Las conductas recompensadas aumentan de forma mucho más eficaz y rápida de lo que disminuyen las conductas castigadas.",
+      "El refuerzo positivo y el castigo positivo modifican la tasa de respuesta exactamente a la misma velocidad temporal."
+    ],
+    "q": "¿Qué muestra la investigación clásica sobre asimetrías en condiciones de operante múltiple al comparar reforzamiento y castigo?"
+  },
+  {
+    "ans": 0,
+    "block": "Tema 3: Aprendizaje y Emoción",
+    "exp": "El factor de demora establece que el castigo debe administrarse inmediatamente después de la conducta indeseada («atrápelos en el acto»), ya que retrasarlo reduce drásticamente su eficacia.",
+    "id": 52,
+    "opts": [
+      "El castigo debe aplicarse de manera inmediata tras la conducta indeseada, pues el castigo demorado es mucho menos eficaz.",
+      "El castigo debe empezar con una intensidad muy suave e ir subiendo poco a poco conforme se repita la infracción.",
+      "El castigo debe aplicarse únicamente de forma intermitente para evitar que el sujeto se habitúe al estímulo aversivo."
+    ],
+    "q": "Según los seis factores que determinan la eficacia del castigo, ¿qué indica el principio resumido en la regla práctica «atrápelos en el acto»?"
+  },
+  {
+    "ans": 2,
+    "block": "Tema 3: Aprendizaje y Emoción",
+    "exp": "Azrin (1967) mostró que el castigo doloroso tiende a desencadenar comportamientos agresivos, provocando ataques incluso hacia otros animales completamente ajenos a la administración del dolor.",
+    "id": 53,
+    "opts": [
+      "Que el castigo físico facilita la aparición espontánea de conductas cooperativas nuevas en ausencia de refuerzo.",
+      "Que los animales expuestos a descargas ignoran al entorno y suprimen cualquier reacción emocional o de ataque.",
+      "Que el dolor instiga respuestas agresivas contra otros animales aunque no tengan relación alguna con el castigo."
+    ],
+    "q": "Dentro de los cinco efectos dañinos del castigo, ¿qué demostró Azrin (1967) en estudios con animales al administrar estímulos dolorosos?"
+  },
+  {
+    "ans": 1,
+    "block": "Tema 3: Aprendizaje y Emoción",
+    "exp": "El castigo únicamente suprime el comportamiento previo y no crea conductas deseables nuevas: puede enseñar qué no hacer, pero nunca enseña qué hacer en su lugar.",
+    "id": 54,
+    "opts": [
+      "Genera siempre indefensión aprendida incluso cuando el castigo es contingente e inmediato.",
+      "En el mejor de los casos enseña qué no hacer al suprimir la respuesta, pero no instaura qué hacer.",
+      "Impide que el individuo discrimine entre el estímulo aversivo y el contexto donde se aplica."
+    ],
+    "q": "En relación con el cuarto efecto secundario del castigo (ausencia de comportamientos nuevos), ¿cuál es su principal limitación educativa o clínica?"
+  },
+  {
+    "ans": 2,
+    "block": "Tema 3: Aprendizaje y Emoción",
+    "exp": "Los progenitores actúan como modelos muy influyentes: los niños imitan lo que observan hacer al adulto por encima de sus instrucciones verbales, lo que también explica la transmisión de conductas violentas.",
+    "id": 55,
+    "opts": [
+      "Porque la conducta infantil se moldea exclusivamente mediante castigos positivos verbales directos.",
+      "Porque los niños olvidan las instrucciones verbales a menos que experimenten frustración previa.",
+      "Porque los niños imitan lo que observan hacer al adulto, siendo sus actos el verdadero modelo."
+    ],
+    "q": "Desde la perspectiva del aprendizaje observacional, ¿por qué fracasa en la crianza la consigna «haz lo que digo, no lo que hago»?"
+  },
+  {
+    "ans": 0,
+    "block": "Tema 3: Aprendizaje y Emoción",
+    "exp": "Las emociones revelan necesidades y metas: la frustración señala una meta bloqueada y el miedo una amenaza a la seguridad; además, la evidencia neuropsicológica muestra que sin conexión emocional se toman peores decisiones.",
+    "id": 56,
+    "opts": [
+      "La frustración señala una meta bloqueada y el miedo una amenaza; sin conexión emocional se toman peores decisiones.",
+      "La frustración indica una amenaza física y el miedo una meta bloqueada; sin emoción mejora la eficacia racional.",
+      "Ambas emociones señalan un estado de ánimo difuso sin causa externa y carecen de efecto sobre la toma de decisiones."
+    ],
+    "q": "Como sistema de señal interna adaptativo, ¿qué indican respectivamente la frustración y el miedo, y qué ocurre en personas sin conexión emocional?"
+  },
+  {
+    "ans": 1,
+    "block": "Tema 3: Aprendizaje y Emoción",
+    "exp": "Aunque las pérdidas sensoriales no anulan las emociones y la fisiología tarda 1–2 segundos, la teoría recibe apoyo de cuadros como el pánico y del hallazgo de que mayor sensibilidad interoceptiva se asocia a más ansiedad.",
+    "id": 57,
+    "opts": [
+      "Quienes sufren parálisis muscular o pérdidas sensoriales dejan por completo de experimentar miedo o alegría.",
+      "Quienes tienen mayor sensibilidad interoceptiva a sus señales corporales experimentan más ansiedad.",
+      "Las reacciones fisiológicas periféricas son mucho más rápidas que la vivencia emocional consciente."
+    ],
+    "q": "¿Qué hallazgo apoya parcialmente la teoría de James-Lange frente a sus críticas sobre la lentitud e inespecificidad fisiológica?"
+  },
+  {
+    "ans": 2,
+    "block": "Tema 3: Aprendizaje y Emoción",
+    "exp": "Este estudio respalda la teoría de los dos factores: los hombres del puente inestable y peligroso interpretaron equivocadamente la adrenalina debida al riesgo como atracción sexual hacia la entrevistadora.",
+    "id": 58,
+    "opts": [
+      "Porque el peligro del puente inhibió la actividad del sistema nervioso simpático y facilitó la relajación social.",
+      "Porque la entrevistadora solo entregó su número de teléfono a los participantes que mostraban miedo en el puente seguro.",
+      "Porque atribuyeron erróneamente la adrenalina adicional provocada por el riesgo a una atracción sexual hacia ella."
+    ],
+    "q": "En el experimento del puente colgante de Dutton y Aron (1974), ¿por qué los hombres que cruzaron el puente peligroso llamaron con mucha más frecuencia a la entrevistadora?"
+  },
+  {
+    "ans": 0,
+    "block": "Tema 3: Aprendizaje y Emoción",
+    "exp": "En la rueda 3D de Plutchik, el eje vertical representa la intensidad: al descender hacia la base, las emociones disminuyen de intensidad y las fronteras entre las ocho categorías primarias se difuminan.",
+    "id": 59,
+    "opts": [
+      "Cada emoción primaria se vuelve menos intensa y las distinciones entre categorías se difuminan.",
+      "Las ocho emociones se reducen a dos dimensiones ortogonales continuas de valencia y arousal.",
+      "Aumenta la intensidad afectiva y los pares opuestos se combinan para formar emociones secundarias."
+    ],
+    "q": "En el modelo de la rueda de las emociones de Robert Plutchik, ¿qué ocurre al descender por la dimensión vertical hacia la base del modelo?"
+  },
+  {
+    "ans": 1,
+    "block": "Tema 3: Aprendizaje y Emoción",
+    "exp": "En situaciones ambiguas utilizamos las expresiones emocionales ajenas para regular nuestra conducta: en el precipicio visual, el bebé cruza si la madre muestra alegría y lo evita si expresa miedo.",
+    "id": 60,
+    "opts": [
+      "Cruza el precipicio en todos los casos si escucha la voz tranquila de su madre, sin atender a su expresión facial.",
+      "Observa el rostro materno para regular su conducta: cruza si ve alegría y evita cruzar si percibe expresión de miedo.",
+      "Se detiene de inmediato por reflejo innato ante la profundidad, con independencia de la reacción emocional materna."
+    ],
+    "q": "En el experimento del precipicio visual de Sorce et al. (1985) sobre referencia social (social referencing), ¿cómo actúa el bebé ante la zona ambigua?"
+  }
+];
+
+    let currentBlock = 'Todos';
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let answers = {};
+    let reviewMistakesMode = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+    const blocks = ['Todos', 'Tema 1: Historia y Ciencia', 'Tema 2: Perc., Atenc. y Memoria', 'Tema 3: Aprendizaje y Emoción'];
+
+    function getMistakes() {
+      return QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.ans);
+    }
+
+    function updateStats() {
+      const ids = Object.keys(answers);
+      const correct = ids.filter(id => {
+        const q = QUESTIONS.find(x => x.id === Number(id));
+        return q && answers[id] === q.ans;
+      }).length;
+      const grade10 = ((correct / QUESTIONS.length) * 10).toFixed(2);
+      elScore.textContent = `Aciertos: ${correct}/${ids.length} · Nota: ${grade10}/10`;
+
+      const mistakes = getMistakes();
+      if (mistakes.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar fallos (${mistakes.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      blocks.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      const q = deck[idx];
+      const chosen = answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const letters = ['a', 'b', 'c'];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      meta.innerHTML = `<span>Bloque: <strong>${q.block}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+        let cls = 'opt-btn';
+        if (isAnswered) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        btn.className = cls;
+        btn.innerHTML = `<span class="opt-letter">${letters[i]})</span><span>${optText}</span>`;
+        btn.onclick = () => {
+          answers[q.id] = i;
+          render();
+        };
+        optsWrap.appendChild(btn);
+      });
+      card.appendChild(optsWrap);
+
+      if (isAnswered) {
+        const ok = chosen === q.ans;
+        const fb = document.createElement('div');
+        fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+        fb.innerHTML = `<strong>${ok ? 'Correcta.' : `Incorrecta (era la ${letters[q.ans]}).`}</strong> ${q.exp}`;
+        card.appendChild(fb);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      const answeredInDeck = deck.filter(q => answers[q.id] !== undefined);
+      const correctInDeck = answeredInDeck.filter(q => answers[q.id] === q.ans).length;
+      const mistakesInDeck = answeredInDeck.filter(q => answers[q.id] !== q.ans);
+      const pct = deck.length ? Math.round((correctInDeck / deck.length) * 100) : 0;
+      const nota10 = deck.length ? ((correctInDeck / deck.length) * 10).toFixed(2) : '0.00';
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.6rem;">
+            <strong>Resultado (${reviewMistakesMode ? 'Repaso de fallos' : currentBlock})</strong>
+            <span class="score-pill">Nota: ${nota10} / 10 (${correctInDeck}/${deck.length} · ${pct}%)</span>
+          </div>
+          <p style="font-size:0.9rem;color:#555;margin-bottom:0.9rem;">Sin penalización (todo suma): ${correctInDeck} acierto(s) de ${deck.length} preguntas (${answeredInDeck.length} respondidas, ${mistakesInDeck.length} fallo(s)).</p>
+          <div class="pill-group">
+            ${mistakesInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${mistakesInDeck.length} fallo(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = mistakesInDeck;
+          mistakesInDeck.forEach(q => delete answers[q.id]);
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnMistakes.onclick = () => {
+      const m = getMistakes();
+      if (!m.length) return;
+      reviewMistakesMode = true;
+      deck = [...m];
+      m.forEach(q => delete answers[q.id]);
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      answers = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      render();
+    };
+
+    render();
+  </script>
+</body>
+</html>
