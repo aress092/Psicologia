@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipo test Completo — Fisiológica — Fisiológica | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../src/style.css?v=2" />
+  <style>
+    .quiz-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .quiz-header {
+      margin-bottom: 1.25rem;
+    }
+    .quiz-header h1 {
+      font-size: 1.75rem;
+      margin: 0.4rem 0 0.25rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 0.85rem;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: #fff;
+      color: #444;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .pill:hover {
+      border-color: #1b4965;
+      color: #1b4965;
+    }
+    .pill.active {
+      background: #1b4965;
+      border-color: #1b4965;
+      color: #fff;
+      font-weight: 500;
+    }
+    .score-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      background: #f0f6fa;
+      color: #1b4965;
+      border: 1px solid #cfe0ec;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e9eef2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #1b4965;
+      transition: width 0.2s ease;
+    }
+    .q-card {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #666;
+      margin-bottom: 0.6rem;
+    }
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.13);
+      background: #fcfbfa;
+      color: #222;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      font-family: inherit;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: #1b4965;
+      background: #f4f9fc;
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-btn.correct {
+      border-color: #1e7e34;
+      background: #edf7ef;
+      color: #155724;
+      font-weight: 500;
+    }
+    .opt-btn.wrong {
+      border-color: #c82333;
+      background: #fdf0f1;
+      color: #721c24;
+    }
+    .opt-btn.dimmed {
+      opacity: 0.6;
+    }
+    .opt-letter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .feedback {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      border: 1px solid;
+    }
+    .feedback.ok {
+      background: #edf7ef;
+      border-color: #b7dfb9;
+      color: #155724;
+    }
+    .feedback.ko {
+      background: #fdf0f1;
+      border-color: #f1b8be;
+      color: #721c24;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #1b4965;
+      color: #fff;
+      border: 1px solid #1b4965;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .btn-warn {
+      background: #fff8e7;
+      color: #8a5a00;
+      border: 1px solid #d99b26;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a Fisiológica
+    </a>
+
+    <header class="quiz-header">
+      <h1>Tipo test Completo — Lecturas de Fisiológica</h1>
+      <p class="subtitle">105 preguntas de las 4 lecturas completas (4 alternativas · los fallos restan 1/3)</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Aciertos: 0/0 · Nota: 0.00/10</span>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 105</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar fallos (0)</button>
+        <button id="btn-finish" type="button" class="pill">Finalizar</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "Según Agüera et al. (2018), ¿cuál es la prevalencia estimada en adultos en España de obesidad y de anorexia o bulimia nerviosa, respectivamente?",
+    "opts": [
+      "Obesidad entre 14,5 % y 28 %; anorexia o bulimia entre 4,1 % y 6,4 %.",
+      "Obesidad entre 4,1 % y 6,4 %; anorexia o bulimia entre 14,5 % y 28 %.",
+      "Obesidad entre 30 % y 40 %; anorexia o bulimia entre 0,5 % y 1,2 %.",
+      "Obesidad entre 8 % y 12 %; anorexia o bulimia entre 10 % y 15 %."
+    ],
+    "ans": 0,
+    "exp": "En España se calcula que entre un 14,5 % y un 28 % de los adultos padecen obesidad, y entre un 4,1 % y un 6,4 %, anorexia nerviosa o bulimia nerviosa.",
+    "id": 1
+  },
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "En el esquema de relación bidireccional entre obesidad y TCA de Agüera et al. (2018), ¿qué caracteriza al caso B («trastorno consecuente»)?",
+    "opts": [
+      "La obesidad precede al TCA y actúa como factor desencadenante del mismo.",
+      "Las conductas asociadas al TCA (como sobreingestas o atracones) desarrollan una obesidad.",
+      "La obesidad y el TCA cursan simultáneamente, priorizándose el tratamiento de la obesidad.",
+      "Ambos trastornos aparecen en la infancia de manera independiente y sin solapamiento."
+    ],
+    "ans": 1,
+    "exp": "En la vía B (trastorno consecuente), las conductas propias del TCA —por ejemplo episodios de sobreingesta o atracones— provocan el desarrollo de obesidad.",
+    "id": 2
+  },
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "Cuando la obesidad y el TCA cursan de forma simultánea (casos C y D de Agüera et al., 2018), ¿qué pauta terapéutica y qué factor pronóstico señalan los autores?",
+    "opts": [
+      "Se prohíbe tratar ambos a la vez y la menor edad conlleva peor pronóstico.",
+      "Se prescribe una dieta restrictiva estricta primero; el sexo es el único predictor.",
+      "Siempre que sea posible se tratan en paralelo, y a mayor edad peor es el pronóstico.",
+      "Solo se interviene sobre la obesidad mediante fármacos antes de abordar el TCA."
+    ],
+    "ans": 2,
+    "exp": "En los casos C y D, siempre que sea posible se abordan ambas patologías en paralelo; además, a mayor edad aumentan la duración, cronicidad y gravedad (peor pronóstico).",
+    "id": 3
+  },
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "Según los criterios de la OMS recogidos en el recuadro «En breve: La obesidad», ¿a partir de qué valores de IMC en adultos se define sobrepeso y obesidad?",
+    "opts": [
+      "Sobrepeso a partir de 20 kg/m² y obesidad a partir de 25 kg/m².",
+      "Sobrepeso a partir de 27 kg/m² y obesidad a partir de 35 kg/m².",
+      "Sobrepeso a partir de 22 kg/m² y obesidad a partir de 28 kg/m².",
+      "Sobrepeso igual o superior a 25 y obesidad igual o superior a 30."
+    ],
+    "ans": 3,
+    "exp": "La OMS define sobrepeso con un IMC ≥ 25 y obesidad con un IMC ≥ 30 (fórmula peso en kg dividido por altura en metros al cuadrado, aplicable solo a adultos).",
+    "id": 4
+  },
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "¿Qué diferencia al trastorno por atracón respecto a la bulimia nerviosa según el recuadro sobre el DSM-5 en Agüera et al. (2018)?",
+    "opts": [
+      "El trastorno por atracón implica episodios de ingesta compulsiva sin conductas compensatorias (como vomitar).",
+      "El trastorno por atracón exige un IMC inferior a 18,5 junto con miedo intenso a ganar peso.",
+      "En el trastorno por atracón no existe preocupación por el peso ni malestar psicosocial.",
+      "La bulimia nerviosa cursa exclusivamente con ayuno religioso o ausencia de apetito."
+    ],
+    "ans": 0,
+    "exp": "El DSM-5 define el trastorno por atracón como ingesta compulsiva sin conductas compensatorias inapropiadas (como el vómito autoinducido).",
+    "id": 5
+  },
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "¿Por qué las poblaciones inmigrantes y minorías étnicas que residen en países occidentales constituyen un grupo de riesgo para los TCA?",
+    "opts": [
+      "Por una mutación genética exclusiva del receptor MC4R en estos grupos.",
+      "Principalmente a causa del proceso de aculturación al ideal occidental de delgadez y hábitos alimentarios.",
+      "Porque carecen por completo de señalización hipotalámica de grelina.",
+      "Porque no están expuestas a medios de comunicación ni redes sociales."
+    ],
+    "ans": 1,
+    "exp": "Agüera et al. destacan que las poblaciones inmigrantes y minorías étnicas en países occidentales presentan mayor riesgo de TCA principalmente por el proceso de aculturación.",
+    "id": 6
+  },
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "Según Agüera et al. (2018), ¿cuál de los siguientes NO es un factor protector familiar frente a los TCA y la obesidad?",
+    "opts": [
+      "Compartir comidas en familia y desayunar de forma regular.",
+      "Fomentar la autonomía y la autoestima de los hijos.",
+      "Que los progenitores se pesen con frecuencia para vigilar la delgadez familiar.",
+      "La formación educativa de los padres y su preocupación por el cuidado de los hijos."
+    ],
+    "ans": 2,
+    "exp": "Que los progenitores se pesan con frecuencia, muestren insatisfacción corporal o estén obsesionados con la delgadez actúa como factor predictor/riesgo de problemas alimentarios.",
+    "id": 7
+  },
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "En el estudio de Isabel Krug et al. (2013) citado por Agüera et al. (2018), ¿qué diferencia se encontró entre pacientes con anorexia nerviosa y participantes con obesidad respecto a las críticas?",
+    "opts": [
+      "A la anorexia le afectaban sobre todo las bromas de amigos sobre la comida; a la obesidad las críticas familiares.",
+      "Ninguno de los dos grupos mostró sensibilidad a las burlas sobre la imagen corporal.",
+      "Las críticas familiares solo influían en la bulimia nerviosa y nunca en la anorexia.",
+      "A la anorexia le afectaban más las críticas familiares sobre sus hábitos; a la obesidad, las bromas de los amigos sobre lo que comían."
+    ],
+    "ans": 3,
+    "exp": "En Krug et al. (2013), en anorexia pesaban más las críticas familiares sobre hábitos alimentarios (y mala relación parental/soledad), en obesidad las bromas de amigos sobre lo que comían, y las burlas de amigos sobre la imagen corporal afectaban a ambos por igual.",
+    "id": 8
+  },
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "¿Qué conclusión extraen Agüera et al. (2018) sobre el papel de las dinámicas familiares disfuncionales y los ambientes obesogénicos?",
+    "opts": [
+      "No son un factor predisponente per se, pero sí constituyen un factor de riesgo adicional.",
+      "Son la única causa necesaria y suficiente de la anorexia nerviosa y la obesidad.",
+      "Solo influyen en la obesidad infantil, pero desaparecen por completo en la adolescencia.",
+      "Ejercen un efecto protector porque obligan al hijo a desarrollar autocontrol."
+    ],
+    "ans": 0,
+    "exp": "Aunque los ambientes obesogénicos y las familias disfuncionales aumentan el riesgo, los autores subrayan que no pueden considerarse un factor predisponente per se, sino un factor de riesgo adicional.",
+    "id": 9
+  },
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "Sobre las conductas perjudiciales compartidas o diferenciales, ¿qué papel desempeña el ejercicio físico excesivo en la anorexia según Agüera et al. (2018)?",
+    "opts": [
+      "Es un factor protector que acelera siempre la respuesta al tratamiento.",
+      "Es una de las conductas de mayor riesgo y predictor de baja respuesta al tratamiento y recuperación a largo plazo.",
+      "Solo se observa en pacientes con obesidad sin trastorno por atracón.",
+      "Normaliza inmediatamente los niveles de péptido YY y grelina."
+    ],
+    "ans": 1,
+    "exp": "El ejercicio físico excesivo y los deportes de competición son factores de riesgo conductuales clave en TCA y predictores de peor respuesta terapéutica y recuperación a largo plazo.",
+    "id": 10
+  },
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "¿Cuál es la función del gen FTO y con qué alteración alimentaria se relaciona en Agüera et al. (2018)?",
+    "opts": [
+      "Codifica la grelina gástrica e inhibe la motilidad intestinal.",
+      "Regula exclusivamente la síntesis de serotonina en el rafe dorsal.",
+      "Controla la saciedad hipotalámica y el balance energético, asociándose a la hiperfagia.",
+      "Produce anticuerpos frente al receptor CB1 en la amígdala."
+    ],
+    "ans": 2,
+    "exp": "El gen FTO participa en el control hipotalámico de la saciedad y el balance energético, y se relaciona con la hiperfagia (ingesta incontrolada de alimentos).",
+    "id": 11
+  },
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "¿Cómo actúan el factor neurotrófico derivado del cerebro (BDNF) y su receptor NTRK2 en la regulación de la ingesta?",
+    "opts": [
+      "Niveles elevados de BDNF provocan hiperfagia extrema y obesidad.",
+      "BDNF solo interviene en el desarrollo del lenguaje y no en el apetito.",
+      "NTRK2 bloquea la acción de la leptina impidiendo la saciedad.",
+      "Niveles elevados de BDNF estimulan la saciedad; su reducción produce déficit de saciedad e hiperfagia."
+    ],
+    "ans": 3,
+    "exp": "Según estudios en animales citados en Agüera et al., niveles altos de BDNF estimulan la saciedad, mientras que su reducción genera déficit de señales de saciedad e hiperfagia.",
+    "id": 12
+  },
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "¿Qué efecto tiene la estimulación del receptor de la melanocortina-4 (MC4R) en el hipotálamo y qué molécula lo bloquea de forma indirecta?",
+    "opts": [
+      "Su estimulación es anorexígena (suprime el hambre) y la proteína relacionada con Agouti (AgRP) lo bloquea.",
+      "Su estimulación es orexígena (aumenta el hambre) y el neuropéptido Y (NPY) lo bloquea.",
+      "Su estimulación induce resistencia a la insulina y es bloqueado por el péptido YY.",
+      "Su estimulación aumenta la termogénesis adiposa y es bloqueado por el BDNF."
+    ],
+    "ans": 0,
+    "exp": "La estimulación del MC4R produce un efecto anorexígeno; el neuropéptido orexígeno AgRP promueve el apetito indirectamente bloqueando este receptor inhibidor del apetito.",
+    "id": 13
+  },
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "¿Por qué las personas con obesidad suelen presentar concentraciones elevadas de leptina circulante según Agüera et al. (2018)?",
+    "opts": [
+      "Porque presentan mutaciones monogénicas en LEP que duplican su afinidad.",
+      "Porque desarrollan resistencia a la leptina (análoga a la resistencia a la insulina en diabéticos).",
+      "Porque la leptina es una hormona orexígena que estimula el apetito continuamente.",
+      "Porque la desnutrición celular del tejido adiposo sobreproduce el gen ob."
+    ],
+    "ans": 1,
+    "exp": "Aunque existen raras mutaciones en LEPR, la mayoría de las personas con obesidad tienen leptina alta circulante debido a una resistencia a la leptina, de forma análoga a la resistencia a la insulina.",
+    "id": 14
+  },
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "¿Cómo se encuentran la leptina, la grelina y el péptido YY (PYY) en la anorexia nerviosa según Agüera et al. (2018)?",
+    "opts": [
+      "Leptina alta, grelina baja y PYY bajo.",
+      "Leptina alta, grelina alta y PYY ausente.",
+      "Leptina baja (por desnutrición), grelina elevada y PYY elevado.",
+      "Los tres marcadores permanecen idénticos a los de controles sanos."
+    ],
+    "ans": 2,
+    "exp": "En la anorexia nerviosa la leptina está baja (más como consecuencia de la desnutrición que como causa), mientras que la grelina (posible resistencia análoga a la de la leptina en obesidad) y el PYY están elevados.",
+    "id": 15
+  },
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "¿Qué funciones fisiológicas desempeña la grelina además de estimular la ingesta de alimentos?",
+    "opts": [
+      "Inhibe la secreción ácida gástrica y aumenta el gasto calórico por termogénesis.",
+      "Bloquea directamente el receptor MC4R en la corteza prefrontal.",
+      "Frena la motilidad gástrica e incrementa la actividad locomotora.",
+      "Mejora el uso de hidratos de carbono, reduce el de grasas, aumenta la motilidad y ácido gástricos y baja la actividad locomotora."
+    ],
+    "ans": 3,
+    "exp": "Agüera et al. detallan que la grelina mejora la utilización de hidratos de carbono, reduce el uso de grasas, aumenta la motilidad gástrica y la secreción de ácido, y disminuye la actividad locomotora.",
+    "id": 16
+  },
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "¿Qué señala Agüera et al. (2018) sobre el origen primario o secundario de los marcadores neuroendocrinos alterados?",
+    "opts": [
+      "Algunos se normalizan tras recuperar el peso, por lo que podrían depender secundariamente de dieta, peso, ejercicio y estrés.",
+      "Son todos mutaciones cromosómicas irreversibles que nunca cambian tras la recuperación.",
+      "Están presentes al 100 % desde el nacimiento en todos los pacientes con TCA.",
+      "Desaparecen únicamente con cirugía bariátrica pero nunca con cambios de peso."
+    ],
+    "ans": 0,
+    "exp": "Dado que varias alteraciones endocrinas se normalizan tras la recuperación (p. ej., pérdida de peso en obesidad), muchas podrían derivar de los hábitos de dieta, peso, actividad física y estrés.",
+    "id": 17
+  },
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "¿Qué efecto diferencial ejercen una responsabilidad y un autocontrol elevados en la obesidad frente a la anorexia?",
+    "opts": [
+      "Protegen igualmente frente a la anorexia nerviosa y frente a la obesidad.",
+      "Ejercen una función protectora frente al aumento de peso, pero tienen el efecto contrario (riesgo) en la anorexia.",
+      "Aumentan el riesgo de obesidad y protegen de la anorexia restrictiva.",
+      "No guardan relación alguna con la regulación del peso corporal."
+    ],
+    "ans": 1,
+    "exp": "Mientras una responsabilidad y un autocontrol elevados protegen frente al aumento de peso (obesidad), en la anorexia nerviosa actúan en sentido contrario favoreciendo la restricción extrema.",
+    "id": 18
+  },
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "¿Cómo se diferencia el rasgo de neuroticismo entre personas con IMC elevado y personas con IMC bajo?",
+    "opts": [
+      "El IMC elevado se asocia a vulnerabilidad al estrés y el IMC bajo a impulsividad alimentaria.",
+      "El neuroticismo solo aparece en la anorexia y está ausente en la obesidad.",
+      "El IMC elevado se vincula a su faceta impulsiva y el IMC bajo a la vulnerabilidad al estrés (dependencia y desesperanza).",
+      "En ambos extremos se expresa exactamente igual como búsqueda de sensaciones."
+    ],
+    "ans": 2,
+    "exp": "Agüera et al. explican que un IMC elevado se relaciona con la faceta impulsiva del neuroticismo (no controlar apetito o tentaciones), y un IMC bajo con la vulnerabilidad al estrés (dependencia, desesperanza).",
+    "id": 19
+  },
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "Según el modelo psicológico de la personalidad de Cloninger citado en Agüera et al. (2018), ¿qué perfil caracteriza de forma general a los pacientes con TCA?",
+    "opts": [
+      "Baja evitación del daño junto a alta autodirección y cooperación.",
+      "Baja perseverancia en anorexia y baja búsqueda de sensaciones en bulimia.",
+      "Alta autodirección exclusiva en pacientes obesos con trastorno por atracón.",
+      "Elevada evitación del daño junto a baja autodirección y baja cooperación."
+    ],
+    "ans": 3,
+    "exp": "Las investigaciones basadas en el modelo de Cloninger confirman que los pacientes con TCA presentan elevada evitación del daño y baja autodirección y disposición a cooperar.",
+    "id": 20
+  },
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "Dentro del modelo de Cloninger, ¿qué diferencia a los sujetos con anorexia frente a los de bulimia, trastorno por atracón y obesidad?",
+    "opts": [
+      "En anorexia hay alta perseverancia y baja búsqueda de sensaciones; en bulimia, atracón y obesidad predominan impulsividad y alta búsqueda de sensaciones.",
+      "En anorexia hay alta búsqueda de sensaciones; en obesidad con atracón hay máxima autodirección.",
+      "La anorexia presenta baja evitación del daño y alta impulsividad motora.",
+      "No existe ninguna diferencia de temperamento ni de carácter entre los distintos trastornos."
+    ],
+    "ans": 0,
+    "exp": "Al analizar por separado, la anorexia muestra alta perseverancia y baja búsqueda de sensaciones, mientras que bulimia, trastorno por atracón y obesidad destacan por impulsividad y alta búsqueda de sensaciones.",
+    "id": 21
+  },
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "¿Qué diferencia de personalidad se ha identificado entre las personas con obesidad CON y SIN trastorno por atracón?",
+    "opts": [
+      "Quienes no tienen trastorno por atracón presentan menor autodirección.",
+      "Quienes padecen obesidad con trastorno por atracón muestran menor capacidad de autodirección (fijarse metas y dirigir sus pasos).",
+      "Solo quienes tienen trastorno por atracón muestran elevada evitación del daño.",
+      "Quienes tienen trastorno por atracón presentan un IMC siempre inferior a 25."
+    ],
+    "ans": 1,
+    "exp": "Entre sujetos con obesidad, aquellos con trastorno por atracón presentan menor autodirección: son menos capaces de fijarse metas y dirigir sus propios pasos.",
+    "id": 22
+  },
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "En la evaluación de las funciones ejecutivas mediante el juego de azar de Iowa, ¿qué patrón mostraron los pacientes con anorexia u obesidad frente a los controles sanos?",
+    "opts": [
+      "Evitaban cualquier ganancia inmediata y elegían siempre las opciones más conservadoras.",
+      "Los pacientes con anorexia superaron claramente a los controles sanos en aprendizaje.",
+      "Preferían opciones con ganancias inmediatas elevadas a pesar de las posibles pérdidas futuras.",
+      "Solo los pacientes con obesidad fallaban la prueba; los de anorexia rendían igual que los controles."
+    ],
+    "ans": 2,
+    "exp": "Tanto pacientes con anorexia como con obesidad prefirieron en el juego de azar de Iowa las opciones con elevadas ganancias inmediatas pese a las pérdidas futuras, mostrando dificultades de toma de decisiones.",
+    "id": 23
+  },
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "¿Qué alteración ejecutiva destaca específicamente en la anorexia frente a la obesidad según Agüera et al. (2018)?",
+    "opts": [
+      "En anorexia aumenta la flexibilidad cognitiva y en obesidad disminuye el neuroticismo.",
+      "En anorexia predomina la búsqueda extrema de sensaciones y en obesidad la rigidez mental.",
+      "Ninguna función ejecutiva se ve alterada antes del inicio de la enfermedad.",
+      "En la anorexia está disminuida la flexibilidad cognitiva; en la obesidad destacan impulsividad y autocontrol inadecuado."
+    ],
+    "ans": 3,
+    "exp": "La flexibilidad cognitiva se encuentra disminuida en la anorexia (pudiendo ser factor de riesgo), mientras que en obesidad predominan la impulsividad y un autocontrol inadecuado.",
+    "id": 24
+  },
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "¿Por qué insisten Agüera et al. (2018) en diseñar un programa de prevención integral para todo el espectro de pesos extremos?",
+    "opts": [
+      "Para aumentar la eficacia y economía y evitar desencadenar un trastorno al intentar tratar otro (p. ej., inducir anorexia con dietas restrictivas en obesidad).",
+      "Porque los fármacos para la obesidad curan automáticamente la anorexia nerviosa.",
+      "Para sustituir toda terapia psicológica por cirugía bariátrica preventiva.",
+      "Porque la prevalencia de ambos trastornos ha desaparecido en países en desarrollo."
+    ],
+    "ans": 0,
+    "exp": "Una prevención integral aprovecha los factores comunes y evita efectos iatrogénicos, como favorecer una anorexia en pacientes con obesidad al pautarles dietas restrictivas.",
+    "id": 25
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "¿Qué cambio conceptual se produjo en 1873 gracias a Sir William Gull (Inglaterra) y Ernest-Charles Lasègue (Francia)?",
+    "opts": [
+      "La anorexia mirabilis pasó a describirse como anorexia nerviosa, enfermedad atribuida a una causa psíquica.",
+      "Se descubrieron los ocho locus genéticos de la anorexia mediante un GWAS.",
+      "Se demostró que la microbiota intestinal causaba el ayuno religioso medieval.",
+      "Se aprobó por primera vez la leptina sintética para el tratamiento hospitalario."
+    ],
+    "ans": 0,
+    "exp": "En 1873, Gull y Lasègue transformaron la antigua «anorexia mirabilis» (como en Catalina de Siena) en «anorexia nerviosa», entendida como enfermedad de origen psíquico.",
+    "id": 26
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "¿Qué demostró el experimento de ayuno de Minnesota dirigido por Ancel Keys en 1944 con 36 objetores de conciencia?",
+    "opts": [
+      "Que los varones son inmunes a cualquier síntoma psicológico derivado de la desnutrición.",
+      "Que la restricción calórica extrema produce por sí misma apatía, pérdida de libido, obsesión por la comida, depresión e ideas compulsivas.",
+      "Que la causa exclusiva de la anorexia nerviosa reside en las madres autoritarias.",
+      "Que el ayuno prolongado incrementa el volumen de sustancia gris cerebral."
+    ],
+    "ans": 1,
+    "exp": "Los voluntarios sometidos a ayuno severo y alto rendimiento físico/mental desarrollaron síntomas idénticos a los de la anorexia nerviosa, evidenciando el papel de la propia inanición.",
+    "id": 27
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "Según el recuadro «En breve: Anorexia nerviosa» de Herpertz-Dahlmann (2021), ¿cuáles son su prevalencia, duración media y tasa de mortalidad?",
+    "opts": [
+      "Afecta al 15 % de mujeres, dura 6 meses de media y no altera la mortalidad.",
+      "Afecta por igual a ambos sexos (4 %), dura 2 años y reduce la mortalidad.",
+      "Afecta hasta al 4 % de mujeres y 0,3 % de hombres, dura >10 años de media y su mortalidad es casi 5 veces mayor.",
+      "Afecta al 0,3 % de mujeres y 4 % de hombres, con curación espontánea en el 100 %."
+    ],
+    "ans": 2,
+    "exp": "La anorexia afecta hasta al 4 % de mujeres y 0,3 % de hombres (>90 % mujeres); dos tercios de las adolescentes se curan, pero dura >10 años de media y su mortalidad es casi 5 veces superior.",
+    "id": 28
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "¿Qué práctica clínica antigua refleja el estigma hacia las familias antes de la declaración de 2010 de la Academia Internacional de Trastornos Alimentarios?",
+    "opts": [
+      "Entrenar intensivamente a los padres en el hospital para dar el alta precoz.",
+      "Administrar probióticos a toda la familia desde el primer día de ingreso.",
+      "Permitir que toda la familia comiera en platos de niño para evitar conflictos.",
+      "Prohibir a adolescentes con anorexia salir de la cama durante semanas y recibir visitas de sus padres durante meses."
+    ],
+    "ans": 3,
+    "exp": "Al culpar a los padres de ser la causa del síntoma, se llegó a aislar a las pacientes prohibiendo visitas parentales durante meses; en 2010 se declaró oficialmente que no hay base científica para esa culpa.",
+    "id": 29
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "Según la encuesta de 2014 realizada por el grupo de Herpertz-Dahlmann, ¿qué porcentaje de padres seguía sintiendo estigma social?",
+    "opts": [
+      "Más de la mitad pensaba que la mayoría les consideraba menos cariñosos y poco dignos de confianza.",
+      "Menos del 5 %, pues la declaración de 2010 eliminó por completo el estigma.",
+      "Exactamente el 100 % atribuía la anorexia a la intolerancia al gluten.",
+      "Ningún padre se culpaba ya tras conocerse los estudios de microbiota."
+    ],
+    "ans": 0,
+    "exp": "Pese a la declaración de 2010, en la encuesta de 2014 más de la mitad de los progenitores pensaba que la sociedad les juzga menos cariñosos y poco dignos de confianza.",
+    "id": 30
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "Si una madre o una hermana padece anorexia o bulimia nerviosa, ¿cuánto aumenta la probabilidad de que una adolescente presente un TCA?",
+    "opts": [
+      "No aumenta respecto a la población general.",
+      "Tiene una probabilidad 11 veces mayor.",
+      "Tiene una probabilidad 2 veces mayor.",
+      "Aumenta únicamente si convive con un hermano varón."
+    ],
+    "ans": 1,
+    "exp": "Herpertz-Dahlmann indica que tener una madre o hermana afectada multiplica por 11 el riesgo de desarrollar el mismo u otro trastorno alimentario.",
+    "id": 31
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "¿Qué halló el estudio de asociación de genoma completo (GWAS) de 2019 (Bulik / Watson et al.) con casi 17.000 pacientes y 55.000 controles?",
+    "opts": [
+      "Una única mutación monogénica en el gen de la grelina presente en el 90 % de casos.",
+      "Ausencia total de correlaciones genéticas con trastornos mentales.",
+      "Alteraciones en 8 locus de 6 cromosomas correlacionadas tanto con trastornos mentales (TOC, depresión, ansiedad) como con actividad física y metabolismo.",
+      "Alteraciones exclusivas en el cromosoma Y que explican el predominio femenino."
+    ],
+    "ans": 2,
+    "exp": "El GWAS internacional identificó 8 locus en 6 cromosomas ligados tanto a rasgos psiquiátricos (TOC, depresión, ansiedad) como a la actividad física y el metabolismo.",
+    "id": 32
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "¿Por qué se afirma en Herpertz-Dahlmann (2021) que la anorexia ofrece una «imagen metabólica especular de la obesidad» respecto a la insulina?",
+    "opts": [
+      "Porque en la anorexia hay hiperinsulinemia crónica y resistencia a la insulina.",
+      "Porque la anorexia destruye el páncreas endocrino de forma irreversible.",
+      "Porque en ambos trastornos los niveles de insulina en ayunas son idénticos.",
+      "Porque la predisposición a la anorexia se asocia a mayor sensibilidad a la insulina y niveles más bajos en ayunas (opuesto a la obesidad)."
+    ],
+    "ans": 3,
+    "exp": "A mayor predisposición genética a la anorexia, mayor sensibilidad a la insulina y menores niveles en ayunas, justo lo contrario de la menor sensibilidad e insulina elevada propias de la obesidad.",
+    "id": 33
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "¿Qué ocurrió cuando el equipo de Johannes Hebebrand (2020) administró leptina sintética durante dos semanas a tres jóvenes con anorexia?",
+    "opts": [
+      "Mejoró el estado general y bajó el miedo a engordar en dos de ellas, pero los efectos revirtieron al suspender el tratamiento.",
+      "Las tres pacientes desarrollaron obesidad mórbida en pocos días.",
+      "No produjo ningún cambio conductual ni emocional en ninguna participante.",
+      "Curó definitivamente la anorexia tras una sola dosis sin recaídas posteriores."
+    ],
+    "ans": 0,
+    "exp": "La leptina (muy baja en anorexia aguda, lo que alimenta el ansia de ejercicio) mejoró el estado general y redujo el miedo a engordar en 2 de 3 jóvenes, aunque el efecto revirtió al retirarla.",
+    "id": 34
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "¿Qué hallazgo de 2019 apoya la hipótesis de un «ajuste» basal más bajo del peso corporal en futuras pacientes con anorexia?",
+    "opts": [
+      "Todas tenían sobrepeso grave hasta la pubertad.",
+      "Muchas futuras afectadas presentaban ya un peso medio significativamente más bajo a la edad de 4 años.",
+      "Su temperatura corporal basal era de 39 °C desde el nacimiento.",
+      "Tras una infección dental ganaban peso espontáneamente sin comer."
+    ],
+    "ans": 1,
+    "exp": "El estudio de 2019 mostró que muchas futuras pacientes ya tenían un peso significativamente más bajo a los 4 años, lo que explicaría la facilidad de recaída ante cualquier pérdida leve de peso (resfriado, diarrea, extracción dental).",
+    "id": 35
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "¿Qué demostraron los trasplantes fecales clásicos en ratones sin gérmenes citados en el recuadro «La microbiota importa» (Turnbaugh 2006; Smith 2013)?",
+    "opts": [
+      "Que la microbiota no influye en el peso corporal en mamíferos.",
+      "Que las bacterias de personas desnutridas hacen engordar rápidamente a los ratones.",
+      "Que heces de ratones con sobrepeso hacían engordar a los receptores, mientras heces de niños desnutridos (kwashiorkor) les hacían perder peso.",
+      "Que únicamente los antibióticos determinan el IMC humano."
+    ],
+    "ans": 2,
+    "exp": "Los ratones sin gérmenes ganaron peso con microbiota de individuos con sobrepeso y perdieron peso al recibir extracto fecal de niños desnutridos con kwashiorkor.",
+    "id": 36
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "¿Qué observaron Tomokazu Hata et al. (2019) tras transferir microbiota fecal de mujeres con anorexia nerviosa a ratones libres de gérmenes?",
+    "opts": [
+      "Las crías crecieron el doble de rápido y mostraron calma conductual.",
+      "No hubo diferencias metabólicas ni conductuales frente a las crías control.",
+      "Las crías desarrollaron diabetes tipo 2 e hiperfagia compulsiva.",
+      "Las crías ganaron menos peso, tuvieron menor apetito, metabolizaron peor los alimentos y mostraron más ansiedad y conducta obsesivo-compulsiva."
+    ],
+    "ans": 3,
+    "exp": "Las crías colonizadas con microbiota de pacientes con anorexia ganaron menos peso, comieron menos, metabolizaron peor y exhibieron mayor ansiedad y comportamientos obsesivo-compulsivos.",
+    "id": 37
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "En el modelo del eje intestino-cerebro de Seitz et al. (2020), ¿cómo se relaciona el «intestino permeable» con las hormonas del hambre y la saciedad?",
+    "opts": [
+      "Fragmentos bacterianos atraviesan la mucosa dañada, activan el sistema inmunitario y generan anticuerpos con reacción cruzada frente a las hormonas del hambre y saciedad.",
+      "Las bacterias bloquean físicamente el nervio vago impidiendo cualquier señal cerebral.",
+      "La mucosa permeable multiplica la síntesis intestinal de leptina y BDNF.",
+      "Los anticuerpos destruyen los receptores D1 del núcleo estriado dorsal."
+    ],
+    "ans": 0,
+    "exp": "En este modelo, cepas que degradan la mucosa favorecen la permeabilidad intestinal; los antígenos bacterianos inducen inflamación y anticuerpos con reacción cruzada contra hormonas del hambre y la saciedad.",
+    "id": 38
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "¿Qué comorbilidades gastrointestinales halló Cynthia Bulik (2019) en Suecia en una proporción desproporcionada de pacientes con anorexia?",
+    "opts": [
+      "Únicamente cálculos biliares tras los 50 años.",
+      "Enfermedad celíaca (intolerancia al gluten) y enfermedad de Crohn (inflamación crónica intestinal).",
+      "Úlceras por exceso de grasas saturadas en la infancia.",
+      "Infecciones parasitarias exclusivas del trópico."
+    ],
+    "ans": 1,
+    "exp": "Un número desproporcionado de pacientes había sufrido antes o después enfermedad celíaca o enfermedad de Crohn, además de dolores abdominales infantiles frecuentes.",
+    "id": 39
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "¿Qué cambios estructurales y celulares se producen en el cerebro por la inanición grave según Herpertz-Dahlmann (2021)?",
+    "opts": [
+      "Aumenta el volumen de sustancia gris en la corteza prefrontal derecha.",
+      "Se duplica el número de astrocitos y aumenta el BDNF.",
+      "Disminuye notablemente el volumen cerebral (sobre todo sustancia gris y a veces blanca), baja el BDNF y los astrocitos se reducen a más de la mitad en ratones.",
+      "Los daños cerebrales son siempre permanentes e irreversibles aunque se recupere el peso."
+    ],
+    "ans": 2,
+    "exp": "La neuroimagen muestra reducción de sustancia gris (y a veces blanca) y déficit de BDNF; en ratones (2020) los astrocitos cayeron a más de la mitad. Con nutrición y ganancia de peso, el encéfalo suele regenerarse.",
+    "id": 40
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "En ratones cuya flora intestinal fue destruida por antibióticos, ¿qué revirtió la menor neurogénesis hipocampal y los déficits de aprendizaje?",
+    "opts": [
+      "La restricción calórica intermitente.",
+      "El aislamiento social prolongado.",
+      "La administración de rimonabant.",
+      "La administración de bifidobacterias y lactobacilos."
+    ],
+    "ans": 3,
+    "exp": "Los déficits de neurogénesis en el hipocampo y de aprendizaje tras destruir la flora con antibióticos se compensaron mediante la administración de bifidobacterias y lactobacilos.",
+    "id": 41
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "¿Qué suplementos dietéticos investiga actualmente el grupo europeo de Herpertz-Dahlmann para mejorar la microbiota y estabilizar el peso?",
+    "opts": [
+      "Ácidos grasos omega-3 y ciertas cepas bacterianas.",
+      "Altas dosis de cafeína y sacarosa líquida.",
+      "Antagonistas D1R y grasas trans.",
+      "Hormona paratiroidea recombinante."
+    ],
+    "ans": 0,
+    "exp": "El grupo investiga si suplementos como los ácidos grasos omega-3 o la ingesta de determinadas cepas bacterianas reparan la microbiota y facilitan la estabilización ponderal.",
+    "id": 42
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "¿Dónde se concibió originalmente la Terapia Familiar (TF) que convierte a los padres en aliados activos de la recuperación?",
+    "opts": [
+      "En la Universidad de Minnesota en 1944.",
+      "En el Hospital Maudsley de Londres (y difundida ampliamente en EE. UU.).",
+      "En la Clínica Mayo mediante aislamiento parental estricto.",
+      "En el Instituto Max Planck de Leipzig en 2015."
+    ],
+    "ans": 1,
+    "exp": "La terapia familiar (TF), en la que los progenitores reciben formación para colaborar activamente, fue concebida sobre todo en el Hospital Maudsley de Londres.",
+    "id": 43
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "En el programa de tratamiento domiciliario del Hospital RWTH de Aquisgrán («Therapists in action»), ¿cuánto se acorta el ingreso hospitalario?",
+    "opts": [
+      "De 2 años a 1 año completo de ingreso.",
+      "No requiere ningún día de ingreso previo en ningún caso.",
+      "Se acorta a un máximo de 2 meses (frente a unas 15 semanas habituales en Alemania), seguido de 3–4 meses en casa.",
+      "Se mantiene en 15 semanas de ingreso seguidas de 1 semana domiciliaria."
+    ],
+    "ans": 2,
+    "exp": "El protocolo acorta la estancia hospitalaria a un máximo de 2 meses (frente a 15 semanas habituales) y continúa con 3 a 4 meses de seguimiento intensivo en el domicilio.",
+    "id": 44
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "¿Cómo evoluciona la frecuencia de visitas del equipo multidisciplinar durante los cuatro meses de tratamiento domiciliario en Aquisgrán?",
+    "opts": [
+      "Una visita mensual desde el primer mes hasta el cuarto.",
+      "Visitas crecientes: de una al mes al inicio a cinco semanales al final.",
+      "Únicamente llamadas telefónicas una vez al trimestre.",
+      "Visitas decrecientes: 3–4 veces/semana en el mes 1, 2–3 en el mes 2, 2 en el mes 3 y 1 vez/semana en el mes 4."
+    ],
+    "ans": 3,
+    "exp": "El equipo (dietista, terapeuta ocupacional, médica, enfermera y psicoterapeuta) reduce gradualmente las visitas semanales desde 3–4/semana el primer mes hasta 1/semana en el cuarto mes.",
+    "id": 45
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "Durante la preparación intensiva hospitalaria del tratamiento domiciliario, ¿qué rol asumen los progenitores respecto a las comidas?",
+    "opts": [
+      "Los padres se ocupan de repartir los alimentos y toda la familia se sienta junta a la mesa.",
+      "Los padres dejan que la adolescente cocine y coma sola en su habitación.",
+      "Los padres deben salir de casa durante las comidas para no generar ansiedad.",
+      "Se suspenden las comidas familiares durante seis meses."
+    ],
+    "ans": 0,
+    "exp": "Padres e hija asumen que los progenitores se encargarán de repartir las raciones y de compartir las comidas en familia, practicando también durante los permisos de fin de semana en casa.",
+    "id": 46
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "¿Qué resultados obtuvo el estudio piloto de tratamiento domiciliario con 22 pacientes al cabo de un año?",
+    "opts": [
+      "Reingresaron el 50 % de las pacientes y los costes se duplicaron.",
+      "Solo 1 abandono prematuro, reingreso del 9,5 % (2 niñas, la mitad que en planta/hospital de día) y costes un 25 % más bajos.",
+      "Hubo un 80 % de abandonos por depresión materna.",
+      "Solo funcionó en pacientes varones mayores de 40 años."
+    ],
+    "ans": 1,
+    "exp": "Solo 1 caso se interrumpió prematuramente, solo el 9,5 % (2 de 22) reingresó al año (la mitad que el 2014), las madres mostraron menos depresión y los costes fueron una cuarta parte (25 %) menores.",
+    "id": 47
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "Según las investigadoras británicas Ulrike Schmidt y Janet Treasure, ¿cómo perpetúan involuntariamente la anorexia algunas familias?",
+    "opts": [
+      "Obligando a la hija a realizar deporte competitivo después de cenar.",
+      "Retirando todos los espejos de la vivienda y la ropa de talla 32.",
+      "Comprando comida baja en calorías para evitar conflictos, dando más atención a la enferma o cediendo a exigencias (como casa a 17 °C o platos de niño).",
+      "Aplicando terapia cognitivo-conductual sin supervisión médica."
+    ],
+    "ans": 2,
+    "exp": "Schmidt y Treasure describen cómo los padres refuerzan sin querer el trastorno al evitar conflictos (alimentos light, bajar la calefacción a 17 °C, comer todos en platos pequeños).",
+    "id": 48
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "¿Qué intervención práctica en el hogar emplea el equipo de Aquisgrán frente a la distorsión corporal y los hábitos de la paciente?",
+    "opts": [
+      "Pesar a la paciente cinco veces al día delante de toda la clase.",
+      "Fomentar que siga usando ropa muy apretada para comprobar su delgadez.",
+      "Prohibir la vuelta al colegio hasta pasados dos años del alta.",
+      "Tapar espejos, retirar del armario ropa muy apretada (talla 32) y apoyar la vuelta al colegio."
+    ],
+    "ans": 3,
+    "exp": "Entre las medidas cotidianas figuran tapar espejos, ordenar el armario para deshacerse de indumentaria apretada, apoyar las reuniones con compañeras y facilitar el regreso al colegio.",
+    "id": 49
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "¿Qué rasgo de personalidad suele caracterizar a la mayoría de jóvenes con anorexia atendidas en el programa de Herpertz-Dahlmann?",
+    "opts": [
+      "Son ambiciosas, muy trabajadoras, perfeccionistas (quieren ser las mejores), les cuesta darse un capricho y entablar contacto con compañeras.",
+      "Presentan total apatía escolar y desinterés por cualquier actividad extraescolar desde la infancia.",
+      "Muestran impulsividad extrema y desprecio por las normas académicas.",
+      "No desarrollan nunca rituales cotidianos en torno a la comida o el ejercicio."
+    ],
+    "ans": 0,
+    "exp": "Suelen ser ambiciosas, trabajadoras y perfeccionistas en lo académico, musical o deportivo, con dificultad para apreciarse, darse caprichos y relacionarse con sus pares.",
+    "id": 50
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "Según la teoría del sistema dual descrita por Annette Horstmann (2017), ¿qué caracteriza al sistema orientado a objetivos frente al sistema habitual?",
+    "opts": [
+      "Es consciente, más lento, consume más recursos cognitivos y se adecua al objetivo y motivación actuales.",
+      "Es automático, rápido, requiere mínima capacidad cerebral y no cambia ante nuevas metas.",
+      "Depende exclusivamente del núcleo estriado y del cerebelo lateral.",
+      "Solo se activa durante el sueño REM y en situaciones de ayuno prolongado."
+    ],
+    "ans": 0,
+    "exp": "El sistema orientado a objetivos se hace consciente de forma más lenta e intensa, utiliza más recursos cognitivos y se adapta flexiblemente al objetivo y motivación actuales.",
+    "id": 51
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "¿Qué ejemplo cotidiano utiliza Horstmann (2017) para ilustrar el sistema habitual o rutinario?",
+    "opts": [
+      "Calcular mentalmente el IMC antes de cenar en un restaurante.",
+      "Pisar de inmediato el pedal del freno al ver encenderse las luces de freno del coche de delante mientras escuchamos la radio.",
+      "Buscar un desvío alternativo en el mapa al encontrarnos una calle cortada por obras.",
+      "Elegir entre dos barajas de cartas desconocidas en el juego de Iowa."
+    ],
+    "ans": 1,
+    "exp": "Buscar un desvío ante unas obras ilustra el sistema flexible orientado a objetivos; pisar automáticamente el freno ante las luces del coche precedente ilustra el sistema habitual.",
+    "id": 52
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "¿Con qué estructuras cerebrales principales se asocian respectivamente el sistema habitual y el sistema orientado a objetivos?",
+    "opts": [
+      "Sistema habitual: corteza prefrontal derecha; sistema orientado a objetivos: amígdala basolateral.",
+      "Sistema habitual: hipocampo ventral; sistema orientado a objetivos: núcleo rojo.",
+      "Sistema habitual: partes del núcleo estriado (ganglios basales); sistema orientado a objetivos: lóbulo frontal / corteza prefrontal.",
+      "Ambos sistemas dependen por igual de la médula espinal y el tálamo visual."
+    ],
+    "ans": 2,
+    "exp": "El sistema habitual se relaciona sobre todo con el núcleo estriado (estación de entrada de los ganglios basales), mientras que el orientado a objetivos requiere el lóbulo frontal (corteza prefrontal).",
+    "id": 53
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "En el estudio de resonancia magnética estructural de Horstmann et al. (2011), ¿qué hallazgo novedoso comprobaron en la sustancia gris de jóvenes con obesidad?",
+    "opts": [
+      "Una reducción uniforme de la sustancia gris en todo el encéfalo sin excepciones.",
+      "Un aumento exclusivo del volumen en la corteza prefrontal del lóbulo frontal derecho.",
+      "Ausencia de cambios cerebrales estructurales por debajo de los 40 años.",
+      "Alteraciones en ambos sentidos: aumento en núcleo accumbens (y estriado izquierdo en mujeres) junto a reducción en la corteza prefrontal derecha."
+    ],
+    "ans": 3,
+    "exp": "Por primera vez observaron cambios bidireccionales: mayor volumen de sustancia gris en núcleo accumbens (ambos sexos) y estriado izquierdo (mujeres), y menor volumen en la corteza prefrontal derecha.",
+    "id": 54
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "¿Qué región mostró un aumento de volumen de sustancia gris específicamente en las mujeres con obesidad en el estudio de 2011?",
+    "opts": [
+      "Áreas del núcleo estriado izquierdo encargadas del control de acciones habituales.",
+      "La corteza visual primaria derecha.",
+      "El cuerpo calloso posterior.",
+      "La corteza motora primaria bilateral."
+    ],
+    "ans": 0,
+    "exp": "Mientras el aumento en el núcleo accumbens se dio en ambos sexos, en las mujeres con obesidad aumentaron además áreas del núcleo estriado izquierdo implicadas en acciones habituales.",
+    "id": 55
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "¿Qué estudio cita Horstmann (2017) para explicar cómo el uso intensivo de ciertas regiones reorganiza y aumenta la sustancia gris (plasticidad)?",
+    "opts": [
+      "El experimento de ayuno de Ancel Keys (1944).",
+      "El estudio de Bogdan Draganski (2004) sobre el aprendizaje de juegos malabares.",
+      "El trasplante fecal en ratones con kwashiorkor de Smith (2013).",
+      "El estudio GWAS de Cynthia Bulik (2019)."
+    ],
+    "ans": 1,
+    "exp": "Bogdan Draganski (2004) demostró que aprender malabares modifica transitoriamente la sustancia gris de las áreas motoras, ilustrando la plasticidad dependiente del uso.",
+    "id": 56
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "¿Qué postura adopta Horstmann sobre si las alteraciones cerebrales son causa o consecuencia de la obesidad?",
+    "opts": [
+      "Son exclusivamente consecuencia irreversible de comer azúcar.",
+      "Son únicamente una malformación congénita sin relación con la dieta.",
+      "Probablemente ambos supuestos son ciertos: existe un «cerebro vulnerable» previo y la obesidad refuerza después esas alteraciones.",
+      "Desaparecen por completo tras 24 horas de ayuno voluntario."
+    ],
+    "ans": 2,
+    "exp": "La autora plantea una interacción bidireccional: un «cerebro vulnerable» predispone a ingerir más en un entorno hipercalórico, y la obesidad consolida después cambios difícilmente reversibles.",
+    "id": 57
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "¿Qué fenómeno cotidiano inspiró el experimento central de Horstmann et al. (2015) sobre picar por costumbre?",
+    "opts": [
+      "La amnesia retrógrada inducida por glucosa intravenosa.",
+      "La preferencia absoluta por alimentos amargos tras hacer ejercicio.",
+      "La imposibilidad fisiológica de masticar después de 8 minutos.",
+      "La devaluación motivacional de un sabor tras consumirlo repetidamente (p. ej., tras dos sándwiches de queso apetece otro sabor o parar)."
+    ],
+    "ans": 3,
+    "exp": "Consumir un alimento reduce normalmente su valor motivacional específico, haciendo que el sistema orientado a metas reduzca la búsqueda de ese alimento.",
+    "id": 58
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "En la fase de entrenamiento del experimento de Horstmann et al. (2015), ¿qué tenían que hacer los participantes?",
+    "opts": [
+      "Pulsar rápida y repetidamente una tecla ante imágenes abstractas asociadas a ositos de gominola (dulce) o galletitas saladas (salado).",
+      "Resolver ecuaciones matemáticas mientras evitaban mirar fotografías de pasteles.",
+      "Elegir entre dos barajas de cartas para acumular dinero ficticio.",
+      "Ayunar durante 48 horas antes de entrar en el escáner PET."
+    ],
+    "ans": 0,
+    "exp": "Asociaron dos imágenes abstractas a un aperitivo dulce o salado, debiendo pulsar una tecla lo más rápido posible durante 20–40 segundos para recibir la recompensa.",
+    "id": 59
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "¿Para qué sirvió el documental de naturaleza con un cuestionario durante la pausa de 30 minutos del experimento de Horstmann?",
+    "opts": [
+      "Para medir la memoria semántica de especies marinas.",
+      "Como maniobra de distracción mientras tenían delante una gran fuente con uno de los aperitivos («sobras de una fiesta») para comer libremente.",
+      "Para inducir ansiedad extrema antes de la fase de test.",
+      "Para entrenar al sistema orientado a objetivos mediante neurofeedback."
+    ],
+    "ans": 1,
+    "exp": "El documental y su cuestionario eran una maniobra de distracción para que comieran libremente del aperitivo colocado sobre la mesa y así devaluar su valor motivacional.",
+    "id": 60
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "¿Qué resultado crucial obtuvo Horstmann et al. (2015) en la fase de test posterior a la pausa de comida?",
+    "opts": [
+      "Los sujetos con sobrepeso informaron tener más hambre que al principio.",
+      "Todos los grupos dejaron de pulsar la tecla por completo para ambos sabores.",
+      "Aunque todos admitían menos apetencia subjetiva por el aperitivo comido, a mayor IMC menor era la reducción de pulsaciones (seguían respondiendo por hábito).",
+      "Solo los participantes con normopeso actuaron por hábito ignorando su saciedad."
+    ],
+    "ans": 2,
+    "exp": "Todos dijeron que ya no les apetecía tanto el aperitivo consumido, pero la reducción en la tasa de pulsación fue inversamente proporcional al IMC: a mayor IMC, mayor predominio del hábito automático.",
+    "id": 61
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "En la variación del juego de azar de Iowa empleada por el grupo de Horstmann, ¿qué patrón mostró sobre todo el grupo de mujeres con sobrepeso?",
+    "opts": [
+      "Aprendieron más rápido que las normopeso a elegir la baraja más rentable.",
+      "Rechazaron jugar al detectar que había pérdidas posibles.",
+      "Eligieron siempre al azar sin mostrar ningún sesgo.",
+      "Prefirieron la baraja de riesgo elevado (grandes ganancias inmediatas pero fuertes pérdidas y menor rentabilidad neta)."
+    ],
+    "ans": 3,
+    "exp": "Sobre todo las mujeres con sobrepeso prefirieron la baraja de alto riesgo (grandes ganancias inmediatas y grandes pérdidas), mientras las de peso normal aprendieron rápido a elegir la más rentable.",
+    "id": 62
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "¿Qué sesgo temporal comparten hombres y mujeres con obesidad al tomar decisiones según Horstmann (2017)?",
+    "opts": [
+      "Anteponen una recompensa inmediata aunque sea reducida a una ganancia elevada a largo plazo.",
+      "Sobreestiman las consecuencias negativas futuras hasta paralizar su conducta.",
+      "Prefieren siempre esperar un mes antes de recibir cualquier alimento.",
+      "Valoran únicamente las pérdidas a largo plazo por encima del placer inmediato."
+    ],
+    "ans": 0,
+    "exp": "Tanto hombres como mujeres con obesidad anteponen recompensas inminentes pequeñas a beneficios mayores a largo plazo, dando poco peso al arrepentimiento futuro tras una comida copiosa.",
+    "id": 63
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "Según el metaanálisis de Isabel García García (2014) citado por Horstmann, ¿qué común denominador neuronal une a la obesidad con adicciones como el alcoholismo o la ludopatía?",
+    "opts": [
+      "Una reducción masiva del volumen del cerebelo.",
+      "Una respuesta aumentada ante estímulos de recompensa en el núcleo accumbens y la amígdala.",
+      "La ausencia total de dopamina en el lóbulo occipital.",
+      "La proliferación de bacterias inflamatorias en la mucosa gástrica."
+    ],
+    "ans": 1,
+    "exp": "El metaanálisis confirmó una respuesta aumentada ante estímulos de recompensa (comida, alcohol, juego, etc.) en el núcleo accumbens y la amígdala (valoración emocional).",
+    "id": 64
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "¿Qué papel cumple la dopamina en la alimentación según Horstmann (2017)?",
+    "opts": [
+      "Se libera únicamente cuando sentimos dolor gástrico por ayuno.",
+      "Inhibe cualquier respuesta motora ante la comida sabrosa.",
+      "Transporta la señal motivadora y de placer; tras reforzarse, simples claves predictivas (como el aroma) disparan su liberación y motivan a comer.",
+      "Actúa exclusivamente como hormona periférica secretada por el tejido adiposo."
+    ],
+    "ans": 2,
+    "exp": "La dopamina transmite la señal motivadora y placentera; tras asociarse a comida sabrosa, un mero aroma predictivo libera dopamina y motiva la conducta alimentaria.",
+    "id": 65
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "¿Qué observó el equipo de Gene-Jack Wang mediante tomografía por emisión de positrones (PET) en pacientes con obesidad?",
+    "opts": [
+      "Un exceso masivo de receptores D2 libres en la corteza visual.",
+      "Una ausencia total de unión dopaminérgica en sujetos de peso normal.",
+      "Que la dopamina se transforma en serotonina en el núcleo estriado.",
+      "Menos receptores dopaminérgicos libres (D2) en el núcleo estriado que en sujetos con peso normal."
+    ],
+    "ans": 3,
+    "exp": "Wang y colaboradores comprobaron mediante PET que en el núcleo estriado de personas con obesidad había menos receptores dopaminérgicos libres disponibles.",
+    "id": 66
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "¿Qué disociación encontró Eric Stice (Oregón) en sujetos con obesidad grave?",
+    "opts": [
+      "Reaccionan intensamente ante la visión de comida, pero su núcleo estriado dorsal muestra una respuesta débil al recibir la recompensa.",
+      "No reaccionan ante la visión de comida, pero su estriado dorsal hiperreacciona al tragar.",
+      "Su estriado ventral disminuye de tamaño conforme sube el IMC.",
+      "Tienen niveles normales de receptores D2 pero carecen de amígdala."
+    ],
+    "ans": 0,
+    "exp": "En obesidad grave hay hiperreactividad ante la visión de la comida pero hipofunción del núcleo estriado dorsal al recibir la recompensa, induciendo a comer más para sentir satisfacción.",
+    "id": 67
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "¿Cómo describe la relación entre IMC y sensibilidad subjetiva a la recompensa el modelo de Horstmann, Fenske y Hankir (2015) («Sensación en caída libre»)?",
+    "opts": [
+      "Es estrictamente lineal: cuanto mayor es el IMC, más placer se siente sin límite.",
+      "Es no lineal (U invertida): sube en sobrepeso/obesidad leve, pero a partir de IMC 30 (obesidad grave) cae progresivamente.",
+      "Es nula en el sobrepeso y alcanza su máximo en IMC de 50.",
+      "Solo varía en mujeres, manteniéndose plana en hombres."
+    ],
+    "ans": 1,
+    "exp": "En sobrepeso/obesidad leve aumenta la sensibilidad al placer (abundantes receptores disponibles), pero a partir de IMC 30 se invierte y desciende conforme empeora la obesidad.",
+    "id": 68
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "¿Por qué, según Horstmann et al. (2015), disminuye el control conductual flexible en la obesidad grave?",
+    "opts": [
+      "Porque los receptores dopaminérgicos estriatales están saturados por exceso de leptina.",
+      "Porque desaparece el sistema habitual del núcleo estriado.",
+      "Porque al haber pocos receptores dopaminérgicos disponibles, ni la recompensa directa ni la regulación motivacional y flexible funcionan adecuadamente.",
+      "Porque las personas con obesidad grave desconocen qué alimentos engordan."
+    ],
+    "ans": 2,
+    "exp": "Cuando los receptores dopaminérgicos son escasos, se debilita la recompensa directa y se deteriora la flexibilidad conductual y el control regulado por dopamina.",
+    "id": 69
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "En las encuestas sobre sensibilidad a la recompensa citadas en el texto, ¿qué grupo se mostraba MÁS sensible a afirmaciones como «Cuando consigo lo que quiero estoy lleno de energía y emoción»?",
+    "opts": [
+      "Los sujetos con obesidad extrema (IMC > 40).",
+      "Únicamente los pacientes con anorexia restrictiva.",
+      "Los sujetos con depresión mayor comórbida.",
+      "Los individuos con sobrepeso u obesidad leve, frente a la menor intensidad en obesidad grave."
+    ],
+    "ans": 3,
+    "exp": "Mientras los individuos con sobrepeso u obesidad leve puntuaban alto en sensibilidad a la recompensa (más receptores), a partir de IMC ≥ 30 la respuesta subjetiva caía.",
+    "id": 70
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "¿Qué implicación clínica directa extrae Horstmann (2017) de sus resultados sobre las campañas basadas solo en información nutricional?",
+    "opts": [
+      "Resultan insuficientes porque las alteraciones cerebrales dificultan cambiar hábitos automáticos mediante el mero conocimiento racional.",
+      "Son suficientes por sí solas en el 95 % de los casos de obesidad grave.",
+      "Deben sustituirse por la prohibición total de carbohidratos en adultos.",
+      "Funcionan mejor cuando se aplican únicamente después de los 50 años."
+    ],
+    "ans": 0,
+    "exp": "Como ilustra el caso inicial de Melinda S., las personas suelen conocer qué alimentos engordan, pero las alteraciones cerebrales hacen insuficientes las estrategias puramente educativas.",
+    "id": 71
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "¿Por qué advierte Horstmann que en los futuros planteamientos terapéuticos no debe equipararse el sobrepeso con la obesidad grave?",
+    "opts": [
+      "Porque el sobrepeso no implica ningún cambio en el IMC.",
+      "Porque presentan tonos dopaminérgicos y sensibilidades a la recompensa distintos (relación no lineal).",
+      "Porque el sobrepeso solo afecta a los hombres y la obesidad grave solo a las mujeres.",
+      "Porque en la obesidad grave domina exclusivamente el sistema orientado a objetivos."
+    ],
+    "ans": 1,
+    "exp": "Dada la curva en U invertida, en sobrepeso hay hiperrespuesta dopaminérgica y muchos receptores, mientras que en obesidad grave hay déficit de receptores e hipofunción de recompensa.",
+    "id": 72
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "¿Cuál señala Horstmann (2017) como la estrategia más importante para evitar que se ponga en marcha el círculo vicioso neuronal de la obesidad?",
+    "opts": [
+      "El uso temprano de agonistas inversos CB1 en adolescentes.",
+      "Las dietas de choque hipocalóricas en adultos mayores.",
+      "La prevención durante la infancia y la juventud.",
+      "La extirpación quirúrgica del núcleo accumbens."
+    ],
+    "ans": 2,
+    "exp": "La autora concluye que la prevención durante la infancia y la juventud se erige como la estrategia más importante antes de que el círculo vicioso neuronal se consolide.",
+    "id": 73
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "¿En qué sentido las alteraciones en la corteza prefrontal derecha dificultan la pérdida de peso según el modelo de Horstmann?",
+    "opts": [
+      "Impiden detectar los sabores dulces en la lengua.",
+      "Aumentan la tasa metabólica basal en reposo.",
+      "Bloquean por completo la secreción gástrica de grelina.",
+      "Debilitan el control de la conducta orientada a objetivos (como parar de comer al saciarse)."
+    ],
+    "ans": 3,
+    "exp": "La reducción de sustancia gris en la corteza prefrontal del lóbulo frontal derecho merma el control ejecutivo de la conducta dirigida a metas y la inhibición de la ingesta.",
+    "id": 74
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "Según el estudio de Horstmann et al. (2011), ¿qué relación se encontró entre el IMC y el tamaño del núcleo accumbens?",
+    "opts": [
+      "Cuanto mayor era el IMC, mayor era el volumen de sustancia gris en regiones de recompensa como el núcleo accumbens.",
+      "Cuanto mayor era el IMC, menor era el volumen del núcleo accumbens.",
+      "No hubo ninguna correlación entre el IMC y las regiones de recompensa.",
+      "El núcleo accumbens solo aumentaba en participantes que habían jugado al test de Iowa."
+    ],
+    "ans": 0,
+    "exp": "En ambos sexos, cuanto mayor era el IMC, mayor volumen de sustancia gris presentaban estructuras del sistema de recompensa como el núcleo accumbens.",
+    "id": 75
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "Según Moore et al. (2018), ¿qué es la ingesta compulsiva y qué proporción aproximada de comorbilidad existe entre obesidad, BED y «adicción a la comida» (YFAS)?",
+    "opts": [
+      "Constructo transdiagnóstico; el 40–70 % de personas con BED tienen obesidad y ~25 % de personas con obesidad cumplen criterios de food addiction.",
+      "Trastorno exclusivo del DSM-5 presente en el 100 % de personas obesas y en el 2 % de BED.",
+      "Síndrome físico de abstinencia al agua que afecta al 5 % de pacientes con anorexia.",
+      "Diagnóstico oficial del DSM-5 medido únicamente por niveles plasmáticos de leptina."
+    ],
+    "ans": 0,
+    "exp": "La ingesta compulsiva es un constructo transdiagnóstico (la food addiction evaluada con YFAS no es aún trastorno oficial del DSM). Entre el 40–70 % con BED son obesos y ~25 % de obesos presentan food addiction.",
+    "id": 76
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿Qué condición metodológica aplican Moore et al. (2018) al seleccionar la evidencia preclínica en su revisión?",
+    "opts": [
+      "Utilizan únicamente estudios con 48 horas de privación total de alimento.",
+      "Analizan modelos animales sin privación ni restricción calórica (salvo indicación contraria) para lograr una traducción neurofarmacológica más fiable.",
+      "Excluyen todos los modelos con comida palatable rica en grasa o azúcar.",
+      "Incluyen solamente estudios en primates no humanos sometidos a cirugía bariátrica."
+    ],
+    "ans": 1,
+    "exp": "Salvo excepción expresa, revisan modelos sin privación ni restricción alimentaria porque la propia restricción produce neuroadaptaciones distintas que confunden la neurofarmacología de la compulsividad.",
+    "id": 77
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "En el primer elemento («ingesta habitual excesiva»), ¿qué transición neuroanatómica ocurre en los ganglios basales?",
+    "opts": [
+      "Desplazamiento desde la corteza visual hacia el núcleo rojo.",
+      "Desplazamiento desde el estriado dorsolateral (DLS) hacia el cerebelo.",
+      "Desplazamiento de la señalización dopaminérgica desde el estriado ventral (NAc) hacia el estriado dorsal / dorsolateral (DLS).",
+      "Inhibición total del núcleo accumbens por parte de la hipófisis posterior."
+    ],
+    "ans": 2,
+    "exp": "La estimulación repetida por comida palatable y sus claves desplaza el control dopaminérgico del estriado ventral (NAc, recompensa) al estriado dorsolateral (DLS, hábitos), anulando acciones dirigidas a metas.",
+    "id": 78
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿Qué dos tipos de neuroadaptaciones subyacen al segundo elemento (ingesta para aliviar un estado emocional negativo)?",
+    "opts": [
+      "Hiperactivación prefrontal y aumento de receptores D2 en el DLS.",
+      "Regeneración de astrocitos y proliferación de bifidobacterias.",
+      "Pérdida de sinapsis glutamatérgicas en la médula espinal y aumento de leptina.",
+      "Neuroadaptaciones within-system (desensibilización dopaminérgica mesocorticolímbica) y between-system (reclutamiento del estrés en la amígdala extendida)."
+    ],
+    "ans": 3,
+    "exp": "Este elemento (reforzamiento negativo / abstinencia motivacional con disforia, ansiedad e irritabilidad) combina desensibilización dopaminérgica mesocorticolímbica (within-system) y sistemas de estrés en amígdala extendida (between-system).",
+    "id": 79
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿Qué desequilibrio entre los sistemas prefrontales «GO» y «STOP» explica el tercer elemento (ingesta a pesar de consecuencias adversas)?",
+    "opts": [
+      "Hiperactividad del sistema «GO» (dlPFC, ACC, OFC) e hipoactividad del sistema «STOP» (vmPFC).",
+      "Hipoactividad del sistema «GO» (dlPFC, ACC, OFC) e hiperactividad del sistema «STOP» (vmPFC).",
+      "Hiperactividad simultánea de la vmPFC y silenciamiento del ACC.",
+      "Inactivación completa de toda la corteza prefrontal durante la vigilia."
+    ],
+    "ans": 0,
+    "exp": "La pérdida de control ejecutivo se asocia a hiperactividad del sistema GO (dlPFC, ACC, OFC) e hipoactividad del sistema STOP (vmPFC).",
+    "id": 80
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿Qué demuestra la inyección de SCH-23390 (antagonista D1R) en el estriado dorsolateral (DLS) de animales con acceso intermitente a comida palatable?",
+    "opts": [
+      "Acelera aún más la formación de hábitos rígidos.",
+      "Bloquea la ingesta habitual adquirida y restaura la sensibilidad a la devaluación de la comida.",
+      "Precipita ansiedad extrema en la amígdala central.",
+      "Aumenta la expresión de receptores D2R en el hipotálamo lateral."
+    ],
+    "ans": 1,
+    "exp": "La dominancia de la vía directa D1R en el DLS impulsa el hábito (activación c-fos en neuronas no-D2R); bloquear D1R con SCH-23390 en el DLS elimina el hábito y restaura la sensibilidad a la devaluación.",
+    "id": 81
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿Qué demostró el silenciamiento viral (knockdown) de receptores D2R en el estriado de ratas antes de exponerlas a una dieta alta en grasas?",
+    "opts": [
+      "Protegió completamente a las ratas frente a la obesidad.",
+      "Aumentó el control inhibitorio de la corteza orbitofrontal.",
+      "Empeoró los déficits de recompensa y aceleró la aparición de ingesta compulsiva.",
+      "No tuvo efecto alguno ni en la recompensa ni en la ingesta."
+    ],
+    "ans": 2,
+    "exp": "El knockdown viral de D2R estriatales agravó el déficit de recompensa y aceleró la ingesta compulsiva, demostrando un papel causal funcional de los D2R estriatales.",
+    "id": 82
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿Cuál es el único fármaco aprobado para el tratamiento del trastorno por atracón (BED) citado en Moore et al. (2018) y cómo actúa sobre la dopamina?",
+    "opts": [
+      "Rimonabant, bloqueando receptores CB1 en el núcleo accumbens.",
+      "Memantina, inhibiendo de forma competitiva los receptores AMPA.",
+      "Pexacerfont, antagonizando receptores CRF1 en la corteza infralímbica.",
+      "Lisdexanfetamina (LDX), profármaco de d-anfetamina que eleva la dopamina extracelular en el estriado y la PFC."
+    ],
+    "ans": 3,
+    "exp": "La lisdexanfetamina (LDX) es el único fármaco aprobado para el BED; aumenta de forma sostenida la dopamina en estriado (elemento 2) y PFC (elemento 3), mejorando puntuaciones Y-BOCS-BE y control inhibitorio.",
+    "id": 83
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿Qué efecto produjo en humanos con BED el antagonista selectivo de receptores mu-opioides GSK1521498?",
+    "opts": [
+      "Disminuyó el consumo de comida palatable y el sesgo atencional hacia claves de comida.",
+      "Incrementó los episodios de atracón por activación del sistema GO.",
+      "Precipitó depresión grave en todos los participantes sanos.",
+      "Redujo únicamente el consumo de pienso estándar en modelos animales."
+    ],
+    "ans": 0,
+    "exp": "En personas con BED, GSK1521498 redujo tanto la ingesta de comida palatable como el sesgo atencional hacia estímulos alimentarios palatables.",
+    "id": 84
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿Qué combinación farmacológica ha mostrado ser de las más exitosas en obesidad/atracones frente a la monoterapia con naltrexona (de efectos mixtos)?",
+    "opts": [
+      "Naltrexona más rimonabant.",
+      "Naltrexona más bupropión (inhibidor de la recaptación de noradrenalina y dopamina).",
+      "Naloxona más CNQX.",
+      "Haloperidol más lorcaserina."
+    ],
+    "ans": 1,
+    "exp": "Aunque naltrexona sola mostró efectos mixtos sobre el atracón, su combinación con bupropión ha sido una de las estrategias más exitosas al actuar sobre múltiples vías.",
+    "id": 85
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿Qué provoca la administración del antagonista mu-opioide naloxona en ratas con acceso intermitente a sacarosa tras retirar ésta?",
+    "opts": [
+      "Aumenta la dopamina (+34 %) y reduce la acetilcolina (-27 %) en el NAc sin signos emocionales.",
+      "Bloquea la ansiedad y eleva la expresión de proencefalina.",
+      "Precipita abstinencia somática y ansiosa, caída de dopamina (-18 a 27 %) y aumento de acetilcolina (+15 a 34 %) en el NAc.",
+      "Induce preferencia de lugar condicionada por comida estándar."
+    ],
+    "ans": 2,
+    "exp": "El acceso intermitente a sacarosa aumenta receptores mu y baja ARNm de encefalina en NAc; naloxona precipita abstinencia somática y ansiedad con descenso de dopamina y subida de ACh en NAc.",
+    "id": 86
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿Qué diferencia crucial se halló al microinfundir naltrexona en la mPFC frente al NAc en modelos animales de ingesta compulsiva?",
+    "opts": [
+      "En la mPFC aumentó el consumo de comida palatable y en el NAc lo bloqueó selectivamente.",
+      "En ambas regiones suprimió exclusivamente el consumo de agua.",
+      "No tuvo efecto en ninguna de las dos estructuras.",
+      "En la mPFC redujo de forma selectiva y dosis-dependiente la comida palatable, mientras en el NAc suprimió inespecíficamente tanto pienso estándar como palatable."
+    ],
+    "ans": 3,
+    "exp": "La manipulación opioide prefrontal (mPFC) es selectiva sobre la comida palatable, frente a la supresión no selectiva (pienso + palatable) observada al infundir naltrexona en el NAc.",
+    "id": 87
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿Qué cambios en la expresión génica opioide de la mPFC presentaron los animales con acceso intermitente a una dieta palatable?",
+    "opts": [
+      "Aumento del gen de prodinorfina (PDyn) y reducción del gen de proencefalina (PEnk).",
+      "Reducción de PDyn y aumento masivo de PEnk.",
+      "Desaparición completa de receptores kappa y mu.",
+      "Aumento exclusivo de BDNF sin cambios en péptidos opioides."
+    ],
+    "ans": 0,
+    "exp": "Los animales con acceso intermitente a dieta palatable mostraron mayor expresión de PDyn y menor expresión de PEnk en la mPFC, vinculado a disfunción del control inhibitorio.",
+    "id": 88
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿Qué estructura y sistema median el «lado oscuro» (estado emocional negativo de la abstinencia) tras ciclos intermitentes de comida palatable?",
+    "opts": [
+      "La corteza visual primaria y el sistema de orexina.",
+      "El sistema extrahipotalámico CRF–CRF1 en el núcleo central de la amígdala (CeA).",
+      "Los receptores AMPA en el núcleo rojo.",
+      "La liberación de serotonina en el hipocampo dorsal."
+    ],
+    "ans": 1,
+    "exp": "Durante la abstinencia de comida palatable aumenta el CRF en la CeA; el antagonista selectivo CRF1 R121919 en la CeA bloquea tanto la ansiedad por abstinencia como el atracón al reintroducir la dieta.",
+    "id": 89
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿Qué papel desempeña el sistema CRF–CRF1 en el núcleo del lecho de la estría terminal (BNST)?",
+    "opts": [
+      "Reduce el apetito de azúcar exclusivamente en ratones libres de gérmenes.",
+      "Media el aprendizaje de hábitos motores en el juego de Iowa.",
+      "Media el atracón precipitado por estrés en modelos con historia de restricción alimentaria (bloqueado por R121919 en el BNST).",
+      "Inhibe la secreción de acetilcolina durante el sueño."
+    ],
+    "ans": 2,
+    "exp": "En modelos con historia de restricción y estrés, la infusión de R121919 en el BNST bloquea el atracón inducido por estrés, y las ratas propensas a atracones elevan el ARNm de CRF en el BNST.",
+    "id": 90
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿Qué resultados preliminares arrojó el ensayo clínico de 2016 con el antagonista CRF1 pexacerfont en comedores restrictivos («restrained eaters»)?",
+    "opts": [
+      "Tuvo que detenerse por efectos psiquiátricos graves idénticos a los del rimonabant.",
+      "Aumentó el craving por alimentos dulces en la condición de estrés.",
+      "No mostró ningún efecto sobre la escala YFAS ni sobre la ingesta.",
+      "Pese a su terminación temprana ajena a efectos adversos, redujo puntuaciones de problemas con la comida (YFAS), craving e ingesta."
+    ],
+    "ans": 3,
+    "exp": "Aunque terminó antes de tiempo por causas ajenas a efectos adversos, pexacerfont redujo significativamente las puntuaciones YFAS, el craving y la ingesta (con independencia del estrés).",
+    "id": 91
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿Qué función cumple el sistema endocannabinoide (2-AG y receptores CB1) en el núcleo central de la amígdala (CeA) durante la abstinencia de comida palatable?",
+    "opts": [
+      "Aumenta como mecanismo compensatorio («sistema amortiguador») para atenuar la ansiedad producida por la sobreactivación de CRF–CRF1.",
+      "Potencia la liberación de CRF para intensificar la disforia.",
+      "Destruye los receptores D1R del estriado dorsolateral.",
+      "Sustituye a la dopamina en el área tegmental ventral."
+    ],
+    "ans": 0,
+    "exp": "Durante la abstinencia aumentan 2-AG y la expresión de CB1 en la CeA para tamponar la ansiedad mediada por CRF.",
+    "id": 92
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿Por qué explica este mecanismo amigdalar los graves efectos secundarios psiquiátricos observados en pacientes obesos tratados con rimonabant?",
+    "opts": [
+      "Porque el rimonabant activa masivamente los receptores 5-HT2c del VTA.",
+      "Porque al ser agonista inverso CB1 y bloquear el amortiguador endocannabinoide en la CeA, precipita un síndrome ansioso tipo abstinencia en quienes hacen dieta.",
+      "Porque impide la absorción intestinal de vitamina B12.",
+      "Porque eleva los niveles de insulina en ayunas en la corteza motora."
+    ],
+    "ans": 1,
+    "exp": "En ratas retiradas de comida palatable (pero no en controles con pienso estándar), rimonabant en la CeA precipitó ansiedad y anorexia, explicando los efectos psiquiátricos en personas obesas a dieta.",
+    "id": 93
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "Respecto al tercer elemento (ingesta pese a consecuencias adversas), ¿qué efecto tuvo el rimonabant en el test de conflicto luz/oscuridad y en la PFC?",
+    "opts": [
+      "Aumentó la ingesta compulsiva en la zona iluminada y redujo la dopamina cortical.",
+      "No mostró efecto alguno en el test de conflicto luz/oscuridad.",
+      "Bloqueó la ingesta compulsiva en el test de conflicto luz/oscuridad y elevó selectivamente las catecolaminas (como dopamina) en la mPFC.",
+      "Bloqueó únicamente la ingesta de pienso estándar sin afectar la comida palatable."
+    ],
+    "ans": 2,
+    "exp": "Rimonabant redujo selectivamente la comida palatable, bloqueó el comer compulsivo en el conflicto luz/oscuridad y aumentó catecolaminas (dopamina) en la mPFC, pudiendo restaurar el control inhibitorio.",
+    "id": 94
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿Cómo afecta al comportamiento alimentario el desplazamiento del equilibrio dopamina/acetilcolina hacia el tono colinérgico en el núcleo accumbens (NAc)?",
+    "opts": [
+      "Aumenta la motivación para seguir comiendo incluso con el estómago lleno.",
+      "Elimina por completo la ansiedad durante la abstinencia de sacarosa.",
+      "Potencia la respuesta placentera de la comida palatable.",
+      "Detiene la ingesta incluso en ratas hambrientas y produce aversión durante estados de baja dopamina."
+    ],
+    "ans": 3,
+    "exp": "En el NAc, el aumento de ACh extracelular acompañado de baja dopamina frena la ingesta y genera aversión, contribuyendo al estado aversivo de la abstinencia.",
+    "id": 95
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿Qué efecto produce la infusión de CNQX (antagonista AMPA/kainato) en el estriado dorsolateral (DLS) sobre la ingesta habitual?",
+    "opts": [
+      "Bloquea la ingesta habitual de comida palatable y restaura la sensibilidad a la devaluación.",
+      "Acelera el paso del NAc al DLS haciendo el hábito irreversible.",
+      "Induce depresión a largo plazo (LTD) en la amígdala central.",
+      "Reduce exclusivamente los niveles de serotonina en el hipotálamo."
+    ],
+    "ans": 0,
+    "exp": "La ingesta habitual depende de receptores AMPA en el DLS; bloquearlos con CNQX suprime el hábito y devuelve el control sensible a la devaluación.",
+    "id": 96
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿Qué efectos ha mostrado el antagonista no competitivo de receptores NMDA memantina en humanos y en el NAc shell de ratas?",
+    "opts": [
+      "Empeora la desinhibición alimentaria en humanos y aumenta los atracones en ratas.",
+      "Reduce los atracones y la desinhibición en humanos, y microinfundida en el NAc shell bloquea búsqueda e ingesta compulsiva en ratas.",
+      "Solo actúa bloqueando receptores CB1 en la corteza orbitofrontal.",
+      "Aumenta las corrientes lentas de NMDA en el NAc core."
+    ],
+    "ans": 1,
+    "exp": "En un ensayo abierto en humanos memantina redujo atracones y desinhibición (y la impulsividad en compradores compulsivos), y en el NAc shell de ratas bloqueó búsqueda e ingesta compulsiva.",
+    "id": 97
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿Qué alteraciones de plasticidad sináptica glutamatérgica induce la obesidad por dieta alta en grasas en el NAc core?",
+    "opts": [
+      "Disminuye la potenciación sináptica y acelera las corrientes NMDA.",
+      "Duplica el volumen de astrocitos en el NAc core sin afectar a las sinapsis.",
+      "Aumenta la potenciación en sinapsis glutamatérgicas, hace perder la capacidad de depresión a largo plazo (LTD) y enlentece las corrientes NMDA.",
+      "Bloquea por completo las proyecciones procedentes de la PFC."
+    ],
+    "ans": 2,
+    "exp": "Brown et al. (2015) hallaron mayor potenciación, pérdida de LTD y corrientes NMDA más lentas en el NAc core, asociadas a pérdida de control e ingesta tipo adictiva.",
+    "id": 98
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿Qué alteración cerebral y qué efecto farmacológico se describen para el sistema de receptores Sigma-1 (Sig-1R) en la ingesta compulsiva?",
+    "opts": [
+      "Disminución a la mitad en la CeA; el agonista BD-1063 incrementa los atracones.",
+      "Ausencia en el ACC; se bloquea únicamente mediante microinfusión en el cerebelo.",
+      "Aumento en el BNST; BD-1063 suprime inespecíficamente el pienso y el agua.",
+      "Ratas con atracones compulsivos presentan el doble de proteína Sig-1R en la ACC; el antagonista BD-1063 bloquea selectivamente la ingesta palatable y la compulsión aversiva."
+    ],
+    "ans": 3,
+    "exp": "En ratas compulsivas se duplicaron los niveles de Sig-1R en la corteza cingulada anterior (ACC), y el antagonista BD-1063 bloqueó dosis-dependientemente los atracones y la ingesta en condiciones adversas.",
+    "id": 99
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿En qué subregión prefrontal específica bloquea los atracones la microinyección del agonista TAAR1 RO5256390?",
+    "opts": [
+      "En la corteza infralímbica (pero no en la corteza prelímbica).",
+      "En la corteza prelímbica (pero no en la corteza infralímbica).",
+      "Exclusivamente en el núcleo estriado dorsolateral.",
+      "En la corteza motora suplementaria."
+    ],
+    "ans": 0,
+    "exp": "Las ratas con atracones muestran menor expresión de TAAR1 en la PFC, y la inyección de RO5256390 específicamente en la corteza infralímbica (no en la prelímbica) reprodujo el bloqueo total del atracón.",
+    "id": 100
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿Por qué proponen Moore et al. (2018) que TAAR1 y la lisdexanfetamina (LDX) podrían compartir mecanismos terapéuticos en la PFC?",
+    "opts": [
+      "Porque ambos bloquean de forma irreversible los receptores mu-opioides.",
+      "Porque TAAR1 también es activado por la anfetamina, el metabolito activo de LDX, restaurando el control inhibitorio prefrontal.",
+      "Porque ambos reducen la dopamina extracelular en la corteza infralímbica.",
+      "Porque LDX actúa como antagonista selectivo de TAAR1."
+    ],
+    "ans": 1,
+    "exp": "La anfetamina (metabolito activo de LDX) activa los receptores TAAR1, por lo que LDX y el agonismo TAAR1 podrían confluir en restaurar el control inhibitorio prefrontal.",
+    "id": 101
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿Qué marcadores serotoninérgicos se han observado en pacientes con trastorno por atracón (BED)?",
+    "opts": [
+      "Mayor liberación hipotalámica de 5-HT y menor unión a 5-HT2a en el NAc shell.",
+      "Ausencia total de transportadores de serotonina en el mesencéfalo.",
+      "Menor liberación de 5-HT en hipotálamo, menor unión al transportador en mesencéfalo y mayor unión a 5-HT2a y 5-HT5 en NAc shell.",
+      "Hiperactividad basal de 5-HT que predice euforia antes del atracón."
+    ],
+    "ans": 2,
+    "exp": "En BED se describe menor liberación hipotalámica de 5-HT, menor unión a SERT mesencefálico y mayor unión a 5-HT2a/5-HT5 en el NAc shell; además, baja actividad 5-HT predice afecto negativo pre-atracón.",
+    "id": 102
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿A través de qué receptor y región cerebral inhibe la lorcaserina (agonista serotoninérgico) tanto la ingesta homeostática como el valor incentivo de la comida?",
+    "opts": [
+      "Bloqueo de receptores 5-HT5 en la corteza prelímbica.",
+      "Activación de receptores 5-HT2a en el núcleo central de la amígdala.",
+      "Antagonismo de receptores OX1R en el estriado dorsolateral.",
+      "Activación de receptores 5-HT2c en las neuronas dopaminérgicas del área tegmental ventral (VTA)."
+    ],
+    "ans": 3,
+    "exp": "La activación de receptores 5-HT2c en neuronas dopaminérgicas del VTA inhibe el atracón y reduce tanto la ingesta homeostática como el valor incentivo (mecanismo de la lorcaserina).",
+    "id": 103
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿Qué papel desempeña el sistema de orexina (hipocretina) del hipotálamo lateral en la ingesta compulsiva?",
+    "opts": [
+      "Sus neuronas se activan ante claves alimentarias mediando la potenciación y reinstauración de búsqueda (hábito), y un antagonista OX1R bloquea atracones palatables y por estrés/restricción.",
+      "Inhibe por completo la búsqueda de comida ante claves aprendidas.",
+      "Solo se activa durante la abstinencia física de nicotina.",
+      "Disminuye su expresión en el hipotálamo lateral cuando se combina restricción calórica con estrés."
+    ],
+    "ans": 0,
+    "exp": "Las neuronas de orexina del hipotálamo lateral responden a claves de comida y aumentan con estrés/restricción; los antagonistas OX1R reducen selectivamente atracones palatables e inducidos por estrés.",
+    "id": 104
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿Qué efecto adicional de la d-anfetamina (y por tanto de LDX) sobre las monoaminas podría contribuir a reducir la ingesta compulsiva además de la dopamina?",
+    "opts": [
+      "Depleta por completo la serotonina estriatal.",
+      "Incrementa las concentraciones de serotonina (5-HT) en el estriado.",
+      "Activa los receptores CRF1 de la amígdala extendida.",
+      "Bloquea la síntesis de acetilcolina en todo el sistema nervioso periférico."
+    ],
+    "ans": 1,
+    "exp": "Además de modular la dopamina (y activar TAAR1), la d-anfetamina inhibe la recaptación de monoaminas y aumenta la 5-HT estriatal, lo que puede ayudar a restaurar la actividad serotoninérgica.",
+    "id": 105
+  }
+];
+    const BLOCKS = ["Todos", "Agüera et al. (2018)", "Herpertz-Dahlmann (2021)", "Horstmann (2017)", "Moore et al. (2018)"];
+
+    let deck = [...QUESTIONS];
+    let currentBlock = 'Todos';
+    let idx = 0;
+    let answers = {};
+    let reviewMistakesMode = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnFinish = document.getElementById('btn-finish');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+
+    function calcScore(list) {
+      const answered = list.filter(q => answers[q.id] !== undefined);
+      const correct = answered.filter(q => answers[q.id] === q.ans).length;
+      const wrong = answered.length - correct;
+      const unanswered = list.length - answered.length;
+      const net = correct - wrong / 3;
+      const grade = list.length ? Math.max(0, (net / list.length) * 10) : 0;
+      return { answered, correct, wrong, unanswered, net, grade };
+    }
+
+    function getMistakes() {
+      return QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.ans);
+    }
+
+    function updateStats() {
+      const targetList = reviewMistakesMode ? deck : (currentBlock === 'Todos' ? QUESTIONS : QUESTIONS.filter(q => q.block === currentBlock));
+      const { answered, correct, grade } = calcScore(targetList);
+      elScore.textContent = `Aciertos: ${correct}/${answered.length} · Nota: ${grade.toFixed(2)}/10`;
+
+      const mistakes = getMistakes();
+      if (mistakes.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar fallos (${mistakes.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      BLOCKS.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const chosen = answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const letters = ['a', 'b', 'c', 'd'];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      meta.innerHTML = `<span>Bloque: <strong>${q.block}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+        let cls = 'opt-btn';
+        if (isAnswered) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        btn.className = cls;
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'opt-letter';
+        letterSpan.textContent = `${letters[i]})`;
+        const textSpan = document.createElement('span');
+        textSpan.textContent = optText;
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+        btn.onclick = () => {
+          answers[q.id] = i;
+          render();
+        };
+        optsWrap.appendChild(btn);
+      });
+      card.appendChild(optsWrap);
+
+      if (isAnswered) {
+        const ok = chosen === q.ans;
+        const fb = document.createElement('div');
+        fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+        const strong = document.createElement('strong');
+        strong.textContent = ok ? 'Correcta.' : `Incorrecta (era la ${letters[q.ans]}).`;
+        fb.appendChild(strong);
+        fb.appendChild(document.createTextNode(' ' + q.exp));
+        card.appendChild(fb);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      const { answered, correct, wrong, unanswered, net, grade } = calcScore(deck);
+      const mistakesInDeck = answered.filter(q => answers[q.id] !== q.ans);
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+            <strong style="font-size:1.08rem;">Resultado (${reviewMistakesMode ? 'Repaso de fallos' : currentBlock})</strong>
+            <span class="score-pill" style="font-size:1.05rem;font-weight:600;">Nota: ${grade.toFixed(2)} / 10</span>
+          </div>
+          <p style="font-size:0.93rem;color:#444;margin-bottom:0.45rem;">
+            <strong>Aciertos:</strong> ${correct} (+1) &nbsp;|&nbsp;
+            <strong>Fallos:</strong> ${wrong} (-1/3) &nbsp;|&nbsp;
+            <strong>Sin responder:</strong> ${unanswered} (0)
+          </p>
+          <p style="font-size:0.88rem;color:#666;margin-bottom:1rem;">
+            Puntuación neta: ${net.toFixed(2)} de ${deck.length} preguntas (${correct} - ${wrong}/3).
+          </p>
+          <div class="pill-group">
+            ${mistakesInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${mistakesInDeck.length} fallo(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = mistakesInDeck;
+          mistakesInDeck.forEach(q => delete answers[q.id]);
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnFinish.onclick = () => { renderSummary(); };
+    elBtnMistakes.onclick = () => {
+      const m = getMistakes();
+      if (!m.length) return;
+      reviewMistakesMode = true;
+      deck = [...m];
+      m.forEach(q => delete answers[q.id]);
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      answers = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      render();
+    };
+
+    render();
+  </script>
+</body>
+</html>
