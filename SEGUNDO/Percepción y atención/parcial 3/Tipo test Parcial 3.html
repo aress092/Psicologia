@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipo test Parcial 3 — Percepción y Atención | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../src/style.css?v=2" />
+  <style>
+    .quiz-shell { max-width: 840px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .quiz-header { margin-bottom: 1.25rem; }
+    .quiz-header h1 { font-size: 1.75rem; margin: 0.4rem 0 0.25rem; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(0,0,0,0.08); margin-bottom: 0.85rem; }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .pill { padding: 0.35rem 0.75rem; border-radius: 999px; border: 1px solid rgba(0,0,0,0.14); background: #fff; color: #444; font-size: 0.85rem; cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+    .pill:hover { border-color: #1b4965; color: #1b4965; }
+    .pill.active { background: #1b4965; border-color: #1b4965; color: #fff; font-weight: 500; }
+    .score-pill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; padding: 0.3rem 0.65rem; border-radius: 6px; background: #f0f6fa; color: #1b4965; border: 1px solid #cfe0ec; }
+    .progress-track { width: 100%; height: 6px; background: #e9eef2; border-radius: 999px; overflow: hidden; margin-bottom: 1rem; }
+    .progress-fill { height: 100%; background: #1b4965; transition: width 0.2s ease; }
+    .q-card { background: #fff; border: 1px solid rgba(0,0,0,0.09); border-radius: 12px; padding: 1.25rem; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    .q-meta { display: flex; justify-content: space-between; font-size: 0.82rem; color: #666; margin-bottom: 0.6rem; }
+    .q-text { font-size: 1.08rem; font-weight: 600; line-height: 1.45; margin-bottom: 1rem; color: #1a1a1a; }
+    .opts { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn { width: 100%; text-align: left; padding: 0.75rem 0.9rem; border-radius: 8px; border: 1px solid rgba(0,0,0,0.13); background: #fcfbfa; color: #222; font-size: 0.95rem; line-height: 1.4; cursor: pointer; display: flex; gap: 0.6rem; align-items: flex-start; font-family: inherit; transition: all 0.15s ease; }
+    .opt-btn:hover:not(:disabled) { border-color: #1b4965; background: #f4f8fb; }
+    .opt-btn:disabled { cursor: default; }
+    .opt-letter { font-weight: 600; color: #1b4965; min-width: 1.2rem; }
+    .opt-btn.correct { background: #edf7ef; border-color: #1e7e34; color: #155724; }
+    .opt-btn.wrong { background: #fdf0f1; border-color: #c82333; color: #721c24; }
+    .opt-btn.dimmed { opacity: 0.55; }
+    .feedback { margin-top: 0.9rem; padding: 0.85rem 1rem; border-radius: 8px; font-size: 0.92rem; line-height: 1.48; }
+    .feedback.ok { background: #edf7ef; border: 1px solid #b7dfb9; color: #155724; }
+    .feedback.ko { background: #fdf0f1; border: 1px solid #f1b7bc; color: #721c24; }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 1rem; }
+    .btn-primary { background: #1b4965; color: #fff; border: 1px solid #1b4965; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.9rem; }
+    .btn-primary:disabled { opacity: 0.45; cursor: default; }
+    .btn-warn { background: #fff8e7; color: #8a5a00; border: 1px solid #d99b26; padding: 0.5rem 0.85rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a Parcial 3
+    </a>
+
+    <header class="quiz-header">
+      <h1>Tipo test — Parcial 3 (Atención y Consciencia)</h1>
+      <p class="subtitle">48 preguntas tipo examen (Tema 3: Tipos y Orientación, Búsqueda e Integración, Filtros y Fenómenos, Neuropsicología y Redes, Estados de Consciencia, Atención y Consciencia)</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">0A · 0F · 0.00/10</span>
+        <button id="btn-finish" type="button" class="pill">Ver nota</button>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 48</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar fallos (0)</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      // --- BLOQUE 1: TIPOS Y ORIENTACIÓN ---
+      {
+        id: 1, block: 'Tipos y Orientación',
+        q: 'Mientras conduces por la autopista escuchas de pronto el pitido de alerta del sensor de ángulo muerto y te preparas instantáneamente para frenar o mantener el carril. ¿Qué tipo de atención se activa principalmente ante ese pitido?',
+        opts: [
+          'Alerta fásica de preparación ante una señal de aviso.',
+          'Atención dividida controlada de manera voluntaria.',
+          'Alerta tónica sostenida para mantener la vigilancia prolongada.',
+          'Orientación endógena basada en conocimiento previo de escenas.'
+        ], ans: 0,
+        exp: 'La alerta fásica consiste en efectos rápidos y transitorios de preparación ante señales de aviso, mientras que la alerta tónica (vigilancia) mantiene un nivel sostenido de activación durante largos periodos.'
+      },
+      {
+        id: 2, block: 'Tipos y Orientación',
+        q: 'Según el Tema 3, ¿qué significa el «factor de magnificación cortical» en relación con los mecanismos iniciales de la selección atencional?',
+        opts: [
+          'Que la periferia retiniana ocupa el 90 % de V1 para detectar novedades.',
+          'Que realizamos diez fijaciones por segundo para compensar la visión nocturna.',
+          'Que la fóvea ocupa solo el 0,01 % de la retina pero alrededor del 10 % de V1.',
+          'Que las neuronas de MT aumentan su tamaño físico al atender al movimiento.'
+        ], ans: 2,
+        exp: 'La selección empieza en la fóvea: aunque representa apenas el 0,01 % de la superficie retiniana, recibe un procesamiento muy ampliado en V1 (~10 % de las neuronas), lo que explica la necesidad de mover los ojos hacia lo relevante.'
+      },
+      {
+        id: 3, block: 'Tipos y Orientación',
+        q: 'Un jugador de baloncesto fija la mirada en el aro para engañar al defensor, pero atiende simultáneamente a su compañero libre en la esquina derecha para darle un pase sin mirar. ¿Qué demuestra este ejemplo?',
+        opts: [
+          'Que los movimientos sacádicos rápidos suprimen el procesamiento en la fóvea.',
+          'Que las fijaciones oculares con eye-tracker coinciden siempre con la atención.',
+          'Que la atención encubierta opera de forma independiente de la dirección ocular.',
+          'Que la atención selectiva requiere necesariamente seguimiento ocular lento.'
+        ], ans: 2,
+        exp: 'La atención encubierta (covert) permite atender a una localización sin mover los ojos hacia ella (al igual que podemos mirar fijamente un texto sin atenderlo), demostrando un componente endógeno independiente de los ojos.'
+      },
+      {
+        id: 4, block: 'Tipos y Orientación',
+        q: 'En el experimento de Land y Hayhoe (2001) con personas preparando un sándwich de mantequilla de cacahuete, ¿qué factor determinaba principalmente la secuencia de fijaciones oculares?',
+        opts: [
+          'La prominencia física de los objetos brillantes o con mayor contraste en la cocina.',
+          'Las metas y demandas concretas de la tarea paso a paso (arriba-abajo).',
+          'El efecto singleton producido por la aparición abrupta de los utensilios.',
+          'La inhibición de retorno hacia los objetos manipulados en los primeros 150 ms.'
+        ], ans: 1,
+        exp: 'Land y Hayhoe (2001) demostraron que las metas concretas de la tarea (procesamiento top-down) guían directamente las fijaciones hacia los objetos útiles en cada paso y pueden anular la prominencia estimular.'
+      },
+      {
+        id: 5, block: 'Tipos y Orientación',
+        q: '¿Qué demostró el estudio de conducción simulada de Shinoda et al. (2001) respecto a la exploración visual de escenas cotidianas?',
+        opts: [
+          'Que las señales de tráfico solo se detectan si producen un efecto singleton de color.',
+          'Que el aprendizaje previo aumenta la detección de señales de Stop en intersecciones.',
+          'Que los conductores novatos realizan más fijaciones por segundo que los expertos.',
+          'Que la carga perceptual alta en autopista impide procesar señales en los cruces.'
+        ], ans: 1,
+        exp: 'Shinoda et al. (2001) mostraron que el conocimiento previo y el aprendizaje de regularidades de la escena hacen mucho más probable fijar y detectar señales de Stop en sus ubicaciones típicas (intersecciones).'
+      },
+      {
+        id: 6, block: 'Tipos y Orientación',
+        q: 'En el paradigma de costes y beneficios de Posner, cuando la señal es periférica (un destello lateral), ¿cuál es el curso temporal típico del efecto atencional según el SOA?',
+        opts: [
+          'Alcanza su máximo hacia los 300 ms y mantiene la facilitación en intervalos largos.',
+          'Es máximo hacia los 150 ms y se invierte hacia los 300 ms (Inhibición de Retorno).',
+          'No produce beneficios en ensayos válidos, sino únicamente costes en los inválidos.',
+          'Aparece solo a partir de los 500 ms porque requiere interpretación simbólica previa.'
+        ], ans: 1,
+        exp: 'La señal periférica (orientación exógena/automática) produce un pico facilitador rápido (~150 ms) y, a partir de ~300 ms, se invierte generando Inhibición de Retorno (IR): los ensayos válidos pasan a ser más lentos que los inválidos.'
+      },
+      {
+        id: 7, block: 'Tipos y Orientación',
+        q: 'En un experimento de señalización espacial de Posner, ¿cómo se define exactamente el parámetro SOA frente al ISI?',
+        opts: [
+          'SOA es el tiempo entre el fin de la señal y el target; ISI incluye la duración de la señal.',
+          'SOA es el tiempo desde el inicio de la señal hasta el inicio del target; ISI excluye la señal.',
+          'SOA mide la precisión de las fijaciones; ISI mide el tiempo de reacción motor.',
+          'SOA se aplica solo a señales centrales simbólicas; ISI solo a señales periféricas.'
+        ], ans: 1,
+        exp: 'SOA (Stimulus Onset Asynchrony) abarca desde el inicio de la señal hasta el inicio del target, mientras que ISI (Inter Stimulus Interval) es el intervalo vacío entre el final de la señal y la aparición del target.'
+      },
+      {
+        id: 8, block: 'Tipos y Orientación',
+        q: '¿Qué propiedad caracteriza a las señales centrales (como una flecha en el punto de fijación) en el paradigma de costes y beneficios?',
+        opts: [
+          'Capturan la atención de forma refleja independientemente de su validez predictiva.',
+          'Activan orientación exógena automática e invierten su efecto a los 150 ms por IR.',
+          'Activan orientación endógena, alcanzan su pico hacia los 300 ms y se mantienen a largo plazo.',
+          'Mejoran la precisión del target únicamente cuando aparecen en un lado periférico.'
+        ], ans: 2,
+        exp: 'Las señales centrales simbólicas requieren interpretación voluntaria (orientación endógena): tardan más en desarrollarse (pico ~300 ms) y la facilitación se mantiene durante intervalos largos sin mostrar Inhibición de Retorno.'
+      },
+
+      // --- BLOQUE 2: BÚSQUEDA E INTEGRACIÓN ---
+      {
+        id: 9, block: 'Búsqueda e Integración',
+        q: 'Buscas un libro con el lomo rojo brillante en una estantería donde todos los demás libros tienen el lomo negro mate. ¿Qué patrón de tiempo de reacción (TR) observarás aunque la estantería tenga 10 o 100 libros?',
+        opts: [
+          'Una pendiente pronunciada que crece linealmente con cada libro añadido.',
+          'Una inversión de la búsqueda hacia los 300 ms por inhibición de retorno espacial.',
+          'Un bloqueo completo por conjunciones ilusorias al superar los doce distractores.',
+          'Una pendiente plana (pop-out), porque el objetivo se define por una sola característica.'
+        ], ans: 3,
+        exp: 'Cuando el objetivo posee una característica única no compartida por los distractores (búsqueda de características), emerge en paralelo (pop-out) y el tamaño del conjunto de búsqueda no afecta al TR.'
+      },
+      {
+        id: 10, block: 'Búsqueda e Integración',
+        q: 'Ahora te piden encontrar una «T roja» mezclada entre «T negras» y «X rojas». ¿Por qué desaparece el fenómeno de pop-out en esta tarea?',
+        opts: [
+          'Porque el procesamiento en paralelo solo funciona cuando hay un singleton auditivo.',
+          'Porque la letra T carece de extremos de líneas detectables en la etapa preatentiva.',
+          'Porque los distractores comparten características básicas (forma o color) con el objetivo.',
+          'Porque la vía ventral del qué no puede distinguir letras rojas en la fóvea central.'
+        ], ans: 2,
+        exp: 'Es una búsqueda de conjunciones: ni el color rojo ni la forma T distinguen por sí solos al objetivo de todos los distractores, por lo que la atención debe inspeccionar los ítems de manera serial (pendiente creciente).'
+      },
+      {
+        id: 11, block: 'Búsqueda e Integración',
+        q: 'Te piden buscar una «R negra» entre letras «T» y «X» negras. En la mitad de los ensayos aparece además una «X verde» irrelevante. ¿Qué ocurrirá típicamente en los ensayos con la «X verde»?',
+        opts: [
+          'Se acelerará la búsqueda porque la letra verde ayuda a descartar las letras negras.',
+          'Aumentará el TR al capturar la atención involuntariamente ese estímulo singleton.',
+          'No cambiará el TR porque la demanda de la tarea anula siempre la prominencia física.',
+          'Se producirá una conjunción ilusoria percibiendo invariablemente una R de color verde.'
+        ], ans: 1,
+        exp: 'Un distractor singleton (como una letra de otro color en medio de letras negras) captura la orientación exógena de forma involuntaria y enlentece la búsqueda del objetivo.'
+      },
+      {
+        id: 12, block: 'Búsqueda e Integración',
+        q: 'Según la Teoría de la Integración de Características de Treisman y Gelade (1980), ¿qué papel cumple la etapa de atención focalizada?',
+        opts: [
+          'Extrae en paralelo los primitivos visuales básicos sin necesidad de recursos atencionales.',
+          'Actúa como pegamento uniendo la vía del qué (rasgos) y la del dónde (localización).',
+          'Sustituye a la corteza visual primaria para evitar la saturación de la fóvea central.',
+          'Sincroniza el oído atendido y el ignorado mediante un filtro temprano físico.'
+        ], ans: 1,
+        exp: 'En la etapa preatentiva los rasgos (color, curvatura, orientación, movimiento) se analizan en paralelo por separado; en la etapa de atención focalizada, la atención serial los combina (qué + dónde) formando un objeto coherente.'
+      },
+      {
+        id: 13, block: 'Búsqueda e Integración',
+        q: 'En el experimento de Treisman y Schmidt (1982), los participantes veían durante 200 ms cuatro formas de colores flanqueadas por dos números y debían informar primero de los números. ¿Qué ocurrió en el 18 % de los ensayos?',
+        opts: [
+          'Cometieron conjunciones ilusorias al combinar mal los rasgos y formas presentados.',
+          'Informaron de formas y colores correctamente combinados aunque olvidaron los números.',
+          'Sufrieron ceguera al cambio y no lograron ver ninguno de los dos números laterales.',
+          'Detectaron más rápidamente la forma situada dentro del rectángulo señalado al azar.'
+        ], ans: 0,
+        exp: 'Al estar la atención ocupada con los números en una presentación brevísima (200 ms seguida de máscara), los rasgos flotaban sin integrarse y se recombinaron erróneamente (18 % de conjunciones ilusorias), desapareciendo al focalizar la atención en las figuras.'
+      },
+      {
+        id: 14, block: 'Búsqueda e Integración',
+        q: '¿Qué propone la Teoría de la Integración Temporal de Wolf Singer como alternativa o complemento al problema de la vinculación?',
+        opts: [
+          'Que las neuronas que responden a rasgos de un mismo objeto disparan en sincronía temporal.',
+          'Que el filtro atenuador de la corteza parietal borra las características no atendidas.',
+          'Que los primitivos visuales se almacenan primero en un búfer icónico durante 450 ms.',
+          'Que la vía dorsal del dónde inhibe a la vía ventral para evitar el solapamiento espacial.'
+        ], ans: 0,
+        exp: 'Wolf Singer propuso que las neuronas que responden a distintas cualidades (color, forma) de un mismo objeto disparan con el mismo patrón temporal (sincronía neural), formando asambleas coherentes facilitadas por la atención (aunque es una hipótesis menos aceptada).'
+      },
+      {
+        id: 15, block: 'Búsqueda e Integración',
+        q: 'En el experimento de Egly et al. (1994) con dos rectángulos paralelos, se señala el extremo A de un rectángulo y el target aparece a veces en el otro extremo del mismo rectángulo (B) o en el extremo equidistante del otro rectángulo (C). ¿Qué resultado se obtuvo?',
+        opts: [
+          'Los TR en B y C fueron idénticos porque ambos estaban a la misma distancia física de A.',
+          'Solo hubo facilitación en A, demostrando que la atención únicamente mejora un punto.',
+          'El TR en C fue más rápido que en B debido a la inhibición de retorno dentro del objeto.',
+          'El TR en B fue más rápido que en C, mostrando facilitación basada en el objeto.'
+        ], ans: 3,
+        exp: 'Aunque B y C equidistaban de la posición señalada A, el TR fue menor en B (mismo rectángulo) que en C (rectángulo distinto), demostrando que la atención mejora el procesamiento de todo el objeto completo.'
+      },
+      {
+        id: 16, block: 'Búsqueda e Integración',
+        q: 'En el experimento de Marisa Carrasco et al. (2004), ¿por qué se pidió a los participantes juzgar la orientación de las barras del enrejado de mayor contraste en lugar de preguntar directamente cuál parecía más brillante?',
+        opts: [
+          'Para medir el parpadeo atencional entre 180 y 450 ms sin usar máscara visual.',
+          'Para evitar el sesgo de respuesta por las expectativas de haber atendido a un lado.',
+          'Para obligar al participante a realizar un movimiento sacádico durante los 160 ms previos.',
+          'Para comprobar si la visión ciega permite discriminar orientaciones sin corteza V1.'
+        ], ans: 1,
+        exp: 'Al preguntar por la orientación del enrejado de mayor contraste tras una señal de 160 ms (sin tiempo para mover los ojos), Carrasco evitó sesgos de respuesta y demostró que la atención realza realmente el contraste aparente.'
+      },
+
+      // --- BLOQUE 3: FILTROS Y FENÓMENOS ---
+      {
+        id: 17, block: 'Filtros y Fenómenos',
+        q: 'Un usuario discute acaloradamente por teléfono manos libres mientras navega por una web y no percibe un gran aviso rojo que aparece en mitad de la pantalla, justo frente a su vista. ¿Qué fenómeno ilustra esta situación?',
+        opts: [
+          'Efecto local preservado en el paradigma de Bekinschtein.',
+          'Inhibición de retorno en orientación exógena periférica.',
+          'Conjunción ilusoria por agotamiento de la vía dorsal.',
+          'Ceguera por falta de atención (inattentional blindness).'
+        ], ans: 3,
+        exp: 'La ceguera por falta de atención (Mack y Rock, 1998; vídeo del gorila) ocurre cuando los recursos atencionales están absorbidos en otra tarea y un estímulo inesperado y saliente pasa totalmente desapercibido.'
+      },
+      {
+        id: 18, block: 'Filtros y Fenómenos',
+        q: 'En el paradigma de ceguera al cambio (Rensink, 2002), ¿qué ocurre habitualmente respecto a las expectativas de los observadores y el papel de las señales atencionales?',
+        opts: [
+          'Los observadores predicen que fallarán, pero detectan el cambio al primer parpadeo.',
+          'Solo fallan cuando el elemento modificado es pequeño y está en la periferia extrema.',
+          'Sobreestiman su capacidad para ver el cambio, y una señal atencional acelera su detección.',
+          'Una señal atencional empeora la detección porque induce parpadeo atencional inmediato.'
+        ], ans: 2,
+        exp: 'En ceguera al cambio las personas predicen con gran seguridad que verían el cambio, pero necesitan muchas alternancias para notarlo; al añadir una señal atencional sobre la zona, lo detectan mucho más rápido.'
+      },
+      {
+        id: 19, block: 'Filtros y Fenómenos',
+        q: 'En una tarea de Presentación Visual Rápida en Serie (RSVP), aparece un primer estímulo objetivo (T1) y, a los 250 ms, un segundo objetivo saliente (T2). ¿Qué fenómeno explica que el participante no detecte T2?',
+        opts: [
+          'El efecto pop-out invertido por exceso de características compartidas.',
+          'La extinción visual causada por lesión bilateral de los colículos superiores.',
+          'El efecto de validez negativa de una señal central endógena prolongada.',
+          'El parpadeo atencional (attentional blink), típico entre 180 y 450 ms tras T1.'
+        ], ans: 3,
+        exp: 'El parpadeo atencional se observa en tareas RSVP cuando T2 aparece en la ventana de ~180 a 450 ms después de T1: al estar los recursos ocupados consolidando T1, T2 pasa inadvertido.'
+      },
+      {
+        id: 20, block: 'Filtros y Fenómenos',
+        q: 'En las tareas de escucha dicótica de seguimiento de Cherry (1953), ¿qué cambios en el canal NO atendido eran capaces de percibir los participantes?',
+        opts: [
+          'Características físicas distintivas como un cambio de voz o un tono sonoro.',
+          'Únicamente las palabras relacionadas semánticamente con el canal atendido.',
+          'El cambio de idioma o de tema de conversación en el oído ignorado.',
+          'La totalidad del significado siempre que el mensaje durase más de 300 ms.'
+        ], ans: 0,
+        exp: 'Cherry (1953) encontró que en el canal no atendido se detectaban rasgos físicos llamativos (cambio de voz masculina a femenina, tonos), pero no cambios semánticos (idioma o tema), apoyando inicialmente el filtro temprano de Broadbent.'
+      },
+      {
+        id: 21, block: 'Filtros y Fenómenos',
+        q: '¿Qué demostró Anne Treisman (1960) en su experimento de seguimiento dicótico cuando el mensaje con sentido saltaba del oído atendido al oído ignorado?',
+        opts: [
+          'Que el filtro de Broadbent bloquea de forma absoluta toda información del canal ignorado.',
+          'Que el análisis semántico del canal ignorado solo ocurre durante el sueño profundo.',
+          'Que el filtro actúa siempre al inicio de la retina antes de cualquier análisis auditivo.',
+          'Que los participantes cambiaban brevemente al canal ignorado guiados por el significado.'
+        ], ans: 3,
+        exp: 'En Treisman (1960), los sujetos seguían momentáneamente palabras del oído ignorado cuando daban continuidad semántica a la frase, lo que originó el modelo de filtro flexible o atenuador (la información ignorada se atenúa, no se elimina).'
+      },
+      {
+        id: 22, block: 'Filtros y Fenómenos',
+        q: 'Según la Teoría de la Carga Perceptual de Lavie y Tsal, ¿qué ocurre cuando la tarea central que estamos realizando tiene una BAJA carga perceptual (por ejemplo, buscar una X entre letras O idénticas)?',
+        opts: [
+          'Podemos decidir voluntariamente no gastar los recursos sobrantes en el distractor.',
+          'Los recursos sobrantes se reparten automáticamente y se procesan los distractores.',
+          'El filtro temprano bloquea los distractores antes de que lleguen al almacén corto.',
+          'La ejecución en la tarea central cae al 54 % por interferencia de las caras periféricas.'
+        ], ans: 1,
+        exp: 'Lavie y Tsal reconcilian filtro temprano y tardío: la capacidad perceptual es limitada y no elegimos cómo repartir el sobrante; en baja carga sobran recursos y procesamos inevitablemente los distractores, mientras que en alta carga se agotan y no se procesan.'
+      },
+      {
+        id: 23, block: 'Filtros y Fenómenos',
+        q: 'En el experimento de Reddy et al. (2007), los participantes realizaban una tarea central exigente con letras mientras aparecían en la periferia caras (género) o discos bicolor (rojo-verde vs. verde-rojo). ¿Qué reveló la condición de tarea dual?',
+        opts: [
+          'La discriminación de discos alcanzó el 90 % y la de caras cayó al 54 % (azar).',
+          'Las caras mantuvieron un 90 % de aciertos (y actividad en FFA), y los discos cayeron al 54 %.',
+          'Tanto caras como discos cayeron al nivel del azar cuando la atención estaba ocupada.',
+          'La FFA redujo su actividad al mínimo mientras la discriminación de discos fue perfecta.'
+        ], ans: 1,
+        exp: 'En Reddy et al. (2007), las caras se discriminaron al 90 % en tarea dual (sin modulación atencional en la FFA) por su procesamiento holístico y entrenado, mientras que la conjunción color-posición en los discos cayó al azar (54 %).'
+      },
+      {
+        id: 24, block: 'Filtros y Fenómenos',
+        q: '¿Qué diferencia al modelo de Filtro Tardío (Deutsch y Deutsch, 1963) del modelo de Filtro Temprano (Broadbent, 1958)?',
+        opts: [
+          'Ambos coinciden en que el canal ignorado nunca recibe ningún procesamiento de significado.',
+          'El filtro tardío niega la existencia de memoria a largo plazo en tareas de seguimiento.',
+          'El filtro temprano exige que todas las palabras entren primero en la consciencia de acceso.',
+          'El filtro tardío sitúa la selección tras el análisis semántico, y el temprano tras el físico.'
+        ], ans: 3,
+        exp: 'Broadbent situó el filtro antes del análisis perceptivo profundo (selección temprana por rasgos físicos); Deutsch y Deutsch propusieron que toda la información se procesa semánticamente y el filtro actúa al final (selección de respuesta).'
+      },
+
+      // --- BLOQUE 4: NEUROPSICOLOGÍA Y CEREBRO ---
+      {
+        id: 25, block: 'Neuropsicología y Cerebro',
+        q: 'Un paciente con lesión bilateral de los lóbulos parietales solo logra percibir un objeto cada vez (simultagnosia), no puede realizar búsquedas de conjunciones y reporta conjunciones ilusorias incluso viendo los estímulos durante 10 segundos. ¿Qué síndrome padece?',
+        opts: [
+          'Síndrome de Bálint.',
+          'Síndrome de enclaustramiento (locked-in).',
+          'Visión ciega (blindsight) por daño en V1.',
+          'Heminegligencia espacial unilateral izquierda.'
+        ], ans: 0,
+        exp: 'El síndrome de Bálint se produce por daño parietal bilateral y cursa con simultagnosia, incapacidad para buscar conjunciones y conjunciones ilusorias persistentes incluso con presentaciones de 10 segundos.'
+      },
+      {
+        id: 26, block: 'Neuropsicología y Cerebro',
+        q: 'En la prueba neuropsicológica de extinción visual con un paciente con lesión parietal derecha, ¿cuándo deja de detectar el estímulo presentado en su hemicampo izquierdo?',
+        opts: [
+          'Siempre, incluso cuando el estímulo izquierdo aparece completamente solo en la pantalla.',
+          'Únicamente cuando se le pide mover los ojos hacia la izquierda sin puntos de fijación.',
+          'Solo cuando compite simultáneamente con otro estímulo presentado en el lado derecho.',
+          'Cuando el estímulo izquierdo tiene mucho más contraste que el estímulo del lado derecho.'
+        ], ans: 2,
+        exp: 'En la extinción visual, el paciente detecta estímulos solitarios en ambos lados, pero ante dos estímulos simultáneos el del lado ipsilesional (derecho) captura su atención e impide que el contralesional (izquierdo) acceda a consciencia.'
+      },
+      {
+        id: 27, block: 'Neuropsicología y Cerebro',
+        q: '¿Qué déficit específico muestran los pacientes con heminegligencia espacial izquierda cuando realizan la tarea de señalización de Posner?',
+        opts: [
+          'No pueden orientar la atención hacia el lado izquierdo aunque la señal aparezca allí sola.',
+          'Muestran inhibición de retorno acelerada a los 50 ms únicamente ante señales centrales.',
+          'Responden más rápido en los ensayos inválidos izquierdos por hiperactividad del colículo.',
+          'Fallan específicamente al desenganchar la atención de una señal derecha para ir a la izquierda.'
+        ], ans: 3,
+        exp: 'Los pacientes con heminegligencia pueden orientarse hacia señales izquierdas o derechas, pero sufren un déficit grave de desenganche atencional cuando una señal en el lado derecho (sano) les obliga a reorientar hacia el izquierdo.'
+      },
+      {
+        id: 28, block: 'Neuropsicología y Cerebro',
+        q: 'En el clásico experimento de Bisiach y Luzzatti con pacientes milaneses con heminegligencia, al pedirles describir de memoria la plaza del Duomo desde dos puntos de vista opuestos, ¿qué se demostró?',
+        opts: [
+          'Que la lesión parietal destruye permanentemente las memorias visuales del lado izquierdo.',
+          'Que los pacientes olvidan los edificios de la izquierda en ambos puntos de vista por igual.',
+          'Que la información espacial sigue en memoria y el fallo atencional afecta también a lo imaginado.',
+          'Que la anosognosia impide verbalizar recuerdos anteriores a la lesión en el lóbulo frontal.'
+        ], ans: 2,
+        exp: 'Al cambiar la perspectiva imaginada, los pacientes describían los edificios que acababan de omitir (los que ahora quedaban a su derecha imaginada), demostrando que el fallo es atencional sobre la representación y no pérdida de memoria.'
+      },
+      {
+        id: 29, block: 'Neuropsicología y Cerebro',
+        q: 'En el experimento de la casa en llamas de Marshall y Halligan (1988), la paciente con heminegligencia decía que ambas casas eran iguales, pero al forzarla a elegir en cuál prefería vivir escogía sistemáticamente la casa sin llamas. ¿Qué explica este hallazgo?',
+        opts: [
+          'El paciente simula no ver el fuego izquierdo por un cuadro de anosognosia frontal.',
+          'La red frontoparietal dorsal compensa el daño parietal izquierdo mediante movimientos sacádicos.',
+          'La vía ventral occipito-temporal procesa los objetos ignorados hasta un nivel semántico.',
+          'Los colículos superiores envían señales conscientes directamente al área motora suplementaria.'
+        ], ans: 2,
+        exp: 'Marshall y Halligan (1988) mostraron que la vía ventral (occipito-temporal) continúa procesando la información ignorada hasta el reconocimiento y significado (evitar el fuego) aunque no acceda a la consciencia.'
+      },
+      {
+        id: 30, block: 'Neuropsicología y Cerebro',
+        q: '¿Qué demostraron di Pellegrino et al. al presentar dos tazas (izquierda y derecha) a pacientes con daño parietal y síndrome de extinción?',
+        opts: [
+          'Que los objetos cotidianos sufren más extinción que los estímulos geométricos simples.',
+          'Que la taza derecha desaparecía de la consciencia si la taza izquierda era más grande.',
+          'Que añadir un asa a la taza izquierda mejoraba significativamente su detección.',
+          'Que el parpadeo atencional desaparece por completo cuando los estímulos son utensilios.'
+        ], ans: 2,
+        exp: 'En di Pellegrino et al., la taza izquierda apenas se detectaba ante la competencia de la derecha, salvo cuando se le añadía un asa, mostrando modulación por la estructura/funcionalidad del objeto.'
+      },
+      {
+        id: 31, block: 'Neuropsicología y Cerebro',
+        q: 'Según los estudios de neuroimagen (Shulman et al., 1999; Driver, 1998), ¿cómo modifica la atención selectiva la actividad cerebral en las áreas sensoriales?',
+        opts: [
+          'Reduce la actividad de MT cuando atendemos al movimiento para ahorrar energía metabólica.',
+          'Inhibe por completo la FFA cada vez que miramos un rostro en la periferia visual.',
+          'Modifica exclusivamente la corteza frontal sin afectar nunca a áreas visuales ni al NGL.',
+          'Aumenta la actividad en las regiones que codifican el atributo atendido (MT o FFA).'
+        ], ans: 3,
+        exp: 'La atención incrementa la actividad neural en las regiones que representan lo atendido (desde el NGL del tálamo hasta áreas especializadas: MT al atender al movimiento; FFA al atender a caras).'
+      },
+      {
+        id: 32, block: 'Neuropsicología y Cerebro',
+        q: 'En el modelo de Corbetta y Shulman (2008), ¿qué diferencia anatómica y funcional existe entre las dos redes atencionales?',
+        opts: [
+          'La dorsal incluye únicamente los colículos superiores; la ventral incluye el núcleo geniculado lateral.',
+          'La dorsal está lateralizada a la izquierda y es automática; la ventral es bilateral y voluntaria.',
+          'La dorsal (IPS, FEF) es bilateral y top-down; la ventral (TPJ, VFC/AI) es derecha y actúa de circuit breaker.',
+          'Ambas redes son estrictamente bilaterales y solo actúan durante la búsqueda de características simples.'
+        ], ans: 2,
+        exp: 'Corbetta y Shulman (2008) distinguen la red dorsal bilateral (IPS, FEF) para el control interno top-down y la red ventral lateralizada a la derecha (TPJ, VFC/AI, MFG) que actúa como circuit breaker bottom-up para reorientar la atención.'
+      },
+
+      // --- BLOQUE 5: ESTADOS DE CONSCIENCIA ---
+      {
+        id: 33, block: 'Estados de Consciencia',
+        q: 'En español distinguimos dos sentidos del concepto de consciencia: «estar consciente» (sentido intransitivo) y «ser consciente de» (sentido transitivo). ¿De qué estructura depende de forma clave el sentido intransitivo (estado de vigilia)?',
+        opts: [
+          'Del área fusiforme de caras (FFA) y la unión temporoparietal izquierda.',
+          'Del surco intraparietal bilateral encargado de las conjunciones de rasgos.',
+          'Exclusivamente de la corteza visual primaria (V1) y los colículos inferiores.',
+          'Del Sistema Reticular Activador Ascendente (SARA) y sus proyecciones tálamo-corticales.'
+        ], ans: 3,
+        exp: '«Estar consciente» (vigilia en un continuo desde coma hasta alerta) depende críticamente del Sistema Reticular Activador Ascendente (SARA: tronco superior, hipotálamo posterior, núcleos talámicos intralaminares/reticular, cerebro basal anterior y proyecciones).'
+      },
+      {
+        id: 34, block: 'Estados de Consciencia',
+        q: 'Un paciente tras un daño cerebral abre los ojos y ha recuperado los ciclos de sueño-vigilia, pero no muestra ninguna conducta reproducible de comunicación ni obedece órdenes simples. ¿A qué estado corresponde este cuadro clínico?',
+        opts: [
+          'Estado de coma profundo.',
+          'Estado de mínima consciencia.',
+          'Estado vegetativo.',
+          'Síndrome de enclaustramiento (locked-in).'
+        ], ans: 2,
+        exp: 'En el coma no hay apertura ocular ni ciclos sueño-vigilia; en el estado vegetativo se recuperan apertura ocular y sueño-vigilia pero sin comunicación con el medio; en mínima consciencia ya hay respuestas comunicativas reproducibles aunque inconsistentes.'
+      },
+      {
+        id: 35, block: 'Estados de Consciencia',
+        q: '¿Por qué es especialmente grave confundir el síndrome de enclaustramiento («locked-in») con un estado vegetativo o de coma, y qué lo caracteriza?',
+        opts: [
+          'Porque su consciencia está intacta y sufren cuadriplejia/anartria, comunicándose solo con ojos y párpados.',
+          'Porque presentan pérdida completa de vigilia pero conservan movimientos voluntarios en los brazos.',
+          'Porque tienen destruido el SARA y responden únicamente mediante el efecto local en el EEG.',
+          'Porque sufren simultagnosia bilateral que les impide oír órdenes verbales simples del entorno.'
+        ], ans: 0,
+        exp: 'Los pacientes con locked-in no tienen alterada la consciencia, sino un fallo motor/efector (cuadriplejia y anartria) que solo les deja mover párpados y ojos; según Khanna et al. (2011), el retraso diagnóstico medio es de 78 días (hasta 4 años).'
+      },
+      {
+        id: 36, block: 'Estados de Consciencia',
+        q: 'En el experimento EEG «local-global» de Bekinschtein et al. (2009) con secuencias de 5 sonidos, ¿qué resultado permitió diferenciar a los pacientes en estado de mínima consciencia de los pacientes en estado vegetativo?',
+        opts: [
+          'El efecto global (desviación respecto a los 4 ensayos previos) solo apareció en mínima consciencia.',
+          'El efecto local (5.º sonido distinto) solo apareció en los pacientes en mínima consciencia.',
+          'Ningún paciente mostró el efecto local al tratarse de estímulos puramente auditivos.',
+          'Los pacientes en estado vegetativo mostraron efecto global pero carecían de efecto local.'
+        ], ans: 0,
+        exp: 'Casi todos los pacientes mostraron el efecto local (procesamiento automático), pero ninguno de los 4 pacientes en estado vegetativo mostró el efecto global, mientras que todos los pacientes en mínima consciencia sí lo presentaron.'
+      },
+      {
+        id: 37, block: 'Estados de Consciencia',
+        q: '¿Qué demostró George Sperling (1960) al añadir una clave auditiva justo después de desaparecer la matriz breve de 12 letras (paradigma de informe parcial)?',
+        opts: [
+          'Que los participantes solo percibían conscientemente 4 o 5 letras en toda la matriz.',
+          'Que el priming semántico enmascarado destruye la memoria icónica de la fila señalada.',
+          'Que los estímulos visuales breves no pueden reportarse si se mezclan con tonos auditivos.',
+          'Que las 12 letras se representaban brevemente al completo, pero decaían durante el reporte.'
+        ], ans: 3,
+        exp: 'En informe total solo reportaban 4-5 letras, pero al señalar con un tono qué fila recordar tras desaparecer la matriz, recordaban todas las letras de esa fila, probando que toda la información estaba disponible brevemente antes de decaer.'
+      },
+      {
+        id: 38, block: 'Estados de Consciencia',
+        q: 'Según Ned Block (2011), ¿en qué se diferencian la consciencia de acceso y la consciencia fenomenológica?',
+        opts: [
+          'La de acceso abarca lo que podemos reportar; la fenomenológica es una imagen rica que excede el reporte.',
+          'La fenomenológica es exclusiva del lenguaje verbal; la de acceso equivale al estado de vigilia del SARA.',
+          'La de acceso es siempre inconsciente; la fenomenológica se limita a la fóvea central.',
+          'Ambas son idénticas, pero una ocurre en la vía dorsal y la otra en los colículos superiores.'
+        ], ans: 0,
+        exp: 'Block (2011) distingue la consciencia de acceso (contenidos disponibles para reporte) de la consciencia fenomenológica (experiencia global que desborda la capacidad de reporte, aunque con menos detalle preciso en la periferia de lo que creemos).'
+      },
+      {
+        id: 39, block: 'Estados de Consciencia',
+        q: 'En un estudio de «priming» semántico enmascarado, los participantes no pueden identificar la palabra enmascarada («pan» vs. «pus»), pero responden más rápido a «bocadillo» tras «pan» que tras «pus». ¿Qué demuestra este hallazgo?',
+        opts: [
+          'Que la información no consciente se desvanece en las etapas físicas tempranas de V1.',
+          'Que el enmascaramiento convierte los estímulos subliminales en información preconsciente.',
+          'Que la información procesada sin consciencia puede alcanzar un nivel de análisis semántico.',
+          'Que la decisión léxica palabra/no-palabra exige atención focalizada en la palabra previa.'
+        ], ans: 2,
+        exp: 'El priming semántico enmascarado demuestra que los estímulos que no acceden a la consciencia no se quedan en rasgos físicos tempranos, sino que alcanzan niveles profundos de procesamiento incluyendo su significado semántico.'
+      },
+      {
+        id: 40, block: 'Estados de Consciencia',
+        q: 'Según la taxonomía de Dehaene et al. (2006), ¿cuál es la diferencia clave entre información «preconsciente» e información «subliminal» (subconsciente)?',
+        opts: [
+          'No existe diferencia funcional, pues ambas llegan a consciencia al dirigir la mirada hacia ellas.',
+          'La subliminal requiere memoria de trabajo activa; la preconsciente ocurre en el tronco cerebral.',
+          'La preconsciente tiene baja intensidad física; la subliminal posee alta intensidad y contraste.',
+          'La preconsciente puede hacerse consciente si recibe atención; la subliminal no, ni atendiéndola.'
+        ], ans: 3,
+        exp: 'La información preconsciente tiene suficiente fuerza física para ser consciente, pero queda fuera por falta de atención/memoria de trabajo (ej. peatón mientras envías un WhatsApp); la subliminal es débil o enmascarada y no se hace consciente ni prestándole atención.'
+      },
+
+      // --- BLOQUE 6: ATENCIÓN Y CONSCIENCIA ---
+      {
+        id: 41, block: 'Atención y Consciencia',
+        q: 'Vas conduciendo y enviando un mensaje en el móvil, por lo que no ves a un peatón que comienza a cruzar pese a que su imagen entra nítidamente en tus ojos. Según Dehaene et al. (2006), ¿en qué categoría de procesamiento se encuentra ese peatón mientras no le atiendes?',
+        opts: [
+          'Procesamiento subliminal, porque ni aunque le prestaras atención podrías verlo.',
+          'Visión ciega cortical por desconexión temporal entre los colículos y la vía dorsal.',
+          'Consciencia de acceso, porque la memoria icónica retiene toda la calle durante minutos.',
+          'Procesamiento preconsciente, porque podría acceder a consciencia si capturara tu atención.'
+        ], ans: 3,
+        exp: 'El ejemplo del peatón mientras usamos el móvil al conducir ilustra el procesamiento preconsciente: el estímulo tiene intensidad suficiente, pero no entra en consciencia por estar ocupados los recursos atencionales.'
+      },
+      {
+        id: 42, block: 'Atención y Consciencia',
+        q: 'Un paciente con lesión en la corteza visual primaria (V1) afirma estar totalmente ciego en su hemicampo derecho, pero al forzarle a responder acierta muy por encima del azar la orientación de líneas o la dirección del movimiento. ¿A qué se debe esta capacidad?',
+        opts: [
+          'A la acción de los colículos superiores que reciben señales de la retina y el NGL del tálamo.',
+          'A que la atención endógena compensa la lesión llevando el estímulo a la consciencia de acceso.',
+          'A una recuperación completa de la vía desde V1 hacia la corteza ventral del lóbulo temporal.',
+          'A la activación del circuito breaker ventral en el giro frontal medio derecho.'
+        ], ans: 0,
+        exp: 'Es el síndrome de visión ciega (blindsight, Weiskrantz 1986). Las discriminaciones inconscientes se explican por vías subcorticales vía colículos superiores y NGL; al estar dañada la vía de V1 hacia la corteza ventral temporal, la atención tampoco los hace conscientes.'
+      },
+      {
+        id: 43, block: 'Atención y Consciencia',
+        q: '¿En qué se parece el síndrome de visión ciega (blindsight) al enmascaramiento visual en personas sanas respecto al papel de la atención?',
+        opts: [
+          'En ambos casos, el efecto global en el paradigma de Bekinschtein desaparece por completo.',
+          'En ambos casos, dirigir la atención al estímulo tampoco permite que acceda a la consciencia.',
+          'En ambos casos, la atención exógena periférica restaura por completo el reporte verbal.',
+          'En ambos casos, la lesión afecta exclusivamente a la unión temporoparietal derecha.'
+        ], ans: 1,
+        exp: 'Tanto en el enmascaramiento (procesamiento subliminal) como en la visión ciega (lesión V1), prestar atención al lugar donde aparece el estímulo no basta para que éste acceda a la consciencia perceptual.'
+      },
+      {
+        id: 44, block: 'Atención y Consciencia',
+        q: 'En el experimento de Li, VanRullen, Koch y Perona (2002) sobre atención dividida (tarea central de letras + tarea periférica), ¿qué contraste de resultados observaron?',
+        opts: [
+          'Discriminar animales en escenas naturales se mantuvo intacto, pero el disco de color cayó.',
+          'La tarea central deterioró la detección de animales, pero no la del círculo rojo-verde.',
+          'Ambas tareas periféricas mejoraron cuando los participantes atendieron solo a las letras.',
+          'Ninguna tarea periférica pudo realizarse por encima del 50 % mientras se juzgaban letras.'
+        ], ans: 0,
+        exp: 'En Li et al. (2002), simultanear la tarea central exigente no perjudicó la detección periférica de animales en escenas naturales, pero sí deterioró significativamente la discriminación del disco bicolor (verde-rojo vs. rojo-verde).'
+      },
+      {
+        id: 45, block: 'Atención y Consciencia',
+        q: '¿Qué interpretación alternativa ofrecen los apuntes de Ana B. Chica al resultado de Li et al. (2002) sobre por qué las escenas naturales resisten la falta de atención mejor que el disco bicolor?',
+        opts: [
+          'Que las escenas naturales tienen múltiples rasgos redundantes y el disco exige conjunción de rasgos.',
+          'Que los círculos de color rojo-verde sufren inhibición de retorno a los 150 ms en la periferia.',
+          'Que las escenas de animales se procesan en los colículos superiores sin llegar al córtex.',
+          'Que las letras centrales compiten únicamente con el color rojo pero no con las formas orgánicas.'
+        ], ans: 0,
+        exp: 'Las escenas naturales poseen múltiples rasgos redundantes (patas, cabeza, cola, colores) que permiten identificarlas casi sin atención; en cambio, el disco bicolor es simple pero exige unir rasgos (color + localización), lo que sin atención produce conjunciones ilusorias.'
+      },
+      {
+        id: 46, block: 'Atención y Consciencia',
+        q: 'En los experimentos del grupo de Ana B. Chica en la UGR con estímulos en el umbral de la consciencia (Chica et al., 2011), ¿qué diferencia se encontró entre la orientación espacial exógena y la endógena?',
+        opts: [
+          'La orientación endógena siempre hace conscientes los estímulos; la exógena nunca tiene efecto.',
+          'La orientación exógena modula la sensibilidad perceptual en el umbral; la endógena no siempre mejora.',
+          'Ninguno de los tres sistemas atencionales de Posner influye en estímulos cercanos al umbral.',
+          'Solo la alerta tónica prolongada mejora la detección en el umbral, nunca la orientación espacial.'
+        ], ans: 1,
+        exp: 'Chica et al. (2011) demostraron que la atención espacial exógena mejora de forma consistente la sensibilidad perceptual para detectar estímulos en el umbral de consciencia, mientras que la endógena (top-down) no siempre mejora el acceso consciente.'
+      },
+      {
+        id: 47, block: 'Atención y Consciencia',
+        q: 'Además de la orientación espacial, ¿qué demostraron los estudios de Kusnir et al. (2011) y Colás, Triviño y Chica (2017) sobre las redes atencionales de Posner?',
+        opts: [
+          'Que ni la alerta fásica ni el control ejecutivo guardan relación alguna con la percepción consciente.',
+          'Que tanto la alerta fásica auditiva como el control de interferencia modulan la consciencia perceptual.',
+          'Que el control ejecutivo bloquea la alerta fásica auditiva impidiendo detectar estímulos visuales.',
+          'Que la alerta fásica solo afecta a la consciencia en pacientes con síndrome de Bálint bilateral.'
+        ], ans: 1,
+        exp: 'Kusnir et al. (2011) mostraron que la alerta fásica auditiva mejora la percepción visual consciente, y Colás, Triviño y Chica (2017) mostraron modulaciones del control ejecutivo (control de interferencia) sobre la percepción consciente.'
+      },
+      {
+        id: 48, block: 'Atención y Consciencia',
+        q: 'Teniendo en cuenta toda la evidencia revisada en el tema (heminegligencia, priming enmascarado, Li et al., y los estudios de Chica), ¿cuál es la conclusión correcta sobre la relación entre atención y consciencia?',
+        opts: [
+          'La atención no es unitaria: algunos sistemas facilitan estímulos preconscientes, pero hay disociaciones.',
+          'La atención es un mecanismo único e imprescindible para cualquier tipo de procesamiento cerebral.',
+          'Toda percepción es consciente y todo estímulo atendido accede automáticamente a la consciencia.',
+          'La consciencia perceptual depende solo del tamaño retiniano y es inmune a la atención.'
+        ], ans: 0,
+        exp: 'Se concluye que la atención no es un mecanismo unitario: ciertos sistemas (exógena, alerta fásica) facilitan el acceso consciente de estímulos preconscientes, pero existe mucho procesamiento inconsciente y situaciones donde la atención ni basta ni es indispensable.'
+      }
+    ];
+
+    const BLOCKS = [
+      'Todos',
+      'Tipos y Orientación',
+      'Búsqueda e Integración',
+      'Filtros y Fenómenos',
+      'Neuropsicología y Cerebro',
+      'Estados de Consciencia',
+      'Atención y Consciencia'
+    ];
+    let currentBlock = 'Todos';
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let answers = {};
+    let reviewMistakesMode = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnFinish = document.getElementById('btn-finish');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+
+    function calcScore(targetDeck) {
+      const answered = targetDeck.filter(q => answers[q.id] !== undefined);
+      const correct = answered.filter(q => answers[q.id] === q.ans).length;
+      const wrong = answered.length - correct;
+      const unanswered = targetDeck.length - answered.length;
+      const net = Math.max(0, correct - wrong / 3);
+      const grade = targetDeck.length ? (net / targetDeck.length) * 10 : 0;
+      return { answered, correct, wrong, unanswered, net, grade };
+    }
+
+    function getMistakes() {
+      return QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.ans);
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      BLOCKS.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pill' + (!reviewMistakesMode && currentBlock === b ? ' active' : '');
+        btn.textContent = b;
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function updateStats() {
+      const { correct, wrong, grade } = calcScore(deck);
+      elScore.textContent = `${correct}A · ${wrong}F · ${grade.toFixed(2)}/10`;
+
+      const m = getMistakes();
+      if (m.length > 0) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar fallos (${m.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+
+      const pct = deck.length ? ((idx + 1) / deck.length) * 100 : 0;
+      elProgress.style.width = `${pct}%`;
+      elCounter.textContent = `${deck.length ? idx + 1 : 0} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const chosen = answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const letters = ['a', 'b', 'c', 'd'];
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      meta.innerHTML = `<span>Bloque: <strong>${q.block}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+        let cls = 'opt-btn';
+        if (isAnswered) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        btn.className = cls;
+        btn.innerHTML = `<span class="opt-letter">${letters[i]})</span><span>${optText}</span>`;
+        btn.onclick = () => {
+          answers[q.id] = i;
+          render();
+        };
+        optsWrap.appendChild(btn);
+      });
+      card.appendChild(optsWrap);
+
+      if (isAnswered) {
+        const ok = chosen === q.ans;
+        const fb = document.createElement('div');
+        fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+        fb.innerHTML = `<strong>${ok ? 'Correcta.' : `Incorrecta (era la ${letters[q.ans]}).`}</strong> ${q.exp}`;
+        card.appendChild(fb);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      const { answered, correct, wrong, unanswered, net, grade } = calcScore(deck);
+      const mistakesInDeck = answered.filter(q => answers[q.id] !== q.ans);
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+            <strong style="font-size:1.08rem;">Resultado (${reviewMistakesMode ? 'Repaso de fallos' : currentBlock})</strong>
+            <span class="score-pill" style="font-size:1.05rem;font-weight:600;">Nota: ${grade.toFixed(2)} / 10</span>
+          </div>
+          <p style="font-size:0.93rem;color:#444;margin-bottom:0.45rem;">
+            <strong>Aciertos:</strong> ${correct} (+1) &nbsp;|&nbsp;
+            <strong>Fallos:</strong> ${wrong} (-1/3) &nbsp;|&nbsp;
+            <strong>Sin responder:</strong> ${unanswered} (0)
+          </p>
+          <p style="font-size:0.88rem;color:#666;margin-bottom:1rem;">
+            Puntuación neta: ${net.toFixed(2)} de ${deck.length} preguntas (${correct} - ${wrong}/3).
+          </p>
+          <div class="pill-group">
+            ${mistakesInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${mistakesInDeck.length} fallo(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = mistakesInDeck;
+          mistakesInDeck.forEach(q => delete answers[q.id]);
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnFinish.onclick = () => { renderSummary(); };
+    elBtnMistakes.onclick = () => {
+      const m = getMistakes();
+      if (!m.length) return;
+      reviewMistakesMode = true;
+      deck = [...m];
+      m.forEach(q => delete answers[q.id]);
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      answers = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      render();
+    };
+
+    render();
+  </script>
+</body>
+</html>
