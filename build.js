@@ -80,7 +80,7 @@ function processDirectory(currentPath, relativePathToRoot) {
   
   const items = entries
     .filter(entry => !IGNORE_LIST.includes(entry.name) && !entry.name.startsWith('.'))
-    .filter(entry => entry.name !== 'index.html' && !entry.name.endsWith('.js') && !entry.name.endsWith('.json') && !entry.name.endsWith('.md') && !entry.name.endsWith('.py')) // Hide index.html, JS, JSON, MD and PY config files
+    .filter(entry => entry.name !== 'index.html' && !entry.name.endsWith('.js') && !entry.name.endsWith('.json') && !entry.name.endsWith('.md') && !entry.name.endsWith('.py') && !entry.name.endsWith('.tex') && !entry.name.endsWith(':Zone.Identifier')) // Hide index.html, JS, JSON, MD, PY, TEX and Zone.Identifier files
     .map(entry => {
       const isDirectory = entry.isDirectory();
       if (isDirectory) {

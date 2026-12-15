@@ -1,2 +1,6 @@
 node_modules/
 introducción/
+*.tex
+*:Zone.Identifier
+PRIMERO/Introducción/genially-*
+PRIMERO/Introducción/presentacion/
