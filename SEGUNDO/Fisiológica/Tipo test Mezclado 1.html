@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipo test Mezclado 1 — Fisiológica | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../src/style.css?v=2" />
+  <style>
+    .quiz-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .quiz-header {
+      margin-bottom: 1.25rem;
+    }
+    .quiz-header h1 {
+      font-size: 1.75rem;
+      margin: 0.4rem 0 0.25rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 0.85rem;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: #fff;
+      color: #444;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .pill:hover {
+      border-color: #1b4965;
+      color: #1b4965;
+    }
+    .pill.active {
+      background: #1b4965;
+      border-color: #1b4965;
+      color: #fff;
+      font-weight: 500;
+    }
+    .score-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      background: #f0f6fa;
+      color: #1b4965;
+      border: 1px solid #cfe0ec;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e9eef2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #1b4965;
+      transition: width 0.2s ease;
+    }
+    .q-card {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #666;
+      margin-bottom: 0.6rem;
+    }
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.13);
+      background: #fcfbfa;
+      color: #222;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      font-family: inherit;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: #1b4965;
+      background: #f4f9fc;
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-btn.correct {
+      border-color: #1e7e34;
+      background: #edf7ef;
+      color: #155724;
+      font-weight: 500;
+    }
+    .opt-btn.wrong {
+      border-color: #c82333;
+      background: #fdf0f1;
+      color: #721c24;
+    }
+    .opt-btn.dimmed {
+      opacity: 0.6;
+    }
+    .opt-letter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .feedback {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      border: 1px solid;
+    }
+    .feedback.ok {
+      background: #edf7ef;
+      border-color: #b7dfb9;
+      color: #155724;
+    }
+    .feedback.ko {
+      background: #fdf0f1;
+      border-color: #f1b8be;
+      color: #721c24;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #1b4965;
+      color: #fff;
+      border: 1px solid #1b4965;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .btn-warn {
+      background: #fff8e7;
+      color: #8a5a00;
+      border: 1px solid #d99b26;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .pill.timer-running {
+      background: #f0f6fa;
+      border-color: #1b4965;
+      color: #1b4965;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-warn {
+      background: #fff8e7;
+      border-color: #d99b26;
+      color: #8a5a00;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-done {
+      background: #fdf0f1;
+      border-color: #c82333;
+      color: #721c24;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a Fisiológica
+    </a>
+
+    <header class="quiz-header">
+      <h1>Tipo test Mezclado 1 — Fisiológica</h1>
+      <p class="subtitle">26 preguntas mezcladas de las 4 lecturas · Simulacro 15 min (4 alternativas · los fallos restan 1/3)</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Aciertos: 0/0 · Nota: 0.00/10</span>
+        <button id="btn-timer" type="button" class="pill" title="Iniciar o pausar temporizador de 15 minutos">⏱ 15:00 · Iniciar</button>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 26</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar fallos (0)</button>
+        <button id="btn-finish" type="button" class="pill">Finalizar</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "¿Qué conclusión extraen Agüera et al. (2018) sobre el papel de las dinámicas familiares disfuncionales y los ambientes obesogénicos?",
+    "opts": [
+      "No son un factor predisponente per se, pero sí constituyen un factor de riesgo adicional.",
+      "Ejercen un efecto protector porque obligan al hijo a desarrollar autocontrol.",
+      "Solo influyen en la obesidad infantil, pero desaparecen por completo en la adolescencia.",
+      "Son la única causa necesaria y suficiente de la anorexia nerviosa y la obesidad."
+    ],
+    "ans": 0,
+    "exp": "Aunque los ambientes obesogénicos y las familias disfuncionales aumentan el riesgo, los autores subrayan que no pueden considerarse un factor predisponente per se, sino un factor de riesgo adicional.",
+    "id": 1
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿Qué alteraciones de plasticidad sináptica glutamatérgica induce la obesidad por dieta alta en grasas en el NAc core?",
+    "opts": [
+      "Disminuye la potenciación sináptica y acelera las corrientes NMDA.",
+      "Duplica el volumen de astrocitos en el NAc core sin afectar a las sinapsis.",
+      "Bloquea por completo las proyecciones procedentes de la PFC.",
+      "Aumenta la potenciación en sinapsis glutamatérgicas, hace perder la capacidad de depresión a largo plazo (LTD) y enlentece las corrientes NMDA."
+    ],
+    "ans": 3,
+    "exp": "Brown et al. (2015) hallaron mayor potenciación, pérdida de LTD y corrientes NMDA más lentas en el NAc core, asociadas a pérdida de control e ingesta tipo adictiva.",
+    "id": 2
+  },
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "¿Qué señala Agüera et al. (2018) sobre el origen primario o secundario de los marcadores neuroendocrinos alterados?",
+    "opts": [
+      "Están presentes al 100 % desde el nacimiento en todos los pacientes con TCA.",
+      "Desaparecen únicamente con cirugía bariátrica pero nunca con cambios de peso.",
+      "Algunos se normalizan tras recuperar el peso, por lo que podrían depender secundariamente de dieta, peso, ejercicio y estrés.",
+      "Son todos mutaciones cromosómicas irreversibles que nunca cambian tras la recuperación."
+    ],
+    "ans": 2,
+    "exp": "Dado que varias alteraciones endocrinas se normalizan tras la recuperación (p. ej., pérdida de peso en obesidad), muchas podrían derivar de los hábitos de dieta, peso, actividad física y estrés.",
+    "id": 3
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "En el primer elemento («ingesta habitual excesiva»), ¿qué transición neuroanatómica ocurre en los ganglios basales?",
+    "opts": [
+      "Inhibición total del núcleo accumbens por parte de la hipófisis posterior.",
+      "Desplazamiento de la señalización dopaminérgica desde el estriado ventral (NAc) hacia el estriado dorsal / dorsolateral (DLS).",
+      "Desplazamiento desde el estriado dorsolateral (DLS) hacia el cerebelo.",
+      "Desplazamiento desde la corteza visual hacia el núcleo rojo."
+    ],
+    "ans": 1,
+    "exp": "La estimulación repetida por comida palatable y sus claves desplaza el control dopaminérgico del estriado ventral (NAc, recompensa) al estriado dorsolateral (DLS, hábitos), anulando acciones dirigidas a metas.",
+    "id": 4
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "En ratones cuya flora intestinal fue destruida por antibióticos, ¿qué revirtió la menor neurogénesis hipocampal y los déficits de aprendizaje?",
+    "opts": [
+      "El aislamiento social prolongado.",
+      "La administración de bifidobacterias y lactobacilos.",
+      "La administración de rimonabant.",
+      "La restricción calórica intermitente."
+    ],
+    "ans": 1,
+    "exp": "Los déficits de neurogénesis en el hipocampo y de aprendizaje tras destruir la flora con antibióticos se compensaron mediante la administración de bifidobacterias y lactobacilos.",
+    "id": 5
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "¿Qué resultado crucial obtuvo Horstmann et al. (2015) en la fase de test posterior a la pausa de comida?",
+    "opts": [
+      "Todos los grupos dejaron de pulsar la tecla por completo para ambos sabores.",
+      "Aunque todos admitían menos apetencia subjetiva por el aperitivo comido, a mayor IMC menor era la reducción de pulsaciones (seguían respondiendo por hábito).",
+      "Solo los participantes con normopeso actuaron por hábito ignorando su saciedad.",
+      "Los sujetos con sobrepeso informaron tener más hambre que al principio."
+    ],
+    "ans": 1,
+    "exp": "Todos dijeron que ya no les apetecía tanto el aperitivo consumido, pero la reducción en la tasa de pulsación fue inversamente proporcional al IMC: a mayor IMC, mayor predominio del hábito automático.",
+    "id": 6
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "Respecto al tercer elemento (ingesta pese a consecuencias adversas), ¿qué efecto tuvo el rimonabant en el test de conflicto luz/oscuridad y en la PFC?",
+    "opts": [
+      "Aumentó la ingesta compulsiva en la zona iluminada y redujo la dopamina cortical.",
+      "Bloqueó la ingesta compulsiva en el test de conflicto luz/oscuridad y elevó selectivamente las catecolaminas (como dopamina) en la mPFC.",
+      "No mostró efecto alguno en el test de conflicto luz/oscuridad.",
+      "Bloqueó únicamente la ingesta de pienso estándar sin afectar la comida palatable."
+    ],
+    "ans": 1,
+    "exp": "Rimonabant redujo selectivamente la comida palatable, bloqueó el comer compulsivo en el conflicto luz/oscuridad y aumentó catecolaminas (dopamina) en la mPFC, pudiendo restaurar el control inhibitorio.",
+    "id": 7
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "¿Con qué estructuras cerebrales principales se asocian respectivamente el sistema habitual y el sistema orientado a objetivos?",
+    "opts": [
+      "Sistema habitual: hipocampo ventral; sistema orientado a objetivos: núcleo rojo.",
+      "Sistema habitual: corteza prefrontal derecha; sistema orientado a objetivos: amígdala basolateral.",
+      "Sistema habitual: partes del núcleo estriado (ganglios basales); sistema orientado a objetivos: lóbulo frontal / corteza prefrontal.",
+      "Ambos sistemas dependen por igual de la médula espinal y el tálamo visual."
+    ],
+    "ans": 2,
+    "exp": "El sistema habitual se relaciona sobre todo con el núcleo estriado (estación de entrada de los ganglios basales), mientras que el orientado a objetivos requiere el lóbulo frontal (corteza prefrontal).",
+    "id": 8
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "¿Qué intervención práctica en el hogar emplea el equipo de Aquisgrán frente a la distorsión corporal y los hábitos de la paciente?",
+    "opts": [
+      "Tapar espejos, retirar del armario ropa muy apretada (talla 32) y apoyar la vuelta al colegio.",
+      "Prohibir la vuelta al colegio hasta pasados dos años del alta.",
+      "Fomentar que siga usando ropa muy apretada para comprobar su delgadez.",
+      "Pesar a la paciente cinco veces al día delante de toda la clase."
+    ],
+    "ans": 0,
+    "exp": "Entre las medidas cotidianas figuran tapar espejos, ordenar el armario para deshacerse de indumentaria apretada, apoyar las reuniones con compañeras y facilitar el regreso al colegio.",
+    "id": 9
+  },
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "Dentro del modelo de Cloninger, ¿qué diferencia a los sujetos con anorexia frente a los de bulimia, trastorno por atracón y obesidad?",
+    "opts": [
+      "No existe ninguna diferencia de temperamento ni de carácter entre los distintos trastornos.",
+      "En anorexia hay alta perseverancia y baja búsqueda de sensaciones; en bulimia, atracón y obesidad predominan impulsividad y alta búsqueda de sensaciones.",
+      "La anorexia presenta baja evitación del daño y alta impulsividad motora.",
+      "En anorexia hay alta búsqueda de sensaciones; en obesidad con atracón hay máxima autodirección."
+    ],
+    "ans": 1,
+    "exp": "Al analizar por separado, la anorexia muestra alta perseverancia y baja búsqueda de sensaciones, mientras que bulimia, trastorno por atracón y obesidad destacan por impulsividad y alta búsqueda de sensaciones.",
+    "id": 10
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "¿Qué papel cumple la dopamina en la alimentación según Horstmann (2017)?",
+    "opts": [
+      "Transporta la señal motivadora y de placer; tras reforzarse, simples claves predictivas (como el aroma) disparan su liberación y motivan a comer.",
+      "Actúa exclusivamente como hormona periférica secretada por el tejido adiposo.",
+      "Se libera únicamente cuando sentimos dolor gástrico por ayuno.",
+      "Inhibe cualquier respuesta motora ante la comida sabrosa."
+    ],
+    "ans": 0,
+    "exp": "La dopamina transmite la señal motivadora y placentera; tras asociarse a comida sabrosa, un mero aroma predictivo libera dopamina y motiva la conducta alimentaria.",
+    "id": 11
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿Qué demostró el silenciamiento viral (knockdown) de receptores D2R en el estriado de ratas antes de exponerlas a una dieta alta en grasas?",
+    "opts": [
+      "Aumentó el control inhibitorio de la corteza orbitofrontal.",
+      "Protegió completamente a las ratas frente a la obesidad.",
+      "Empeoró los déficits de recompensa y aceleró la aparición de ingesta compulsiva.",
+      "No tuvo efecto alguno ni en la recompensa ni en la ingesta."
+    ],
+    "ans": 2,
+    "exp": "El knockdown viral de D2R estriatales agravó el déficit de recompensa y aceleró la ingesta compulsiva, demostrando un papel causal funcional de los D2R estriatales.",
+    "id": 12
+  },
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "¿Qué efecto tiene la estimulación del receptor de la melanocortina-4 (MC4R) en el hipotálamo y qué molécula lo bloquea de forma indirecta?",
+    "opts": [
+      "Su estimulación aumenta la termogénesis adiposa y es bloqueado por el BDNF.",
+      "Su estimulación es orexígena (aumenta el hambre) y el neuropéptido Y (NPY) lo bloquea.",
+      "Su estimulación es anorexígena (suprime el hambre) y la proteína relacionada con Agouti (AgRP) lo bloquea.",
+      "Su estimulación induce resistencia a la insulina y es bloqueado por el péptido YY."
+    ],
+    "ans": 2,
+    "exp": "La estimulación del MC4R produce un efecto anorexígeno; el neuropéptido orexígeno AgRP promueve el apetito indirectamente bloqueando este receptor inhibidor del apetito.",
+    "id": 13
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "¿Por qué se afirma en Herpertz-Dahlmann (2021) que la anorexia ofrece una «imagen metabólica especular de la obesidad» respecto a la insulina?",
+    "opts": [
+      "Porque en ambos trastornos los niveles de insulina en ayunas son idénticos.",
+      "Porque la anorexia destruye el páncreas endocrino de forma irreversible.",
+      "Porque en la anorexia hay hiperinsulinemia crónica y resistencia a la insulina.",
+      "Porque la predisposición a la anorexia se asocia a mayor sensibilidad a la insulina y niveles más bajos en ayunas (opuesto a la obesidad)."
+    ],
+    "ans": 3,
+    "exp": "A mayor predisposición genética a la anorexia, mayor sensibilidad a la insulina y menores niveles en ayunas, justo lo contrario de la menor sensibilidad e insulina elevada propias de la obesidad.",
+    "id": 14
+  },
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "¿Qué diferencia al trastorno por atracón respecto a la bulimia nerviosa según el recuadro sobre el DSM-5 en Agüera et al. (2018)?",
+    "opts": [
+      "En el trastorno por atracón no existe preocupación por el peso ni malestar psicosocial.",
+      "El trastorno por atracón exige un IMC inferior a 18,5 junto con miedo intenso a ganar peso.",
+      "La bulimia nerviosa cursa exclusivamente con ayuno religioso o ausencia de apetito.",
+      "El trastorno por atracón implica episodios de ingesta compulsiva sin conductas compensatorias (como vomitar)."
+    ],
+    "ans": 3,
+    "exp": "El DSM-5 define el trastorno por atracón como ingesta compulsiva sin conductas compensatorias inapropiadas (como el vómito autoinducido).",
+    "id": 15
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "¿Qué postura adopta Horstmann sobre si las alteraciones cerebrales son causa o consecuencia de la obesidad?",
+    "opts": [
+      "Desaparecen por completo tras 24 horas de ayuno voluntario.",
+      "Son únicamente una malformación congénita sin relación con la dieta.",
+      "Son exclusivamente consecuencia irreversible de comer azúcar.",
+      "Probablemente ambos supuestos son ciertos: existe un «cerebro vulnerable» previo y la obesidad refuerza después esas alteraciones."
+    ],
+    "ans": 3,
+    "exp": "La autora plantea una interacción bidireccional: un «cerebro vulnerable» predispone a ingerir más en un entorno hipercalórico, y la obesidad consolida después cambios difícilmente reversibles.",
+    "id": 16
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "¿Cómo evoluciona la frecuencia de visitas del equipo multidisciplinar durante los cuatro meses de tratamiento domiciliario en Aquisgrán?",
+    "opts": [
+      "Visitas decrecientes: 3–4 veces/semana en el mes 1, 2–3 en el mes 2, 2 en el mes 3 y 1 vez/semana en el mes 4.",
+      "Visitas crecientes: de una al mes al inicio a cinco semanales al final.",
+      "Una visita mensual desde el primer mes hasta el cuarto.",
+      "Únicamente llamadas telefónicas una vez al trimestre."
+    ],
+    "ans": 0,
+    "exp": "El equipo (dietista, terapeuta ocupacional, médica, enfermera y psicoterapeuta) reduce gradualmente las visitas semanales desde 3–4/semana el primer mes hasta 1/semana en el cuarto mes.",
+    "id": 17
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿Qué papel desempeña el sistema CRF–CRF1 en el núcleo del lecho de la estría terminal (BNST)?",
+    "opts": [
+      "Media el atracón precipitado por estrés en modelos con historia de restricción alimentaria (bloqueado por R121919 en el BNST).",
+      "Reduce el apetito de azúcar exclusivamente en ratones libres de gérmenes.",
+      "Media el aprendizaje de hábitos motores en el juego de Iowa.",
+      "Inhibe la secreción de acetilcolina durante el sueño."
+    ],
+    "ans": 0,
+    "exp": "En modelos con historia de restricción y estrés, la infusión de R121919 en el BNST bloquea el atracón inducido por estrés, y las ratas propensas a atracones elevan el ARNm de CRF en el BNST.",
+    "id": 18
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "¿Qué práctica clínica antigua refleja el estigma hacia las familias antes de la declaración de 2010 de la Academia Internacional de Trastornos Alimentarios?",
+    "opts": [
+      "Prohibir a adolescentes con anorexia salir de la cama durante semanas y recibir visitas de sus padres durante meses.",
+      "Permitir que toda la familia comiera en platos de niño para evitar conflictos.",
+      "Entrenar intensivamente a los padres en el hospital para dar el alta precoz.",
+      "Administrar probióticos a toda la familia desde el primer día de ingreso."
+    ],
+    "ans": 0,
+    "exp": "Al culpar a los padres de ser la causa del síntoma, se llegó a aislar a las pacientes prohibiendo visitas parentales durante meses; en 2010 se declaró oficialmente que no hay base científica para esa culpa.",
+    "id": 19
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "¿Cuál señala Horstmann (2017) como la estrategia más importante para evitar que se ponga en marcha el círculo vicioso neuronal de la obesidad?",
+    "opts": [
+      "El uso temprano de agonistas inversos CB1 en adolescentes.",
+      "La prevención durante la infancia y la juventud.",
+      "La extirpación quirúrgica del núcleo accumbens.",
+      "Las dietas de choque hipocalóricas en adultos mayores."
+    ],
+    "ans": 1,
+    "exp": "La autora concluye que la prevención durante la infancia y la juventud se erige como la estrategia más importante antes de que el círculo vicioso neuronal se consolide.",
+    "id": 20
+  },
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "Según Agüera et al. (2018), ¿cuál es la prevalencia estimada en adultos en España de obesidad y de anorexia o bulimia nerviosa, respectivamente?",
+    "opts": [
+      "Obesidad entre 14,5 % y 28 %; anorexia o bulimia entre 4,1 % y 6,4 %.",
+      "Obesidad entre 4,1 % y 6,4 %; anorexia o bulimia entre 14,5 % y 28 %.",
+      "Obesidad entre 8 % y 12 %; anorexia o bulimia entre 10 % y 15 %.",
+      "Obesidad entre 30 % y 40 %; anorexia o bulimia entre 0,5 % y 1,2 %."
+    ],
+    "ans": 0,
+    "exp": "En España se calcula que entre un 14,5 % y un 28 % de los adultos padecen obesidad, y entre un 4,1 % y un 6,4 %, anorexia nerviosa o bulimia nerviosa.",
+    "id": 21
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿Qué provoca la administración del antagonista mu-opioide naloxona en ratas con acceso intermitente a sacarosa tras retirar ésta?",
+    "opts": [
+      "Induce preferencia de lugar condicionada por comida estándar.",
+      "Aumenta la dopamina (+34 %) y reduce la acetilcolina (-27 %) en el NAc sin signos emocionales.",
+      "Bloquea la ansiedad y eleva la expresión de proencefalina.",
+      "Precipita abstinencia somática y ansiosa, caída de dopamina (-18 a 27 %) y aumento de acetilcolina (+15 a 34 %) en el NAc."
+    ],
+    "ans": 3,
+    "exp": "El acceso intermitente a sacarosa aumenta receptores mu y baja ARNm de encefalina en NAc; naloxona precipita abstinencia somática y ansiedad con descenso de dopamina y subida de ACh en NAc.",
+    "id": 22
+  },
+  {
+    "block": "Horstmann (2017)",
+    "q": "¿Por qué, según Horstmann et al. (2015), disminuye el control conductual flexible en la obesidad grave?",
+    "opts": [
+      "Porque desaparece el sistema habitual del núcleo estriado.",
+      "Porque los receptores dopaminérgicos estriatales están saturados por exceso de leptina.",
+      "Porque al haber pocos receptores dopaminérgicos disponibles, ni la recompensa directa ni la regulación motivacional y flexible funcionan adecuadamente.",
+      "Porque las personas con obesidad grave desconocen qué alimentos engordan."
+    ],
+    "ans": 2,
+    "exp": "Cuando los receptores dopaminérgicos son escasos, se debilita la recompensa directa y se deteriora la flexibilidad conductual y el control regulado por dopamina.",
+    "id": 23
+  },
+  {
+    "block": "Moore et al. (2018)",
+    "q": "¿Qué marcadores serotoninérgicos se han observado en pacientes con trastorno por atracón (BED)?",
+    "opts": [
+      "Ausencia total de transportadores de serotonina en el mesencéfalo.",
+      "Menor liberación de 5-HT en hipotálamo, menor unión al transportador en mesencéfalo y mayor unión a 5-HT2a y 5-HT5 en NAc shell.",
+      "Hiperactividad basal de 5-HT que predice euforia antes del atracón.",
+      "Mayor liberación hipotalámica de 5-HT y menor unión a 5-HT2a en el NAc shell."
+    ],
+    "ans": 1,
+    "exp": "En BED se describe menor liberación hipotalámica de 5-HT, menor unión a SERT mesencefálico y mayor unión a 5-HT2a/5-HT5 en el NAc shell; además, baja actividad 5-HT predice afecto negativo pre-atracón.",
+    "id": 24
+  },
+  {
+    "block": "Herpertz-Dahlmann (2021)",
+    "q": "¿Qué observaron Tomokazu Hata et al. (2019) tras transferir microbiota fecal de mujeres con anorexia nerviosa a ratones libres de gérmenes?",
+    "opts": [
+      "Las crías desarrollaron diabetes tipo 2 e hiperfagia compulsiva.",
+      "Las crías crecieron el doble de rápido y mostraron calma conductual.",
+      "Las crías ganaron menos peso, tuvieron menor apetito, metabolizaron peor los alimentos y mostraron más ansiedad y conducta obsesivo-compulsiva.",
+      "No hubo diferencias metabólicas ni conductuales frente a las crías control."
+    ],
+    "ans": 2,
+    "exp": "Las crías colonizadas con microbiota de pacientes con anorexia ganaron menos peso, comieron menos, metabolizaron peor y exhibieron mayor ansiedad y comportamientos obsesivo-compulsivos.",
+    "id": 25
+  },
+  {
+    "block": "Agüera et al. (2018)",
+    "q": "¿Por qué insisten Agüera et al. (2018) en diseñar un programa de prevención integral para todo el espectro de pesos extremos?",
+    "opts": [
+      "Para sustituir toda terapia psicológica por cirugía bariátrica preventiva.",
+      "Porque los fármacos para la obesidad curan automáticamente la anorexia nerviosa.",
+      "Porque la prevalencia de ambos trastornos ha desaparecido en países en desarrollo.",
+      "Para aumentar la eficacia y economía y evitar desencadenar un trastorno al intentar tratar otro (p. ej., inducir anorexia con dietas restrictivas en obesidad)."
+    ],
+    "ans": 3,
+    "exp": "Una prevención integral aprovecha los factores comunes y evita efectos iatrogénicos, como favorecer una anorexia en pacientes con obesidad al pautarles dietas restrictivas.",
+    "id": 26
+  }
+];
+    const BLOCKS = ["Todos", "Agüera et al. (2018)", "Herpertz-Dahlmann (2021)", "Horstmann (2017)", "Moore et al. (2018)"];
+
+    let deck = [...QUESTIONS];
+    let currentBlock = 'Todos';
+    let idx = 0;
+    let answers = {};
+    let reviewMistakesMode = false;
+
+    const EXAM_DURATION = 15 * 60;
+    let timerRemaining = EXAM_DURATION;
+    let timerInterval = null;
+    let timerStarted = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnFinish = document.getElementById('btn-finish');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnTimer = document.getElementById('btn-timer');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      elBtnTimer.className = 'pill';
+      if (timerRemaining <= 0) {
+        elBtnTimer.classList.add('timer-done');
+        elBtnTimer.textContent = '⏱ 00:00 · Tiempo';
+        return;
+      }
+      if (timerInterval !== null) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)}`;
+        return;
+      }
+      if (timerStarted) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)} · Pausa`;
+      } else {
+        elBtnTimer.textContent = `⏱ ${formatTime(EXAM_DURATION)} · Iniciar`;
+      }
+    }
+
+    function pauseTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        updateTimerUI();
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRemaining = EXAM_DURATION;
+      timerStarted = false;
+      updateTimerUI();
+    }
+
+    elBtnTimer.onclick = () => {
+      if (timerRemaining <= 0) return;
+      if (timerInterval !== null) {
+        pauseTimer();
+      } else {
+        timerStarted = true;
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            if (timerRemaining === 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+            }
+            updateTimerUI();
+          }
+        }, 1000);
+        updateTimerUI();
+      }
+    };
+
+    function calcScore(list) {
+      const answered = list.filter(q => answers[q.id] !== undefined);
+      const correct = answered.filter(q => answers[q.id] === q.ans).length;
+      const wrong = answered.length - correct;
+      const unanswered = list.length - answered.length;
+      const net = correct - wrong / 3;
+      const grade = list.length ? Math.max(0, (net / list.length) * 10) : 0;
+      return { answered, correct, wrong, unanswered, net, grade };
+    }
+
+    function getMistakes() {
+      return QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.ans);
+    }
+
+    function updateStats() {
+      const targetList = reviewMistakesMode ? deck : (currentBlock === 'Todos' ? QUESTIONS : QUESTIONS.filter(q => q.block === currentBlock));
+      const { answered, correct, grade } = calcScore(targetList);
+      elScore.textContent = `Aciertos: ${correct}/${answered.length} · Nota: ${grade.toFixed(2)}/10`;
+
+      const mistakes = getMistakes();
+      if (mistakes.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar fallos (${mistakes.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      BLOCKS.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const chosen = answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const letters = ['a', 'b', 'c', 'd'];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      meta.innerHTML = `<span>Bloque: <strong>${q.block}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+        let cls = 'opt-btn';
+        if (isAnswered) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        btn.className = cls;
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'opt-letter';
+        letterSpan.textContent = `${letters[i]})`;
+        const textSpan = document.createElement('span');
+        textSpan.textContent = optText;
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+        btn.onclick = () => {
+          answers[q.id] = i;
+          render();
+        };
+        optsWrap.appendChild(btn);
+      });
+      card.appendChild(optsWrap);
+
+      if (isAnswered) {
+        const ok = chosen === q.ans;
+        const fb = document.createElement('div');
+        fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+        const strong = document.createElement('strong');
+        strong.textContent = ok ? 'Correcta.' : `Incorrecta (era la ${letters[q.ans]}).`;
+        fb.appendChild(strong);
+        fb.appendChild(document.createTextNode(' ' + q.exp));
+        card.appendChild(fb);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      pauseTimer();
+      const { answered, correct, wrong, unanswered, net, grade } = calcScore(deck);
+      const mistakesInDeck = answered.filter(q => answers[q.id] !== q.ans);
+      const elapsedSec = EXAM_DURATION - timerRemaining;
+      const elapsedLine = timerStarted
+        ? `<p style="font-size:0.88rem;color:#1b4965;margin-bottom:0.85rem;"><strong>Tiempo empleado:</strong> ${formatTime(elapsedSec)} de 15:00</p>`
+        : '';
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+            <strong style="font-size:1.08rem;">Resultado (${reviewMistakesMode ? 'Repaso de fallos' : currentBlock})</strong>
+            <span class="score-pill" style="font-size:1.05rem;font-weight:600;">Nota: ${grade.toFixed(2)} / 10</span>
+          </div>
+          <p style="font-size:0.93rem;color:#444;margin-bottom:0.45rem;">
+            <strong>Aciertos:</strong> ${correct} (+1) &nbsp;|&nbsp;
+            <strong>Fallos:</strong> ${wrong} (-1/3) &nbsp;|&nbsp;
+            <strong>Sin responder:</strong> ${unanswered} (0)
+          </p>
+          <p style="font-size:0.88rem;color:#666;margin-bottom:${timerStarted ? '0.45rem' : '1rem'};">
+            Puntuación neta: ${net.toFixed(2)} de ${deck.length} preguntas (${correct} - ${wrong}/3).
+          </p>
+          ${elapsedLine}
+          <div class="pill-group">
+            ${mistakesInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${mistakesInDeck.length} fallo(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = mistakesInDeck;
+          mistakesInDeck.forEach(q => delete answers[q.id]);
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnFinish.onclick = () => { renderSummary(); };
+    elBtnMistakes.onclick = () => {
+      const m = getMistakes();
+      if (!m.length) return;
+      reviewMistakesMode = true;
+      deck = [...m];
+      m.forEach(q => delete answers[q.id]);
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      answers = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      resetTimer();
+      render();
+    };
+
+    updateTimerUI();
+    render();
+  </script>
+</body>
+</html>

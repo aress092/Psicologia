@@ -1,0 +1,185 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Codificación, idioma y tipografía ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+
+% --- Márgenes y diseño de página ---
+\usepackage[margin=2.2cm,top=2.3cm,bottom=2.2cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{parskip}
+\usepackage{needspace}
+\usepackage{setspace}
+\onehalfspacing
+
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+
+% --- Colores y cajas ---
+\usepackage[table]{xcolor}
+\definecolor{Primary}{HTML}{1B4965}
+\definecolor{Accent}{HTML}{2A6F97}
+\definecolor{SoftBg}{HTML}{F0F6FA}
+\definecolor{WarmBg}{HTML}{FFF8E7}
+\definecolor{WarmBorder}{HTML}{D99B26}
+\definecolor{Muted}{HTML}{5C6B73}
+\definecolor{RowAlt}{HTML}{F5F9FC}
+\definecolor{TotalRow}{HTML}{E3EFF7}
+
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{float}
+\usepackage[colorlinks=true,linkcolor=Primary,urlcolor=Accent]{hyperref}
+
+% --- Cabeceras y pies de página ---
+\setlength{\headheight}{22pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{Muted}\textsc{Ares Contreras Lacasta \textbullet{} M1. Grupo Prácticas A}}
+\fancyhead[R]{\small\color{Muted}Práctica de Autoobservación}
+\fancyfoot[C]{\small\color{Muted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Primary!25}\leaders\hrule height \headrulewidth\hfill}}
+
+% --- Estilo de secciones ---
+\titleformat{\section}
+  {\needspace{4\baselineskip}\large\bfseries\color{Primary}}
+  {\thesection.}{0.5em}{}
+  [\vspace{0.12em}{\color{Primary!30}\titlerule[0.7pt]}]
+
+\titleformat{\subsection}
+  {\needspace{3\baselineskip}\normalsize\bfseries\color{Accent}}
+  {\thesubsection.}{0.5em}{}
+
+\captionsetup{font=small,labelfont={bf,color=Primary},skip=6pt}
+
+\begin{document}
+
+% --- ENCABEZADO DEL DOCUMENTO ---
+\thispagestyle{plain}
+\begin{tcolorbox}[
+  colback=SoftBg,
+  colframe=Primary!55,
+  arc=4pt,
+  boxrule=0.8pt,
+  left=14pt,right=14pt,top=10pt,bottom=10pt
+]
+\begin{minipage}[t]{0.64\textwidth}
+{\Large\bfseries\color{Primary} Interpretación de los resultados\par}
+\vspace{0.15cm}
+{\small\color{Accent} Práctica de Autoobservación de la Conducta de Estudio\par}
+{\footnotesize\color{Muted} Fundamentos de Evaluación Psicológica \textbullet{} Curso 2026--2027\par}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.34\textwidth}
+\raggedleft
+\footnotesize
+\textbf{\color{Primary}Ares Contreras Lacasta}\\
+{\color{Muted}M1. Grupo Prácticas A}\\
+{\color{Muted}Registro: 26/11 -- 08/12 (7 días)}
+\end{minipage}
+\end{tcolorbox}
+
+% --- SÍNTESIS CUANTITATIVA DE PARTIDA ---
+\begin{table}[H]
+\centering
+\caption{Síntesis cuantitativa del autorregistro (7 días no consecutivos, 13 intervalos válidos).}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l c c >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}p{2.1cm} >{\centering\arraybackslash}p{2.3cm}@{}}
+\toprule
+\textbf{Condición} & \textbf{Días} & \textbf{Intervalos} & \textbf{Duración total} & \textbf{Producto total} & \textbf{Dur. media / int.} & \textbf{Rendimiento} \\
+\midrule
+Casa & 5 & 8 & 555 min (9 h 15 min) & 18 páginas & 69,38 min & 1,95 págs./h \\
+\rowcolor{RowAlt}
+Biblioteca & 2 & 5 & 390 min (6 h 30 min) & 17 páginas & 78,00 min & 2,62 págs./h \\
+\midrule
+\rowcolor{TotalRow}
+Total / Global & 7 & 13 & 945 min (15 h 45 min) & 35 páginas & 72,69 min & 2,22 págs./h \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+% 1. INTERPRETACIÓN DE LOS RESULTADOS OBTENIDOS
+% ============================================================================
+\section{Interpretación de los resultados obtenidos}
+
+\subsection{Evolución diaria de la duración y del producto de conducta}
+
+Durante los 7 días no consecutivos comprendidos entre el jueves 26 de noviembre y el martes 8 de diciembre se registraron \textbf{13 intervalos} válidos de estudio que suman un total de \textbf{945 minutos} (15 horas y 45 minutos), con una media de \textbf{135 minutos diarios} (2 horas y 15 minutos), y un producto acumulado de \textbf{35 páginas} completas, lo que arroja una media de \textbf{5 páginas al día} (tasa global de \textbf{2,22 páginas/hora}, equivalente a 27 minutos por página).
+
+El análisis conjunto de la duración diaria (Gráfica~1) y del producto diario (Gráfica~2) pone de manifiesto una \textbf{elevada variabilidad interdiaria}:
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+  \item \textbf{Días por encima de la media:} únicamente dos jornadas superaron la media de duración de 135 minutos: el \textbf{Día 5} (sábado 5/12, \textbf{285 min} y \textbf{12 páginas}) y el \textbf{Día 6} (domingo 6/12, \textbf{195 min} y \textbf{5 páginas}). Solo el Día~5 concentra por sí mismo casi un tercio del tiempo total de estudio (\textbf{285 de 945 minutos}) y más de un tercio de todas las páginas completadas en la semana (\textbf{12 de 35 páginas}). En cuanto al producto, también superó la media el \textbf{Día 2} (sábado 28/11, \textbf{6 páginas} en \textbf{135 min}).
+  \item \textbf{Días en torno a la media:} los \textbf{Días 2 y 3} (sábado y domingo del primer fin de semana) se situaron exactamente sobre la media temporal (135 min ambos), con un rendimiento de 6 y 5 páginas respectivamente. El \textbf{Día 1} (jueves 26/11) quedó algo por debajo de la media en tiempo (105 min), pero alcanzó igualmente la media de producto (5 páginas).
+  \item \textbf{Mínimos marcados:} el \textbf{Día 4} (miércoles 2/12) y el \textbf{Día 7} (martes 8/12) presentaron los valores más bajos de todo el registro, con un único intervalo vespertino de \textbf{45 minutos} y \textbf{1 página} completada cada uno (1,33 págs./h). En días lectivos o de menor disponibilidad horaria, la conducta de estudio se redujo a bloques breves y poco productivos.
+\end{itemize}
+
+Resulta especialmente significativa la \textbf{falta de proporcionalidad lineal estricta} entre tiempo invertido y producto obtenido al comparar determinadas jornadas. Así, en el \textbf{Día 1} (Biblioteca) se completaron 5 páginas en 105 minutos (\textbf{2,86 págs./h}), mientras que en el \textbf{Día 6} (Casa) fueron necesarios 195 minutos para completar exactamente las mismas 5 páginas (\textbf{1,54 págs./h}). Esta caída en la eficiencia del Día~6 es coherente tanto con el cambio de entorno (de biblioteca a casa) como con la posible \textbf{fatiga acumulada} tras la jornada intensiva de 285 minutos del Día~5.
+
+\subsection{Influencia de la variable ambiental asociada (Casa vs. Biblioteca)}
+
+La comparación entre las dos condiciones de la variable ambiental (\emph{lugar de estudio}, Gráficas~3 y~4) revela el patrón más relevante del autorregistro:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+  \item \textbf{Desfase entre tiempo invertido y rendimiento total:} en \textbf{Casa} se estudiaron 5 días (Días 2, 3, 4, 6 y 7; 8 intervalos) acumulando \textbf{555 minutos} (9 horas y 15 minutos), mientras que en la \textbf{Biblioteca} solo se estudiaron 2 días (Días 1 y 5; 5 intervalos) con \textbf{390 minutos} (6 horas y 30 minutos). Sin embargo, pese a haber dedicado en Casa \textbf{165 minutos más} (2 horas y 45 minutos adicionales), el producto de conducta fue prácticamente idéntico en ambos lugares: \textbf{18 páginas} en Casa frente a \textbf{17 páginas} en Biblioteca (solo 1 página de diferencia).
+  \item \textbf{Mayor eficiencia y bloques más sostenidos en Biblioteca:} al relativizar el producto por el tiempo empleado, el rendimiento en la Biblioteca asciende a \textbf{2,62 páginas/hora} (unos 23 minutos por página), frente a \textbf{1,95 páginas/hora} en Casa (unos 31 minutos por página), lo que supone avanzar aproximadamente \textbf{0,67 páginas más por cada hora} de estudio. Asimismo, la duración media por intervalo fue mayor en la Biblioteca (\textbf{78,00 min/intervalo}, incluyendo la sesión más extensa de todo el registro, de 120 minutos el Día~5) que en Casa (\textbf{69,38 min/intervalo}, donde además se registraron los dos únicos intervalos mínimos de 45 minutos sin otros bloques en el día).
+\end{itemize}
+
+Desde el punto de vista conductual, esta diferencia se explica por un mayor \textbf{control estimular} en la biblioteca: al tratarse de un entorno específicamente asociado a la conducta académica, se reducen los estímulos distractores y las conductas incompatibles presentes en el domicilio (ruidos domésticos, disponibilidad inmediata de ocio o interrupciones), lo que facilita el mantenimiento sostenido de la atención y agiliza la lectura, el subrayado y la elaboración de resúmenes o esquemas.
+
+% ============================================================================
+% 2. ANÁLISIS DE LA REACTIVIDAD
+% ============================================================================
+\section{Análisis de la reactividad}
+
+En evaluación conductual, la \textbf{reactividad} hace referencia a los cambios que experimenta la conducta observada por el mero hecho de ser autoobservada y registrada. Analizando la secuencia temporal del autorregistro, se observa una \textbf{reactividad moderada en los primeros días seguida de habituación}:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+  \item \textbf{Reactividad procedimental positiva al inicio (Días 1--3):} el hecho de exigir una definición operacional estricta (mínimo de 30 minutos consecutivos sin pausas superiores a 5 minutos, móvil fuera del alcance y en silencio, y al menos 3 de 5 actividades activas) funcionó como estímulo discriminativo para proteger la calidad de los bloques iniciales. De hecho, el Día~1 registró la tasa de rendimiento más alta de toda la semana (\textbf{2,86 págs./h}) y los tres primeros días mantuvieron una regularidad notable (entre 105 y 135 minutos diarios y 5--6 páginas).
+  \item \textbf{Habituación progresiva y predominio de contingencias naturales (Días 4--7):} a partir de la segunda mitad del registro la conducta deja ver la variabilidad real propia de la semana académica. El descenso brusco del Día~4 (45 min y 1 página) y del Día~7 (45 min y 1 página) indica que el registro no mantuvo de forma artificial un nivel elevado cuando la carga diaria o el cansancio limitaban el estudio. Por su parte, el pico del Día~5 (285 min y 12 páginas en Biblioteca) responde principalmente a la mayor disponibilidad horaria del fin de semana y, posiblemente, a un efecto compensatorio tras la baja dedicación del Día~4. En conjunto, aunque existió cierta conciencia evaluativa inicial, la reactividad no distorsionó la validez ecológica del autorregistro.
+\end{enumerate}
+
+% ============================================================================
+% 3. DIFICULTADES ENCONTRADAS DURANTE EL AUTORREGISTRO
+% ============================================================================
+\section{Dificultades encontradas durante el autorregistro}
+
+Durante la realización práctica de los 7 días de autoobservación se identificaron cuatro dificultades principales que conviene tener presentes al interpretar los datos:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+  \item \textbf{Cumplimiento estricto del criterio de no interrupción:} en Casa resultó más difícil sostener periodos largos libres de interrupciones externas o pausas superiores a 5 minutos, lo que condicionó que algunos bloques se acortaran a 45 minutos o que los intervalos en el hogar fueran menos productivos por minuto.
+  \item \textbf{Desajuste parcial entre la definición operacional y el producto de conducta:} la definición operacional contempla 5 actividades (leer, subrayar, esquemas, resúmenes y \emph{autoevaluar el contenido}), mientras que el producto cuantificado recoge únicamente las \emph{páginas completadas (leídas, subrayadas y resumidas/esquematizadas)}. En consecuencia, el tiempo dedicado dentro de un intervalo a repasar o autoevaluarse mediante tests o recitado en voz alta no queda reflejado directamente como aumento del número de páginas nuevas.
+  \item \textbf{Variabilidad en la densidad del material académico:} no todas las páginas de las distintas asignaturas del Grado tienen la misma extensión ni complejidad conceptual, por lo que una página densa puede requerir el doble de tiempo que una más descriptiva (como podría explicar parte de la caída de rendimiento del Día~6 en Casa).
+  \item \textbf{Asimetría entre condiciones y registro inmediato:} al estudiar 5 días en Casa y solo 2 en Biblioteca, la comparación directa de totales brutos puede inducir a error si no se acompaña de tasas relativas (páginas/hora). Además, en jornadas con múltiples bloques prolongados (como el Día~5, con 3 intervalos hasta las 20:15) requirió disciplina anotar los datos inmediatamente tras finalizar cada periodo para no confundir páginas trabajadas entre bloques.
+\end{itemize}
+
+% ============================================================================
+% 4. REFLEXIÓN PERSONAL Y PROPUESTAS DE MEJORA
+% ============================================================================
+\section{Reflexión personal sobre la actividad y propuestas de mejora}
+
+La realización de esta práctica ha permitido comprobar de forma empírica el valor de la \textbf{autoobservación} frente a la autopercepción subjetiva. Antes de analizar las gráficas, el hecho de haber estudiado más días y más minutos totales en Casa (555 min frente a 390 min) podía generar la sensación de que el hogar era el contexto principal de avance académico. Sin embargo, al contrastar la Gráfica~3 (duración) con la Gráfica~4 (producto), queda en evidencia que en la Biblioteca se logró prácticamente el mismo número de páginas completadas (17 frente a 18) con casi tres horas menos de dedicación.
+
+Asimismo, operativizar la conducta de estudio mediante acciones observables y registrar un producto concreto ha servido para identificar patrones poco eficientes, como concentrar casi un tercio del estudio semanal en un único sábado (Día~5) y caer al mínimo en días laborables (Días~4 y~7).
+
+A partir de los resultados obtenidos, se plantean tres \textbf{propuestas concretas de mejora}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Priorizar la Biblioteca para el avance de temario nuevo:} aumentar la asistencia a la biblioteca (de 2 a al menos 3 o 4 días por semana) para realizar lectura, subrayado y elaboración de resúmenes/esquemas, aprovechando su mayor rendimiento (2,62 frente a 1,95 páginas/hora).
+  \item \textbf{Estabilizar la distribución diaria del estudio:} evitar sesiones aisladas de 45 minutos entre semana compensadas con jornadas maratonianas de casi 5 horas en fin de semana, buscando bloques regulares en torno a la media objetivo (120--150 min/día) para prevenir la fatiga observada en el Día~6.
+  \item \textbf{Reforzar el control estimular en Casa:} reservar el domicilio preferentemente para tareas de repaso o autoevaluación, replicando las condiciones de la biblioteca (móvil en otra estancia y franjas cerradas de 60--75 minutos) para mejorar el rendimiento por hora en casa.
+\end{enumerate}
+
+\end{document}

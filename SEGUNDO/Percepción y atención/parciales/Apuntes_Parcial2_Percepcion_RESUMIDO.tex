@@ -1,0 +1,505 @@
+\documentclass[9.5pt,a4paper]{article}
+
+% --- Codificación e idioma ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{textcomp}
+\usepackage{amsmath,amssymb}
+
+% --- Márgenes compactos para repaso rápido ---
+\usepackage[margin=1.5cm,top=1.8cm,bottom=1.7cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{parskip}
+\setlength{\parskip}{0.3em}
+\usepackage{needspace}
+
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+
+% --- Colores y cajas ---
+\usepackage[table]{xcolor}
+\definecolor{Primary}{HTML}{1B4965}
+\definecolor{Accent}{HTML}{2A6F97}
+\definecolor{SoftBg}{HTML}{F0F6FA}
+\definecolor{WarmBg}{HTML}{FFF8E7}
+\definecolor{WarmBorder}{HTML}{D99B26}
+\definecolor{Muted}{HTML}{5C6B73}
+\definecolor{RowAlt}{HTML}{F5F9FC}
+
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[colorlinks=true,linkcolor=Accent,urlcolor=Accent]{hyperref}
+
+% --- Cabeceras y pies de página ---
+\setlength{\headheight}{20pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{Muted}\textsc{Percepción y Atención — Express}}
+\fancyhead[R]{\small\color{Muted}Resumen Parcial (3 preguntas cortas, responder 2)}
+\fancyfoot[C]{\small\color{Muted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Primary!25}\leaders\hrule height \headrulewidth\hfill}}
+
+% --- Estilo de secciones ---
+\titleformat{\section}
+  {\needspace{4\baselineskip}\large\bfseries\color{Primary}}
+  {\thesection.}{0.4em}{}
+  [\vspace{0.1em}{\color{Accent!60}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{0.7em}{0.3em}
+
+\titleformat{\subsection}
+  {\needspace{3\baselineskip}\normalsize\bfseries\color{Accent}}
+  {\thesubsection}{0.4em}{}
+\titlespacing*{\subsection}{0pt}{0.5em}{0.2em}
+
+\titleformat{\subsubsection}
+  {\needspace{2\baselineskip}\small\bfseries\color{Primary!85}}
+  {\thesubsubsection}{0.4em}{}
+\titlespacing*{\subsubsection}{0pt}{0.35em}{0.15em}
+
+% --- Estilo de listas ---
+\setlist[itemize]{leftmargin=1.2em, itemsep=0.14em, topsep=0.12em}
+\setlist[enumerate]{leftmargin=1.4em, itemsep=0.14em, topsep=0.12em}
+
+% --- Cajas personalizadas ---
+\newtcolorbox{cajaClave}[1][]{
+  colback=SoftBg,
+  colframe=Accent,
+  coltitle=white,
+  boxrule=0.7pt,
+  arc=3pt,
+  left=7pt, right=7pt, top=4pt, bottom=4pt,
+  fonttitle=\bfseries\small,
+  #1
+}
+
+\newtcolorbox{cajaIdea}[1][]{
+  colback=WarmBg,
+  colframe=WarmBorder,
+  coltitle=white,
+  boxrule=0.7pt,
+  arc=3pt,
+  left=7pt, right=7pt, top=4pt, bottom=4pt,
+  fonttitle=\bfseries\small,
+  #1
+}
+
+\begin{document}
+
+% --- Cabecera compacta ---
+\begin{tcolorbox}[
+  colback=Primary,
+  colframe=Primary,
+  arc=4pt,
+  left=12pt, right=12pt, top=9pt, bottom=9pt,
+  boxrule=0pt
+]
+  {\color{white}\LARGE\bfseries Percepción y Atención — Resumen Express}\\[0.25em]
+  {\color{SoftBg}\small Modo supervivencia: 3 preguntas cortas (responder 2) \textbullet\ Definiciones, autores, áreas y leyes esenciales}
+\end{tcolorbox}
+
+
+\section{Tema 2.1: Luz y Color}
+
+
+\subsection{1. Naturaleza física, superficies, mezclas y dimensiones}
+\begin{itemize}
+  \item \textbf{Luz visible}: energía electromagnética ondulatoria (\textbf{400--700 nm}) transportada por \textbf{fotones}; \textbf{amplitud} = intensidad luminosa; \textbf{longitud de onda} (corta = fríos/azules-violetas; larga = cálidos/rojos-naranjas).
+  \item \textbf{Construcción neural}: las longitudes de onda \textbf{no tienen color} intrínseco; el sistema nervioso lo crea. Especies con fotorreceptores distintos (ej. \textbf{abejas} con sensibilidad al UV) experimentan mundos cromáticos diferentes.
+  \item \textbf{Superficies y filtros}: los \textbf{pigmentos} absorben selectivamente longitudes de onda y reflejan el resto; \textbf{transmisión selectiva} (filtros transparentes/translúcidos dejan pasar solo ciertas bandas). \textbf{Reflectancia} (\% reflejado vs. incidente, constante ante cambios de luz): curva selectiva (\textbf{cromáticos}) vs. curva \textbf{plana/recta} (\textbf{acromáticos}: blanco, gris, negro).
+  \item \textbf{Mezclas y dimensiones}: \textbf{aditiva} (suma de luces, ej. RGB) vs. \textbf{sustractiva} (pigmentos absorben/sustraen). Dimensiones perceptivas: \textbf{matiz} (longitud de onda dominante), \textbf{saturación/pureza} (cantidad de blanco/gris; 0 = gris) y \textbf{luminosidad/valor} (claro--oscuro).
+\end{itemize}
+
+\subsection{2. Fotorreceptores, adaptación, sensibilidad y funciones}
+\begin{itemize}
+  \item \textbf{Transducción y regeneración}: un fotón induce la \textbf{isomerización del retinal}, separándolo de la \textbf{opsina} (\textbf{blanqueamiento}); la recombinación regenera el pigmento (\textbf{6 min} conos, \textbf{30 min} bastones).
+  \item \textbf{Adaptación y sensibilidad espectral}: \textbf{adaptación a la luz} vs. \textbf{adaptación a la oscuridad (bifásica)}: Fase I rápida (\textbf{3--4 min}, conos) y Fase II lenta (\textbf{10--20 min}, bastones). Sensibilidad medida con \textbf{luz monocromática} (\texttt{Sensibilidad = 1 / umbral}; menor umbral hacia mitad del espectro): pico en \textbf{\textasciitilde{}560 nm (conos, fotópica)} y \textbf{\textasciitilde{}500 nm (bastones)} \textit{(no invertir)}.
+\end{itemize}
+
+\par\vspace{0.25em}
+\noindent{\scriptsize
+\begin{tabularx}{\linewidth}{>{\hsize=0.847\hsize\raggedright\arraybackslash}X >{\hsize=1.004\hsize\raggedright\arraybackslash}X >{\hsize=1.149\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Dimensión} & \textbf{Conos} & \textbf{Bastones} \\
+\midrule
+\textbf{Forma y retina} & Cortos/cónicos; únicos en \textbf{fóvea} (y periferia) & Largos/cilíndricos; ausentes en fóvea, mayoría en \textbf{periferia} \\
+\rowcolor{RowAlt} \textbf{Convergencia / agudeza} & Baja ($\approx$1:1 en fóvea) $\rightarrow$ \textbf{alta agudeza visual} & Alta $\rightarrow$ \textbf{baja agudeza}, máxima sensibilidad a poca luz \\
+\textbf{Adaptación / regeneración / pico} & \textbf{3--4 min} / \textbf{6 min} / \textbf{\textasciitilde{}560 nm} & \textbf{10--20 min} / \textbf{30 min} / \textbf{\textasciitilde{}500 nm} \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.3em}
+
+
+\begin{itemize}
+  \item \textbf{Funciones adaptativas del color}: \textbf{1) Señalizadora} (\textbf{Tanaka y Presnell, 1999}: el color diagnóstico facilita el reconocimiento/clasificación de objetos); \textbf{2) Organización perceptiva} (agrupar/segregar, contraste figura-fondo, escenas camufladas); \textbf{3) Búsqueda de alimento} (ventaja evolutiva frente a visión acromática/dicromática para detectar frutas maduras/brotes).
+\end{itemize}
+
+\subsection{3. Teorías de la visión del color}
+
+\par\vspace{0.25em}
+\noindent{\scriptsize
+\begin{tabularx}{\linewidth}{>{\hsize=0.536\hsize\raggedright\arraybackslash}X >{\hsize=0.762\hsize\raggedright\arraybackslash}X >{\hsize=1.702\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Teoría y autores} & \textbf{Mecanismo / Estadios} & \textbf{Evidencia y críticas/límites} \\
+\midrule
+\textbf{Tricromática} (Palmer; \textbf{Young y Helmholtz}) & Patrón relativo de activación de \textbf{3 conos} (corta S, media M, larga L; análogo RGB) & \textbf{Igualación de colores} con 3 haces; absorción años 60: \textbf{419 nm (S), 531 nm (M), 558 nm (L)}. \textit{Límite}: no explica postefectos ni mezclas imposibles. \\
+\rowcolor{RowAlt} \textbf{Proceso Oponente} (\textbf{Ewald Hering}, 1834--1918) & Pares neurales antagónicos: \textbf{azul--amarillo}, \textbf{rojo--verde}, \textbf{blanco--negro} & \textbf{Tonos únicos} (\textit{unique hues}: R, Am, Az, V), mezclas inconcebibles ("verde rojizo", "amarillo azulado"), \textbf{postimagen cromática} y \textbf{contraste simultáneo} (fatiga $\rightarrow$ complementario), cegueras por pares y \textbf{neuronas oponentes en retina y NGL (De Valois, 1960)}. \textit{Críticas}: máximos NGL $\neq$ tonos únicos; infinitas mezclas inconcebibles (magenta verdoso, rosa cian, cobalto anaranjado, amarillo índigo); naranja/morado $\neq$ mezclas; subestima vastos recursos corticales distribuidos. \\
+\textbf{Evolutiva} (\textbf{Christine Ladd-Franklin}, 1847--1930) & \textbf{3 estadios}: 1) acromática (bastones: nocturna/movimiento); 2) amarillo--azul; 3) rojo--verde & Epidemiología (ceguera rojo--verde más frecuente por ser reciente/vulnerable), especies animales y retina (\textbf{fóvea} evolucionada vs. \textbf{periferia} primitiva). \textit{Límite}: descriptiva, sin detalle cortical/constancia. \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.3em}
+
+
+
+\subsection{4. Deficiencias cromáticas y evaluación}
+\begin{itemize}
+  \item \textbf{Monocromatismo de conos}: solo 1 tipo de cono funcional $\rightarrow$ sin discriminación de matices (sensible a 1 banda).
+  \item \textbf{Monocromatismo de bastones}: forma hereditaria rara por \textbf{ausencia total de conos} $\rightarrow$ visión acromática (blanco, gris, negro), \textbf{baja agudeza visual} (alta convergencia) e \textbf{hipersensibilidad a la luz / fotofobia diurna} (saturación de bastones).
+  \item \textbf{Dicromatismo} (falta/disfunción 1 cono): \textbf{Protanopia} (falta L, eje \textbf{rojo--verde}), \textbf{Deuteranopia} (falta M, eje \textbf{rojo--verde}), \textbf{Tritanopia} (falta S, eje \textbf{azul--amarillo}).
+  \item \textbf{Evaluación clínica}: \textbf{Prueba / Láminas de Ishihara} (patrones de puntos donde los dicrómatas no discriminan el número oculto).
+\end{itemize}
+
+\subsection{5. Constancia del color y de la luminosidad}
+\begin{itemize}
+  \item \textbf{Constancia del color}: percepción estable del color pese a cambios espectrales de la luz (ej. \textbf{jersey verde} bajo luz solar uniforme vs. foco de tungsteno rico en onda larga). \textbf{Fórmula}: \texttt{Luz reflejada = Curva de reflectancia $\times$ Iluminante}.
+  \item \textbf{Teoría Retinex} (\textbf{Edwin H. Land}, 1983, 1986; \textbf{Land y McCann, 1971}; \textit{retina + cortex}): el cerebro compara reflectancias contiguas en \textbf{3 bandas (S, M, L)} para \textbf{"descontar el iluminante"} (\textbf{experimentos Mondrian}: al ajustar proyectores RGB para igualar la luz reflejada, se mantiene el color real; \textbf{enmascarar el entorno} reduce la constancia).
+  \item \textbf{Adaptación cromática} (\textbf{Uchikawa et al., 1989}): exposición prolongada provoca \textbf{decoloración selectiva} y \textbf{saturación} del cono correspondiente, reduciendo su sensibilidad; prueba cerrando un ojo \textbf{\textasciitilde{}45 s} ante parche de color (el ojo no adaptado lo percibe más vivo/brillante).
+  \item \textbf{Memoria del color} (\textbf{Jin y Shevell, 1996; Ratner y McCarthy, 1990}): corrección \textit{top-down} por color típico (ej. semáforo rojo); objetos familiares se perciben \textbf{más ricos y saturados} que otros poco comunes con iguales longitudes de onda.
+  \item \textbf{"The Dress"}: la ambigüedad (azul/negro vs. blanco/dorado) depende de cómo el observador interpreta la \textbf{iluminación de la escena} (natural, artificial o sombra), por encima de edad o género.
+  \item \textbf{Constancia de la luminosidad}: claridad/oscuridad acromática estable pese a intensidad absoluta. \textbf{Iluminación uniforme}: \textbf{proporción de reflectancia} (luminancia relativa al entorno). \textbf{Iluminación no uniforme (sombras)}: distingue \textbf{bordes de reflectancia} (cambio material/pigmento) de \textbf{bordes de iluminación} (sombra) mediante \textbf{forma de la sombra} y \textbf{penumbra} (transición gradual).
+\end{itemize}
+
+\subsection{6. Bases corticales y acromatopsia cerebral}
+\begin{itemize}
+  \item \textbf{Procesamiento distribuido}: señales de retina y \textbf{NGL} alcanzan \textbf{V1} y \textbf{V2} (neuronas sensibles a longitudes de onda) y se integran en \textbf{V4} y \textbf{corteza inferotemporal (IT)} para la percepción consciente y el reconocimiento (sin un único "módulo del color" aislado).
+  \item \textbf{Acromatopsia cerebral --- Caso Jonathan I.} (\textbf{Oliver Sacks, 1995}, \textit{Un antropólogo en Marte}): pintor con lesión focal en \textbf{V4} tras traumatismo, manteniendo \textbf{V1 y V2 intactas}. Perdió la visión cromática (mundo en gris oscuro y "falsedad" desagradable), la \textbf{memoria cromática} y la \textbf{imaginación visual del color} (incapaz de recordar/imaginar su césped verde); reorganizó su identidad y \textbf{a los 3 años} rechazó intentar curarse.
+\end{itemize}
+
+
+\section{Tema 2.2: Profundidad y Tamaño}
+
+
+\subsection{1. Percepción de la Profundidad}
+\begin{itemize}
+  \item \textbf{Problema de la profundidad}: La retina capta información \textbf{2D} de un mundo \textbf{3D}; el sistema visual analiza más allá de puntos retinianos aislados para reconstruir la distancia.
+  \item \textbf{Enfoque en las claves}: Identifica información retiniana/oculomotriz correlacionada con la profundidad; la asociación se aprende por experiencia hasta volverse automática.
+  \item \textbf{Claves oculomotrices}:
+\begin{itemize}
+  \item \textbf{Convergencia} (binocular): giro coordinado de ojos hacia dentro al fijar objetos cercanos; mayor convergencia = más próximo.
+  \item \textbf{Acomodación} (monocular): cambio de forma/tamaño del cristalino por los \textbf{músculos ciliares} al enfocar; mayor esfuerzo/curvatura = más próximo.
+\end{itemize}
+  \item \textbf{Claves monoculares pictóricas} (representables en imagen 2D):
+\begin{itemize}
+  \item \textbf{Oclusión}: el objeto que tapa parcialmente a otro se percibe más próximo y el ocluido más lejano (informa orden/distancia relativa, no absoluta).
+  \item \textbf{Altura relativa}: respecto a la línea del horizonte, más próximo al horizonte = más lejano; más por encima o por debajo = más próximo.
+  \item \textbf{Tamaño relativo}: entre objetos comparables, el proyectado más grande = más próximo y el más pequeño = más lejano.
+  \item \textbf{Perspectiva lineal (de convergencia)}: líneas paralelas convergen con la distancia en el \textbf{punto de fuga} (mayor convergencia/cercanía al punto de fuga = más lejano).
+  \item \textbf{Perspectiva atmosférica (aérea)}: partículas del aire dispersan la luz y reducen nitidez (menor nitidez = más lejano).
+  \item \textbf{Gradiente de textura}: elementos espaciados uniformemente parecen más densos con la distancia (textura gruesa = más próximo; fina = más lejano).
+  \item \textbf{Sombras}: su proyección y ubicación respecto al objeto/superficie sitúan la profundidad (bolas fijas cambian profundidad percibida si varía la sombra).
+  \item \textbf{Tamaño familiar} (\textbf{experimento de Epstein}): cálculo de distancia desde el conocimiento previo del tamaño real (menor tamaño aparente vs. conocido = más lejano).
+\end{itemize}
+  \item \textbf{Claves monoculares de movimiento} (desplazamiento del observador o estímulos):
+\begin{itemize}
+  \item \textbf{Paralaje del movimiento}: al moverse el observador, objetos cercanos se desplazan más rápido en retina (mayor recorrido angular/tiempo) y lejanos más lento (imagen menor).
+  \item \textbf{Supresión y acrecentamiento}: en movimiento relativo, el estímulo frontal (más próximo) mantiene su forma mientras cubre (\textbf{supresión}) o descubre (\textbf{acrecentamiento}) al posterior (más lejano).
+\end{itemize}
+\end{itemize}
+
+\par\vspace{0.25em}
+\noindent{\scriptsize
+\begin{tabularx}{\linewidth}{>{\hsize=1.078\hsize\raggedright\arraybackslash}X >{\hsize=0.974\hsize\raggedright\arraybackslash}X >{\hsize=0.974\hsize\raggedright\arraybackslash}X >{\hsize=0.974\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Rangos de efectividad (Fig. 10.1)} & \textbf{0--2 m} & \textbf{2--20 m} & \textbf{>30 m} \\
+\midrule
+\textbf{Oclusión} y \textbf{Tamaño relativo} & X & X & X \\
+\rowcolor{RowAlt} \textbf{Acomodación y convergencia} & X &  &  \\
+\textbf{Paralaje del movimiento} (mov. paralelo) & X & X &  \\
+\rowcolor{RowAlt} \textbf{Altura relativa} &  & X & X \\
+\textbf{Perspectiva atmosférica} &  &  & X \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.3em}
+
+
+\begin{itemize}
+  \item \textbf{Claves binoculares, estereopsis y correspondencia}:
+\begin{itemize}
+  \item \textbf{Periferia monocular vs. zona central binocular}: periferia cubierta por un ojo; zona central solapada permite 3D precisa (cerrar un ojo permite vida normal, pero reduce calidad y precisión espacial).
+  \item \textbf{Disparidad binocular}: diferencia geométrica entre imágenes proyectadas en ojo izquierdo y derecho (mayor disparidad absoluta respecto al horóptero = mayor alejamiento del plano de fijación).
+  \item \textbf{Puntos correspondientes y Horóptero}: puntos retinianos coincidentes al superponer retinas (\textbf{fóvea} por definición); el \textbf{horóptero} es la superficie imaginaria por el \textbf{punto de fijación} con disparidad = 0 (objetos sobre él = \textbf{fusionados/individuales}; sensiblemente fuera = \textbf{dobles}).
+  \item \textbf{Disparidad absoluta vs. relativa}: \textbf{Absoluta} = distancia entre proyección en un ojo y punto correspondiente en el otro (0 en fóvea; indica distancia al horóptero y \textbf{cambia} con cada fijación). \textbf{Relativa} = diferencia entre disparidades absolutas de dos objetos (estima separación entre ambos y es \textbf{invariante} a dónde se mire).
+  \item \textbf{Estereopsis}: profundidad aportada por disparidad binocular (principio del \textbf{estereoscopio} y \textbf{gafas 3D}).
+  \item \textbf{Problema de la correspondencia}: cómo empareja el sistema visual imágenes de ambos ojos; el \textbf{estereograma de puntos aleatorios} (dos patrones idénticos de puntos con una zona desplazada $\rightarrow$ 3D pura sin pistas de forma) descarta emparejar solo rasgos de objetos; sin respuesta exacta definitiva (se propone integración de patrones visuales globales).
+\end{itemize}
+  \item \textbf{Especies}: \textbf{ojos frontales} (disparidad binocular $\rightarrow$ profundidad precisa) vs. \textbf{ojos laterales} (escasa disparidad, \textbf{visión amplia} para detectar depredadores); \textbf{ecolocalización} en murciélagos y documentada en humanos.
+  \item \textbf{Fisiología de la profundidad}:
+\begin{itemize}
+  \item \textbf{Células binoculares de profundidad}: en \textbf{V1} (corteza visual primaria); sintonizadas a disparidad absoluta/relativa específica (\textbf{cruzada}, \textbf{no cruzada}, \textbf{disparidad cero}), dejando de disparar fuera de su preferencia.
+  \item \textbf{Vías corticales}: \textbf{Vía dorsal («cómo»)} evalúa profundidad para \textbf{alcanzar y agarrar}; \textbf{Vía ventral («qué»)} usa profundidad para \textbf{percepción de la forma} independiente de perspectiva; ambas contienen neuronas de \textbf{disparidad relativa} (estables ante cambios de fijación).
+  \item \textbf{Blake y Hirsch (1975)}: gatos criados con visión alternante entre ojos (privación binocular simultánea en el desarrollo) $\rightarrow$ pérdida casi total de neuronas binoculares e incapacidad de usar disparidad binocular para 3D (dependen de monoculares).
+  \item \textbf{Tsutsui et al. (2002)}: registro en \textbf{corteza parietal} (vía dorsal) en monos emparejando \textbf{gradientes de textura 2D} con \textbf{estereogramas 3D} $\rightarrow$ neuronas selectivas a orientación en profundidad que integran claves pictóricas 2D y disparidad 3D.
+\end{itemize}
+\end{itemize}
+
+\subsection{2. Percepción del Tamaño, Constancia e Ilusiones Visuales}
+\begin{itemize}
+  \item \textbf{Ángulo visual y ambigüedad}: ángulo del objeto en la retina; a igual distancia, mayor tamaño = mayor ángulo, pero un mismo objeto más lejos proyecta \textbf{menor ángulo}; por sí solo es ambiguo e interactúa con distancia y estímulos comparativos.
+  \item \textbf{Holway y Boring (1941)}: humanos en dos pasillos perpendiculares ajustaban un círculo de comparación frente a círculos test de \textbf{1\textdegree{} de ángulo visual} hasta \textbf{100 pies} en \textbf{4 condiciones} progresivas (1. normal, 2. monocular [sin disparidad], 3. mirilla [sin paralaje], 4. cortinas [sin sombras/entorno]) $\rightarrow$ con claves juzgan por \textbf{tamaño físico}; al suprimirlas pasan al \textbf{tamaño retiniano} (disminuye el tamaño percibido).
+  \item \textbf{Constancia del tamaño}: percepción estable del tamaño al variar la distancia pese al cambio en la imagen retiniana.
+  \item \textbf{Escalamiento tamaño--distancia}: \texttt{T = K $\cdot$ (R $\times$ D)} (simplificada \texttt{T = R $\times$ D}, donde \texttt{T} = tamaño percibido, \texttt{K} = constante de proporcionalidad, \texttt{R} = tamaño imagen retiniana, \texttt{D} = distancia percibida); se complementa con \textbf{objetos familiares} y \textbf{textura/distancia}.
+  \item \textbf{Ley de Emmert}: el tamaño percibido (\texttt{T}) de una impresión retiniana fija (\textbf{postimagen}) es proporcional a la distancia de proyección (\texttt{D}) manteniendo \texttt{R} constante (ej. postimagen de punto blanco en diapositiva: punto negro pequeño en folio cercano, mucho mayor en superficie lejana).
+  \item \textbf{Ilusión de Ponzo}: dos segmentos de igual longitud física (mismo \texttt{R}) entre líneas convergentes (vías de tren) se perciben distintos (el superior mayor) por \textbf{escalamiento tamaño--distancia inadecuado} (la convergencia lineal sugiere mayor \texttt{D} $\rightarrow$ mayor \texttt{T}).
+  \item \textbf{Habitación de Ames}: sala trapezoidal que desde un punto parece rectangular; dos mujeres de igual estatura en esquinas opuestas parecen muy distintas (Fig. 10.42: la de la derecha mucho más alta) por \textbf{2 causas}: \textbf{1) Escalamiento tamaño--distancia} (se asume sala rectangular = misma \texttt{D}, luego la mayor \texttt{R} de la persona cercana implica mayor tamaño físico) y \textbf{2) Tamaño relativo} respecto a objetos y arquitectura circundantes.
+\end{itemize}
+
+
+\section{Tema 2.3: Movimiento y Descarga Corolaria}
+
+
+\subsection{1. Funciones y patología}
+\begin{itemize}
+  \item \textbf{Funciones adaptativas}: supervivencia (detectar amenazas y evitar detección con \textit{freezing}), captura automática de atención, segregación figura-fondo, percepción dinámica del ambiente y comprensión de acciones/eventos (inferir intenciones).
+  \item \textbf{Agnosia al movimiento (acinetopsia)}: pérdida/incapacidad para percibir movimiento; la escena se percibe como una sucesión de instantáneas estáticas sin flujo continuo.
+\end{itemize}
+
+\subsection{2. Tipos de movimiento percibido}
+\begin{itemize}
+  \item \textbf{Movimiento real} (desplazamiento físico en el campo visual; 3 situaciones):
+\begin{itemize}
+  \item \textbf{Sit. A}: objeto móvil, observador quieto $\rightarrow$ imagen se desplaza por retina $\rightarrow$ percibe movimiento.
+  \item \textbf{Sit. B}: seguimiento ocular del objeto móvil $\rightarrow$ imagen fija en retina (fóvea) $\rightarrow$ percibe movimiento.
+  \item \textbf{Sit. C}: observador móvil/escaneo en entorno estático $\rightarrow$ imagen se desplaza por retina $\rightarrow$ entorno percibido fijo.
+\end{itemize}
+  \item \textbf{Movimiento aparente}: ilusión de movimiento por estímulos estáticos en distintas posiciones y tiempos (base del cine/TV). Según el \textbf{Intervalo Entre Estímulos (IEE)}: \textbf{< 30 ms} (simultáneos), \textbf{30--60 ms} (movimiento parcial), \textbf{\textasciitilde{}60 ms} (movimiento aparente óptimo), \textbf{200--300 ms} (sucesivos, sin movimiento continuo).
+\begin{itemize}
+  \item \textbf{Movimiento phi} (IEE más corto; movimiento puro/menos fluido, desaparece entre posiciones) vs. \textbf{movimiento beta} (IEE más largo; desplazamiento continuo y fluido).
+  \item \textbf{Larsen et al. (2006)}: fMRI (control parpadeo simultáneo vs. mov. real vs. aparente) demostró que mov. real y aparente activan áreas similares (distintas del control) y activan la representación cortical de la \textbf{zona intermedia} sin estímulo físico.
+\end{itemize}
+  \item \textbf{Movimiento inducido y vección}: mov. real de un objeto (mayor/fondo) induce mov. en otro quieto o más lento (luna/torre frente a nubes). \textbf{Vección}: el mov. del entorno induce ilusión de \textbf{movimiento propio} (sentir que tu coche/autobús retrocede al arrancar el de al lado).
+  \item \textbf{Post-efecto del movimiento (efecto catarata)}: tras exposición prolongada a mov. continuo, un estímulo estático parece moverse en dirección contraria por adaptación.
+\end{itemize}
+
+\subsection{3. Aproximación Ecológica (J. J. Gibson)}
+\begin{itemize}
+  \item \textbf{Óptica ecológica}: arreglo óptico ambiental en torno a un punto de observación; la info ambiental basta para percibir movimiento, \textbf{ignorando la retina y cualquier proceso fisiológico interno posterior}.
+  \item \textbf{Orden óptico} (estructura visual por superficies, texturas y contornos), \textbf{modificaciones de la matriz óptica} (variaciones por mov. de objetos/observador) y \textbf{flujo óptico} (mov. aparente de la escena respecto al observador; altera el orden óptico).
+  \item \textbf{Perturbación local en el orden óptico}: un objeto móvil cubre y descubre progresivamente texturas/contornos del fondo (oclusión/desoclusión) $\rightarrow$ indica mov. del objeto respecto al contexto; \textbf{explica Sit. A y B} (incluso con imagen fija en fóvea).
+  \item \textbf{Flujo óptico global}: toda la escena óptica cambia al unísono $\rightarrow$ indica \textbf{movimiento del observador} en entorno inmóvil; \textbf{explica Sit. C}.
+\end{itemize}
+
+\subsection{4. Teoría de la Descarga Corolaria (von Holst/von Holtz, 1954; Teuber, 1960; Gyr, 1972)}
+\begin{itemize}
+  \item \textbf{Propósito}: modelo fisiológico que explica \textbf{Sit. B} (seguimiento sin mov. retiniano) y \textbf{Sit. C} (escaneo de escena fija con mov. retiniano).
+  \item \textbf{Tres señales}: \textbf{SM} (Señal Motriz: área motriz $\rightarrow$ músculos oculares), \textbf{SDC} (Señal de Descarga Corolaria: copia de SM $\rightarrow$ comparador) y \textbf{SDI/SMI} (Señal de Desplazamiento/Movimiento de la Imagen: retina $\rightarrow$ comparador). \textit{(Regla clave: al comparador solo llegan SDC y SDI/SMI, nunca SM).}
+  \item \textbf{Lógica del comparador}: \textbf{solo SDC} $\rightarrow$ percibe mov.; \textbf{solo SDI/SMI} $\rightarrow$ percibe mov.; \textbf{SDC + SDI/SMI simultáneas} $\rightarrow$ se cancelan $\rightarrow$ \textbf{NO percibe mov.}
+  \item \textbf{Evidencia conductual (Tabla 8.1 de Goldstein --- SDC = Sí, SDI/SMI = No $\rightarrow$ percibe mov.)}: (1) mover ojos mirando \textbf{posimagen} en oscuridad (fija en retina); (2) \textbf{presionar globo ocular/párpado} manteniendo vista fija (SM contrarresta presión); (3) \textbf{seguir objetivo móvil} con ojos (Sit. B); (4) \textbf{paralizar farmacológicamente músculos oculares e intentar mover el ojo} (\textit{típica de examen}: ojo quieto, SDI/SMI=No, el intento genera SM y SDC=Sí $\rightarrow$ entorno parece moverse en dirección del intento).
+  \item \textbf{Evidencia fisiológica (caso clínico MST/TMS)}: lesión en \textbf{corteza temporal medial superior (MST / TMS)} impide la llegada de \textbf{SDC} al comparador $\rightarrow$ al mover ojos llega solo \textbf{SDI/SMI} (sin cancelarse) y el entorno fijo parece moverse a la velocidad ocular.
+\end{itemize}
+
+\par\vspace{0.25em}
+\noindent{\scriptsize
+\begin{tabularx}{\linewidth}{>{\hsize=1.389\hsize\raggedright\arraybackslash}X >{\hsize=0.943\hsize\raggedright\arraybackslash}X >{\hsize=0.834\hsize\raggedright\arraybackslash}X >{\hsize=0.834\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Situación / Condición} & \textbf{Señales al comparador} & \textbf{Acción} & \textbf{Percepción resultante} \\
+\midrule
+\textbf{Sit. A / Base 2} (objeto móvil, ojo quieto) & Solo \textbf{SDI/SMI} (\texttt{SM = No}) & Se activa & \textbf{Sí mov.} \\
+\rowcolor{RowAlt} \textbf{Sit. B / 8.1-3} (seguir objeto) $\cdot$ \textbf{8.1-1} (posimagen) $\cdot$ \textbf{8.1-2} (presión ojo) $\cdot$ \textbf{8.1-4} (parálisis + intento) & Solo \textbf{SDC} (\texttt{SM = Sí}, retina fija) & Se activa & \textbf{Sí mov.} \\
+\textbf{Sit. C / Base 3} (escaneo escena estática) & \textbf{SDC + SDI/SMI} (\texttt{SM = Sí}) & \textbf{Se cancelan} & \textbf{No mov.} \\
+\rowcolor{RowAlt} \textbf{Lesión MST/TMS} (mover ojos ante escena fija) & Solo \textbf{SDI/SMI} (\texttt{SDC} bloqueada, \texttt{SM = Sí}) & Se activa & \textbf{Sí mov.} (entorno fijo) \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.3em}
+
+
+
+\subsection{5. Bases neurofisiológicas en la vía visual}
+\begin{itemize}
+  \item \textbf{V1 (corteza estriada) y problema de la abertura}: \textbf{células complejas} detectan dirección local de barras orientadas, pero sus campos receptivos pequeños ("abertura") generan información ambigua sobre la dirección global real.
+  \item \textbf{Soluciones al problema de la abertura}: (1) \textbf{neuronas hipercomplejas en V1} responden a extremos/esquinas (ej. punta de lápiz); (2) \textbf{modelo en 2 etapas (Adelson y Movshon, 1982; Movshon et al., 1986)}: \textbf{Etapa 1 (V1)} responde solo al mov. local; \textbf{Etapa 2 (área MT/V5, vía dorsal)} integra señales de V1 y computa \textbf{mov. local y global}.
+  \item \textbf{Área MT / TM (corteza temporal medial)}: \textasciitilde{}\textbf{90 \%} de neuronas selectivas a la dirección, organizadas en \textbf{columnas de dirección} (\textbf{Albright, Desimone y Gross, 1984}).
+  \item \textbf{Newsome, Britten y Movshon (1989)}: puntos móviles (vida \textbf{20--30 µs}) con \textbf{coherencia variable} (0 \%, 50 \%, 100 \%; ej. 0,8 \% vs. 12,8 \%) en monos $\rightarrow$ mayor coherencia aumenta tasa de disparo en MT y precisión conductual (pocas neuronas MT predicen el juicio).
+  \item \textbf{Newsome y Paré (1988)}: \textbf{lesión/ablación en MT} deteriora selectivamente la discriminación direccional (exige mayor coherencia; lesión extensa la anula).
+  \item \textbf{Movshon y Newsome (1992)}: \textbf{microestimulación eléctrica} en columna MT (preferencia hacia abajo) ante puntos moviéndose a la derecha $\rightarrow$ sesga el juicio hacia \textbf{abajo y a la derecha}.
+\end{itemize}
+
+\subsection{6. Movimiento biológico, cognición social y movimiento implícito}
+\begin{itemize}
+  \item \textbf{Movimiento biológico}: percibir seres vivos e inferir agente/acción con info mínima. Estímulo \textbf{\textit{point-light walker}} (puntos en articulaciones) vs. puntos desordenados (\textit{scrambled})/ruido (\textbf{Grossman y Blake, 2001}) $\rightarrow$ mayor actividad en \textbf{STS} (Surco Temporal Superior), \textbf{FFA} (Área Fusiforme de Caras) y \textbf{corteza prefrontal}.
+  \item \textbf{Grossman, Batelli y Pascual-Leone (2005)}: \textbf{EMT (TMS)} sobre \textbf{STS} deteriora la percepción del mov. biológico (prueba papel causal).
+  \item \textbf{Heider y Simmel (1944)}: animaciones 2D de triángulos/círculos con mov. animado provocan atribución inevitable de estados mentales, intenciones, emociones y personalidad.
+  \item \textbf{Movimiento implícito}: imágenes estáticas con trayectoria sugerida activan áreas de procesamiento dinámico \textbf{MT/TM} y \textbf{MST/TMS}.
+  \item \textbf{Momento representacional (Reed y Vinson, 1996)}: el mov. implícito "sigue en la mente" hacia adelante; al comparar 4.\textordfeminine{} imagen test (arriba/abajo) con 3.\textordfeminine{} en memoria, la \textbf{imagen retrasada} (en contra del mov.) da respuestas \textbf{más rápidas y precisas}, y la \textbf{adelantada} (a favor) \textbf{más lentas y menos precisas} por interferencia.
+  \item \textbf{Neuronas espejo}: vinculan la observación de movimientos dirigidos a metas con la representación motora propia (comprensión e imitación de acciones).
+\end{itemize}
+
+
+\section{Tema 2.4: Formas, Patrones y Percepción Experta}
+\textit{Ref.: Goldstein (Cap. 5 hasta p. 122; Cap. 4, pp. 91--95; Cap. 2, pp. 36--38).}
+
+
+
+\subsection{1. Reto de la percepción de objetos (ambigüedad retiniana)}
+\begin{itemize}
+  \item \textbf{Proyección inversa}: misma imagen retiniana 2D puede proceder de infinitos objetos 3D distintos.
+  \item \textbf{Oclusiones frecuentes}: objetos parcialmente tapados; se identifican asumiendo continuidad y usando conocimiento previo.
+  \item \textbf{Variación del punto de vista}: superada por \textbf{invarianza de la perspectiva} y \textbf{constancia de forma y orientación}.
+  \item \textbf{Borrosidad y cambios luz/oscuridad}: reconocimiento pese a desenfoque; distinguir luminancia por iluminación vs. propiedad del objeto.
+\end{itemize}
+
+\subsection{2. Estructuralismo vs. Psicología de la Gestalt}
+
+\par\vspace{0.25em}
+\noindent{\scriptsize
+\begin{tabularx}{\linewidth}{>{\hsize=0.652\hsize\raggedright\arraybackslash}X >{\hsize=1.123\hsize\raggedright\arraybackslash}X >{\hsize=1.225\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Criterio} & \textbf{Estructuralismo (Wundt, fin s. XIX)} & \textbf{Gestalt (Wertheimer, Koffka, Köhler, princ. s. XX)} \\
+\midrule
+\textbf{Tesis y proceso} & Suma de \textbf{sensaciones} puntuales; estrictamente \textit{bottom-up}. & «El todo difiere de la suma de las partes»; \textbf{organización perceptiva} global. \\
+\rowcolor{RowAlt} \textbf{Alcance / Límite} & Falla en \textbf{movimiento aparente} y \textbf{contornos ilusorios} (\textbf{cubo flotante}). & Explica movimiento aparente, contornos ilusorios y escenas complejas. \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.3em}
+
+
+
+\subsection{3. Principios Gestalt (10), Heurísticos y Base Fisiológica}
+\begin{itemize}
+  \item \textbf{1. Buena forma / pregnancia (\textit{Prägnanz}) / simplicidad}: patrón percibido de la forma más simple y estable (5 círculos olímpicos vs. 9 fragmentos).
+  \item \textbf{2. Semejanza}: elementos similares (color, luminancia, forma, tamaño) se agrupan. \textbf{3. Buena continuación}: trazos siguen trayectoria suave/recta (cable cruzado).
+  \item \textbf{4. Proximidad}: elementos cercanos se agrupan. \textbf{5. Región común}: elementos dentro de un mismo contorno se agrupan (vence a proximidad).
+  \item \textbf{6. Conexión uniforme}: regiones conectadas con igual color/luminosidad/textura forman una unidad (2 círculos + barra = 1 objeto).
+  \item \textbf{7. Significación/familiaridad}: se agrupan si forman patrones conocidos. \textbf{8. Sincronía}: cambios/parpadeos simultáneos se agrupan.
+  \item \textbf{9. Destino/movimiento común}: elementos que se mueven juntos forman unidad (bandada). \textbf{10. Cierre}: completar contornos discontinuos (cubo flotante).
+  \item \textbf{Algoritmo vs. Heurístico}: \textbf{algoritmo} = regla exacta 100\% fiable pero lenta (buscar gato habitación por habitación); \textbf{heurístico} = atajo rápido, mejor suposición probable pero falible (buscar donde suele esconderse). Las leyes Gestalt son \textbf{heurísticos}.
+  \item \textbf{Evidencia fisiológica (modulación contextual)}: neuronas de la \textbf{corteza visual} aumentan su disparo ante estímulos \textbf{fuera del campo receptivo clásico} cuando se perciben como misma figura por \textbf{similitud} y \textbf{buena continuación}.
+\end{itemize}
+
+\subsection{4. Segregación Figura--Fondo}
+\begin{itemize}
+  \item \textbf{Definición y figuras reversibles}: separar \textbf{figura} (sobresale) de \textbf{fondo}; ilusiones como copa--caras o Escher muestran que la asignación la realiza el \textbf{observador}.
+  \item \textbf{4 propiedades}: \textbf{profundidad relativa} (figura delante); \textbf{cosidad y memoria} (figura = «cosa», se recuerda mejor); \textbf{continuidad del fondo} (uniforme, sigue por detrás); \textbf{principio de pertenencia/borde} (el contorno pertenece a la figura).
+  \item \textbf{5 factores de figura}: (1) \textbf{parte inferior} (efecto gravedad: edificios vs. cielo), (2) \textbf{simetría/paralelismo}, (3) \textbf{menor tamaño}, (4) \textbf{orientación vertical/horizontal}, (5) \textbf{significado/familiaridad}.
+\end{itemize}
+
+\subsection{5. Reconocimiento por Componentes (RPC) --- Irving Biederman (1987)}
+\begin{itemize}
+  \item \textbf{Geones y base}: descomposición en \textasciitilde{}\textbf{36 geones} 3D («iones geométricos»: cilindros, prismas, pirámides) extraídos de \textbf{propiedades no accidentales} de bordes 2D (curvatura, paralelismo, colinealidad).
+  \item \textbf{4 propiedades}: (1) \textbf{discriminación} entre geones; (2) \textbf{recuperación por componentes} (reconocer pese a oclusión parcial); (3) \textbf{invarianza a la vista}; (4) \textbf{resistencia al ruido visual}.
+  \item \textbf{2 limitaciones}: (1) \textbf{perspectivas accidentales} (exigen \textbf{almacenamiento en memoria de vistas comunes}); (2) \textbf{especificidad limitada} (categoría básica \textit{a grosso modo}, no ejemplares concretos).
+\end{itemize}
+
+\subsection{6. Escenas, Regularidades Ambientales e Inferencia Inconsciente}
+\begin{itemize}
+  \item \textbf{Objetos vs. escenas}: \textbf{objetos} = compactos, se actúa \textit{sobre/con} ellos; \textbf{escenas} = vistas extensas con fondo y objetos organizados, se actúa \textit{dentro} de ellas.
+  \item \textbf{Regularidades físicas (\textit{gist} en ms)}: \textbf{efecto oblicuo} (mejor H/V que oblicuas por mayor frecuencia + \textbf{plasticidad dependiente de la experiencia}); \textbf{conexión uniforme}; \textbf{heurístico de luz proveniente de arriba}.
+  \item \textbf{Regularidades semánticas}: significado ligado a acciones típicas y ubicación esperada; \textbf{múltiples personalidades de un \textit{blob}} (misma mancha = persona o coche según contexto).
+\end{itemize}
+
+\par\vspace{0.25em}
+\noindent{\scriptsize
+\begin{tabularx}{\linewidth}{>{\hsize=0.584\hsize\raggedright\arraybackslash}X >{\hsize=1.39\hsize\raggedright\arraybackslash}X >{\hsize=1.026\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Estudio (Año)} & \textbf{Paradigma / Datos clave} & \textbf{Conclusión} \\
+\midrule
+\textbf{Mary Potter (1976)} & \textbf{RSVP} (Presentación Serial Visual Rápida): \textbf{250 ms}/img, \textasciitilde{}\textbf{90\%} aciertos. & Captación casi instantánea del \textit{gist} (significado global). \\
+\rowcolor{RowAlt} \textbf{Li Fei-Fei (2007)} & \textbf{Enmascaramiento} (controla \textbf{persistencia visual}) + \textbf{método fenomenológico}: \textbf{27 ms} luz/4 líneas; \textbf{40 ms} mancha curva; \textbf{67 ms} perfil ante mesa; \textbf{500 ms} detalles semánticos. & Primero se procesa el \textit{gist} (luces, sombras, estructura) y luego el detalle semántico fino. \\
+\textbf{Hollingworth (2005)} & Escena con/sin \textit{target} (\textbf{20 s}) + pantalla en blanco: ubicar posición real o esperada. & Predicción muy exacta basada en conocimiento previo de escenas. \\
+\rowcolor{RowAlt} \textbf{S. Palmer (1975)} & Contexto breve + \textit{target}: \textbf{80\%} aciertos congruente vs. \textbf{40\%} incongruente. & Expectativas semánticas contextuales facilitan/dificultan el reconocimiento. \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.3em}
+
+\begin{itemize}
+  \item \textbf{Teoría de la Inferencia Inconsciente --- Hermann von Helmholtz (s. XIX)} \textit{(errata común: «inferencia», no interferencia; s. XIX, no XVIII)}: percibir es resolver la ambigüedad retiniana con \textbf{asunciones inconscientes} basadas en \textbf{experiencia previa} (afín a heurísticos Gestalt).
+  \item \textbf{Visión humana vs. artificial}: ordenadores superan en cálculo algorítmico, pero una niña comprende mejor escenas (aprendizaje no supervisado, acción espacial, emoción/interacción social) que un mero reconocimiento de etiquetas.
+  \item \textit{Nota: Percepción Multisensorial se desarrolla íntegramente en el Bloque 5.}
+\end{itemize}
+
+
+\section{Bloque 5: Percepción Multisensorial}
+
+
+\subsection{1. Cambio de paradigma y bases neurofisiológicas}
+\begin{itemize}
+  \item \textbf{Visión clásica vs. cambio de paradigma (años 80--90)}: supera la independencia sensorial; la \textbf{Integración Multisensorial (IM)} actúa como \textbf{agrupamiento perceptual intermodal} para decidir qué señales pertenecen al mismo objeto o evento.
+  \item \textbf{Neuronas bimodales y trimodales}: responden a 2 o 3 modalidades; mediante registro unicelular en el \textbf{colículo superior} del gato, \textbf{Stein y Stanford (2008)} registraron una misma neurona ante estímulo visual, auditivo y ambos simultáneos.
+  \item \textbf{Áreas anatómicas de IM}: subcorticales (\textbf{colículos superiores}, \textbf{putamen}); corticales (\textbf{unión occipito-parietal}, \textbf{córtex orbitofrontal}, \textbf{surco intraparietal}); y áreas clásicamente unisensoriales con neuronas multimodales como el \textbf{córtex visual} (\textbf{Allman, Keniston y Meredith, 2009}).
+  \item \textbf{Conectividad interareal directa}: conexiones entre áreas multisensoriales y unisensoriales, y entre cortezas primarias entre sí (ej. el \textbf{córtex auditivo primario A1} modula directamente el \textbf{córtex visual primario V1}).
+\end{itemize}
+
+\subsection{2. Evidencias conductuales e ilusiones multisensoriales}
+
+\par\vspace{0.25em}
+\noindent{\scriptsize
+\begin{tabularx}{\linewidth}{>{\hsize=1.005\hsize\raggedright\arraybackslash}X >{\hsize=0.618\hsize\raggedright\arraybackslash}X >{\hsize=1.377\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Fenómeno / Autores} & \textbf{Modalidades} & \textbf{Efecto y qué demuestra} \\
+\midrule
+\textbf{Experimento de las teteras} (Jackson, 1953) & Visión + Audición & Sonido de tetera sesgado hacia humo visible cercano; precedente del efecto del ventrílocuo. \\
+\rowcolor{RowAlt} \textbf{Efecto del ventrílocuo} & Visión + Audición & Sonido sincrónico localizado hacia estímulo visual distante varios grados; dominancia espacial visual. \\
+\textbf{Efecto McGurk} (McGurk y MacDonald, 1976; King y Calvert, 2001) & Visión + Audición & Labios «ga» + audio «ba» $\rightarrow$ percepto nuevo \textbf{«da»} (o domina «ga»); automático e \textbf{impenetrable cognitivamente}. \\
+\rowcolor{RowAlt} \textbf{Ilusión de los dos flashes} (\textit{two-flash}; Shams) & Audición + Visión & Sonidos breves alteran el n\textdegree{} de destellos visuales percibidos; \textbf{dominancia auditiva temporal}. \\
+\textbf{Mano de goma} (\textit{rubber hand}; Sanabria, 2021; PPT 2.4) & Visión + Tacto + Propiocepción & Sincronía visuo-táctil integra una mano artificial en la percepción corporal. \\
+\rowcolor{RowAlt} \textbf{Bolas que rebotan} (\textit{bouncing balls}; PPT 2.4) & Visión + Audición & Un sonido en el cruce cambia la trayectoria visual continua a percepción de \textbf{rebote}. \\
+\textbf{Sonido al morder Pringles} (Zampini y Spence, 2004; IgNobel, Oxford) & Audición + Gusto/Textura & Modular el sonido de mordida altera la «frescura» y sabor percibidos de patatas de igual bolsa. \\
+\rowcolor{RowAlt} \textbf{Olores y telas} (Demattè, Sanabria, Sugarman y Spence, 2006) & Olfato + Tacto & Olores agradables o desagradables modulan la \textbf{suavidad táctil} percibida sin visión. \\
+\textbf{Color sobre el sabor} (Spence, Levitan, Shankar y Zampini, 2010; Spence y Vargas, 2010) & Visión + Gusto/Sabor & El color visual de alimentos y bebidas modula el gusto y sabor percibidos. \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.3em}
+
+
+
+\subsection{3. Niveles de procesamiento: interacción temprana vs. tardía (Sanabria, 2021)}
+\begin{itemize}
+  \item \textbf{Integración temprana (nivel perceptual)}: modulación directa entre cortezas sensoriales primarias y secundarias \textbf{antes} de seleccionar/ejecutar la respuesta (en el ventrílocuo se \textit{oye} realmente desplazado). Exige descartar sesgos de respuesta; ocurre ante \textbf{sincronía} y proximidad espacial aunque intervengan procesos \textit{top-down}.
+  \item \textbf{Interacción tardía (nivel post-perceptual)}: procesamiento independiente en \textbf{V1} y \textbf{A1} (y secundarias); convergencia en la \textbf{selección/ejecución de respuesta} mediante \textbf{sesgos de respuesta} (facilitación, interferencia o estrategias de decisión), \textbf{automáticos} o \textbf{conscientes y controlados} (responder hacia la fuente visual clara sin alterar la audición temprana).
+\end{itemize}
+
+\subsection{4. Dominancia sensorial}
+\begin{itemize}
+  \item \textbf{Patrón empírico}: la \textbf{visión} domina en el \textbf{espacio}; la \textbf{audición} domina en el \textbf{tiempo} (\textit{two-flash illusion}).
+\end{itemize}
+
+\par\vspace{0.25em}
+\noindent{\scriptsize
+\begin{tabularx}{\linewidth}{>{\hsize=0.759\hsize\raggedright\arraybackslash}X >{\hsize=1.103\hsize\raggedright\arraybackslash}X >{\hsize=1.138\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Hipótesis} & \textbf{Mecanismo} & \textbf{Alcance / limitación y flexibilidad} \\
+\midrule
+\textbf{Atencional / bajo potencial de alerta} (Posner, Nissen y Klein, 1976) & Sesgo inherente a atender a la visión para compensar su bajo potencial de alerta. & Explica dominio espacial visual, pero \textbf{NO} explica la dominancia auditiva temporal. \\
+\rowcolor{RowAlt} \textbf{Modalidad apropiada} (PPT 2.4) & Domina el sentido más adecuado en procesamiento (visión$\rightarrow$espacio, audición$\rightarrow$tiempo). & Explica ambos dominios, pero de forma fija por modalidad. \\
+\textbf{Calidad / fiabilidad} (más aceptada) & Peso \textbf{flexible} según \textbf{fiabilidad} (consistencia y menor variabilidad) para la tarea. & Ecológica: si la audición fuera más precisa espacialmente en un contexto, dominaría la audición. \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.3em}
+
+
+
+\subsection{5. Principios de la Integración Multisensorial}
+\begin{itemize}
+  \item \textbf{Coincidencia espacial}: la IM se maximiza cuanto mayor es la proximidad o coincidencia de coordenadas espaciales.
+  \item \textbf{Coincidencia temporal (sincronía) y primacía temporal}: la IM es máxima en sincronía; la \textbf{sincronía temporal es más determinante que la co-localización espacial} (interactúan más fácil dos estímulos simultáneos en lugares cercanos que asíncronos en exactamente el mismo lugar).
+  \item \textbf{Superaditividad (Stein y Stanford, 2008)}: \texttt{Respuesta bimodal > Respuesta unimodal 1 + Respuesta unimodal 2}.
+  \item \textbf{Crítica estadística de Holmes (2007)}: cuestiona la superaditividad porque es \textbf{poco frecuente} a nivel neural y puede explicarse por la distribución estadística poblacional, la variabilidad normal y la \textbf{ley de efectividad inversa}.
+\end{itemize}
+
+\subsection{6. Desarrollo de la IM y ámbitos de aplicación}
+\begin{itemize}
+  \item \textbf{Debate innato vs. adquirido (Stein, Stanford y Rowland, 2014)}: aunque los neonatos muestran sensibilidad básica a estímulos simultáneos co-localizados, \textbf{la experiencia es esencial} para desarrollar la IM.
+  \item \textbf{Periodo crítico en gatos (Wallace, Perrault, Hairston y Stein, 2004)}: en \textbf{colículos superiores}, las neuronas multisensoriales \textbf{no están presentes al nacer}; emergen en \textbf{periodos críticos} con exposición a estímulos en \textbf{sincronía} y desde la \textbf{misma localización espacial}.
+  \item \textbf{Cambio evolutivo \textit{bottom-up} $\rightarrow$ \textit{top-down}}: al inicio pesan las características físicas espaciotemporales (\textit{abajo-arriba}; ej. integra gruñido de mono + cara humana en sincronía); con aprendizaje/experiencia priman asociaciones basadas en \textbf{identidad} (\textit{arriba-abajo}).
+  \item \textbf{Estrechamiento perceptual (Murray, Lewkowicz, Amedi y Wallace, 2016)}: con la experiencia disminuye progresivamente la magnitud de la IM para estímulos \textbf{«no nativos» o incongruentes} (el gruñido de mono ya solo se integra con cara de mono).
+  \item \textbf{Ámbitos de aplicación (Sanabria, 2021; Spence, 2017)}: \textbf{rehabilitación de pacientes neuropsicológicos}, \textbf{dispositivos de seguridad en la conducción} y \textbf{gastronomía / gastrofísica (Spence, 2017)}.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,292 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,positioning,calc}
+
+% --- Paleta cromática editorial coherente con las ilustraciones ---
+\definecolor{ugrnavy}{HTML}{1E3A6E}
+\definecolor{ugrteal}{HTML}{2D8A84}
+\definecolor{ugrsky}{HTML}{A8D5F2}
+\definecolor{ugrice}{HTML}{EBF4FC}
+\definecolor{ugrtealbg}{HTML}{E4F4F2}
+\definecolor{ugrcoral}{HTML}{EB7A5A}
+\definecolor{ugrcoralbg}{HTML}{FDECE7}
+\definecolor{warmwhite}{HTML}{FAFBFD}
+\definecolor{ugrdark}{HTML}{1A2538}
+\definecolor{ugrmuted}{HTML}{5E6E85}
+\definecolor{ugrline}{HTML}{D7E1EC}
+
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=warmwhite}
+
+\begin{document}
+
+% ==============================================================================
+% DIAPOSITIVA 1 (1/2 · PERSONA 1: MARÍA)
+% ==============================================================================
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    % Fondo cálido
+    \fill[warmwhite] (current page.north west) rectangle (current page.south east);
+
+    % --- PANEL IZQUIERDO A SANGRE COMPLETA (0 a 5.75 cm) ---
+    \begin{scope}
+      \clip (current page.north west) rectangle ([xshift=5.75cm]current page.south west);
+      \node[inner sep=0pt] at ([xshift=2.875cm, yshift=-4.5cm]current page.north west)
+        {\includegraphics[height=10.3cm]{img/slide1_fomo.jpg}};
+    \end{scope}
+
+    % Acento vertical turquesa
+    \fill[ugrteal] ([xshift=5.72cm]current page.north west) rectangle ([xshift=5.80cm]current page.south west);
+
+    % Etiqueta discreta 1/2
+    \node[fill=ugrnavy, fill opacity=0.88, text opacity=1, rounded corners=4pt,
+          inner xsep=8pt, inner ysep=3.5pt, anchor=south west,
+          font=\scriptsize\bfseries, text=white]
+      at ([xshift=0.38cm, yshift=0.35cm]current page.south west) {1/2 $\cdot$ María};
+
+    % --- ZONA DERECHA: CONTENIDO VISUAL ---
+    \coordinate (R) at ([xshift=6.25cm]current page.north west);
+
+    % Kicker
+    \node[anchor=west, font=\fontsize{7.5}{9}\selectfont\bfseries, text=ugrteal]
+      at ($(R) + (0, -0.78cm)$) {MÉTODOS Y DISEÑOS DE INVESTIGACIÓN $\cdot$ UGR};
+
+    % Título editorial
+    \node[anchor=west, font=\fontsize{18.5}{21}\selectfont\bfseries, text=ugrnavy]
+      at ($(R) + (0, -1.35cm)$) {FoMO y Comparación Social};
+
+    % Subtítulo limpio
+    \node[anchor=west, font=\fontsize{9.5}{12}\selectfont, text=ugrmuted]
+      at ($(R) + (0, -1.92cm)$) {Generación Z \quad$\cdot$\quad María Baeza y Ares Contreras};
+
+    % Barra acento coral
+    \fill[ugrcoral] ($(R) + (0, -2.32cm)$) rectangle ($(R) + (1.45cm, -2.40cm)$);
+
+    % --- INFOGRAFÍA CENTRAL: CADENA DE 4 MEDALLONES VECTORIALES ---
+    \coordinate (C1) at ($(R) + (0.90cm, -4.15cm)$);
+    \coordinate (C2) at ($(R) + (3.30cm, -4.15cm)$);
+    \coordinate (C3) at ($(R) + (5.70cm, -4.15cm)$);
+    \coordinate (C4) at ($(R) + (8.10cm, -4.15cm)$);
+
+    % Flechas con insignias
+    \draw[-{Stealth[length=6pt,width=5pt]}, line width=1.6pt, color=ugrteal]
+      ($(C1)+(0.74cm,0)$) -- ($(C2)-(0.74cm,0)$);
+    \node[circle, fill=ugrteal, text=white, inner sep=1.5pt, font=\scriptsize\bfseries]
+      at ($0.5*(C1)+0.5*(C2)+(0,0.34cm)$) {$+$};
+    \node[font=\fontsize{6.5}{8}\selectfont\bfseries, text=ugrmuted]
+      at ($0.5*(C1)+0.5*(C2)+(0,-0.28cm)$) {$H_1$};
+
+    \draw[-{Stealth[length=6pt,width=5pt]}, line width=1.6pt, color=ugrnavy]
+      ($(C2)+(0.74cm,0)$) -- ($(C3)-(0.74cm,0)$);
+    \node[circle, fill=ugrnavy, text=white, inner sep=1.5pt, font=\scriptsize\bfseries]
+      at ($0.5*(C2)+0.5*(C3)+(0,0.34cm)$) {$-$};
+    \node[font=\fontsize{6.5}{8}\selectfont\bfseries, text=ugrmuted]
+      at ($0.5*(C2)+0.5*(C3)+(0,-0.28cm)$) {$H_2$};
+
+    \draw[-{Stealth[length=6pt,width=5pt]}, line width=1.6pt, color=ugrcoral]
+      ($(C3)+(0.74cm,0)$) -- ($(C4)-(0.74cm,0)$);
+    \node[circle, fill=ugrcoral, text=white, inner sep=1.5pt, font=\scriptsize\bfseries]
+      at ($0.5*(C3)+0.5*(C4)+(0,0.34cm)$) {$-$};
+    \node[font=\fontsize{6.5}{8}\selectfont\bfseries, text=ugrmuted]
+      at ($0.5*(C3)+0.5*(C4)+(0,-0.28cm)$) {$H_3$};
+
+    % Medallón 1: Smartphone (Redes)
+    \fill[ugrice] (C1) circle (0.64cm);
+    \draw[ugrnavy, line width=1.2pt] (C1) circle (0.64cm);
+    \draw[ugrnavy, line width=1.3pt, rounded corners=2pt]
+      ($(C1)+(-0.18cm,-0.30cm)$) rectangle ($(C1)+(0.18cm,0.30cm)$);
+    \fill[ugrteal] ($(C1)+(-0.12cm,-0.18cm)$) rectangle ($(C1)+(0.12cm,0.20cm)$);
+    \fill[ugrnavy] ($(C1)+(0,-0.24cm)$) circle (0.025cm);
+    \node[font=\footnotesize\bfseries, text=ugrdark] at ($(C1)+(0,-0.98cm)$) {Redes};
+
+    % Medallón 2: Dos perfiles / Comparación
+    \fill[ugrice] (C2) circle (0.64cm);
+    \draw[ugrnavy, line width=1.2pt] (C2) circle (0.64cm);
+    \draw[ugrnavy, line width=1.3pt] ($(C2)+(-0.28cm,0.08cm)$) -- ($(C2)+(0.28cm,0.08cm)$);
+    \draw[ugrnavy, line width=1.3pt] ($(C2)+(0,-0.24cm)$) -- ($(C2)+(0,0.24cm)$);
+    \fill[ugrteal] ($(C2)+(-0.22cm,-0.08cm)$) circle (0.09cm);
+    \fill[ugrcoral] ($(C2)+(0.22cm,0.20cm)$) circle (0.09cm);
+    \node[font=\footnotesize\bfseries, text=ugrdark] at ($(C2)+(0,-0.98cm)$) {Comparación};
+
+    % Medallón 3: Autoestima descendente
+    \fill[ugrice] (C3) circle (0.64cm);
+    \draw[ugrnavy, line width=1.2pt] (C3) circle (0.64cm);
+    \draw[ugrnavy, line width=1.6pt, -{Stealth[length=5pt,width=4pt]}]
+      ($(C3)+(-0.24cm,0.22cm)$) -- ($(C3)+(0.02cm,-0.02cm)$) -- ($(C3)+(0.24cm,-0.22cm)$);
+    \fill[ugrcoral] ($(C3)+(-0.24cm,0.22cm)$) circle (0.055cm);
+    \node[font=\footnotesize\bfseries, text=ugrdark] at ($(C3)+(0,-0.98cm)$) {Autoestima};
+
+    % Medallón 4: Campana FoMO
+    \fill[ugrcoralbg] (C4) circle (0.64cm);
+    \draw[ugrcoral, line width=1.4pt] (C4) circle (0.64cm);
+    \draw[ugrcoral, line width=1.3pt, fill=ugrcoral]
+      ($(C4)+(-0.20cm,-0.16cm)$) -- ($(C4)+(0.20cm,-0.16cm)$) --
+      ($(C4)+(0.14cm,0.12cm)$) arc (0:180:0.14cm) -- cycle;
+    \fill[ugrnavy] ($(C4)+(0,-0.24cm)$) circle (0.05cm);
+    \draw[ugrcoral, line width=1.1pt] ($(C4)+(-0.28cm,0.16cm)$) arc (145:215:0.20cm);
+    \draw[ugrcoral, line width=1.1pt] ($(C4)+(0.28cm,0.16cm)$) arc (35:-35:0.20cm);
+    \node[font=\footnotesize\bfseries, text=ugrcoral] at ($(C4)+(0,-0.98cm)$) {FoMO};
+
+    % Línea divisoria horizontal sutil
+    \draw[ugrline, line width=0.7pt] ($(R)+(0,-5.85cm)$) -- ($(R)+(9.0cm,-5.85cm)$);
+
+    % --- FRANJA INFERIOR: 4 MÉTRICAS HEROICAS (SIN CAJAS) ---
+    \coordinate (K1) at ($(R) + (1.05cm, -7.10cm)$);
+    \coordinate (K2) at ($(R) + (3.35cm, -7.10cm)$);
+    \coordinate (K3) at ($(R) + (5.65cm, -7.10cm)$);
+    \coordinate (K4) at ($(R) + (7.95cm, -7.10cm)$);
+
+    \node[font=\fontsize{22}{24}\selectfont\bfseries, text=ugrnavy] at (K1) {300};
+    \node[font=\fontsize{6.8}{8.5}\selectfont, text=ugrmuted] at ($(K1)+(0,-0.55cm)$) {jóvenes (18--25)};
+
+    \node[font=\fontsize{22}{24}\selectfont\bfseries, text=ugrteal] at (K2) {50/50};
+    \node[font=\fontsize{6.8}{8.5}\selectfont, text=ugrmuted] at ($(K2)+(0,-0.55cm)$) {mujeres / hombres};
+
+    \node[font=\fontsize{22}{24}\selectfont\bfseries, text=ugrnavy] at (K3) {3};
+    \node[font=\fontsize{6.8}{8.5}\selectfont, text=ugrmuted] at ($(K3)+(0,-0.55cm)$) {escalas};
+
+    \node[font=\fontsize{22}{24}\selectfont\bfseries, text=ugrcoral] at (K4) {20'};
+    \node[font=\fontsize{6.8}{8.5}\selectfont, text=ugrmuted] at ($(K4)+(0,-0.55cm)$) {online};
+
+    % Separadores verticales finos
+    \draw[ugrline, line width=0.7pt] ($(R)+(2.20cm,-6.45cm)$) -- ($(R)+(2.20cm,-7.95cm)$);
+    \draw[ugrline, line width=0.7pt] ($(R)+(4.50cm,-6.45cm)$) -- ($(R)+(4.50cm,-7.95cm)$);
+    \draw[ugrline, line width=0.7pt] ($(R)+(6.80cm,-6.45cm)$) -- ($(R)+(6.80cm,-7.95cm)$);
+  \end{tikzpicture}
+\end{frame}
+
+% ==============================================================================
+% DIAPOSITIVA 2 (2/2 · PERSONA 2: ARES)
+% ==============================================================================
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    % Fondo cálido
+    \fill[warmwhite] (current page.north west) rectangle (current page.south east);
+
+    % --- PANEL DERECHO A SANGRE COMPLETA (10.25 a 16.0 cm) ---
+    \begin{scope}
+      \clip ([xshift=-5.75cm]current page.north east) rectangle (current page.south east);
+      \node[inner sep=0pt] at ([xshift=-2.875cm, yshift=-4.5cm]current page.north east)
+        {\includegraphics[height=9.2cm]{img/slide2_bienestar.jpg}};
+    \end{scope}
+
+    % Acento vertical turquesa
+    \fill[ugrteal] ([xshift=-5.80cm]current page.north east) rectangle ([xshift=-5.72cm]current page.south east);
+
+    % Etiqueta discreta 2/2
+    \node[fill=ugrnavy, fill opacity=0.88, text opacity=1, rounded corners=4pt,
+          inner xsep=8pt, inner ysep=3.5pt, anchor=south east,
+          font=\scriptsize\bfseries, text=white]
+      at ([xshift=-0.38cm, yshift=0.35cm]current page.south east) {2/2 $\cdot$ Ares};
+
+    % --- ZONA IZQUIERDA: HALLAZGOS, 5 MEJORAS Y CONCLUSIÓN ---
+    \coordinate (L) at ([xshift=0.70cm]current page.north west);
+
+    % --- BLOQUE SUPERIOR: HALLAZGO 3/3 ---
+    \node[rectangle, rounded corners=6pt, fill=ugrteal, minimum width=1.85cm, minimum height=1.22cm,
+          font=\fontsize{22}{24}\selectfont\bfseries, text=white, anchor=north west]
+      (badge) at ($(L)+(0,-0.65cm)$) {3/3};
+
+    \node[anchor=west, font=\fontsize{16}{19}\selectfont\bfseries, text=ugrnavy]
+      at ($(L)+(2.15cm,-0.98cm)$) {Hipótesis confirmadas};
+
+    % 3 chips visuales breves
+    \node[rectangle, rounded corners=5pt, fill=ugrice, draw=ugrnavy!40, line width=0.7pt,
+          inner xsep=8pt, inner ysep=3pt, font=\scriptsize\bfseries, text=ugrnavy, anchor=west]
+      (ch1) at ($(L)+(2.15cm,-1.58cm)$) {$\uparrow$ Comparación};
+    \node[rectangle, rounded corners=5pt, fill=ugrcoralbg, draw=ugrcoral!60, line width=0.7pt,
+          inner xsep=8pt, inner ysep=3pt, font=\scriptsize\bfseries, text=ugrcoral, anchor=west,
+          right=0.22cm of ch1]
+      (ch2) {$\downarrow$ Autoestima};
+    \node[rectangle, rounded corners=5pt, fill=ugrtealbg, draw=ugrteal!60, line width=0.7pt,
+          inner xsep=8pt, inner ysep=3pt, font=\scriptsize\bfseries, text=ugrteal, anchor=west,
+          right=0.22cm of ch2]
+      (ch3) {$\uparrow$ FoMO};
+
+    % Línea sutil separadora
+    \draw[ugrline, line width=0.7pt] ($(L)+(0,-2.35cm)$) -- ($(L)+(9.0cm,-2.35cm)$);
+
+    % --- BLOQUE CENTRAL: 5 MEDALLONES DE MEJORA ---
+    \node[anchor=west, font=\fontsize{7.5}{9}\selectfont\bfseries, text=ugrmuted]
+      at ($(L)+(0,-2.78cm)$) {MEJORAS METODOLÓGICAS PROPUESTAS};
+
+    \coordinate (M1) at ($(L)+(0.85cm,-3.85cm)$);
+    \coordinate (M2) at ($(L)+(2.68cm,-3.85cm)$);
+    \coordinate (M3) at ($(L)+(4.51cm,-3.85cm)$);
+    \coordinate (M4) at ($(L)+(6.34cm,-3.85cm)$);
+    \coordinate (M5) at ($(L)+(8.17cm,-3.85cm)$);
+
+    % Medallón 1: Calendario (Longitudinal)
+    \fill[ugrtealbg] (M1) circle (0.52cm);
+    \draw[ugrteal, line width=1.1pt] (M1) circle (0.52cm);
+    \draw[ugrnavy, line width=1.2pt, rounded corners=1.5pt]
+      ($(M1)+(-0.20cm,-0.18cm)$) rectangle ($(M1)+(0.20cm,0.16cm)$);
+    \draw[ugrteal, line width=1.2pt] ($(M1)+(-0.20cm,0.06cm)$) -- ($(M1)+(0.20cm,0.06cm)$);
+    \draw[ugrnavy, line width=1.2pt] ($(M1)+(-0.10cm,0.16cm)$) -- ($(M1)+(-0.10cm,0.23cm)$);
+    \draw[ugrnavy, line width=1.2pt] ($(M1)+(0.10cm,0.16cm)$) -- ($(M1)+(0.10cm,0.23cm)$);
+    \node[font=\scriptsize\bfseries, text=ugrdark] at ($(M1)+(0,-0.82cm)$) {Longitudinal};
+
+    % Medallón 2: Reloj (Tiempo pantalla)
+    \fill[ugrtealbg] (M2) circle (0.52cm);
+    \draw[ugrteal, line width=1.1pt] (M2) circle (0.52cm);
+    \draw[ugrnavy, line width=1.2pt] (M2) circle (0.22cm);
+    \draw[ugrcoral, line width=1.3pt] (M2) -- ($(M2)+(0,0.14cm)$);
+    \draw[ugrnavy, line width=1.3pt] (M2) -- ($(M2)+(0.12cm,-0.05cm)$);
+    \node[font=\scriptsize\bfseries, text=ugrdark, align=center] at ($(M2)+(0,-0.92cm)$) {Tiempo\\pantalla};
+
+    % Medallón 3: Nodos muestrales (Aleatorio)
+    \fill[ugrtealbg] (M3) circle (0.52cm);
+    \draw[ugrteal, line width=1.1pt] (M3) circle (0.52cm);
+    \fill[ugrnavy] ($(M3)+(-0.16cm,-0.12cm)$) circle (0.06cm);
+    \fill[ugrteal] ($(M3)+(0.16cm,-0.12cm)$) circle (0.06cm);
+    \fill[ugrcoral] ($(M3)+(0,0.16cm)$) circle (0.06cm);
+    \draw[ugrnavy, line width=1pt] ($(M3)+(-0.16cm,-0.12cm)$) -- ($(M3)+(0,0.16cm)$) -- ($(M3)+(0.16cm,-0.12cm)$) -- cycle;
+    \node[font=\scriptsize\bfseries, text=ugrdark] at ($(M3)+(0,-0.82cm)$) {Aleatorio};
+
+    % Medallón 4: Cruz clínica suave (Sint. leve)
+    \fill[ugrtealbg] (M4) circle (0.52cm);
+    \draw[ugrteal, line width=1.1pt] (M4) circle (0.52cm);
+    \fill[ugrcoral] ($(M4)+(-0.055cm,-0.18cm)$) rectangle ($(M4)+(0.055cm,0.18cm)$);
+    \fill[ugrcoral] ($(M4)+(-0.18cm,-0.055cm)$) rectangle ($(M4)+(0.18cm,0.055cm)$);
+    \node[font=\scriptsize\bfseries, text=ugrdark] at ($(M4)+(0,-0.82cm)$) {Sint. leve};
+
+    % Medallón 5: Burbujas (Tipo de uso)
+    \fill[ugrtealbg] (M5) circle (0.52cm);
+    \draw[ugrteal, line width=1.1pt] (M5) circle (0.52cm);
+    \draw[ugrnavy, line width=1.2pt, rounded corners=2pt, fill=white]
+      ($(M5)+(-0.22cm,-0.04cm)$) rectangle ($(M5)+(0.08cm,0.18cm)$);
+    \draw[ugrteal, line width=1.2pt, rounded corners=2pt, fill=ugrteal]
+      ($(M5)+(-0.06cm,-0.18cm)$) rectangle ($(M5)+(0.22cm,0.04cm)$);
+    \node[font=\scriptsize\bfseries, text=ugrdark] at ($(M5)+(0,-0.82cm)$) {Tipo de uso};
+
+    % --- BLOQUE INFERIOR: TARJETA OSCURA DE CONCLUSIÓN ---
+    \fill[ugrnavy, rounded corners=7pt] ($(L)+(0,-5.75cm)$) rectangle ($(L)+(9.0cm,-8.25cm)$);
+    \fill[ugrcoral, rounded corners=2pt] ($(L)+(0,-5.75cm)$) rectangle ($(L)+(0.16cm,-8.25cm)$);
+
+    % Icono circular turquesa dentro de la tarjeta
+    \fill[ugrteal] ($(L)+(0.95cm,-7.00cm)$) circle (0.55cm);
+    \draw[white, line width=1.4pt]
+      ($(L)+(0.95cm,-6.66cm)$) -- ($(L)+(1.24cm,-6.80cm)$) -- ($(L)+(1.19cm,-7.16cm)$) --
+      ($(L)+(0.95cm,-7.34cm)$) -- ($(L)+(0.71cm,-7.16cm)$) -- ($(L)+(0.66cm,-6.80cm)$) -- cycle;
+    \draw[white, line width=1.4pt] ($(L)+(0.82cm,-7.02cm)$) -- ($(L)+(0.92cm,-7.12cm)$) -- ($(L)+(1.10cm,-6.89cm)$);
+
+    % Texto de conclusión limpio
+    \node[anchor=west, font=\fontsize{7}{9}\selectfont\bfseries, text=ugrsky]
+      at ($(L)+(1.75cm,-6.32cm)$) {IMPLICACIÓN PRÁCTICA};
+    \node[anchor=west, font=\fontsize{12.8}{15}\selectfont\bfseries, text=white]
+      at ($(L)+(1.75cm,-6.92cm)$) {Prevención clínica y educativa};
+    \node[anchor=west, font=\fontsize{8.5}{10.5}\selectfont, text=ugrice]
+      at ($(L)+(1.75cm,-7.58cm)$) {Autorregulación emocional \quad$\cdot$\quad Prevenir ansiedad};
+  \end{tikzpicture}
+\end{frame}
+
+\end{document}

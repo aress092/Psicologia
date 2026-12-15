@@ -1,0 +1,405 @@
+\documentclass[10pt,a4paper]{article}
+
+% --- Codificación e idioma ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{textcomp}
+\usepackage{amsmath,amssymb}
+
+% --- Márgenes y diseño de página ---
+\usepackage[margin=1.8cm,top=2.1cm,bottom=2.0cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{parskip}
+\usepackage{needspace}
+
+% --- Evitar líneas huérfanas/viudas y estiramiento vertical feo ---
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+
+% --- Colores y cajas ---
+\usepackage[table]{xcolor}
+\definecolor{Primary}{HTML}{1B4965}
+\definecolor{Accent}{HTML}{2A6F97}
+\definecolor{SoftBg}{HTML}{F0F6FA}
+\definecolor{WarmBg}{HTML}{FFF8E7}
+\definecolor{WarmBorder}{HTML}{D99B26}
+\definecolor{Muted}{HTML}{5C6B73}
+\definecolor{RowAlt}{HTML}{F5F9FC}
+
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[colorlinks=true,linkcolor=Accent,urlcolor=Accent]{hyperref}
+
+% --- Cabeceras y pies de página ---
+\setlength{\headheight}{22pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{Muted}\textsc{Percepción y Atención}}
+\fancyhead[R]{\small\color{Muted}Apuntes Parcial 3 (Tema 3: Atención y Consciencia)}
+\fancyfoot[C]{\small\color{Muted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Primary!25}\leaders\hrule height \headrulewidth\hfill}}
+
+% --- Estilo de secciones ---
+\titleformat{\section}
+  {\needspace{5\baselineskip}\Large\bfseries\color{Primary}}
+  {\thesection.}{0.5em}{}
+  [\vspace{0.15em}{\color{Accent!60}\titlerule[1pt]}]
+
+\titleformat{\subsection}
+  {\needspace{4\baselineskip}\large\bfseries\color{Accent}}
+  {\thesubsection}{0.5em}{}
+
+\titleformat{\subsubsection}
+  {\needspace{3\baselineskip}\normalsize\bfseries\color{Primary!85}}
+  {\thesubsubsection}{0.5em}{}
+
+% --- Estilo de listas ---
+\setlist[itemize]{leftmargin=1.3em, itemsep=0.22em, topsep=0.2em}
+\setlist[enumerate]{leftmargin=1.5em, itemsep=0.22em, topsep=0.2em}
+
+% --- Cajas personalizadas ---
+\newtcolorbox{cajaClave}[1][]{
+  colback=SoftBg,
+  colframe=Accent,
+  coltitle=white,
+  boxrule=0.8pt,
+  arc=3pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  fonttitle=\bfseries,
+  #1
+}
+
+\newtcolorbox{cajaIdea}[1][]{
+  colback=WarmBg,
+  colframe=WarmBorder,
+  coltitle=white,
+  boxrule=0.8pt,
+  arc=3pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  fonttitle=\bfseries,
+  #1
+}
+
+\begin{document}
+
+% --- Portada / Cabecera ---
+\begin{tcolorbox}[
+  colback=Primary,
+  colframe=Primary,
+  arc=4pt,
+  left=14pt, right=14pt, top=12pt, bottom=12pt,
+  boxrule=0pt
+]
+  {\color{white}\Huge\bfseries Percepción y Atención}\\[0.35em]
+  {\color{SoftBg}\large Parcial 3 \textbullet\ Tema 3: Introducción a la Atención, Selección Atencional y Consciencia Perceptual}
+\end{tcolorbox}
+
+\vspace{0.4em}
+\begin{cajaIdea}[title=Fuentes unificadas del Parcial 3]
+Apuntes completos y unificados sin repeticiones a partir de las diapositivas de clase (\textit{Tema 3. Introducción a la Atención}, Goldstein cap.~6 + notas docentes) y la lectura obligatoria de la Prof.\textsuperscript{a} Ana B. Chica (\textit{Atención y Consciencia Perceptual}).
+\end{cajaIdea}
+
+\tableofcontents
+\newpage
+
+% =========================================================================
+\section{¿Qué es la Atención? Concepto y Tipos de Atención}
+% =========================================================================
+
+\textbf{La atención no es un mecanismo unitario, sino un conjunto de procesos que permiten seleccionar la información relevante, mantener un nivel de activación adecuado y controlar la conducta para ajustarla a nuestras metas.}
+
+La metáfora del \textbf{conductor de autobús urbano} ilustra esta complejidad: durante la marcha debe procesar las señales y las incidencias del tráfico ejecutando maniobras (selección perceptiva y control de la acción), vigilar simultáneamente los indicadores del vehículo (velocidad, combustible, avisos de bajada) y, en cada parada, cobrar billetes, validar bonos y responder a los viajeros. Estudiar la percepción de objetos aislados sin comprender cómo atendemos al mundo real resulta insuficiente, porque la percepción consciente está gobernada por aquello a lo que prestamos atención.
+
+\begin{cajaClave}[title={Definición clásica (William James, \textit{The Principles of Psychology}, 1890)}]
+``Es cuando la mente se apodera, en forma clara y vívida, de uno entre varios objetos o ideas que parecen posibles al mismo tiempo. Esto implica eliminar algunas cosas a fin de atender totalmente a otras.''
+\end{cajaClave}
+
+\subsection{Tipos principales de atención}
+
+\begin{itemize}
+  \item \textbf{Atención selectiva (selección perceptiva)}: capacidad para focalizar los recursos atencionales en determinados objetos o aspectos del entorno e inhibir o filtrar el resto (ej. buscar a un amigo en una playa llena en agosto).
+  \item \textbf{Atención como selección para la acción (control ejecutivo / control cognitivo)}: regulación de la acción y de los estímulos distractores para adecuar la conducta a nuestras metas (ej. ignorar el aviso de un WhatsApp en el móvil mientras conducimos). \textit{(Se profundiza en el Tema 4).}
+  \item \textbf{Estado de alerta y vigilancia}:
+  \begin{itemize}
+    \item \textbf{Alerta fásica}: efectos rápidos y transitorios de preparación ante una señal de aviso.
+    \item \textbf{Alerta tónica (atención sostenida o vigilancia)}: estado de activación (\textit{arousal}) necesario para mantener el foco atencional y permanecer alerta durante periodos prolongados. Es una función atencional básica que condiciona la eficiencia de funciones superiores como la atención selectiva.
+  \end{itemize}
+  \item \textbf{Atención dividida}: capacidad de repartir los recursos atencionales entre dos o más actividades simultáneamente.
+\end{itemize}
+
+\subsection{¿Por qué necesitamos la atención selectiva y cómo se implementa?}
+
+La información que llega a la retina es demasiado rica y compleja para ser procesada íntegramente debido a la \textbf{capacidad limitada del sistema visual}. La atención resuelve este cuello de botella potenciando el procesamiento de lo relevante y/o inhibiendo lo irrelevante.
+
+\begin{enumerate}
+  \item \textbf{Atención abierta (\textit{overt}) --- Fóvea y movimientos oculares}: la selección empieza en la propia retina. Aunque la fóvea ocupa apenas el \textbf{0,01\%} de la superficie retiniana, alrededor del \textbf{10\%} de las neuronas de la corteza visual primaria (V1) se dedican a procesarla (\textbf{factor de magnificación cortical}). El resto de la retina actúa como un sistema de aviso periférico que detecta dónde puede haber algo importante para dirigir allí los ojos. Con \textit{eye trackers} se miden tres índices:
+  \begin{itemize}
+    \item \textbf{Movimientos sacádicos}: desplazamientos cortos y rápidos de los ojos entre puntos de interés.
+    \item \textbf{Seguimiento lento (\textit{smooth pursuit})}: movimientos suaves para mantener la fóvea sobre un objeto en movimiento.
+    \item \textbf{Fijaciones}: pausas en el movimiento ocular que indican dónde se atiende; en condiciones normales se producen unas \textbf{3 fijaciones por segundo}.
+  \end{itemize}
+  \item \textbf{Atención encubierta (\textit{covert})}: es posible atender a un lugar sin mover los ojos hacia él (ej. vigilar de reojo a un rival en deporte) y, a la inversa, mirar fijamente algo sin atenderlo (ej. leer un párrafo pensando en otra cosa). Esto demuestra que la atención posee un componente mental endógeno relativamente independiente de la posición de los ojos.
+\end{enumerate}
+
+% =========================================================================
+\section{Selección Perceptiva: ¿Qué Determina la Exploración Visual?}
+% =========================================================================
+
+\subsection{Factores abajo-arriba (\textit{Bottom-up}) vs. arriba-abajo (\textit{Top-down})}
+
+\begin{table}[h!]
+\centering
+\rowcolors{2}{RowAlt}{white}
+\begin{tabularx}{\textwidth}{>{\bfseries}lXX}
+\toprule
+\textbf{Factor} & \textbf{Mecanismo y dirección} & \textbf{Ejemplos y evidencia clave} \\
+\midrule
+Prominencia estimular & \textit{Bottom-up} (exógena, involuntaria). Depende solo de propiedades físicas del estímulo relevantes para la supervivencia. & Novedad (\textit{efecto singleton}, ej. espumillón rojo en árbol verde), movimiento, aparición abrupta, ruptura de expectativas y expresiones faciales. Los \textbf{mapas de prominencia} predicen las primeras fijaciones. \\
+Metas y demandas de la tarea & \textit{Top-down} (endógena, voluntaria). Depende de los objetivos actuales del observador. & \textbf{Land y Hayhoe (2001)}: al preparar un sándwich de mantequilla de cacahuete, las fijaciones van directamente a los objetos útiles en cada paso, anulando la prominencia física irrelevante. \\
+Conocimiento previo, aprendizaje y emoción & Orientación automática guiada por esquemas, experiencia o estado motivacional. & Conocimiento de escenas (mecánico ante un motor); \textbf{Shinoda et al. (2001)}: en conducción simulada se fijan más señales de \textit{Stop} en intersecciones; estímulos emocionales o comida si tenemos hambre. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Paradigma de Búsqueda Visual y fenómeno de \textit{Pop-out}}
+
+En las tareas de búsqueda visual el participante debe localizar un estímulo objetivo (\textit{target}) entre un número variable de distractores, midiéndose el Tiempo de Reacción (TR) según el tamaño del conjunto de búsqueda:
+
+\begin{itemize}
+  \item \textbf{Búsqueda de características}: el objetivo se define por una \textbf{única característica básica} ausente en los distractores (ej. un círculo entre letras \texttt{v}, o una \texttt{T} roja entre \texttt{X} negras). Se produce el fenómeno de \textbf{\textit{pop-out}} (``salta a la vista''): el procesamiento opera en paralelo y el número de distractores no afecta al TR (\textbf{pendiente de búsqueda plana}).
+  \item \textbf{Búsqueda de conjunciones}: el objetivo se define por la \textbf{combinación de dos o más características} que sí aparecen por separado en los distractores (ej. \texttt{T} roja entre \texttt{T} negras y \texttt{X} rojas; o una \texttt{Q} entre \texttt{P} y \texttt{O}). \textbf{No hay \textit{pop-out}}: creamos una plantilla mental de la meta y la atención debe inspeccionar los elementos de forma serial uno a uno, por lo que el TR aumenta linealmente con el número de distractores (\textbf{pendiente pronunciada}).
+  \item \textbf{Captura por \textit{singleton} irrelevante}: si la tarea es buscar una \texttt{R} negra pero aparece una letra de otro color (distractor \textit{singleton}), el TR siempre aumenta porque la orientación exógena se desvía involuntariamente hacia el estímulo saliente antes de llegar al objetivo.
+\end{itemize}
+
+\subsection{Paradigma de Costes y Beneficios (Posner): Señales Centrales vs. Periféricas}
+
+Para disociar la orientación voluntaria y automática se utiliza el paradigma de señalización espacial de Posner. Tras un punto de fijación se presenta una \textbf{señal (\textit{cue})} y, pasado un intervalo (\textbf{ISI}: tiempo entre el fin de la señal y el inicio del objetivo; \textbf{SOA}: \textit{Stimulus Onset Asynchrony}, tiempo desde el inicio de la señal hasta el inicio del objetivo), aparece el \textit{target}, registrándose \textbf{Tiempo de Reacción (TR)} y \textbf{precisión}.
+
+\begin{itemize}
+  \item \textbf{Ensayo válido (\textit{cued})}: la señal indica la localización real del \textit{target} $\rightarrow$ produce \textbf{beneficios} (TR más rápido que en ensayos neutros).
+  \item \textbf{Ensayo inválido (\textit{uncued})}: la señal apunta al lado contrario $\rightarrow$ produce \textbf{costes} (TR más lento que en ensayos neutros).
+  \item \textbf{Ensayo neutro}: no aporta información espacial (línea base). El \textbf{efecto atencional (efecto de validez)} equivale a la ventaja de los ensayos válidos frente a los inválidos (costes + beneficios).
+\end{itemize}
+
+\begin{table}[h!]
+\centering
+\rowcolors{2}{RowAlt}{white}
+\begin{tabularx}{\textwidth}{>{\bfseries}lXX}
+\toprule
+\textbf{Dimensión} & \textbf{Señal central (ej. flecha en el centro)} & \textbf{Señal periférica (ej. destello lateral)} \\
+\midrule
+Tipo de orientación & Endógena / voluntaria (\textit{top-down}). Requiere interpretar un símbolo. & Exógena / automática (\textit{bottom-up}). Captura refleja de la atención. \\
+Inicio y pico del efecto & Más lenta; efecto atencional máximo hacia los \textbf{300~ms} de SOA. & Más rápida; efecto facilitador máximo hacia los \textbf{150~ms} de SOA. \\
+Curso temporal largo & La facilitación \textbf{se mantiene} durante intervalos largos. & A partir de ~$\mathbf{300\text{ ms}}$ el efecto \textbf{se invierte} (válidos más lentos que inválidos): \textbf{Inhibición de Retorno (IR)}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{cajaIdea}[title={¿Por qué ocurre el efecto de validez y qué función tiene la Inhibición de Retorno?}]
+El efecto de validez admite dos interpretaciones no excluyentes: (A)~la atención amplifica y mejora el procesamiento perceptivo del estímulo; (B)~la atención prepara y acelera la respuesta motora. Por su parte, la \textbf{Inhibición de Retorno (IR)} en señales periféricas evita que la atención quede atrapada reexplorando una localización donde acaba de ocurrir un evento sin relevancia prolongada, favoreciendo la búsqueda en lugares nuevos.
+\end{cajaIdea}
+
+% =========================================================================
+\section{Consecuencias de la Atención sobre la Percepción}
+% =========================================================================
+
+\subsection{La atención como ``pegamento'': el problema de la vinculación (\textit{binding})}
+
+Un estímulo simple (como una pelota roja rodando) activa de forma independiente neuronas en distintas áreas corticales encargadas del color, la forma, el movimiento y la posición espacial. El \textbf{problema de la vinculación (\textit{binding})} consiste en explicar cómo el cerebro combina esas señales separadas en un percepto único y coherente.
+
+\begin{enumerate}
+  \item \textbf{Teoría de la Integración de Características (Treisman y Gelade, 1980)}: propone dos etapas secuenciales:
+  \begin{itemize}
+    \item \textbf{Etapa preatentiva (en paralelo, sin atención)}: el sistema extrae de manera automática e independiente los primitivos visuales o características básicas (color, orientación, curvatura, extremos de líneas, movimiento).
+    \item \textbf{Etapa de atención focalizada (serial)}: la atención actúa como el \textbf{``pegamento''} que une la información de la \textbf{vía del qué} (ventral: forma, color) con la \textbf{vía del dónde} (dorsal: localización espacial), integrando el objeto y contrastándolo con las representaciones en memoria.
+  \end{itemize}
+  \item \textbf{Evidencia experimental --- Conjunciones ilusorias (Treisman y Schmidt, 1982)}: presentaron brevemente (\textbf{200~ms}) cuatro figuras de colores flanqueadas por dos números negros, seguidas de una máscara. Los participantes debían informar primero de los números y después de las figuras y sus colores. Sin tiempo suficiente para focalizar la atención en las figuras, cometieron \textbf{conjunciones ilusorias en el 18\% de las ocasiones} (combinando, por ejemplo, el color de una figura con la forma de otra). Cuando se les pidió focalizar la atención en las formas, las conjunciones ilusorias desaparecieron.
+  \item \textbf{Hipótesis alternativa --- Teoría de la Integración Temporal (Wolf Singer)}: sugiere que las neuronas que codifican distintas propiedades del mismo objeto disparan con el mismo patrón temporal (\textbf{sincronía neural}), formando asambleas coherentes facilitadas por la atención. \textit{(Nota docente: es una hipótesis menos aceptada empíricamente que la de Treisman)}.
+\end{enumerate}
+
+\subsection{¿Es necesaria la selección atencional para la percepción consciente?}
+
+\subsubsection{Evidencia a favor (la falta de atención impide la consciencia)}
+\begin{itemize}
+  \item \textbf{Ceguera por falta de atención (\textit{Inattentional blindness}; Mack y Rock, 1998)}: cuando los recursos atencionales están absorbidos por una tarea primaria (como contar pases en el vídeo del gorila o juzgar cuál brazo de una cruz es más largo), un estímulo inesperado y muy saliente pasa totalmente inadvertido para la mayoría de observadores.
+  \item \textbf{Ceguera al cambio (\textit{Change blindness}; Rensink, 2002)}: si se alternan dos fotografías idénticas salvo por un cambio grande separadas por un breve parpadeo en blanco, los observadores necesitan múltiples alternancias para notarlo (aunque antes de hacerlo sobreestiman muchísimo su capacidad para detectarlo). Introducir una señal atencional en la zona del cambio acelera drásticamente su detección.
+  \item \textbf{Parpadeo atencional (\textit{Attentional blink})}: en tareas de \textbf{Presentación Visual Rápida en Serie (RSVP)}, cuando aparece un segundo estímulo objetivo (T2) entre \textbf{180 y 450~ms} después del primer objetivo (T1), los participantes suelen fallar al detectarlo porque la atención sigue ocupada consolidando T1.
+\end{itemize}
+
+\subsubsection{Modelos de filtro atencional y Teoría de la Carga Perceptual}
+
+\begin{table}[h!]
+\centering
+\rowcolors{2}{RowAlt}{white}
+\begin{tabularx}{\textwidth}{>{\bfseries}lXX}
+\toprule
+\textbf{Modelo / Autor} & \textbf{Ubicación y funcionamiento del filtro} & \textbf{Evidencia experimental principal} \\
+\midrule
+Filtro Temprano (Broadbent, 1958) & Procesamiento en paralelo hasta un filtro temprano basado en \textbf{características físicas} que selecciona un único canal hacia el sistema perceptual serial y la memoria a largo plazo. & \textbf{Cherry (1953)} en escucha dicótica (seguimiento): en el oído ignorado se detectan cambios físicos (cambio de voz o tonos), pero no cambios semánticos (idioma o tema). \\
+Filtro Flexible / Atenuación (Treisman, 1960) & La información no atendida no se bloquea por completo, sino que se \textbf{atenúa}. Estímulos con alto valor o coherencia semántica superan el umbral. & Si el mensaje coherente cambia del oído atendido al ignorado, los participantes siguen brevemente el canal ignorado guiados por el significado. \\
+Filtro Tardío (Deutsch y Deutsch, 1963) & Toda la información recibe análisis semántico previo; el filtro actúa al final para seleccionar la respuesta o acceso consciente. & Interferencia semántica de estímulos ignorados (ej. propio nombre o efecto Stroop). \\
+Carga Perceptual (Lavie y Tsal) & \textbf{Teoría reconciliadora}: capacidad perceptual grande pero limitada cuyo reparto es automático, no voluntario. & \textbf{Alta carga} (X/N entre letras distintas): agota los recursos $\rightarrow$ distractores no se procesan (filtro temprano). \textbf{Baja carga} (X/N entre \texttt{O}): sobran recursos $\rightarrow$ se procesan distractores (filtro tardío). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Evidencia en contra (percepción compleja sin atención focal)}
+
+En el experimento de \textbf{Li, VanRullen, Koch y Perona (2002)} y \textbf{Reddy et al. (2007)}, los participantes realizaron una tarea dual combinando una \textbf{tarea central exigente} (indicar si cinco letras centrales son todas iguales o hay una distinta; ejecución 80--90\%) con una \textbf{tarea periférica}: discriminar si en la periferia aparecía un animal en una escena natural o el género de una cara (hombre/mujer), frente a discriminar un disco bicolor (rojo-verde vs. verde-rojo).
+
+\begin{itemize}
+  \item \textbf{Resultados}: mientras la discriminación periférica de \textbf{caras (90\%)} y de \textbf{escenas naturales con animales} apenas se vio afectada por la tarea central (y la actividad de la FFA ante caras no fue modulada por el foco atencional), la discriminación del \textbf{disco bicolor cayó al 54\% (nivel de azar)}.
+  \item \textbf{Interpretación}: los autores sugieren que la categorización rápida de escenas naturales y caras no requiere atención focal porque son estímulos biológicamente relevantes con múltiples rasgos redundantes y procesamiento holístico muy entrenado; en cambio, los estímulos simples que exigen \textbf{conjunción de rasgos} (color + posición espacial en el disco) sí dependen estrictamente de la atención focal para evitar conjunciones ilusorias.
+\end{itemize}
+
+\subsection{¿Mejora la atención selectiva la percepción?}
+
+\begin{itemize}
+  \item \textbf{Atención basada en objetos (Egly et al., 1994)}: presentaron dos rectángulos paralelos e iluminaron brevemente un extremo (A). En ensayos válidos (A) la respuesta fue la más rápida; en ensayos inválidos, el TR fue \textbf{más rápido en el otro extremo del mismo rectángulo (B) que en el extremo equidistante del otro rectángulo (C)}. Esto prueba que la atención se propaga por la estructura del \textbf{objeto completo}, no solo por una región espacial (y sin que medien movimientos oculares).
+  \item \textbf{Realce perceptivo del contraste (Carrasco et al., 2004)}: presentaron dos enrejados (\textit{Gabor}) con contraste igual o distinto precedidos por una señal periférica fugaz de \textbf{160~ms} (insuficiente para mover los ojos). Para evitar sesgos de respuesta, en vez de preguntar cuál era más brillante, pidieron indicar la \textbf{orientación de las barras del enrejado de mayor contraste}. Cuando ambos estímulos tenían el mismo contraste físico, los participantes eligieron sistemáticamente la orientación del lado señalado: la atención \textbf{aumenta la nitidez y el contraste aparente}, modificando la experiencia perceptiva misma.
+\end{itemize}
+
+% =========================================================================
+\section{Neuropsicología de la Atención}
+% =========================================================================
+
+\subsection{Síndrome de Bálint}
+Causado por \textbf{daño bilateral en los lóbulos parietales}, constituye una prueba directa del papel de la atención en la integración de características:
+\begin{itemize}
+  \item Presentan \textbf{simultagnosia}: incapacidad para percibir más de un objeto a la vez.
+  \item No pueden realizar \textbf{búsquedas de conjunciones} y cometen numerosas \textbf{conjunciones ilusorias} entre colores y letras incluso con presentaciones muy largas de hasta \textbf{10 segundos}.
+\end{itemize}
+
+\subsection{Negligencia visual unilateral (\textit{Hemispatial Neglect})}
+
+Trastorno neuropsicológico asociado habitualmente a una \textbf{lesión del lóbulo parietal derecho} (y/o sus conexiones frontoparietales derechas), que provoca un déficit atencional y de consciencia para el \textbf{hemicampo contralesional (izquierdo)}. Con frecuencia se acompaña de \textbf{anosognosia} (el paciente niega o desconoce su déficit).
+
+\begin{itemize}
+  \item \textbf{Diagnóstico clínico}: en tareas de cancelación (``tacha todos los estímulos''), bisección de líneas o copia de dibujos (ej. un reloj o una flor), omiten la mitad izquierda. El ``lado izquierdo'' es relativo y depende del \textbf{sistema de referencia} (centrado en el cuerpo/observador o centrado en el objeto).
+  \item \textbf{Extinción visual}: cuando se presenta un solo estímulo a la izquierda o a la derecha, el paciente suele detectarlo; pero si se presentan \textbf{dos estímulos simultáneos} (uno en cada hemicampo), la captura atencional ejercida por el estímulo ipsilesional (derecho) \textbf{extingue} la consciencia del estímulo contralesional (izquierdo). Es, por tanto, un trastorno de \textbf{competición atencional}, no una ceguera sensorial primaria.
+  \item \textbf{Déficit de desenganche atencional}: en la tarea de Posner pueden orientar la atención hacia señales presentadas a la izquierda o a la derecha, pero fallan específicamente al intentar \textbf{desenganchar} la atención de una señal inválida en el lado derecho (sano) para reorientarla hacia el izquierdo. Además muestran un \textbf{aumento del parpadeo atencional} por reducción global de recursos.
+  \item \textbf{Espacio percibido vs. imaginado (Bisiach y Luzzatti)}: al pedir a pacientes milaneses con heminegligencia que imaginaran la plaza del Duomo desde un extremo, solo describían los edificios situados a su derecha imaginada; al pedirles imaginarla desde el extremo opuesto, describían los edificios que antes habían omitido. La representación en memoria está intacta; falla la exploración atencional.
+  \item \textbf{Facilitación basada en objetos (di Pellegrino et al.)}: ante dos tazas simultáneas (izquierda y derecha), la taza izquierda sufre extinción, pero se detecta mucho mejor cuando se le añade un asa o forma una configuración manipulable reconocible.
+  \item \textbf{Procesamiento implícito en la vía ventral --- Experimento de la casa en llamas (Marshall y Halligan, 1988)}: presentan dos dibujos de casas idénticos por su lado derecho, mientras la casa inferior muestra llamas saliendo por el lado izquierdo. La paciente afirma que ambas casas son iguales, pero al forzarla a elegir en cuál prefiere vivir, escoge de forma estadísticamente significativa la casa intacta. La vía ventral occipito-temporal sigue procesando el objeto ignorado hasta un nivel semántico sin acceso consciente.
+\end{itemize}
+
+% =========================================================================
+\section{Fisiología y Redes Neurales de la Atención}
+% =========================================================================
+
+\subsection{Amplificación de la respuesta neural}
+
+Mediante neuroimagen funcional (fMRI), EEG/MEG en humanos y registros unicelulares en monos se ha demostrado que la atención selectiva \textbf{incrementa la actividad neural} en las áreas cerebrales que codifican la dimensión o localización atendida, desde el \textbf{núcleo geniculado lateral (NGL)} del tálamo hasta áreas visuales de alto nivel:
+\begin{itemize}
+  \item Atender al \textbf{movimiento} aumenta la actividad en el área \textbf{MT} y en regiones frontoparietales (Shulman et al., 1999).
+  \item Atender a las \textbf{caras} incrementa la actividad en el \textbf{área fusiforme de caras (FFA)} (Driver, 1998).
+\end{itemize}
+
+\subsection{Modelo de las dos redes atencionales (Corbetta y Shulman, 2008)}
+
+\begin{table}[h!]
+\centering
+\rowcolors{2}{RowAlt}{white}
+\begin{tabularx}{\textwidth}{>{\bfseries}lXXX}
+\toprule
+\textbf{Red} & \textbf{Lateralización} & \textbf{Estructuras principales} & \textbf{Función} \\
+\midrule
+Red frontoparietal dorsal & \textbf{Bilateral} & Surco intraparietal (\textbf{IPS}), campos oculares frontales (\textbf{FEF}) y áreas visuales. & Control interno (\textit{top-down}): selecciona objetivos y conecta estímulos con respuestas voluntarias. \\
+Red frontoparietal ventral & \textbf{Lateralizada al hemisferio derecho} & Unión temporoparietal (\textbf{TPJ}), corteza frontal ventral / ínsula anterior (\textbf{VFC/AI}) y giro frontal medio (\textbf{MFG}). & Control externo (\textit{bottom-up}): actúa como \textbf{\textit{circuit breaker}} que interrumpe y reinicia la actividad en curso para reorientar hacia estímulos fuera del foco. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{cajaClave}[title={Conexión clínico-anatómica}]
+La lateralización derecha de la red frontoparietal ventral (especialmente TPJ y sus conexiones frontales) explica por qué las lesiones en el hemisferio derecho producen heminegligencia espacial izquierda mucho más frecuente y severa que las lesiones izquierdas.
+\end{cajaClave}
+
+% =========================================================================
+\section{Atención y Consciencia Perceptual (Prof.\textsuperscript{a} Ana B. Chica)}
+% =========================================================================
+
+Muchos manuales equiparan percepción con ``percepción consciente'' o asumen que todo lo atendido se vuelve consciente. La evidencia empírica refuta ambas ideas: \textbf{ni toda percepción es consciente, ni toda información atendida accede a la consciencia}.
+
+\subsection{Sentidos de la consciencia y estados alterados}
+
+\begin{itemize}
+  \item \textbf{Sentido intransitivo (``estar consciente'')}: la consciencia como \textbf{estado de vigilia} en un continuo desde el coma y el sueño profundo hasta la alerta plena, condición previa para el procesamiento cognitivo. Depende del \textbf{Sistema Reticular Activador Ascendente (SARA)}: porciones superiores del tronco cerebral hasta el hipotálamo posterior, núcleos talámicos intralaminares y reticular, cerebro basal anterior y sus proyecciones al tálamo y la corteza.
+  \item \textbf{Sentido transitivo (``ser consciente de'' --- consciencia perceptual)}: procesamiento cognitivo que permite el \textbf{reporte} (verbal o no verbal) de un contenido mental específico.
+\end{itemize}
+
+\begin{table}[h!]
+\centering
+\rowcolors{2}{RowAlt}{white}
+\begin{tabularx}{\textwidth}{>{\bfseries}lXXX}
+\toprule
+\textbf{Estado / Síndrome} & \textbf{Vigilia y apertura ocular} & \textbf{Comunicación con el entorno} & \textbf{Diagnóstico diferencial} \\
+\midrule
+Estado de coma & No abre los ojos ni tiene ciclos sueño-vigilia. & Nula (solo reflejos, gestos de dolor o sonidos según profundidad). & Ausencia de vigilia y consciencia. \\
+Estado vegetativo & Recupera apertura ocular y ciclos sueño-vigilia. & Nula (no logra comunicarse ni obedecer órdenes). & Vigilia presente sin consciencia detectable. \\
+Estado de mínima consciencia & Presente. & Sí, aunque \textbf{inconsistente}: obedece órdenes simples, gestos, habla inteligible o movimientos con propósito. & Conducta reproducible pero fluctuante según el estado del paciente. \\
+Síndrome de enclaustramiento (\textit{locked-in}) & \textbf{Consciencia intacta} (sin deterioro cognitivo). & Solo mediante \textbf{movimientos oculares y parpadeo}. & \textbf{Cuadriplejia y anartria} (fallo del efector). Retraso diagnóstico medio: \textbf{78 días} (hasta 4 años; Khanna et al., 2011). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{cajaIdea}[title={Paradigma \textit{local-global} con EEG (Bekinschtein et al., 2009)}]
+Para diagnosticar y predecir la recuperación sin requerir respuestas motoras abiertas, presentaron secuencias de 5 sonidos que combinaban una \textbf{regularidad local} (5.\textsuperscript{o} sonido igual o distinto a los 4 previos) y una \textbf{regularidad global} (si la secuencia actual sigue o rompe el patrón de los 4 ensayos anteriores del bloque; tras 20--30 series \textit{Global Standard} se introducía un \textit{Global Deviant}):
+\begin{itemize}
+  \item \textbf{Efecto local} (mayor negatividad cuando cambia el 5.\textsuperscript{o} sonido): apareció en casi todos los pacientes, incluso en estado vegetativo (procesamiento automático inconsciente).
+  \item \textbf{Efecto global} (diferencia en las ondas cerebrales al romperse la secuencia entre ensayos): \textbf{ninguno} de los 4 pacientes en estado vegetativo lo mostró, pero \textbf{todos} los pacientes en estado de mínima consciencia lo presentaron. Constituye un marcador objetivo de recuperación consciente.
+\end{itemize}
+\end{cajaIdea}
+
+\subsection{Contenidos de consciencia y taxonomía del procesamiento}
+
+\begin{itemize}
+  \item \textbf{Informe parcial de Sperling (1960)}: tras mostrar brevemente una matriz de 12 letras, los participantes tenían la impresión de verlas todas pero solo reportaban 4--5 en informe total. Al introducir una clave auditiva posterior indicando qué fila recordar, reportaban todas las letras de esa fila: toda la matriz se representa brevemente, pero decae durante el reporte.
+  \item \textbf{Consciencia de acceso vs. consciencia fenomenológica (Block, 2011)}:
+  \begin{itemize}
+    \item \textbf{Consciencia de acceso}: información disponible para ser reportada.
+    \item \textbf{Consciencia fenomenológica}: experiencia subjetiva genérica y rica que \textbf{excede} la capacidad de reporte (aunque es menos precisa de lo que creemos; ej. apenas discriminamos el color en la periferia).
+  \end{itemize}
+  \item \textbf{Procesamiento inconsciente (\textit{priming} semántico enmascarado)}: si se presenta ``pan'' o ``pus'' seguida de una máscara, el sujeto no puede identificarla, pero tarda menos en decidir si ``bocadillo'' es palabra o no-palabra (``bcoadioll'') cuando la precedió ``pan'' que cuando la precedió ``pus''. La información no consciente alcanza un \textbf{procesamiento semántico profundo}.
+\end{itemize}
+
+\begin{table}[h!]
+\centering
+\rowcolors{2}{RowAlt}{white}
+\begin{tabularx}{\textwidth}{>{\bfseries}lXX}
+\toprule
+\textbf{Nivel (Dehaene et al., 2006; 2011)} & \textbf{Condiciones de intensidad y atención} & \textbf{Acceso a consciencia / Ejemplo} \\
+\midrule
+Subliminal (subconsciente) & Estímulo de baja intensidad o fuertemente enmascarado (atendido o no atendido). & \textbf{No puede reportarse ni aunque prestemos atención} al lugar exacto (ej. \textit{priming} enmascarado, visión ciega). \\
+Preconsciente & Estímulo suficientemente intenso, pero \textbf{no atendido} (recursos ocupados). & Podría ser consciente si capturara la atención o memoria de trabajo (ej. peatón al conducir mientras enviamos un WhatsApp; ceguera al cambio). \\
+Consciente & Estímulo suficientemente intenso \textbf{y atendido}. & Accede al espacio neuronal global y puede reportarse verbal o no verbalmente. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Neuropsicología de la consciencia y papel diferencial de las redes atencionales}
+
+\begin{itemize}
+  \item \textbf{Visión ciega (\textit{Blindsight}; Weiskrantz, 1986)}: pacientes con lesión en la \textbf{corteza visual primaria (V1)} que dicen estar completamente ciegos en una parte del campo visual pero, si se les fuerza a responder, discriminan movimiento u orientación de líneas por encima del azar. Se explica por la acción de los \textbf{colículos superiores} (que reciben información de la retina y del NGL del tálamo). Al igual que en el enmascaramiento, \textbf{la atención no logra hacer conscientes estos estímulos} porque están dañadas las vías desde el lóbulo occipital hacia la vía ventral temporal.
+  \item \textbf{Heminegligencia y extinción (Bartolomeo, Thiebaut de Schotten y Chica, 2013)}: como la lesión parietal derecha impide desenganchar la atención del lado ipsilesional, solo en condiciones de \textbf{competición perceptual} bilateral deja de acceder a consciencia el estímulo contralesional, demostrando una relación estrecha entre atención y consciencia en esa situación.
+\end{itemize}
+
+\begin{cajaClave}[title={La atención no es unitaria: hallazgos del grupo de Ana B. Chica (UGR)}]
+En tareas de detección de estímulos cercanos al \textbf{umbral de la consciencia} manipulando las tres redes atencionales de Posner:
+\begin{itemize}
+  \item \textbf{Orientación espacial (Chica et al., 2011)}: la atención espacial \textbf{exógena} mejora de forma consistente la sensibilidad perceptual para detectar estímulos en el umbral, mientras que la atención espacial \textbf{endógena (\textit{top-down})} \textbf{no siempre} mejora el acceso consciente.
+  \item \textbf{Alerta fásica (Kusnir, Chica, Mitsumasu y Bartolomeo, 2011)}: una señal auditiva de alerta fásica mejora la percepción visual consciente.
+  \item \textbf{Control ejecutivo (Colás, Triviño y Chica, 2017)}: el control de interferencia también modula la percepción consciente.
+\end{itemize}
+\textbf{Conclusión final}: existen múltiples procesos inconscientes que influyen en la conducta; algunos sistemas atencionales (como la orientación exógena o la alerta fásica) facilitan el acceso consciente de estímulos preconscientes, pero otros sistemas o contextos (estímulos subliminales, \textit{blindsight}, o categorización rápida de escenas naturales y caras) disocian claramente atención y consciencia.
+\end{cajaClave}
+
+\end{document}

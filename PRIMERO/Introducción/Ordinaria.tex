@@ -1,0 +1,1918 @@
+\documentclass[10pt,a4paper]{article}
+
+% --- Codificación e idioma ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[htt]{hyphenat}
+\usepackage{textcomp}
+\usepackage{amsmath,amssymb}
+
+% --- Márgenes y diseño de página ---
+\usepackage[margin=1.8cm,top=2.1cm,bottom=2.0cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{parskip}
+\usepackage{needspace}
+
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+
+% --- Colores y cajas ---
+\usepackage[table]{xcolor}
+\definecolor{Primary}{HTML}{1B4965}
+\definecolor{Accent}{HTML}{2A6F97}
+\definecolor{SoftBg}{HTML}{F0F6FA}
+\definecolor{WarmBg}{HTML}{FFF8E7}
+\definecolor{WarmBorder}{HTML}{D99B26}
+\definecolor{Muted}{HTML}{5C6B73}
+\definecolor{RowAlt}{HTML}{F5F9FC}
+
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyvrb}
+\usepackage[colorlinks=true,linkcolor=Accent,urlcolor=Accent]{hyperref}
+
+% --- Cabeceras y pies de página ---
+\setlength{\headheight}{22pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{Muted}\textsc{Introducción a la Psicología}}
+\fancyhead[R]{\small\color{Muted}Convocatoria Ordinaria (Temas 1, 2 y 3)}
+\fancyfoot[C]{\small\color{Muted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Primary!25}\leaders\hrule height \headrulewidth\hfill}}
+
+% --- Estilo de secciones ---
+\titleformat{\section}
+  {\needspace{5\baselineskip}\Large\bfseries\color{Primary}}
+  {\thesection.}{0.5em}{}
+  [\vspace{0.15em}{\color{Accent!60}\titlerule[1pt]}]
+
+\titleformat{\subsection}
+  {\needspace{4\baselineskip}\large\bfseries\color{Accent}}
+  {\thesubsection}{0.5em}{}
+
+\titleformat{\subsubsection}
+  {\needspace{3\baselineskip}\normalsize\bfseries\color{Primary!85}}
+  {\thesubsubsection}{0.5em}{}
+
+% --- Estilo de listas ---
+\setlist[itemize]{leftmargin=1.3em, itemsep=0.22em, topsep=0.2em}
+\setlist[enumerate]{leftmargin=1.5em, itemsep=0.22em, topsep=0.2em}
+
+% --- Cajas personalizadas ---
+\newtcolorbox{cajaClave}[1][]{
+  colback=SoftBg,
+  colframe=Accent,
+  coltitle=white,
+  boxrule=0.8pt,
+  arc=3pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  fonttitle=\bfseries,
+  #1
+}
+
+\newtcolorbox{cajaIdea}[1][]{
+  colback=WarmBg,
+  colframe=WarmBorder,
+  coltitle=white,
+  boxrule=0.8pt,
+  arc=3pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  fonttitle=\bfseries,
+  #1
+}
+
+\newtcolorbox{cajaDiagrama}[1][]{
+  colback=SoftBg!60,
+  colframe=Primary!35,
+  boxrule=0.6pt,
+  arc=3pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  #1
+}
+
+\begin{document}
+
+% --- Portada / Cabecera ---
+\begin{tcolorbox}[
+  colback=Primary,
+  colframe=Primary,
+  arc=4pt,
+  left=14pt, right=14pt, top=12pt, bottom=12pt,
+  boxrule=0pt
+]
+  {\color{white}\Huge\bfseries Introducción a la Psicología}\\[0.35em]
+  {\color{SoftBg}\large Convocatoria Ordinaria \textbullet\ Temas 1, 2 y 3 Completos}
+\end{tcolorbox}
+
+\vspace{0.4em}
+\tableofcontents
+\newpage
+
+
+\section{Bloque I: Tema 1 --- Historia y Psicología como Ciencia}
+
+\textbf{Psicología}: ciencia de la conducta y de los procesos mentales. Comenzó centrada en el alma, pasó a la mente y la experiencia consciente, después a la conducta observable y finalmente integró los procesos mentales desde el enfoque cognitivo.
+
+
+
+\subsection{Bloque I: Historia de la Psicología}
+
+
+\subsubsection{1. Inicios experimentales: Wundt y Estructuralismo}
+
+\begin{itemize}
+  \item \textbf{Wilhelm Wundt (1879)}: funda el primer laboratorio experimental de psicología; marca el paso de la filosofía a la psicología experimental.
+  \item \textbf{Objeto de estudio (Wundt)}: la experiencia consciente, analizada de forma experimental y controlada.
+  \item \textbf{Introspección}: observación y descripción de la propia experiencia consciente.
+  \item \textbf{Críticas a Wundt}: falta de objetividad, grandes desacuerdos entre informes de distintos sujetos e imposibilidad de abordar conductas animales o infantiles.
+  \item \textbf{Estructuralismo (Edward B. Titchener)}: influido por Wundt; descompone la experiencia consciente compleja en sus elementos básicos mediante una introspección más cualitativa.
+  \item \textbf{Elementos básicos}: sensaciones, imágenes y sentimientos.
+\end{itemize}
+
+\subsubsection{2. Funcionalismo}
+
+\begin{itemize}
+  \item \textbf{Autores clave}: William James y Mary Whiton Calkins (1905, primera mujer presidenta de la APA).
+  \item \textbf{Influencia}: teoría de la evolución de Darwin.
+  \item \textbf{Objeto de estudio}: función y utilidad de los procesos mentales y la conducta en la adaptación al ambiente (\textit{¿para qué sirve y por qué hacemos lo que hacemos?}).
+  \item \textbf{Conciencia}: flujo continuo y dinámico (\textit{corriente de la conciencia}), no elementos estáticos aislados.
+  \item \textbf{Aportación}: abre la puerta al método comparativo, al estudio de niños, animales y diferencias individuales.
+\end{itemize}
+
+\subsubsection{3. Psicoanálisis (Sigmund Freud)}
+
+\begin{itemize}
+  \item \textbf{Premisa central}: la conducta está determinada por deseos, motivos y conflictos inconscientes.
+  \item \textbf{Métodos}: análisis de síntomas, sueños, lapsus y asociación libre.
+  \item \textbf{Conceptos clave}: impulsos inconscientes, conflictos con las normas sociales, concepción energética de la personalidad y homeostasis.
+  \item \textbf{Crítica científica}: no es falsable ni entra en las ciencias empíricas; si el paciente niega un conflicto, la teoría alega negación o represión, autoconfirmándose siempre.
+\end{itemize}
+\begin{cajaClave}[title={Clave de examen}]
+El psicoanálisis de Freud queda fuera de las ciencias empíricas porque no es falsable: cualquier negación del paciente se interpreta como negación o represión, por lo que la teoría siempre se autoconfirma.
+\end{cajaClave}
+
+
+\subsubsection{4. Conductismo}
+
+\begin{itemize}
+  \item \textbf{John B. Watson}: la psicología debe estudiar objetivamente la conducta observable, priorizando medición, objetividad y replicabilidad en laboratorio (en animales y humanos).
+  \item \textbf{Ivan Pavlov (Condicionamiento Clásico)}: reflejos condicionados y aprendizaje por asociación (antecedente decisivo).
+  \item \textbf{Edward Thorndike}: conexionismo, aprendizaje por asociación y ley del efecto.
+  \item \textbf{Watson y Rayner}: experimento del pequeño Albert.
+  \item \textbf{B. F. Skinner (Condicionamiento Operante)}: caja experimental; estudia cómo las consecuencias modifican la probabilidad de que una conducta vuelva a ocurrir.
+  \item \textbf{Crítica}: al limitarse a lo observable, trata la mente como una «caja negra» y deja fuera memoria, atención, pensamientos o sueños.
+\end{itemize}
+
+\subsubsection{5. Gestalt, Humanismo y Psicología Cognitiva}
+
+\begin{itemize}
+  \item \textbf{Gestalt}: «El todo es más grande que la suma de todas las partes»; el sistema perceptivo organiza activamente la información (frente a los elementos aislados de Titchener).
+  \item \textbf{Autores y hallazgos de la Gestalt}: Max Wertheimer (movimiento aparente, fenómeno Phi), Wolfgang Köhler (aprendizaje por \textit{insight} en chimpancés) y Kurt Koffka.
+  \item \textbf{Críticas a la Gestalt}: falta de precisión conceptual, escaso valor predictivo y dificultad de formalización.
+  \item \textbf{Humanismo}: estudia el desarrollo y potencial humano.
+  \item \textbf{Autores del Humanismo}: Abraham Maslow (autorrealización, pirámide de Maslow) y Carl Rogers (crecimiento personal, terapia centrada en la persona/cliente).
+  \item \textbf{Críticas al Humanismo}: muestras pequeñas, términos vagos, exclusión del inconsciente y poca investigación (la jerarquía de Maslow no está avalada científicamente hoy, aunque se aplica en empresa).
+  \item \textbf{Psicología Cognitiva}: estudio científico de los procesos mentales (adquisición, procesamiento, almacenamiento y uso de la información), usando la conducta como evidencia experimental.
+  \item \textbf{Autores e influencias del Cognitivismo}: Jerome Bruner y George Miller (centro de estudios cognitivos, 1960); metáfora del ordenador influida por la máquina de Turing (Alan Turing).
+\end{itemize}
+
+\subsubsection{Cuadro comparativo de escuelas psicológicas}
+
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=0.98\hsize\raggedright\arraybackslash}X >{\hsize=0.98\hsize\raggedright\arraybackslash}X >{\hsize=1.061\hsize\raggedright\arraybackslash}X >{\hsize=0.979\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Corriente} & \textbf{Autor(es)} & \textbf{Idea / Objeto principal} & \textbf{Crítica principal / Situación} \\
+\midrule
+\textbf{Estructuralismo} & Wundt, Titchener & Elementos de la conciencia; introspección & Subjetiva; excluye animales/niños \\
+\rowcolor{RowAlt} \textbf{Funcionalismo} & W. James, Calkins & Función adaptativa; corriente de conciencia & Abre el método comparativo \\
+\textbf{Psicoanálisis} & S. Freud & Inconsciente, sueños, asociación libre & No es falsable \\
+\rowcolor{RowAlt} \textbf{Conductismo} & Watson, Skinner & Conducta observable; condicionamiento & Ignora la mente («caja negra») \\
+\textbf{Gestalt} & Wertheimer, Köhler & Organización global; \textit{insight}, fenómeno Phi & Falta de precisión y predicción \\
+\rowcolor{RowAlt} \textbf{Humanismo} & Maslow, Rogers & Autorrealización; terapia centrada en persona & Muestras pequeñas; poca investigación \\
+\textbf{Cognitivismo} & Bruner, Miller, Turing & Procesos mentales; metáfora del ordenador & Enfoque dominante actual \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+
+
+\subsection{Bloque II: La Psicología como Ciencia}
+
+
+\subsubsection{1. Intuición vs. Ciencia y Sesgos Cognitivos}
+
+\begin{itemize}
+  \item \textbf{Intuición / Sentido común}: juicios rápidos y automáticos basados en la experiencia; útiles, pero frecuentemente sesgados.
+  \item \textbf{Falacia de conjunción}: creer que dos sucesos combinados son más probables que uno solo por separado (\$P(A \textbackslash\{\}cap B) \textbackslash\{\}le P(A)\$; ej. Linda es más probable que sea solo cajera a que sea cajera y feminista).
+  \item \textbf{Sesgo de confirmación}: buscar, interpretar o valorar únicamente información que apoya nuestras creencias previas, ignorando la que las contradice (ej. tarea de la regla 2-4-6).
+  \item \textbf{Efecto Forer (o Barnum)}: aceptar descripciones vagas y generales como si fueran específicas y personales (base de horóscopos y pseudociencias).
+  \item \textbf{Definición operacional}: concreción exacta de cómo se manipula o mide una variable abstracta (ej. medir rendimiento cognitivo como número de aciertos en 10 minutos).
+  \item \textbf{Evidencia empírica}: datos objetivos obtenidos mediante observación o medición sistemática.
+\end{itemize}
+
+\subsubsection{2. Métodos Descriptivos}
+
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=0.738\hsize\raggedright\arraybackslash}X >{\hsize=1.04\hsize\raggedright\arraybackslash}X >{\hsize=1.222\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Método} & \textbf{En qué consiste} & \textbf{Ventajas / Riesgos} \\
+\midrule
+\textbf{Observación naturalista} & Observar la conducta en su entorno espontáneo sin intervenir. & \textbf{Riesgos}: reactividad (el sujeto cambia al sentirse observado) y sesgo del observador. \\
+\rowcolor{RowAlt} \textbf{Estudio de caso} & Análisis en profundidad de un único individuo o situación (ej. Phineas Gage). & \textbf{Ventaja}: gran detalle y genera hipótesis. \textbf{Límite}: no es representativo ni generalizable. \\
+\textbf{Encuestas} & Cuestionarios o entrevistas a muchas personas de forma rápida y económica. & \textbf{Riesgos}: muestras no representativas, preguntas sesgadas y deseabilidad social. \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+
+\subsubsection{3. Método Correlacional}
+
+\begin{itemize}
+  \item \textbf{Coeficiente de Pearson (r)}: varía de -1 a +1.
+  \item \textbf{Signo (dirección)}: positivo (ambas variables suben o bajan juntas), negativo (una sube y la otra baja), cero (sin relación lineal).
+  \item \textbf{Valor absoluto (fuerza)}: cuanto más cerca de \$|1|\$, más fuerte es la relación lineal.
+  \item \textbf{Valor p}: valora si el resultado es compatible con una correlación poblacional nula (significación estadística).
+  \item \textbf{Utilidad}: permite predecir e investigar variables que no se pueden manipular (ej. altura) o no se deben manipular por ética (ej. drogas).
+  \item \textbf{Problema de la direccionalidad}: en una correlación no se sabe si X causa Y, o si Y causa X.
+  \item \textbf{Problema de la tercera variable}: una variable oculta Z puede ser la causa real que hace variar a X e Y a la vez.
+\end{itemize}
+\begin{cajaClave}[title={Clave de examen}]
+\textbf{Correlación \$\textbackslash\{\}neq\$ Causalidad}. Toda relación correlacional está sujeta a dos problemas clásicos que impiden establecer causalidad: la \textbf{direccionalidad} (\$X \textbackslash\{\}to Y\$ vs. \$Y \textbackslash\{\}to X\$) y la \textbf{tercera variable} (una variable oculta Z que causa simultáneamente X e Y).
+\end{cajaClave}
+
+
+\subsubsection{4. Método Experimental (Causalidad)}
+
+\begin{itemize}
+  \item \textbf{Variable Independiente (VI)}: causa manipulada por el investigador.
+  \item \textbf{Variable Dependiente (VD)}: efecto medido tras aplicar la manipulación.
+  \item \textbf{Variable de confusión}: variable ajena que varía sistemáticamente entre condiciones y podría explicar los cambios en la VD.
+  \item \textbf{Grupo experimental}: recibe la manipulación activa de la VI.
+  \item \textbf{Grupo de control}: línea de comparación, sin manipulación.
+  \item \textbf{Muestreo aleatorio}: afecta a la generalización de los resultados a la población.
+  \item \textbf{Asignación aleatoria}: reparte a los participantes al azar entre condiciones; garantiza la validez interna creando grupos equivalentes y eliminando diferencias previas.
+  \item \textbf{Placebo}: tratamiento idéntico en apariencia pero sin principio activo; controla las expectativas del participante.
+  \item \textbf{Ciego simple (enmascaramiento)}: el participante no sabe en qué grupo está.
+  \item \textbf{Doble ciego}: ni participantes ni investigadores saben quién está en cada condición (elimina expectativas de ambos).
+  \item \textbf{Diseño cuasi-experimental}: compara grupos preexistentes (ej. con vs. sin esquizofrenia) sin asignación aleatoria; no permite concluir causalidad de forma tajante.
+  \item \textbf{Replicación directa}: calcando las condiciones originales.
+  \item \textbf{Replicación conceptual}: evaluando la misma hipótesis con medidas, procedimientos o muestras distintas.
+\end{itemize}
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=0.737\hsize\raggedright\arraybackslash}X >{\hsize=1.006\hsize\raggedright\arraybackslash}X >{\hsize=1.257\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Comparación} & \textbf{Opción A} & \textbf{Opción B} \\
+\midrule
+\textbf{Grupos experimentales} & \textbf{Grupo experimental}: recibe la manipulación activa de la VI & \textbf{Grupo de control}: línea de comparación, sin manipulación \\
+\rowcolor{RowAlt} \textbf{Técnicas aleatorias} & \textbf{Muestreo aleatorio}: permite generalizar los resultados a la población & \textbf{Asignación aleatoria}: garantiza la validez interna (grupos equivalentes sin diferencias previas) \\
+\textbf{Enmascaramiento} & \textbf{Ciego simple}: solo el participante desconoce en qué grupo está & \textbf{Doble ciego}: ni participantes ni investigadores conocen la condición asignada \\
+\rowcolor{RowAlt} \textbf{Diseño causal vs. preexistente} & \textbf{Experimental}: usa asignación aleatoria y permite concluir causalidad & \textbf{Cuasi-experimental}: compara grupos preexistentes sin asignación aleatoria; no concluye causalidad tajante \\
+\textbf{Tipos de replicación} & \textbf{Directa}: calca las condiciones originales & \textbf{Conceptual}: evalúa la misma hipótesis con medidas, procedimientos o muestras distintas \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+\begin{cajaClave}[title={Clave de examen}]
+No confundas \textbf{muestreo aleatorio} (generalización a la población) con \textbf{asignación aleatoria} (validez interna al crear grupos equivalentes). Si faltan grupos asignados al azar porque los grupos son preexistentes (como pacientes con vs. sin esquizofrenia), el diseño es \textbf{cuasi-experimental} y no permite concluir causalidad de forma tajante.
+\end{cajaClave}
+
+
+
+\section{Bloque II: Tema 2 --- Sensación, Percepción, Atención y Memoria}
+
+
+\subsection{Sensación y Percepción}
+
+La forma que tenemos para relacionarnos con el entorno es a través de la \textbf{sensación} y la \textbf{percepción}.
+
+
+\begin{itemize}
+  \item \textbf{Prosopagnosia}: trastorno neurológico caracterizado por la incapacidad para percibir y reconocer rostros familiares (ejemplo de la diferencia entre sensación y percepción).
+  \item \textbf{Giro fusiforme (FFA)}: área cerebral especializada en el reconocimiento de las caras.
+\end{itemize}
+
+\subsubsection{1. Continuo Sensación--Percepción}
+
+\begin{itemize}
+  \item \textbf{Sensación}: procesamiento de abajo a arriba (\textit{bottom-up}); vista, oído, olfato, etc. reciben y transmiten estímulos externos.
+  \item \textbf{Percepción}: procesamiento de arriba a abajo (\textit{top-down}); el cerebro organiza, interpreta y contextualiza la información sensorial para construir una representación significativa del entorno.
+  \item \textbf{Umbral absoluto}: cantidad mínima de energía que puede ser detectada como estimulación el 50 \% de las veces.
+  \item \textbf{Umbral diferencial}: cambio de estimulación más pequeño que puede ser detectado el 50 \% de las veces.
+  \item \textbf{Ley de Weber}: el incremento en la intensidad del estímulo necesario para provocar un cambio de sensación es proporcional a la intensidad del estímulo inicial.
+  \item \textbf{Flujo del procesamiento visual}: Escena $\rightarrow$ Procesamiento retiniano (bastones y conos $\rightarrow$ células bipolares $\rightarrow$ células ganglionares) $\rightarrow$ Detección de características (bordes, líneas, ángulos) $\rightarrow$ Procesamiento en paralelo (color, movimiento, forma, profundidad) $\rightarrow$ Reconocimiento (interpretación a partir de imágenes almacenadas).
+\end{itemize}
+
+\subsubsection{2. Sistema visual: características de las ondas de luz}
+
+\begin{itemize}
+  \item \textbf{Ondas de luz}: estímulos físicos percibidos por los ojos.
+  \item \textbf{Longitud de onda}: distancia entre dos crestas consecutivas; determina el \textbf{color}. Rango visible: 400 a 700 nm (700 nm $\rightarrow$ rojo; 400 nm $\rightarrow$ violeta; espectro: rojo -- naranja -- amarillo -- verde -- azul -- índigo -- violeta).
+  \item \textbf{Amplitud de onda}: altura de la onda en su cresta; determina el \textbf{brillo} (mayor amplitud $\rightarrow$ mayor brillo | menor amplitud $\rightarrow$ menor brillo).
+\end{itemize}
+
+\subsubsection{3. Cómo funcionan los ojos y estructura de la retina}
+
+El cerebro no puede procesar energías físicas como las ondas de luz; en nuestros ojos hay células receptoras especializadas en la \textbf{transducción} (conversión de energía física en señales neuronales que el cerebro puede entender).
+
+
+\begin{itemize}
+  \item \textbf{Córnea}: membrana transparente y protectora que cubre la parte frontal del ojo.
+  \item \textbf{Pupila}: pequeña abertura en el iris por la que entra la luz al ojo.
+  \item \textbf{Cristalino}: parte transparente del ojo dentro de la pupila que enfoca la luz en la retina.
+  \item \textbf{Retina}: revestimiento del ojo que contiene las células receptoras sensibles a la luz.
+  \item \textbf{Bastones}: células receptoras en la retina responsables de la visión nocturna y acromática.
+  \item \textbf{Conos}: células receptoras en la retina responsables de la visión con luz brillante y el color.
+\end{itemize}
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=1.0\hsize\raggedright\arraybackslash}X >{\hsize=1.0\hsize\raggedright\arraybackslash}X >{\hsize=1.0\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Característica} & \textbf{Bastones} & \textbf{Conos} \\
+\midrule
+\textbf{Cantidad por ojo} & 120 millones & 6 millones \\
+\rowcolor{RowAlt} \textbf{Ubicación} & Periferia de la retina & Fóvea y retina central \\
+\textbf{Luz} & Poca luz & Luz brillante \\
+\rowcolor{RowAlt} \textbf{Color} & Acromática (sin color) & Cromática (en color) \\
+\textbf{Agudeza visual} & Baja agudeza visual & Alta agudeza visual \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+
+\subsubsection{4. Teorías de la visión del color}
+
+La visión del color se explica mediante la combinación de la teoría tricromática y la teoría del proceso oponente:
+
+
+\begin{itemize}
+  \item \textbf{Teoría tricromática}: tres tipos de conos, cada uno sensible a diferentes rangos de longitudes de onda (azul, verde y rojo); los colores percibidos resultan de distintos patrones de activación de los tres tipos de conos.
+\begin{itemize}
+  \item \textbf{Dificultades}: no podemos producir una mezcla aditiva que se perciba como azul-amarillenta o rojo-verdosa; tampoco explica las imágenes residuales de colores complementarios (fenómeno de la \textbf{postimagen}).
+\end{itemize}
+  \item \textbf{Teoría del proceso oponente}: tres sistemas de células de proceso oponente (rojo--verde, azul--amarillo y negro--blanco) que procesan la información del color tras los conos. Los colores en cada sistema se oponen entre sí (si uno es estimulado, el otro es inhibido). Se han encontrado células ganglionares, del tálamo y de la corteza visual que responden así.
+  \item \textbf{Teoría compuesta}: la información del color es procesada por los conos según la teoría tricromática, pero en las células posteriores al receptor se procesa según la teoría del proceso oponente.
+\end{itemize}
+
+\subsubsection{5. Procesamiento en la retina y vía visual}
+
+\begin{itemize}
+  \item \textbf{Células bipolares}: neuronas que conectan los receptores en la retina con las células ganglionares.
+  \item \textbf{Células ganglionares}: neuronas que conectan las células bipolares de los ojos con el encéfalo.
+  \item \textbf{Punto ciego}: zona de la retina sin fotorreceptores por donde sale el nervio óptico.
+  \item \textbf{Vía visual y quiasma óptico}: la información viaja desde el nervio óptico, pasando por el tálamo, hasta la corteza visual (lóbulo occipital). Por la óptica del ojo, el hemicampo izquierdo se proyecta en la parte derecha de las retinas y el derecho en la izquierda; en el quiasma óptico parte de las fibras se cruzan, de modo que:
+\begin{itemize}
+  \item \textbf{Corteza visual derecha}: procesa el hemicampo visual izquierdo.
+  \item \textbf{Corteza visual izquierda}: procesa el hemicampo visual derecho.
+\end{itemize}
+\end{itemize}
+
+\subsubsection{6. Procesamiento visual: modularidad e integración}
+
+\begin{itemize}
+  \item \textbf{Células detectoras de características (Hubel y Wiesel)}: neuronas especializadas en detectar elementos particulares del campo visual (líneas horizontales o verticales) y otras más complejas (movimiento, profundidad, color).
+  \item \textbf{Procesamiento en paralelo}: pacientes con lesiones cerebrales muestran sistemas parcialmente especializados (movimiento, forma, profundidad, color) que procesan en paralelo y luego se integran para percibir un objeto único.
+\end{itemize}
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=1.0\hsize\raggedright\arraybackslash}X >{\hsize=1.0\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Área cerebral (módulo)} & \textbf{Función / Característica procesada} \\
+\midrule
+\textbf{V1 (Corteza visual primaria)} & Bordes, orientación de líneas, contraste básico \\
+\rowcolor{RowAlt} \textbf{V2 y V3} & Formas complejas y combinación de bordes \\
+\textbf{V4} & Color y detalles finos de forma \\
+\rowcolor{RowAlt} \textbf{MT / V5} & Movimiento y dirección del movimiento \\
+\textbf{Giro fusiforme (FFA)} & Reconocimiento de rostros \\
+\rowcolor{RowAlt} \textbf{Área LOC} & Reconocimiento de objetos \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+\begin{itemize}
+  \item \textbf{El problema de la integración (\textit{binding problem})}: ¿cómo combina el cerebro las características visuales procesadas por diferentes áreas para percibir un objeto unitario? Mecanismos implicados: (1) organización espacial de la información, (2) interacciones entre áreas visuales y (3) atención.
+\end{itemize}
+
+\subsubsection{7. Interpretación perceptiva: expectativas y contexto}
+
+\begin{itemize}
+  \item \textbf{Set perceptivo}: predisposición a interpretar los estímulos de una determinada manera, influida por expectativas, experiencias previas y contexto cultural. Una misma información sensorial puede dar lugar a diferentes interpretaciones (ej.: figuras ambiguas como pato--conejo).
+  \item \textbf{Efecto Margaret Thatcher}: en un rostro invertido cuesta detectar alteraciones en sus rasgos, pero en posición normal se perciben como grotescas. Muestra que el reconocimiento facial depende de mecanismos especializados en la configuración global de la cara (peor invertida) y de nuestras expectativas sobre cómo debe verse un rostro.
+  \item \textbf{Efecto contextual (Bruner y Minturn, 1955)}: uso del contexto actual de la información sensorial para determinar su significado (un mismo símbolo ambiguo se percibe como B entre letras y como 13 entre números).
+\end{itemize}
+
+\subsubsection{8. Percepción de la forma o Gestalt}
+
+Tendencia a organizar las piezas de información en un conjunto ordenado o \textbf{Gestalt} (organización de la información visual).
+
+
+\begin{itemize}
+  \item \textbf{Figura--fondo}: el sistema perceptivo organiza la imagen en \textbf{figura} (objeto al que prestamos atención) y \textbf{fondo} (contexto sobre el que destaca).
+  \item \textbf{Vaso de Rubin}: ilusión de ambigüedad figura--fondo; la percepción es reversible al variar la atención.
+  \item \textbf{Proximidad}: agrupamos los elementos que están cerca entre sí.
+  \item \textbf{Semejanza}: agrupamos elementos con características visuales similares.
+  \item \textbf{Continuidad}: percibimos líneas y trayectorias continuas, no fragmentos aislados.
+  \item \textbf{Cierre}: completamos mentalmente las partes que faltan de una figura.
+\end{itemize}
+
+\subsubsection{9. Percepción de la profundidad}
+
+Capacidad para estimar distancias y posiciones relativas de los objetos y percibir un mundo 3D a partir de imágenes retinianas 2D.
+
+
+\begin{itemize}
+  \item \textbf{Ilusión de las mesas de Roger Shepard}: dos mesas idénticas parecen distintas porque el sistema visual interpreta la escena en 3D y corrige automáticamente la perspectiva, alterando la forma percibida.
+\end{itemize}
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=0.713\hsize\raggedright\arraybackslash}X >{\hsize=0.713\hsize\raggedright\arraybackslash}X >{\hsize=1.574\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Tipo de señal} & \textbf{Señal} & \textbf{Mecanismo} \\
+\midrule
+\textbf{Binocular} (requieren ambos ojos) & \textbf{Disparidad retiniana} & Diferencia entre las imágenes de ambas retinas por la separación ocular ($\approx$ 6 cm). Es mayor en objetos cercanos y menor en lejanos; genera visión estereoscópica (3D). \\
+\rowcolor{RowAlt} \textbf{Binocular} (requieren ambos ojos) & \textbf{Convergencia ocular} & Al mirar objetos próximos, ambos ojos giran hacia dentro; el grado de convergencia aporta información sobre la distancia. \\
+\textbf{Monocular} (basta un solo ojo) & \textbf{Perspectiva lineal} & Las líneas paralelas parecen converger al alejarse; los objetos cercanos al punto de convergencia se perciben más lejanos. \\
+\rowcolor{RowAlt} \textbf{Monocular} (basta un solo ojo) & \textbf{Tamaño relativo} & Entre objetos de tamaño real semejante, el que proyecta una imagen retiniana menor se percibe más lejano. \\
+\textbf{Monocular} (basta un solo ojo) & \textbf{Gradiente de textura} & En una superficie con elementos repetidos, los cercanos se perciben más grandes y separados, y los lejanos más pequeños y densos. \\
+\rowcolor{RowAlt} \textbf{Monocular} (basta un solo ojo) & \textbf{Superposición} & Cuando un objeto oculta parcialmente a otro, el primero se percibe más cercano y el segundo más lejano. \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+
+\subsubsection{10. Constancias perceptivas y luminosidad}
+
+\begin{itemize}
+  \item \textbf{Constancia perceptiva}: capacidad para percibir los objetos como relativamente estables aunque cambie la imagen retiniana:
+\begin{itemize}
+  \item \textbf{Constancia de tamaño}: un coche que se aleja proyecta una imagen retiniana menor, pero se sigue percibiendo del mismo tamaño.
+  \item \textbf{Constancia de forma}: una puerta al abrirse cambia su proyección retiniana, pero se sigue percibiendo rectangular.
+  \item \textbf{Constancia de color}: una manzana roja sigue viéndose roja bajo luz solar o luz artificial amarillenta, aunque la luz reflejada cambie.
+\end{itemize}
+  \item \textbf{Percepción de la luminosidad (Ilusión de Adelson)}: el brillo percibido depende del contexto y de inferencias sobre la iluminación (sombra).
+\end{itemize}
+
+\subsubsection{11. Conclusiones: la percepción como proceso activo}
+
+La percepción no es una copia pasiva de la realidad:
+
+
+\begin{itemize}
+  \item \textbf{Organiza la información sensorial}: construye objetos y escenas coherentes.
+  \item \textbf{Depende del contexto y de la experiencia}: expectativas y conocimientos previos influyen en lo que percibimos.
+  \item \textbf{Interpreta la información disponible}: usa claves para estimar profundidad, tamaño y claridad.
+  \item \textbf{Es un proceso activo y constructivo}: permite interpretar el entorno de forma rápida y eficaz.
+\end{itemize}
+\begin{cajaClave}[title={Clave de examen}]
+Las ilusiones perceptivas revelan cómo funciona nuestro sistema perceptivo.
+\end{cajaClave}
+
+
+
+\subsection{Atención}
+
+
+\subsubsection{1. Atención selectiva y fenómenos asociados}
+
+\begin{itemize}
+  \item \textbf{Atención selectiva}: mecanismo que permite centrarse en los estímulos o tareas relevantes ignorando los distractores.
+  \item \textbf{Ceguera por inatención}: incapacidad para percibir un estímulo inesperado pero visible cuando la atención está ocupada en otra tarea (\textit{Monkey Business Illusion}, Daniel Simons).
+  \item \textbf{Ceguera al cambio}: dificultad para detectar modificaciones en una escena visual, especialmente tras una breve interrupción visual; una pista dirigida a la zona facilita la detección.
+  \item \textbf{Escucha dicótica (\textit{shadowing})}: se presentan dos mensajes simultáneos (uno por cada oído) y el sujeto repite en voz alta el mensaje atendido.
+\begin{itemize}
+  \item Se recuerda bien el mensaje atendido; del no atendido apenas se recuerda contenido semántico, pero sí cambios físicos (tono, voz hombre/mujer).
+  \item \textbf{Excepciones}: el propio nombre (\textbf{efecto cóctel party}) o cambios que mantienen la continuidad semántica captan la atención.
+\end{itemize}
+\end{itemize}
+
+\subsubsection{2. Modelos de filtro y carga perceptiva}
+
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=0.892\hsize\raggedright\arraybackslash}X >{\hsize=0.892\hsize\raggedright\arraybackslash}X >{\hsize=0.892\hsize\raggedright\arraybackslash}X >{\hsize=1.324\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Modelo} & \textbf{Autor(es)} & \textbf{Selección} & \textbf{Qué ocurre con lo no atendido} \\
+\midrule
+\textbf{Filtro rígido} & Broadbent (1958) & Temprana (por rasgos físicos) & Se bloquea por completo antes del análisis semántico. \\
+\rowcolor{RowAlt} \textbf{Filtro atenuado} & Treisman (1964) & Temprana (con atenuación) & Se atenúa; estímulos con umbral bajo (propio nombre) pueden reconocerse. \\
+\textbf{Filtro tardío} & Deutsch y Deutsch (1963) & Tardía (tras análisis semántico) & Todo se analiza semánticamente; se selecciona lo más relevante para conciencia y respuesta. \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+\begin{itemize}
+  \item \textbf{Teoría de la carga perceptiva (Lavie, 1995; Forster y Lavie, 2008)}: la capacidad atencional es limitada y se consume automáticamente en el procesamiento de los estímulos:
+\begin{itemize}
+  \item \textbf{Baja carga perceptiva}: sobran recursos que procesan involuntariamente los distractores $\rightarrow$ mayor distracción.
+  \item \textbf{Alta carga perceptiva}: la tarea principal agota los recursos $\rightarrow$ menor distracción.
+\end{itemize}
+\end{itemize}
+
+\subsubsection{3. Atención dividida y modelo de recursos}
+
+\begin{itemize}
+  \item \textbf{Atención dividida}: distribución de recursos atencionales entre dos o más tareas realizadas simultáneamente.
+  \item \textbf{Modelo de capacidad de Kahneman (1973)}:
+\begin{itemize}
+  \item La capacidad atencional es limitada y varía según el nivel de activación (\textit{arousal}), las demandas de la tarea y las prioridades.
+  \item \textbf{Interferencia}: aparece si la demanda total supera la capacidad disponible (ej. recordar 7 dígitos frente a 2 mientras se responde a otra tarea).
+  \item \textbf{Práctica}: automatiza procesos, reduce los recursos exigidos y disminuye la interferencia.
+\end{itemize}
+\end{itemize}
+
+\subsubsection{4. Orientación espacial, búsqueda visual y redes atencionales}
+
+\begin{itemize}
+  \item \textbf{Orientación espacial y paradigma de Posner}:
+\end{itemize}
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=0.979\hsize\raggedright\arraybackslash}X >{\hsize=1.041\hsize\raggedright\arraybackslash}X >{\hsize=0.98\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Tipo de orientación} & \textbf{Naturaleza} & \textbf{Señales} \\
+\midrule
+\textbf{Orientación endógena} & Voluntaria; guiada por metas/expectativas & Señales centrales (ej. flecha) \\
+\rowcolor{RowAlt} \textbf{Orientación exógena} & Involuntaria; capturada automáticamente por estímulos salientes & Señales periféricas (ej. destello) \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+\begin{itemize}
+  \item \textbf{Paradigma de \textit{cueing} espacial de Posner}: TR ensayo válido < TR ensayo inválido. Demuestra: (1) \textbf{orientación encubierta} (sin mover los ojos), (2) atender facilita y acelera el procesamiento, y (3) existen mecanismos voluntarios e involuntarios.
+  \item \textbf{Teoría de integración de características (Anne Treisman)}:
+\begin{itemize}
+  \item \textbf{Característica distintiva (\textit{pop-out})}: búsqueda preatencional, automática y en paralelo; el TR es casi plano / independiente del número de distractores.
+  \item \textbf{Conjunción de características}: requiere atención focalizada y serial para integrar rasgos de un mismo objeto; el TR aumenta linealmente con el número de elementos.
+\end{itemize}
+  \item \textbf{Procesamiento automático vs. controlado y efecto Stroop}:
+\end{itemize}
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=0.955\hsize\raggedright\arraybackslash}X >{\hsize=1.089\hsize\raggedright\arraybackslash}X >{\hsize=0.956\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Tipo de procesamiento} & \textbf{Características} & \textbf{Ejemplo} \\
+\midrule
+\textbf{Procesamiento automático} & Poca intención y bajo consumo de recursos en tareas muy practicadas & Leer \\
+\rowcolor{RowAlt} \textbf{Procesamiento controlado} & Consciente, voluntario y costoso en recursos & Aprender una tarea nueva \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+\begin{itemize}
+  \item \textbf{Efecto Stroop}: interferencia entre la lectura automatizada de la palabra y la tarea controlada de nombrar el color de la tinta.
+  \item \textbf{Tres redes atencionales (Posner)}:
+\begin{enumerate}
+  \item \textbf{Alerta}: vigilancia y disposición general para responder.
+  \item \textbf{Orientación}: selección de la localización espacial o fuente sensorial relevante.
+  \item \textbf{Control ejecutivo}: resolución de conflictos entre respuestas e inhibición de distractores.
+\end{enumerate}
+\end{itemize}
+\begin{cajaClave}[title={Clave de examen}]
+En la teoría de integración de características (Treisman), la búsqueda por característica distintiva (\textit{pop-out}) tiene un TR independiente del número de distractores, mientras que en la búsqueda por conjunción el TR aumenta linealmente con el número de elementos.
+\end{cajaClave}
+
+
+
+\subsection{Memoria}
+
+
+\subsubsection{1. Amnesias y modelo multialmacén}
+
+\begin{itemize}
+  \item \textbf{Amnesia retrógrada}: incapacidad para recordar información previa a la lesión o trastorno.
+  \item \textbf{Amnesia anterógrada}: incapacidad para consolidar nuevos recuerdos duraderos en la MLP tras la lesión.
+  \item \textbf{Disociación entre sistemas (evidencia clínica)}:
+\begin{itemize}
+  \item \textbf{Clive Wearing}: amnesia declarativa severa (episódica y semántica), pero memoria procedimental intacta (toca el piano automáticamente sin recordar haberlo hecho).
+  \item \textbf{H. M.} (extirpación bilateral temporal medial / hipocampo): amnesia anterógrada declarativa grave, pero aprendizaje procedimental preservado (mejora en el dibujo en espejo aunque no recuerda haber hecho la tarea).
+\end{itemize}
+  \item \textbf{Modelo multialmacén (Atkinson y Shiffrin, 1968)}: Memoria Sensorial (MS) $\rightarrow$ MCP $\leftrightarrow$ MLP.
+  \item \textbf{Modificación de Baddeley (2001)}: sustituye la MCP pasiva por la \textbf{Memoria de Trabajo}, un sistema activo que mantiene y manipula temporalmente la información.
+\end{itemize}
+\begin{cajaClave}[title={Clave de examen}]
+Los casos clínicos de \textbf{Clive Wearing} y \textbf{H. M.} demuestran la disociación entre la memoria declarativa (dañada) y la memoria procedimental (preservada).
+\end{cajaClave}
+
+
+\subsubsection{2. Almacenes temporales: MS y MCP}
+
+\begin{itemize}
+  \item \textbf{Memoria Sensorial (MS) / Memoria Icónica}: duración < 1 segundo, alta capacidad y decaimiento muy rápido.
+\begin{itemize}
+  \item \textbf{Integración temporal}: integra dos patrones separados por menos de 1 s en uno significativo.
+  \item \textbf{Experimento de Sperling}: en \textbf{informe completo} solo se reportan $\approx$ 4,5 letras, pero en \textbf{informe parcial} (tono auditivo que indica qué fila reportar) se recuerda $\approx$ 100 \% de la fila $\rightarrow$ toda la matriz estuvo brevemente en la memoria icónica antes de desvanecerse.
+\end{itemize}
+  \item \textbf{Memoria a Corto Plazo (MCP) / Memoria de Trabajo}:
+\begin{itemize}
+  \item \textbf{Capacidad}: 7 $\pm$ 2 \textit{chunks} (5--9 unidades significativas; test de \textit{span} de memoria).
+  \item \textbf{Duración}: < 30 segundos sin repaso activo (tarea distractora de \textbf{Brown-Peterson}: contar hacia atrás impide el repaso y el recuerdo decae en segundos).
+\end{itemize}
+  \item \textbf{Efecto de posición serial (recuerdo libre)}:
+\begin{itemize}
+  \item \textbf{Efecto de primacía}: los primeros ítems se recuerdan bien porque pasan a la MLP (mayor atención y repaso).
+  \item \textbf{Efecto de recencia}: los últimos ítems se recuerdan bien porque siguen activos en la MCP.
+\end{itemize}
+\end{itemize}
+
+\subsubsection{3. Memoria a Largo Plazo (MLP): Tipos}
+
+Almacenamiento duradero con capacidad esencialmente ilimitada:
+
+
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=1.025\hsize\raggedright\arraybackslash}X >{\hsize=0.806\hsize\raggedright\arraybackslash}X >{\hsize=1.169\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Sistema} & \textbf{Subtipo} & \textbf{Características} \\
+\midrule
+\textbf{Explícita (Declarativa)} \textit{(recuperación consciente)} & \textbf{Episódica} & Experiencias y vivencias autobiográficas situadas en tiempo y lugar. \\
+\rowcolor{RowAlt} \textbf{Explícita (Declarativa)} \textit{(recuperación consciente)} & \textbf{Semántica} & Conocimientos generales del mundo, conceptos, lenguaje y hechos. \\
+\textbf{Implícita (No declarativa)} \textit{(automática, inconsciente)} & \textbf{Procedimental} & Habilidades motoras y rutinas (preservada en H. M. y Clive Wearing). \\
+\rowcolor{RowAlt} \textbf{Implícita (No declarativa)} \textit{(automática, inconsciente)} & \textbf{Condicionamiento clásico} & Respuestas emocionales o fisiológicas aprendidas por asociación. \\
+\textbf{Implícita (No declarativa)} \textit{(automática, inconsciente)} & \textbf{Priming} & Facilitación del procesamiento por exposición previa (\textit{repetition priming}). \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+
+\subsubsection{4. Procesos: codificación, almacenamiento y recuperación}
+
+Tres procesos esenciales: \textbf{codificación}, \textbf{almacenamiento} y \textbf{recuperación}.
+
+
+\begin{itemize}
+  \item \textbf{Codificación}:
+\begin{itemize}
+  \item \textbf{Procesamiento automático vs. esforzado}: procesamiento automático (incidental, sin esfuerzo) vs. esforzado (consciente, requiere atención).
+  \item \textbf{Repetición de mantenimiento vs. elaborativa}: repetición de mantenimiento (sostiene en MCP) vs. repetición elaborativa (conecta con MLP y genera más pistas).
+\end{itemize}
+\end{itemize}
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=1.0\hsize\raggedright\arraybackslash}X >{\hsize=1.0\hsize\raggedright\arraybackslash}X >{\hsize=1.0\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Nivel de procesamiento (Craik y Lockhart, 1972)} & \textbf{Tipo de análisis} & \textbf{Recuerdo aproximado} \\
+\midrule
+\textbf{Estructural} & Físico / visual & $\approx$ 25 \% \\
+\rowcolor{RowAlt} \textbf{Fonológico} & Sonido / rima & $\approx$ 55 \% \\
+\textbf{Semántico} & Significado y relación con conocimientos previos & $\approx$ 80 \% \textit{(mejor recuerdo)} \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+\begin{itemize}
+  \item \textbf{Recuperación}:
+\begin{itemize}
+  \item \textbf{Principio de especificidad de codificación}: se recuerda mejor cuando las claves de recuperación coinciden con las de codificación:
+\begin{itemize}
+  \item \textbf{Contexto ambiental (Godden y Baddeley, 1975)}: buzos recuerdan mejor en el mismo medio playa/agua.
+  \item \textbf{Dependiente del estado}: fisiológico.
+  \item \textbf{Dependiente del estado de ánimo}: emocional.
+\end{itemize}
+  \item \textbf{Formas de acceso}: \textbf{recuerdo} (sin pistas externas), \textbf{reconocimiento} (con pistas o alternativas) y \textbf{reaprendizaje} (ahorro de tiempo/ensayos).
+\end{itemize}
+\end{itemize}
+
+\subsubsection{5. Olvido y distorsiones reconstructivas}
+
+\begin{itemize}
+  \item \textbf{Curva del olvido (Ebbinghaus)}: pérdida muy rápida al inicio ($\approx$ 50 \% en la primera hora) y estabilización posterior ($\approx$ 2 días).
+  \item \textbf{Causas del olvido}:
+\begin{itemize}
+  \item \textbf{Fallo de codificación («pseudo-olvido»)}: nunca se codificó por falta de atención (ej. detalles del \textit{penny}, Nickerson y Adams, 1979).
+  \item \textbf{Fallo de recuperación --- Interferencia}: \textbf{proactiva} (lo antiguo dificulta recordar lo nuevo) y \textbf{retroactiva} (lo nuevo dificulta recordar lo antiguo).
+  \item \textbf{Fallo de recuperación --- Dependiente de pistas (\textit{cues})}: la información existe pero faltan claves para acceder a ella (ej. fenómeno de la punta de la lengua).
+\end{itemize}
+  \item \textbf{Naturaleza reconstructiva y distorsiones de la memoria}:
+\begin{itemize}
+  \item \textbf{Esquemas (Bartlett, 1932) --- «La guerra de los fantasmas»}: el recuerdo se reconstruye mediante \textbf{reducción}, \textbf{normalización cultural} y \textbf{adiciones}.
+  \item \textbf{Memorias falsas y error de atribución}: memorias falsas (\textit{imagination inflation}, \textit{observation inflation}) y \textbf{error de atribución de fuente} (\textit{source misattribution}).
+  \item \textbf{Efecto de desinformación (Elizabeth Loftus)}: información engañosa posterior altera el testimonio ocular (ej. el verbo «estrellaron» frente a «golpearon» eleva la velocidad estimada y genera falsos recuerdos de cristales rotos).
+\end{itemize}
+\end{itemize}
+\begin{cajaClave}[title={Clave de examen}]
+El efecto de desinformación (Elizabeth Loftus) y los esquemas (Bartlett, 1932) demuestran que la memoria es reconstructiva, no una reproducción literal del pasado.
+\end{cajaClave}
+
+
+
+\section{Bloque III: Tema 3 --- Aprendizaje y Emoción}
+
+
+\subsection{Tema 1: Aprendizaje y Condicionamiento Clásico}
+
+
+
+
+\subsubsection{1. Concepto y mecanismos de aprendizaje}
+
+\textbf{El aprendizaje permite que la experiencia genere cambios relativamente duraderos en nuestros conocimientos o comportamientos a través de cuatro mecanismos principales.}
+
+
+\begin{itemize}
+  \item \textbf{Aprendizaje}: Proceso mediante el cual la experiencia produce cambios relativamente duraderos en los conocimientos o comportamientos de un individuo.
+  \item \textbf{Mecanismos de aprendizaje}: Según qué asociemos o cómo procesemos la experiencia, aprendemos mediante cuatro vías diferenciadas:
+\end{itemize}
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=0.822\hsize\raggedright\arraybackslash}X >{\hsize=1.135\hsize\raggedright\arraybackslash}X >{\hsize=1.1\hsize\raggedright\arraybackslash}X >{\hsize=0.943\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Mecanismo} & \textbf{Qué se asocia / proceso} & \textbf{Conducta o resultado} & \textbf{Ejemplo} \\
+\midrule
+\textbf{Condicionamiento clásico (CC)} & Asociación entre estímulos (un estímulo neutro anticipa a otro significativo). & Respuesta condicionada involuntaria ante una señal previa. & Anticipar comida o dolor al percibir una señal asociada. \\
+\rowcolor{RowAlt} \textbf{Condicionamiento instrumental u operante (CI)} & Asociación entre conducta y consecuencias (\textbf{reforzadores} o \textbf{castigos}). & Aumentan las conductas reforzadas y disminuyen las castigadas. & Estudiar para aprobar; evitar conductas castigadas. \\
+\textbf{Aprendizaje observacional o vicario} & Observación de las acciones de otras personas y sus consecuencias. & Adquisición de conductas sin experimentarlas directamente. & Imitar una conducta tras ver si a otro le funciona. \\
+\rowcolor{RowAlt} \textbf{Aprendizaje cognitivo} & Razonamiento, memoria y lenguaje. & Conocimientos y representaciones mentales sin experiencia directa. & Comprender reglas o hechos leyendo o razonando. \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+
+
+\subsubsection{2. Conducta respondiente, conducta operante y reflejos}
+
+\textbf{Mientras la conducta operante depende de sus consecuencias, la conducta respondiente se desencadena de forma refleja por estímulos previos, partiendo de reflejos incondicionados automáticos.}
+
+
+\begin{itemize}
+  \item \textbf{Conducta operante}: Comportamiento que opera sobre el ambiente para generar consecuencias y que, a su vez, es controlado por esas mismas consecuencias; constituye el objeto del \textbf{Condicionamiento Instrumental (CI)}.
+\begin{itemize}
+  \item \textit{Ejemplos}: hacer un examen, encender la televisión, hacer el desayuno.
+\end{itemize}
+  \item \textbf{Conducta respondiente}: Comportamiento de carácter reflejo elicitado por estímulos previos, sin relación con las consecuencias posteriores de la conducta; constituye el objeto del \textbf{Condicionamiento Clásico (CC)}.
+\begin{itemize}
+  \item \textit{Ejemplos}: salivar al oler comida, sentir miedo durante una película de suspense, ruborizarse cuando te dicen que llevas la bragueta desabrochada.
+\end{itemize}
+  \item \textbf{Reflejos incondicionados}: Relaciones «automáticas» estímulo-respuesta en las que ciertos estímulos elicitan ciertas respuestas de manera innata, con independencia de cualquier experiencia previa de aprendizaje.
+\end{itemize}
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=0.881\hsize\raggedright\arraybackslash}X >{\hsize=1.041\hsize\raggedright\arraybackslash}X >{\hsize=1.078\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Criterio} & \textbf{Conducta respondiente} & \textbf{Conducta operante} \\
+\midrule
+\textbf{Relación causal} & Elicitada por estímulos previos al margen de las consecuencias. & Opera sobre el ambiente y es controlada por sus consecuencias. \\
+\rowcolor{RowAlt} \textbf{Carácter} & Reflejo / automático (involuntario). & Emitida / orientada a generar efectos en el entorno. \\
+\textbf{Paradigma asociado} & \textbf{Condicionamiento Clásico (CC)}. & \textbf{Condicionamiento Instrumental u Operante (CI)}. \\
+\rowcolor{RowAlt} \textbf{Ejemplos de clase} & Salivar al oler comida; miedo en película de suspense; ruborizarse. & Hacer un examen; encender la TV; hacer el desayuno. \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+\begin{cajaClave}[title={Clave de examen}]
+No confundas la \textbf{conducta respondiente} (elicitada por un estímulo previo, objeto del \textbf{CC}) con la \textbf{conducta operante} (controlada por sus consecuencias, objeto del \textbf{CI}). Además, recuerda que en el \textbf{CC} el \textbf{EN} pasa a convertirse en \textbf{EC} tras emparejarse con el \textbf{EI}, y que la \textbf{RI} y la \textbf{RC} suelen ser similares en forma, pero difieren en cómo se elicitan (de modo automático/incondicionado ante el \textbf{EI} frente a aprendido/condicionado ante el \textbf{EC}).
+\end{cajaClave}
+
+
+
+\subsubsection{3. Principio, modelo y descubrimiento del Condicionamiento Clásico}
+
+\textbf{El Condicionamiento Clásico surge cuando un estímulo inicialmente neutro se empareja repetidamente con un estímulo que ya provoca una respuesta refleja, fenómeno descubierto casualmente por Iván Pavlov.}
+
+
+\begin{itemize}
+  \item \textbf{Principio del Condicionamiento Clásico}: Si un \textbf{estímulo neutro (EN)} (que no provoca una determinada respuesta) es emparejado ---seguido de cerca en el tiempo--- con un segundo estímulo que sí provoca esa respuesta (\textbf{EI}), tras repetidos emparejamientos el estímulo neutro llegará a provocar esa respuesta cuando se presente solo.
+  \item \textbf{Descubrimiento histórico de Iván Pavlov}:
+\begin{itemize}
+  \item Médico fisiólogo que estudiaba el sistema digestivo (\textbf{Premio Nobel en 1904}).
+  \item Descubrió el \textbf{CC} mediante una observación casual: los perros comenzaban a salivar antes de recibir la comida, simplemente al percibir estímulos relacionados con ella.
+  \item Al principio calificó estas «secreciones psíquicas/físicas» como un estorbo para sus experimentos digestivos, hasta advertir su enorme relevancia psicológica.
+\end{itemize}
+\end{itemize}
+\textbf{Modelo esquemático de Pavlov:}
+
+
+
+\begin{cajaDiagrama}
+\begin{Verbatim}[fontsize=\small]
+Antes del condicionamiento:   EN (sin respuesta relevante)   |   EI (comida) --> RI (salivación)
+Durante el condicionamiento:     [ EN + EI ] (muchos emparejamientos cercanos en el tiempo) --> RI
+Después del condicionamiento:    EC (antiguo EN) --> RC (salivación anticipatoria)
+\end{Verbatim}
+\end{cajaDiagrama}
+
+
+
+\subsubsection{4. Los 4 elementos del CC y ejemplos de clase}
+
+\textbf{Todo paradigma de Condicionamiento Clásico se analiza identificando cuatro elementos básicos (EI, RI, EC y RC), aplicables tanto al laboratorio como a situaciones cotidianas.}
+
+
+\begin{itemize}
+  \item \textbf{Estímulo Incondicionado (EI)}: Estímulo que, de manera invariable y automática, causa que un organismo responda de una forma específica.
+  \item \textbf{Respuesta Incondicionada (RI)}: Respuesta automática que tiene lugar en un organismo siempre que se presenta un \textbf{EI}.
+  \item \textbf{Estímulo Condicionado (EC)}: Estímulo originalmente neutro (\textbf{EN}) que, tras emparejarse repetidamente con un \textbf{EI}, logra producir la respuesta deseada cuando se presenta solo.
+  \item \textbf{Respuesta Condicionada (RC)}: Respuesta que emite el organismo tras el condicionamiento cuando se presenta únicamente el \textbf{EC}.
+\end{itemize}
+\textbf{Esquemas de los ejemplos trabajados en clase:}
+
+
+\begin{itemize}
+  \item \textbf{Caso Sue (Universidad Estatal de Arizona)}: Estudiante de 1.\textdegree{} de Psicología que memoriza palabras («silla, sonrisa, pequeña, grande»...) con cables en los tobillos y auriculares. La palabra «grande» se empareja repetidamente con descarga + ruido, generando ansiedad (alteración de la respuesta dermogalvánica) y haciendo que luego valore «grande» como mucho más desagradable:
+\end{itemize}
+\texttt{EN («grande») + EI (descarga eléctrica leve + ruido fuerte) --$\rightarrow$ RI (ansiedad / respuesta dermogalvánica)}
+
+\texttt{EC («grande») --$\rightarrow$ RC (ansiedad / respuesta dermogalvánica y valoración desagradable)}
+
+\begin{itemize}
+  \item \textbf{Ejemplo cebolla + beso}:
+\end{itemize}
+\texttt{EN (cebolla) + EI (beso) --$\rightarrow$ RI (excitación / aceleración del corazón)}
+
+\texttt{EC (cebolla) --$\rightarrow$ RC (excitación / aceleración del corazón)}
+
+
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=1.0\hsize\raggedright\arraybackslash}X >{\hsize=1.0\hsize\raggedright\arraybackslash}X >{\hsize=1.0\hsize\raggedright\arraybackslash}X >{\hsize=1.0\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Caso} & \textbf{EN $\rightarrow$ EC} & \textbf{EI $\rightarrow$ RI} & \textbf{EC $\rightarrow$ RC} \\
+\midrule
+\textbf{Perros de Pavlov} & Estímulo asociado a la comida & Comida $\rightarrow$ Salivación & Estímulo asociado $\rightarrow$ Salivación \\
+\rowcolor{RowAlt} \textbf{Violín + Hamburguesa} & Sonido de violín & Hamburguesa $\rightarrow$ Salivación & Violín $\rightarrow$ Salivación \\
+\textbf{Caso Sue (Arizona)} & Palabra «grande» & Descarga leve + ruido fuerte $\rightarrow$ Ansiedad (dermogalvánica) & Palabra «grande» $\rightarrow$ Ansiedad + valoración desagradable \\
+\rowcolor{RowAlt} \textbf{Cebolla + Beso} & Cebolla & Beso $\rightarrow$ Excitación / corazón acelerado & Cebolla $\rightarrow$ Excitación / corazón acelerado \\
+\textbf{Pequeño Albert} & Rata blanca & Ruido repentino y fuerte $\rightarrow$ Susto / miedo & Rata blanca $\rightarrow$ Miedo \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+
+
+\subsubsection{5. Condicionamiento excitatorio: apetitivo y aversivo}
+
+\textbf{El condicionamiento excitatorio ocurre cuando el EC predice la aparición del EI, dividiéndose en apetitivo o aversivo según el valor biológico o emocional del EI.}
+
+
+\begin{itemize}
+  \item \textbf{Condicionamiento excitatorio}: Se produce cuando la presentación del \textbf{EC} va seguida de la presentación del \textbf{EI}, de modo que el \textbf{EC} adquiere la capacidad de excitar o provocar la \textbf{RC}.
+  \item \textbf{Variantes según la valencia del EI}:
+\begin{itemize}
+  \item \textbf{Apetitivo}: El \textbf{EC} va seguido de un \textbf{EI apetitivo} o agradable, como comida, agua o sexo.
+  \item \textbf{Aversivo}: El \textbf{EC} va seguido de un \textbf{EI aversivo} o desagradable, como una descarga eléctrica o un ruido fuerte.
+\end{itemize}
+\end{itemize}
+
+
+\subsubsection{6. Condicionamiento emocional y terapias de fobias}
+
+\textbf{Las respuestas emocionales y las fobias pueden adquirirse mediante Condicionamiento Clásico, pero también pueden desaprenderse aplicando procedimientos terapéuticos basados en el mismo principio.}
+
+
+\begin{itemize}
+  \item \textbf{Experimento del «Pequeño Albert» --- John B. Watson y Rosalie Rayner (1920)}: Estudio clásico de condicionamiento emocional (miedo) en humanos que demostró experimentalmente cómo se induce una fobia por aprendizaje, en \textbf{4 pasos}:
+\end{itemize}
+
+\begin{cajaDiagrama}
+\begin{Verbatim}[fontsize=\small]
+Paso 1 (Línea base neutra):      Rata blanca (EN) --> Sin miedo
+Paso 2 (Condicionamiento):       Rata (EN/EC) + Ruido fuerte y repentino (EI) --> Susto / miedo (RI)
+Paso 3 (Prueba post-CC):         Rata sola (EC, sin ruido) --> Miedo (RC)
+Paso 4 (Generalización):         Conejo, abrigo de piel (similares al EC) --> Miedo (RC)
+\end{Verbatim}
+\end{cajaDiagrama}
+
+\begin{itemize}
+  \item \textbf{Conclusión clínica}: Si las fobias son producto del aprendizaje, también pueden curarse o desaprenderse mediante aprendizaje.
+  \item \textbf{Mary Cover Jones (1924) --- Terapia de Exposición y Contracondicionamiento}: Demostró que los temores infantiles podían desaprenderse mediante \textbf{CC}; erradicó (extinguió) una fobia presentando el \textbf{EC} temido acompañado de estímulos apetitivos o agradables (galletas, caramelos) hasta eliminar el miedo.
+  \item \textbf{Joseph Wolpe --- Desensibilización Sistemática}: Adaptó el método de Jones para tratar miedos y ansiedades irracionales enseñando al paciente a asociar una respuesta incompatible de relajación con el estímulo temido en \textbf{3 pasos}:
+\end{itemize}
+
+\begin{cajaDiagrama}
+\begin{Verbatim}[fontsize=\small]
+Paso 1: Entrenamiento en relajación profunda
+   --> Paso 2: Construcción de una jerarquía de ansiedad graduada (de menor a mayor temor)
+   --> Paso 3: Exposición progresiva asociada a relajación (avanzando solo al relajarse en el paso previo) --> Extinción del miedo
+\end{Verbatim}
+\end{cajaDiagrama}
+
+\begin{cajaClave}[title={Clave de examen}]
+En el experimento del \textbf{Pequeño Albert} (\textbf{Watson y Rayner, 1920}), distingue el \textbf{EC original} (la rata blanca) de los estímulos de \textbf{generalización} del Paso 4 (conejo, abrigo de piel). Asimismo, diferencia el \textbf{contracondicionamiento} de \textbf{Mary Cover Jones (1924)} (asociar directamente el \textbf{EC} temido con un \textbf{EI apetitivo} como galletas o caramelos) de la \textbf{desensibilización sistemática} de \textbf{Joseph Wolpe} (relajación profunda + jerarquía graduada + exposición paso a paso sin avanzar hasta dominar la relajación en el escalón anterior).
+\end{cajaClave}
+
+
+
+\subsubsection{7. Aversión condicionada al sabor e inhibición latente}
+
+\textbf{La aversión condicionada al sabor es un tipo especial de CC altamente adaptativo que se adquiere con enorme rapidez frente a sabores poco habituales y resiste intervalos largos entre ingesta y malestar.}
+
+
+\begin{itemize}
+  \item \textbf{Aversión condicionada al sabor (condicionamiento gustativo)}: Adquisición de rechazo hacia un alimento mediante \textbf{CC} (\texttt{EC = sabor [y a veces olor]}, \texttt{EI = causa del malestar}, \texttt{RC = aversión al sabor}).
+  \item \textbf{3 rasgos diferenciales frente al CC estándar}:
+\begin{enumerate}
+  \item \textbf{Muy pocos ensayos}: Se adquiere con poquísimos emparejamientos (incluso \textbf{1 solo ensayo}).
+  \item \textbf{Intervalos largos EC--EI}: Funciona aunque transcurran \textbf{varias horas} entre el \textbf{EC} (sabor) y el \textbf{EI} (malestar).
+  \item \textbf{Carácter irracional / automático}: Ocurre incluso cuando la persona sabe racionalmente que ese alimento no fue la causa real del malestar.
+\end{enumerate}
+  \item \textbf{Inhibición latente}: Fenómeno por el cual es mucho más difícil condicionar un estímulo familiar que se ha presentado muchas veces sin consecuencias previas.
+\begin{itemize}
+  \item \textit{Ejemplo de clase}: Si comemos \textbf{pan} (habitual, ingerido a diario sin enfermar) + \textbf{salmón} (menos frecuente) y luego sufrimos malestar, desarrollaremos aversión al \textbf{salmón} y no al \textbf{pan}, pese a que ambos precedieron al malestar.
+\end{itemize}
+  \item \textbf{Utilidad adaptativa}:
+\begin{itemize}
+  \item \textbf{1 solo ensayo}: Defensa natural ante alimentos tóxicos («más vale envenenarse una sola vez»).
+  \item \textbf{Intervalo de horas}: Se ajusta al tiempo real de la digestión necesario para que un alimento en mal estado produzca daño.
+  \item \textbf{Pertinencia (relevancia selectiva) EC--EI}: Se asocia preferentemente con claves gustativas y olfativas (\textbf{sabores} y, a veces, \textbf{olores}), no con cualquier estímulo ambiental.
+\end{itemize}
+\end{itemize}
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=0.901\hsize\raggedright\arraybackslash}X >{\hsize=0.901\hsize\raggedright\arraybackslash}X >{\hsize=1.198\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Característica} & \textbf{CC estándar} & \textbf{Aversión condicionada al sabor} \\
+\midrule
+\textbf{Número de ensayos} & Requiere múltiples emparejamientos. & Muy pocos ensayos (incluso \textbf{1 solo ensayo}). \\
+\rowcolor{RowAlt} \textbf{Intervalo EC--EI} & Corto (cercano en el tiempo). & Largo (\textbf{varias horas}, acorde a la digestión). \\
+\textbf{Racionalidad y selectividad} & Asociaciones amplias; sensible al contexto. & \textbf{Irracional/automática}; alta \textbf{pertinencia EC--EI} (sabores/olores). \\
+\rowcolor{RowAlt} \textbf{Inhibición latente} & La exposición previa segura retrasa el CC. & Protege sabores habituales (\textbf{pan}) frente a nuevos (\textbf{salmón}). \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+\begin{cajaClave}[title={Clave de examen}]
+Para la \textbf{aversión al sabor}, memoriza las \textbf{3 claves evolutivas} (adquisición en \textbf{1 ensayo}, intervalo de \textbf{horas} por el tiempo digestivo, y \textbf{pertinencia EC--EI} centrada en sabores/olores) y explica el caso \textbf{pan + salmón} mediante la \textbf{inhibición latente} (la historia previa de consumo seguro del pan bloquea su asociación con el malestar, recayendo la aversión sobre el salmón).
+\end{cajaClave}
+
+
+
+\subsubsection{8. Dinámica del Condicionamiento Clásico}
+
+\textbf{La fuerza de la respuesta condicionada cambia a lo largo del tiempo según la presencia o ausencia del EI y varía en función de cuánto se parezcan los nuevos estímulos al EC original.}
+
+
+\begin{itemize}
+  \item \textbf{Dimensión temporal} (curva de fuerza de la \textbf{RC}):
+\begin{itemize}
+  \item \textbf{Adquisición}: Fase inicial en la que el emparejamiento repetido \textbf{EN + EI} incrementa progresivamente la fuerza de la \textbf{RC} hasta alcanzar su nivel máximo.
+  \item \textbf{Extinción}: Disminución progresiva hasta la desaparición de la \textbf{RC} al presentar repetidamente el \textbf{EC sin el EI}.
+  \item \textbf{Recuperación espontánea}: Tras una pausa temporal posterior a la extinción, volver a presentar el \textbf{EC} provoca la reaparición debilitada de la \textbf{RC} (prueba de que la extinción no borra definitivamente el aprendizaje).
+\end{itemize}
+\end{itemize}
+
+\begin{cajaDiagrama}
+\begin{Verbatim}[fontsize=\small]
+Curva temporal de la RC:
+Adquisición (EN + EI: sube la RC) --> Extinción (EC sin EI: baja la RC a 0) --> Pausa temporal --> Recuperación espontánea (EC: reaparece RC debilitada)
+\end{Verbatim}
+\end{cajaDiagrama}
+
+\begin{itemize}
+  \item \textbf{Dimensión de similitud}:
+\begin{itemize}
+  \item \textbf{Generalización}: Emisión de la \textbf{RC} ante estímulos similares al \textbf{EC} original (como el miedo de Albert ante el conejo o el abrigo de piel).
+  \item \textbf{Discriminación}: Aprender a emitir la \textbf{RC} únicamente ante el \textbf{EC} específico asociado al \textbf{EI}, inhibiendo la respuesta ante estímulos parecidos que no van seguidos del \textbf{EI}.
+\end{itemize}
+\end{itemize}
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=0.91\hsize\raggedright\arraybackslash}X >{\hsize=0.91\hsize\raggedright\arraybackslash}X >{\hsize=1.045\hsize\raggedright\arraybackslash}X >{\hsize=1.135\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Dimensión} & \textbf{Fenómeno} & \textbf{Procedimiento / Condición} & \textbf{Efecto sobre la RC} \\
+\midrule
+\textbf{Temporal} & \textbf{Adquisición} & Emparejamiento repetido \textbf{EN + EI}. & La \textbf{RC} aparece y aumenta de fuerza. \\
+\rowcolor{RowAlt} \textbf{Temporal} & \textbf{Extinción} & Presentación repetida del \textbf{EC sin el EI}. & La \textbf{RC} disminuye hasta desaparecer. \\
+\textbf{Temporal} & \textbf{Recuperación espontánea} & Pausa temporal tras extinción + nuevo \textbf{EC}. & La \textbf{RC} reaparece de forma debilitada. \\
+\rowcolor{RowAlt} \textbf{Similitud} & \textbf{Generalización / Discriminación} & Estímulos parecidos al \textbf{EC} (sin o con refuerzo diferencial). & Se emite \textbf{RC} ante similares (\textbf{generalización}) o solo ante el \textbf{EC} reforzado (\textbf{discriminación}). \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+\begin{cajaClave}[title={Clave de examen}]
+La \textbf{extinción} se produce por presentar el \textbf{EC sin el EI} (no basta con el mero paso del tiempo) y \textbf{no equivale a un borrado permanente} de la asociación, como demuestra la \textbf{recuperación espontánea} de la \textbf{RC} tras un periodo de descanso.
+\end{cajaClave}
+
+
+
+\subsection{Tema 2: Condicionamiento Instrumental (Operante)}
+
+El \textbf{condicionamiento instrumental (CI)} u \textbf{operante} explica cómo los organismos aprenden a modificar su comportamiento en función de las consecuencias que producen en el entorno, aumentando las conductas seguidas de resultados favorables y reduciendo las seguidas de resultados desfavorables.
+
+
+
+\begin{cajaDiagrama}
+\begin{Verbatim}[fontsize=\small]
+[Estímulo / Contexto] --> [Conducta (Respuesta)] --> [Consecuencia] --> [Cambio en la probabilidad futura]
+                                                                            +-- Favorable --> ^ Frecuencia
+                                                                            +-- Desfavorable -> v Frecuencia
+\end{Verbatim}
+\end{cajaDiagrama}
+
+
+
+\subsubsection{1. Definición y principio del Condicionamiento Instrumental}
+
+\textbf{El condicionamiento instrumental es el proceso mediante el cual cambia la probabilidad futura de emisión de una conducta según las consecuencias que dicha conducta genera.}
+
+
+\begin{itemize}
+  \item \textbf{Condicionamiento instrumental (CI)}: aprendizaje en el que los organismos asocian sus propias acciones con las consecuencias que producen en el ambiente, de modo que la conducta actúa como un «instrumento» para obtener o evitar un resultado.
+  \item \textbf{Principio básico de modificación de conducta}: si una acción produce una consecuencia positiva o beneficiosa, tenderá a repetirse en el futuro; si produce una consecuencia negativa o perjudicial, tenderá a disminuir.
+  \item \textbf{Ejemplos cotidianos}:
+\begin{itemize}
+  \item \textbf{Incremento de conducta}: un perro que recibe comida cada vez que se sienta ante una orden aumentará la frecuencia con la que se sienta.
+  \item \textbf{Disminución de conducta}: un conductor que recibe una multa de tráfico por aparcar indebidamente reducirá la probabilidad de volver a aparcar en ese lugar.
+\end{itemize}
+\end{itemize}
+
+
+\subsubsection{2. Edward Thorndike: las \textit{puzzle box} y la Ley del Efecto}
+
+\textbf{Edward Thorndike demostró mediante sus cajas-problema que los animales aprenden de forma gradual por ensayo y error, fortaleciendo conexiones estímulo-respuesta gracias a las consecuencias satisfactorias.}
+
+
+\begin{itemize}
+  \item \textbf{Experimento clásico con las \textit{puzzle box} (caja-problema)}: \textbf{Edward Thorndike} colocó un gato hambriento dentro de una caja cerrada cuya puerta solo podía abrirse ejecutando una acción simple (como tirar de un lazo de alambre o presionar una palanca). Al escapar, el gato recibía una pequeña porción de comida como recompensa y, a continuación, se le introducía de nuevo en la caja para repetir el ensayo sucesivas veces hasta que dominaba la tarea.
+  \item \textbf{Curva de latencias y ensayo y error}: al registrar el tiempo que tardaba el gato en escapar en cada ensayo, \textbf{Thorndike} observó una disminución progresiva y gradual de las latencias. Interpretó esta curva como un \textbf{aprendizaje por ensayo y error} sin participación del razonamiento (\textit{insight}), ya que no se producía una caída brusca del tiempo de escape una vez que el animal encontraba por primera vez la respuesta correcta.
+  \item \textbf{Ley del Efecto}: principio formulado por \textbf{Thorndike} según el cual los comportamientos seguidos de consecuencias favorables incrementan su frecuencia futura, mientras que los seguidos de consecuencias negativas la disminuyen.
+  \item \textbf{Mecanismo de asociación E--R}: según la interpretación de \textbf{Thorndike}, el animal aprende una \textbf{asociación E--R} entre los estímulos presentes en la situación (interior de la caja) y la respuesta emitida. Las consecuencias satisfactorias actúan únicamente como un «pegamento» que fortalece esa conexión E--R, pero \textbf{no forman parte directa de la asociación} aprendida.
+\end{itemize}
+\begin{cajaClave}[title={Clave de examen}]
+\textbf{Trampa teórica de Thorndike.} Según la \textbf{Ley del Efecto}, el sujeto \textbf{NO} asocia la respuesta con la consecuencia; aprende una \textbf{asociación E--R} (estímulos de la caja--respuesta), y las consecuencias solo fortalecen esa unión desde fuera. Además, la \textbf{ausencia de caída brusca} en la curva de latencias demuestra aprendizaje gradual por ensayo y error sin razonamiento.
+\end{cajaClave}
+
+
+
+\subsubsection{3. B. F. Skinner y la conducta operante}
+
+\textbf{B. F. Skinner propuso que las conductas instrumentales son respuestas emitidas sobre el ambiente cuyas consecuencias se asocian directamente con la propia conducta.}
+
+
+\begin{itemize}
+  \item \textbf{Conducta operante}: término acuñado por \textbf{B. F. Skinner} para referirse a las respuestas instrumentales que parecen emitirse «desde adentro» (aparentemente voluntarias), a diferencia de las respuestas reflejas provocadas por un estímulo externo en el condicionamiento clásico.
+  \item \textbf{Operar sobre el ambiente}: se denominan «operantes» porque actúan (\textit{operan}) sobre el entorno para producir algún cambio que da lugar a una consecuencia determinada.
+  \item \textbf{Asociación R--Consecuencia}: para \textbf{Skinner}, las consecuencias desempeñan un papel central y directo en el aprendizaje: el organismo aprende explícitamente la relación entre su respuesta y la consecuencia que obtiene (\textbf{R--Consecuencia}).
+\end{itemize}
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=0.724\hsize\raggedright\arraybackslash}X >{\hsize=1.04\hsize\raggedright\arraybackslash}X >{\hsize=1.236\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Dimensión} & \textbf{Edward Thorndike (Ley del Efecto)} & \textbf{B. F. Skinner (Conducta Operante)} \\
+\midrule
+\textbf{Aparato experimental} & \textbf{Puzzle box} (caja-problema) con ensayos discretos. & \textbf{Skinner box} (caja de condicionamiento operante) de operante libre. \\
+\rowcolor{RowAlt} \textbf{Naturaleza de la respuesta} & Acción instrumental (tirar de lazo, accionar palanca) aprendida por ensayo y error. & \textbf{Conducta operante} emitida «desde adentro» (aparentemente voluntaria) que opera sobre el entorno. \\
+\textbf{Asociación aprendida} & \textbf{Asociación E--R} (estímulos presentes -- respuesta). & \textbf{Asociación R--Consecuencia} (respuesta operante -- consecuencia). \\
+\rowcolor{RowAlt} \textbf{Papel de las consecuencias} & Indirecto: fortalecen la conexión E--R sin integrarse en la asociación. & Directo y fundamental: forman parte de la relación aprendida y determinan la probabilidad de la conducta. \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+
+
+\subsubsection{4. Condicionamiento Clásico vs. Condicionamiento Operante}
+
+\textbf{Aunque el condicionamiento clásico y el operante difieren en la voluntariedad de la respuesta y en lo que se asocia, comparten las leyes básicas de adquisición por emparejamientos y extinción.}
+
+
+\begin{itemize}
+  \item \textbf{Diferencias fundamentales}: en el condicionamiento clásico la respuesta es provocada automáticamente y el estímulo incondicionado es independiente de lo que haga el sujeto; en el condicionamiento operante la respuesta es emitida voluntariamente y la consecuencia depende de que el sujeto ejecute dicha respuesta.
+  \item \textbf{Semejanzas fundamentales}: ambos implican aprender relaciones entre eventos simples (estímulos o respuestas), en ambos la fuerza del aprendizaje aumenta cuantos más emparejamientos haya, y en ambos la conducta se extingue al eliminar dichos emparejamientos.
+\end{itemize}
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=0.653\hsize\raggedright\arraybackslash}X >{\hsize=1.139\hsize\raggedright\arraybackslash}X >{\hsize=1.208\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Criterio} & \textbf{Condicionamiento Clásico (CC)} & \textbf{Condicionamiento Operante / Instrumental (CO/CI)} \\
+\midrule
+\textbf{Activación de la respuesta} & Respuesta refleja (RI) provocada automáticamente por un estímulo (EI) externo. & Respuesta emitida «desde adentro», aparentemente voluntaria. \\
+\rowcolor{RowAlt} \textbf{Dependencia de la respuesta} & El EI aparece con independencia de lo que haga el sujeto. & Las consecuencias dependen directamente de la respuesta del sujeto. \\
+\textbf{Eventos asociados} & Relación entre dos estímulos (\textbf{EC--EI}). & Relación entre una respuesta y sus consecuencias (\textbf{R--Consecuencia}). \\
+\rowcolor{RowAlt} \textbf{Semejanzas} & Aprendizaje de relaciones entre eventos simples; a mayor número de emparejamientos, mayor fuerza del aprendizaje; si se eliminan los emparejamientos, ocurre la \textbf{extinción}. & Aprendizaje de relaciones entre eventos simples; a mayor número de emparejamientos, mayor fuerza del aprendizaje; si se eliminan los emparejamientos, ocurre la \textbf{extinción}. \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+
+
+\subsubsection{5. La \textit{Skinner box} (caja de condicionamiento operante)}
+
+\textbf{La \textit{Skinner box} es un entorno experimental restringido diseñado para registrar automáticamente una respuesta operante precisa, como la presión de palanca.}
+
+
+\begin{itemize}
+  \item \textbf{Conductas en la \textit{Skinner box}}: dentro de este ambiente controlado, una rata puede emitir un repertorio limitado de conductas típicas de su especie (como empinarse sobre dos patas, acicalarse o explorar), pero los psicólogos registran de forma sistemática la \textbf{conducta de presión de palanca} como medida operante estándar.
+  \item \textbf{Componentes principales del aparato}:
+\begin{itemize}
+  \item \textbf{Palanca (\textit{lever})}: manipulando mecánico que registra cada respuesta operante de presión.
+  \item \textbf{Dispensador y tubo de \textit{pellets}}: mecanismo que libera bolitas de comida tras cumplir el criterio de refuerzo.
+  \item \textbf{Comedero (\textit{food cup})}: recipiente donde cae el \textit{pellet} para que el animal lo consuma.
+  \item \textbf{Luces de señalización}: estímulos visuales que pueden actuar como señales discriminativas.
+  \item \textbf{Altavoz}: dispositivo para presentar estímulos auditivos.
+  \item \textbf{Rejilla eléctrica conectada al generador de descargas}: suelo metálico que permite administrar estimulación aversiva controlada.
+\end{itemize}
+\end{itemize}
+
+
+\subsubsection{6. Moldeamiento (\textit{shaping}) o método de las aproximaciones sucesivas}
+
+\textbf{El moldeamiento permite instaurar conductas complejas que el animal no emite inicialmente reforzando de forma gradual conductas cada vez más parecidas a la conducta meta.}
+
+
+\begin{itemize}
+  \item \textbf{Moldeamiento (\textit{shaping})}: técnica aplicada cuando el repertorio inicial del organismo está lejos del comportamiento objetivo o meta. Consiste en observar las conductas que el sujeto emite libremente de forma natural e ir reforzando \textbf{aproximaciones sucesivas} cada vez más cercanas al objetivo, mientras se ignoran (extinguen) los pasos anteriores y el resto de respuestas irrelevantes.
+  \item \textbf{Esquema paso a paso (rata presionando la palanca)}:
+\begin{enumerate}
+  \item \textbf{Observación inicial}: se observa la conducta espontánea de la rata en la caja sin exigir aún la presión de palanca.
+  \item \textbf{Aproximación amplia}: se entrega comida (\textbf{reforzador}) cuando la rata pasa cerca de la barra/palanca.
+  \item \textbf{Acercamiento progresivo}: se retira el refuerzo de los pasos amplios y solo se refuerza cuando está muy cerca, reduciendo progresivamente la distancia requerida.
+  \item \textbf{Contacto físico}: se exige que la rata toque la barra de algún modo (con el hocico o la pata) para obtener el reforzador.
+  \item \textbf{Conducta meta}: finalmente, se deja de reforzar el simple contacto y solo se entrega comida cuando \textbf{presiona la palanca} por completo.
+\end{enumerate}
+  \item \textbf{Otros ejemplos de moldeamiento}: entrenar a un mono para montar en bicicleta reforzando sucesivamente acercarse a la bicicleta, subirse, mantener el equilibrio y pedalear; o enseñar a un niño pequeño a usar los cubiertos reforzando primero sostener la cuchara, luego acercarla al plato y finalmente llevarse la comida a la boca sin derramarla.
+\end{itemize}
+
+
+\subsubsection{7. Procedimientos del Condicionamiento Instrumental: Matriz 2$\times$2}
+
+\textbf{Los cuatro procedimientos básicos del condicionamiento instrumental resultan de cruzar la contingencia (positiva o negativa) con la naturaleza de la consecuencia (apetitiva o aversiva).}
+
+
+\begin{itemize}
+  \item \textbf{Contingencia}: relación de dependencia entre la respuesta y la consecuencia. En la \textbf{contingencia positiva}, ejecutar la conducta provoca la \textit{aparición} (presentación) de un estímulo; en la \textbf{contingencia negativa}, ejecutar la conducta provoca la \textit{desaparición, retirada o prevención} de un estímulo.
+  \item \textbf{Naturaleza de la consecuencia}: puede ser \textbf{apetitiva} (estímulo agradable o deseado) o \textbf{aversiva} (estímulo desagradable o molesto).
+  \item \textbf{Reforzamiento negativo (Escape y Evitación)}: procedimiento de contingencia negativa con estímulo aversivo que \textbf{aumenta} la conducta. Incluye el \textbf{escape} (la conducta interrumpe un estímulo aversivo ya presente) y la \textbf{evitación} (la conducta impide que el estímulo aversivo llegue a aparecer).
+\end{itemize}
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=0.471\hsize\raggedright\arraybackslash}X >{\hsize=1.208\hsize\raggedright\arraybackslash}X >{\hsize=1.321\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Consecuencia \textbackslash\{\} Contingencia} & \textbf{Contingencia Positiva (Conducta $\rightarrow$ Consecuencia)} & \textbf{Contingencia Negativa (Conducta $\rightarrow$ NO Consecuencia)} \\
+\midrule
+\textbf{Apetitiva (Agradable)} & \textbf{Reforzamiento Positivo} \textbackslash\{\}newline Se presenta un estímulo apetitivo. \textbackslash\{\}newline \textbf{Efecto}: \textbf{$\uparrow$} aumenta la conducta. \textbackslash\{\}newline \textit{Ejemplo}: dar premios al estudiar o felicitar por una tarea. & \textbf{Entrenamiento de Omisión (Castigo negativo)} \textbackslash\{\}newline Se retira o no se presenta un estímulo apetitivo. \textbackslash\{\}newline \textbf{Efecto}: \textbf{$\downarrow$} disminuye la conducta. \textbackslash\{\}newline \textit{Ejemplo}: quedarse castigado sin postre por portarse mal. \\
+\rowcolor{RowAlt} \textbf{Aversiva (Desagradable)} & \textbf{Castigo (Castigo positivo)} \textbackslash\{\}newline Se presenta un estímulo aversivo. \textbackslash\{\}newline \textbf{Efecto}: \textbf{$\downarrow$} disminuye la conducta. \textbackslash\{\}newline \textit{Ejemplo}: multa de tráfico o regañina tras una conducta inadecuada. & \textbf{Reforzamiento Negativo (Escape / Evitación)} \textbackslash\{\}newline Se retira o evita un estímulo aversivo. \textbackslash\{\}newline \textbf{Efecto}: \textbf{$\uparrow$} aumenta la conducta. \textbackslash\{\}newline \textit{Ejemplo}: hacer caso al niño que llora para que deje de llorar. \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+
+
+\subsubsection{8. Reforzadores positivos, reforzadores negativos y análisis bidireccional}
+
+\textbf{Todo reforzador incrementa la frecuencia de respuesta, ya sea presentando un estímulo agradable (positivo) o retirando un estímulo desagradable (negativo).}
+
+
+\begin{itemize}
+  \item \textbf{Reforzador}: cualquier estímulo que, al ser contingente a una respuesta, \textbf{aumenta la frecuencia o probabilidad futura} de esa respuesta en el organismo.
+  \item \textbf{Reforzador positivo}: incrementa la conducta al \textbf{presentar} algo típicamente agradable tras su ejecución.
+\begin{itemize}
+  \item \textit{Ejemplos}: un niño dice «por favor» y recibe una galleta; acariciar a un perro cuando obedece; pagar al pintor al terminar su trabajo.
+\end{itemize}
+  \item \textbf{Reforzador negativo}: incrementa la conducta al \textbf{retirar} (o prevenir) algo típicamente desagradable tras su ejecución.
+\begin{itemize}
+  \item \textit{Ejemplos}: abrocharse el cinturón de seguridad para que cese el pitido molesto del coche; tomar un analgésico para quitar el dolor de cabeza.
+\end{itemize}
+  \item \textbf{Análisis bidireccional de contingencias (viñeta del bebé que llora de noche)}: en una misma interacción social pueden operar reforzadores distintos para cada participante:
+\begin{itemize}
+  \item \textbf{Para el bebé}: llorar de noche produce la atención, el consuelo y el traslado a la cama de los padres (se \textbf{presenta} compañía agradable) $\rightarrow$ \textbf{Reforzamiento positivo} (aumenta la probabilidad de que el bebé llore en futuras noches).
+  \item \textbf{Para los padres}: llevar al bebé a su cama hace que cese el llanto nocturno (se \textbf{retira} un estímulo aversivo) $\rightarrow$ \textbf{Reforzamiento negativo} (aumenta la probabilidad de que los padres vuelvan a meterlo en la cama cuando llore).
+\end{itemize}
+\end{itemize}
+\begin{cajaClave}[title={Clave de examen}]
+\textbf{Doble lectura del mismo episodio.} Ante una escena cotidiana con dos personas (como la del \textbf{bebé que llora de noche}), analiza siempre la contingencia \textbf{para cada protagonista por separado}: si recibe algo deseado es \textbf{reforzamiento positivo} (bebé); si elimina algo molesto es \textbf{reforzamiento negativo} (padres).
+\end{cajaClave}
+
+
+
+\subsubsection{9. Estudio experimental con reforzadores: el Caso Darren}
+
+\textbf{El estudio del Caso Darren demuestra mediante un diseño AB cómo el refuerzo diferencial positivo incrementa drásticamente la conducta cooperativa frente a la autoritaria.}
+
+
+\begin{itemize}
+  \item \textbf{Diseño experimental (AB)}: \textbf{Línea base (Sesiones 1 y 2) $\rightarrow$ Intervención con refuerzo diferencial y extinción (Sesiones 3 y 4)}.
+  \item \textbf{Fase de línea base}: durante las dos primeras sesiones de \textbf{20 minutos}, se dio a la madre la instrucción: \textit{«juegue con Darren como lo haría en casa»}. Se registraron dos categorías conductuales definidas operativamente:
+\begin{itemize}
+  \item \textbf{Conducta autoritaria}: cualquier instrucción, verbal o no verbal, dirigida a la madre, como empujarla hacia la silla o decirle frases del tipo \textit{«ve ahí y quédate»} o \textit{«no, eso está mal, hazlo así»}.
+  \item \textbf{Conducta cooperativa}: cualquier frase, acción o pregunta no autoritaria, por ejemplo \textit{«¿quieres sentarte aquí?»} mientras señalaba una silla.
+\end{itemize}
+  \item \textbf{Fase de refuerzo diferencial}: tras registrar la línea base, se indicó a la madre que se mostrara alegre y animara con entusiasmo cualquier rasgo de \textbf{conducta cooperativa} (reforzamiento positivo) y, simultáneamente, \textbf{ignorara por completo} toda \textbf{conducta autoritaria} (extinción).
+  \item \textbf{Resultados}: en las sesiones 3 y 4 se produjo un \textbf{gran incremento del comportamiento cooperativo} de Darren acompañado del descenso de las conductas autoritarias, confirmando el control de la conducta mediante refuerzo diferencial.
+\end{itemize}
+
+
+\subsubsection{10. Reforzadores Negativos (Escape) vs. Castigo}
+
+\textbf{El reforzamiento negativo no es un castigo: el primero retira un estímulo aversivo previo y aumenta la conducta, mientras que el segundo introduce un estímulo aversivo nuevo y la suprime.}
+
+
+\begin{itemize}
+  \item \textbf{Aclaración conceptual}: es un error frecuente confundir «negativo» con «malo/castigo» (como ocurre en la escena de \textit{The Big Bang Theory} 8x05, donde incluso Leonard y Sheldon emplean erróneamente el término). En condicionamiento operante, \textbf{positivo} significa \textit{sumar/añadir} un estímulo y \textbf{negativo} significa \textit{restar/quitar} un estímulo; en cambio, \textbf{reforzamiento} siempre implica \textit{aumentar} la conducta y \textbf{castigo} siempre implica \textit{disminuirla}.
+\end{itemize}
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=0.761\hsize\raggedright\arraybackslash}X >{\hsize=1.159\hsize\raggedright\arraybackslash}X >{\hsize=1.08\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Aspecto} & \textbf{Escape (Reforzamiento Negativo)} & \textbf{Castigo} \\
+\midrule
+\textbf{Antecedentes} & El estímulo aversivo \textbf{debe presentarse antes} de la respuesta de escape. & El estímulo aversivo \textbf{no está presente antes} de la respuesta que se castiga. \\
+\rowcolor{RowAlt} \textbf{Consecuencias} & El estímulo aversivo \textbf{se elimina inmediatamente después} de la respuesta. & El estímulo aversivo \textbf{se presenta inmediatamente después} de la respuesta. \\
+\textbf{Resultados} & La probabilidad futura de la respuesta objetivo \textbf{se incrementa} (\textbf{$\uparrow$}). & La probabilidad futura de la respuesta objetivo \textbf{decrece} (\textbf{$\downarrow$}). \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+\begin{cajaClave}[title={Clave de examen}]
+\textbf{Reforzamiento Negativo $\neq$ Castigo.} Dos reglas infalibles para no fallar en el examen: 1. \textbf{Por efecto}: todo \textbf{reforzamiento} (positivo o negativo) \textbf{SIEMPRE aumenta} la conducta; todo \textbf{castigo} (y la \textbf{omisión}) la \textbf{disminuye}. 2. \textbf{Por antecedentes}: en el \textbf{escape}, el estímulo aversivo \textbf{ya está presente antes} de que el sujeto responda y desaparece después; en el \textbf{castigo}, el estímulo aversivo \textbf{no existe antes} de la respuesta y aparece tras ella.
+\end{cajaClave}
+
+
+
+\subsection{Tema 3: Castigo y Aprendizaje Observacional}
+
+
+
+\subsubsection{Parte I: Análisis Experimental del Castigo}
+
+
+\par\vspace{0.35em}\noindent\needspace{4\baselineskip}{\normalsize\bfseries\color{Primary!85}1. Definición, esquema básico y metodología experimental}\par\vspace{0.15em}
+
+\textbf{El castigo es un procedimiento operante destinado a reducir o suprimir la probabilidad de aparición de una conducta mediante la presentación de un estímulo aversivo o la retirada de un estímulo reforzante.}
+
+
+Su estructura funcional sigue la contingencia de tres términos:
+
+
+
+\begin{cajaDiagrama}
+\begin{Verbatim}[fontsize=\small]
+ANTECEDENTE  -->  CONDUCTA  -->  CONSECUENCIA
+                                 (Estímulo o suceso aversivo: doloroso, molesto,
+                                  o retirada de un estímulo reforzante)
+\end{Verbatim}
+\end{cajaDiagrama}
+
+Para estudiar y evaluar si un procedimiento de castigo funciona realmente, es imprescindible contar con un referente previo:
+
+
+\begin{itemize}
+  \item \textbf{Línea de base}: registro inicial de la frecuencia o tasa del comportamiento que se desea reducir antes de introducir el castigo, necesario para medir su eficacia real.
+  \item \textbf{Aplicación terapéutica o cotidiana}: el castigo se utiliza directamente sobre comportamientos desadaptativos ya existentes para reducirlos.
+  \item \textbf{Paradigma experimental de laboratorio}: no se parte de cero; los estudios siguen dos pasos secuenciales:
+\begin{enumerate}
+  \item \textbf{Fase preliminar}: se establece y consolida la respuesta objetivo mediante \textbf{reforzamiento positivo}.
+  \item \textbf{Fase de sobreposición}: se sobrepone el procedimiento de castigo al programa de reforzamiento positivo previo.
+\end{enumerate}
+\end{itemize}
+\begin{cajaClave}[title={Clave de examen}]
+En el laboratorio, el castigo no se estudia sobre conductas inexistentes: primero se instaura la respuesta mediante \textbf{reforzamiento positivo} (estableciendo la \textbf{línea de base}) y después se \textbf{sobrepone} el castigo. Además, según \textbf{Skinner (1938)}, cuando contingencias de refuerzo y castigo actúan simultáneamente sobre la misma respuesta, el castigo pierde eficacia y la conducta reforzada apenas se ve afectada.
+\end{cajaClave}
+
+
+
+\par\vspace{0.35em}\noindent\needspace{4\baselineskip}{\normalsize\bfseries\color{Primary!85}2. Tipos de castigo: Castigo Positivo y Castigo Negativo}\par\vspace{0.15em}
+
+\textbf{Según las características del estímulo empleado y el método con que se introduce la consecuencia, se distinguen el castigo positivo (presentación aversiva) y el castigo negativo (retirada reforzante), ambos dirigidos a disminuir la conducta.}
+
+
+\begin{itemize}
+  \item \textbf{Castigo positivo}: su mecanismo básico consiste en \textbf{presentar un estímulo desagradable} cada vez que la persona realiza la conducta no deseada.
+\begin{itemize}
+  \item \textbf{Ejemplos de estímulos aversivos}: descargas eléctricas, ráfaga repentina de aire, ruido fuerte, reprimendas verbales, una bofetada o un chorrito de jugo de limón en la boca.
+  \item \textbf{Sobrecorrección}: técnica que exige a la persona no solo corregir lo que hizo mal, sino \textbf{sobrecorregir el error} (dejar la situación mejor o practicar repetidamente la conducta adecuada más allá de la simple reparación).
+\end{itemize}
+  \item \textbf{Castigo negativo}: su funcionamiento básico se basa en la \textbf{retirada de un estímulo deseado y reforzador} cada vez que la persona ejecuta la conducta no deseada.
+\begin{itemize}
+  \item \textbf{Requisito imprescindible}: el estímulo retirado debe ser \textbf{significativo} para la persona; de lo contrario, el procedimiento no tendrá ningún efecto.
+  \item \textbf{Tiempo fuera}: técnica que consiste en \textbf{extraer al sujeto de la situación en la que puede obtener reforzadores}, de modo que modifique o elimine la conducta que provoca esa retirada para no volver a ser apartado (p. ej., enviar a un alumno fuera de clase).
+\end{itemize}
+\end{itemize}
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=0.762\hsize\raggedright\arraybackslash}X >{\hsize=0.995\hsize\raggedright\arraybackslash}X >{\hsize=1.0\hsize\raggedright\arraybackslash}X >{\hsize=1.243\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Tipo de castigo} & \textbf{Mecanismo sobre el estímulo} & \textbf{Requisito o técnica clave} & \textbf{Ejemplos característicos} \\
+\midrule
+\textbf{Castigo positivo} & \textbf{Presentación} de un estímulo desagradable tras la conducta & \textbf{Sobrecorrección}: corregir el daño y sobrecorregir el error & Descargas eléctricas, ráfaga de aire, ruido fuerte, reprimendas verbales, bofetada, chorrito de limón \\
+\rowcolor{RowAlt} \textbf{Castigo negativo} & \textbf{Retirada} de un estímulo deseado y reforzador tras la conducta & El estímulo debe ser \textbf{significativo}; técnica de \textbf{tiempo fuera} & Enviar al alumno fuera de clase (retirándolo del contexto donde obtiene reforzadores) \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+
+
+\par\vspace{0.35em}\noindent\needspace{4\baselineskip}{\normalsize\bfseries\color{Primary!85}3. Mala fama y eficacia limitada en las investigaciones clásicas}\par\vspace{0.15em}
+
+\textbf{Más allá del rechazo moral actual, la investigación clásica mostró que el castigo presenta importantes limitaciones de eficacia frente al reforzamiento positivo.}
+
+
+\begin{itemize}
+  \item \textbf{Objeciones morales y éticas}: el uso del castigo resulta poco acorde con los sistemas morales ampliamente aceptados en la actualidad.
+  \item \textbf{Asimetrías en condiciones de operante múltiple}: las conductas recompensadas aumentan de forma mucho más eficaz y rápida de lo que disminuyen las conductas castigadas.
+  \item \textbf{Contingencias simultáneas sobre la misma respuesta (Skinner, 1938)}: cuando se aplican simultáneamente refuerzo y castigo sobre una misma conducta, las respuestas reforzadas parecen verse muy poco afectadas por el castigo.
+\end{itemize}
+
+
+\par\vspace{0.35em}\noindent\needspace{4\baselineskip}{\normalsize\bfseries\color{Primary!85}4. Los 6 factores que modulan y determinan la eficacia del castigo}\par\vspace{0.15em}
+
+\textbf{La capacidad real del castigo para suprimir una conducta depende críticamente de seis parámetros de aplicación: intensidad, demora, persistencia, familiaridad, contingencia y disponibilidad de refuerzo alternativo.}
+
+
+\begin{enumerate}
+  \item \textbf{Intensidad}: el castigo debe ser lo más fuerte posible para resultar eficaz. Un castigo leve produce solo una supresión moderada y su efecto se disipa con la repetición (\textbf{habituación}), mientras que los castigos intensos y duraderos son mucho más efectivos.
+  \item \textbf{Demora}: debe aplicarse de manera inmediata tras la conducta indeseada (\textit{«atrápelos en el acto»}); el castigo demorado es mucho menos efectivo.
+  \item \textbf{Persistencia de la contingencia}: debe aplicarse de forma consistente siempre hasta lograr la eliminación de la conducta. Si se deja de castigar antes de extinguirla por completo, suele producirse una \textbf{recuperación} de la conducta; el \textbf{castigo continuo} funciona mucho mejor que el \textbf{castigo parcial}.
+  \item \textbf{Familiaridad}: los estímulos aversivos \textbf{novedosos} funcionan mejor. El castigo debe ser lo más fuerte posible desde el principio; comenzar débil y aumentar progresivamente ante infracciones repetidas es poco efectivo.
+  \item \textbf{Estimulación aversiva ocasionada por la respuesta vs. independiente de la respuesta}: el castigo debe ser \textbf{contingente} a la respuesta. Aunque un castigo aleatorio (no contingente) puede suprimir respuestas si es muy intenso, por lo general es menos eficaz que el contingente y resulta muy probable que genere conductas patológicas, como la \textbf{indefensión aprendida}.
+  \item \textbf{Disponibilidad de fuentes alternativas de reforzamiento positivo}: si la conducta castigada es la única vía del sujeto para obtener reforzamiento, el castigo será mucho menos eficaz que si se le ofrece una respuesta alternativa reforzada positivamente (lo que incrementa considerablemente los efectos supresivos).
+\begin{itemize}
+  \item \textit{Ejemplo 1}: castigar jugar en exceso a la Xbox mientras se proporcionan actividades alternativas atractivas como revistas o cómics nuevos.
+  \item \textit{Ejemplo 2}: castigar un comportamiento autodestructivo ofreciendo simultáneamente actividades como pintura, música o interacción social.
+\end{itemize}
+\end{enumerate}
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=0.927\hsize\raggedright\arraybackslash}X >{\hsize=0.959\hsize\raggedright\arraybackslash}X >{\hsize=0.927\hsize\raggedright\arraybackslash}X >{\hsize=1.187\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Factor} & \textbf{Condición más eficaz} & \textbf{Condición ineficaz o riesgo} & \textbf{Concepto clave / ejemplo} \\
+\midrule
+\textbf{1. Intensidad} & Estímulo intenso y duradero & Castigo leve repetido & Genera \textbf{habituación} y supresión solo moderada \\
+\rowcolor{RowAlt} \textbf{2. Demora} & Aplicación inmediata tras la conducta & Castigo demorado & Regla práctica: \textit{«atrápelos en el acto»} \\
+\textbf{3. Persistencia} & \textbf{Castigo continuo} hasta eliminar la respuesta & Castigo parcial o cese prematuro & El cese temprano provoca \textbf{recuperación} de la conducta \\
+\rowcolor{RowAlt} \textbf{4. Familiaridad} & Estímulo \textbf{novedoso} e intenso desde el inicio & Empezar débil e ir escalando & Escalar gradualmente favorece la adaptación al aversivo \\
+\textbf{5. Contingencia} & Castigo dependiente de la respuesta & Castigo aleatorio (no contingente) & Riesgo de conductas patológicas e \textbf{indefensión aprendida} \\
+\rowcolor{RowAlt} \textbf{6. Refuerzo alternativo} & Ofrecer otra vía de reforzamiento positivo & Que la conducta castigada sea el único refuerzo & Xbox $\rightarrow$ revistas/cómics; autolesión $\rightarrow$ pintura, música, interacción \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+\begin{cajaClave}[title={Clave de examen}]
+Errores frecuentes sobre eficacia del castigo: empezar con un castigo suave y subirlo poco a poco es ineficaz porque produce \textbf{habituación} (debe ser intenso y novedoso desde el primer momento); el \textbf{castigo aleatorio o no contingente} favorece la \textbf{indefensión aprendida}; y castigar sin proporcionar \textbf{fuentes alternativas de reforzamiento positivo} reduce drásticamente el efecto supresor.
+\end{cajaClave}
+
+
+
+\par\vspace{0.35em}\noindent\needspace{4\baselineskip}{\normalsize\bfseries\color{Primary!85}5. Controversia ética y clínica, y los 5 efectos dañinos del castigo}\par\vspace{0.15em}
+
+\textbf{Aunque existe un amplio consenso contra el castigo corporal doloroso y se han documentado cinco efectos secundarios graves, la literatura clínica señala excepciones extremas en conductas autolesivas potencialmente mortales o muy graves.}
+
+
+
+\par\vspace{0.35em}\noindent\needspace{4\baselineskip}{\normalsize\bfseries\color{Primary!85}A. Controversia ética y clínica: ¿debe usarse el castigo?}\par\vspace{0.15em}
+
+\begin{itemize}
+  \item \textbf{Postura contraria al castigo doloroso}: diversas asociaciones han respaldado enmiendas para prohibir el castigo corporal (físico e inductor de dolor) en niños con trastornos emocionales. Autores como \textbf{Guess, Helmstetter, Turnbull y Knowlton (1986)} sostienen que los métodos no aversivos para eliminar conductas inaceptables son siempre, al menos, tan eficaces como el castigo, por lo que nunca está justificado infligir dolor.
+  \item \textbf{Excepción clínica en conductas extremadamente peligrosas}: en algunos casos de conductas lesivas muy graves ---por ejemplo, en determinadas personas con \textbf{retraso cognitivo}---, varios estudios han demostrado que solo logran suprimirse mediante castigo aversivo inductor de dolor (\textbf{Favell et al., 1982}; \textbf{Linscheid et al., 1990, 1994}).
+  \item \textbf{Matiz del debate}: gran parte de la controversia se centra en el castigo que provoca dolor; aunque otros tipos de castigo también reciben críticas, pocos autores abogarían por eliminar todo tipo de castigo.
+\end{itemize}
+
+\par\vspace{0.35em}\noindent\needspace{4\baselineskip}{\normalsize\bfseries\color{Primary!85}B. Los 5 efectos dañinos / secundarios del castigo}\par\vspace{0.15em}
+
+\begin{enumerate}
+  \item \textbf{Comportamientos agresivos}: el castigo tiende a desencadenar respuestas agresivas; en estudios con animales, la administración de estímulos dolorosos provoca ataques hacia otros animales aunque estos no tengan relación alguna con la administración del dolor (\textbf{Azrin, 1967}).
+  \item \textbf{Efectos secundarios emocionales}: reacciones como llanto y desarrollo de \textbf{miedo generalizado}.
+  \item \textbf{Comportamientos de escape y evitación}: las situaciones y personas asociadas al estímulo aversivo se convierten en \textbf{castigos condicionados}, lo que lleva al sujeto a evitarlos o escapar de ellos (alejándolo en lugar de ayudarle a aprender).
+  \item \textbf{Ausencia de comportamientos nuevos}: el castigo no instaura ninguna conducta deseable nueva; únicamente suprime la anterior. En el mejor de los casos enseña \textit{qué no hacer}, pero no \textit{qué hacer}.
+  \item \textbf{Imitar el castigo (puente hacia el Aprendizaje Observacional)}: los niños tienden a imitar a los adultos; si son castigados, aumenta la probabilidad de que reproduzcan ese mismo comportamiento punitivo o agresivo con otros.
+\end{enumerate}
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=0.917\hsize\raggedright\arraybackslash}X >{\hsize=1.069\hsize\raggedright\arraybackslash}X >{\hsize=1.014\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Efecto secundario} & \textbf{Mecanismo o evidencia} & \textbf{Consecuencia práctica} \\
+\midrule
+\textbf{1. Agresión} & El dolor instiga ataques incluso hacia terceros inocentes (\textbf{Azrin, 1967}) & Escalamiento de violencia interpersonal \\
+\rowcolor{RowAlt} \textbf{2. Reacciones emocionales} & Llanto y \textbf{miedo generalizado} & Malestar afectivo y deterioro del vínculo \\
+\textbf{3. Escape y evitación} & Personas y contextos se vuelven \textbf{castigos condicionados} & El sujeto huye del entorno educativo o terapéutico \\
+\rowcolor{RowAlt} \textbf{4. Sin aprendizaje nuevo} & Solo suprime la respuesta previa & Enseña \textit{qué no hacer}, nunca \textit{qué hacer} \\
+\textbf{5. Imitación del castigo} & Modelado de la conducta punitiva del adulto & Los niños replican el castigo sobre otras personas \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+\begin{cajaClave}[title={Clave de examen}]
+Distingue bien los matices ético-clínicos: el rechazo general al castigo doloroso defendido por \textbf{Guess et al. (1986)} frente a la excepción documentada en conductas autolesivas graves en personas con retraso cognitivo (\textbf{Favell et al., 1982; Linscheid et al., 1990, 1994}). Recuerda además los \textbf{5 efectos dañinos}: el castigo \textbf{no crea conductas nuevas} y convierte a quienes lo aplican en \textbf{castigos condicionados} que provocan escape y evitación.
+\end{cajaClave}
+
+
+
+\subsubsection{Parte II: Aprendizaje Observacional (Vicario)}
+
+\textit{El quinto efecto secundario del castigo ---la tendencia de los niños a imitar las conductas punitivas de los adultos--- actúa como puente directo hacia el estudio del aprendizaje por observación.}
+
+
+
+
+\par\vspace{0.35em}\noindent\needspace{4\baselineskip}{\normalsize\bfseries\color{Primary!85}6. Concepto, figura de Albert Bandura y experimento del Muñeco Bobo (1961)}\par\vspace{0.15em}
+
+\textbf{El aprendizaje por observación (o aprendizaje vicario) permite adquirir o modificar conductas observando a un modelo y las consecuencias que este recibe, siendo una de las principales vías de aprendizaje en los seres humanos.}
+
+
+\begin{itemize}
+  \item \textbf{Albert Bandura} es el psicólogo de referencia en el aprendizaje observacional, especialmente por sus investigaciones sobre cómo observar actos violentos en adultos instiga conductas agresivas similares en niños.
+  \item \textbf{Protocolo del experimento del Muñeco Bobo (Bandura, 1961)}:
+\begin{enumerate}
+  \item Se colocó a niños dibujando en una habitación en la que una persona adulta golpeaba repetidamente a un muñeco.
+  \item Posteriormente, tras hacer que los niños experimentaran \textbf{frustración}, quienes habían observado al modelo adulto mostraron una \textbf{mayor probabilidad de golpear al muñeco} imitando la agresión observada.
+\end{enumerate}
+\end{itemize}
+
+
+\par\vspace{0.35em}\noindent\needspace{4\baselineskip}{\normalsize\bfseries\color{Primary!85}7. Mecanismos, características del modelo y evidencia neurobiológica}\par\vspace{0.15em}
+
+\textbf{Al observar a un modelo, el sujeto experimenta refuerzos y castigos vicarios que moldean sus expectativas de consecuencias, un proceso modulado por el estatus del modelo y sustentado en mecanismos cerebrales de refuerzo, dolor y neuronas espejo.}
+
+
+\begin{itemize}
+  \item \textbf{Refuerzos y castigos vicarios}: al observar qué le ocurre al modelo, aprendemos a esperar esas mismas consecuencias en contextos similares sin necesidad de experimentarlas directamente.
+  \item \textbf{Características del modelo que potencian la imitación}: el aprendizaje vicario es más prominente cuando percibimos al modelo como:
+\begin{itemize}
+  \item \textbf{Similar a nosotros}.
+  \item \textbf{Con éxito}.
+  \item \textbf{Digno de admiración}.
+\end{itemize}
+  \item \textbf{Evidencia de neuroimagen}:
+\begin{itemize}
+  \item Al observar a uno de esos modelos recibir un refuerzo, se activan en el observador las \textbf{regiones cerebrales relacionadas con el refuerzo}.
+  \item De forma paralela, se activan \textbf{regiones relacionadas con el dolor} cuando los participantes observan sentir dolor a alguien cercano.
+\end{itemize}
+  \item \textbf{Bases neurales de la imitación --- Las neuronas espejo}:
+\begin{itemize}
+  \item Descubiertas \textbf{por azar} por \textbf{Giacomo Rizzolatti} en \textbf{zonas motoras de la corteza frontal} del cerebro de monos.
+  \item \textbf{Esquema de activación}: estas neuronas responden \textbf{tanto cuando el animal ejecuta una acción como cuando observa a otro ejecutar la misma acción}:
+\end{itemize}
+\end{itemize}
+
+\begin{cajaDiagrama}
+\begin{Verbatim}[fontsize=\small]
+Ejecución propia de la acción    --+
+                                   +-->  Activación de las NEURONAS ESPEJO
+Observación de otro ejecutándola --+     (corteza frontal motora)
+                                               |
+                                               v
+                             Base neural del aprendizaje por imitación
+                             (primates y otros animales)
+\end{Verbatim}
+\end{cajaDiagrama}
+
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=0.863\hsize\raggedright\arraybackslash}X >{\hsize=1.029\hsize\raggedright\arraybackslash}X >{\hsize=1.108\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Dimensión comparada} & \textbf{Aprendizaje directo (Cond. Instrumental)} & \textbf{Aprendizaje observacional / vicario (Bandura)} \\
+\midrule
+\textbf{Fuente de aprendizaje} & Experiencia directa de consecuencias propias & Observación de un modelo y sus consecuencias \\
+\rowcolor{RowAlt} \textbf{Tipo de consecuencia} & Reforzamiento o castigo directo tras la conducta & \textbf{Refuerzo vicario} y \textbf{castigo vicario} (expectativas) \\
+\textbf{Factores moduladores} & Intensidad, demora, contingencia, refuerzo alternativo & Similitud percibida, éxito y admiración hacia el modelo \\
+\rowcolor{RowAlt} \textbf{Soporte neural destacado} & Circuitos de refuerzo/aversión directa & Regiones de refuerzo/dolor + \textbf{neuronas espejo} \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=0.707\hsize\raggedright\arraybackslash}X >{\hsize=1.294\hsize\raggedright\arraybackslash}X >{\hsize=0.999\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Estudio / Descubrimiento} & \textbf{Diseño o hallazgo principal} & \textbf{Implicación teórica o práctica} \\
+\midrule
+\textbf{Albert Bandura (1961)} --- \textit{Muñeco Bobo} & Niños observan a un adulto golpear un muñeco; tras \textbf{frustración}, aumenta la probabilidad de golpearlo & Observar violencia adulta instiga violencia imitativa en niños \\
+\rowcolor{RowAlt} \textbf{Neuroimagen en observación} & Activación de áreas del refuerzo ante modelos admirados y áreas del dolor ante personas cercanas & Correlato cerebral directo de la experiencia vicaria \\
+\textbf{Giacomo Rizzolatti} --- \textit{Neuronas espejo} & Hallazgo casual en \textbf{corteza frontal motora} de monos: se activan al ejecutar y al observar una acción & Base neural que posibilita el aprendizaje por imitación en primates y otros animales \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+
+
+\par\vspace{0.35em}\noindent\needspace{4\baselineskip}{\normalsize\bfseries\color{Primary!85}8. Aplicaciones e implicaciones cotidianas y sociales}\par\vspace{0.15em}
+
+\textbf{La imitación modela gran parte de la conducta humana desde la infancia, explicando tanto la eficacia o fracaso de la crianza como la transmisión intergeneracional de la violencia y el impacto de los medios.}
+
+
+\begin{itemize}
+  \item \textbf{Papel modélico de los padres}: los progenitores son modelos sumamente influyentes; por ello, la consigna \textit{«haz lo que digo, no lo que hago»} \textbf{no funciona}, ya que los niños imitan lo que observan hacer al adulto.
+  \item \textbf{Transmisión de conductas antisociales y violencia}:
+\begin{itemize}
+  \item Es habitual que padres abusadores tengan hijos agresivos.
+  \item Gran parte de las personas que agreden a sus parejas sufrieron situaciones similares durante su infancia.
+  \item Lo que se aprende en edades tempranas resulta difícil de cambiar en la vida adulta.
+\end{itemize}
+  \item \textbf{Medios de comunicación y entretenimiento}: la \textbf{televisión}, los \textbf{videojuegos} y otros contenidos audiovisuales también actúan como modelos capaces de moldear comportamientos.
+\end{itemize}
+\begin{cajaClave}[title={Clave de examen}]
+En el aprendizaje vicario recuerda tres puntos esenciales: (1) en el experimento del \textbf{Muñeco Bobo (Bandura, 1961)} los niños agredieron más al muñeco especialmente tras \textbf{experimentar frustración}; (2) la imitación aumenta cuando el modelo es percibido como \textbf{similar, exitoso o admirado}; y (3) las \textbf{neuronas espejo}, descubiertas por azar por \textbf{Giacomo Rizzolatti} en la \textbf{corteza frontal motora} de monos, se activan tanto al ejecutar una acción como al observar a otro realizarla.
+\end{cajaClave}
+
+
+
+\subsection{Tema 4: Emoción}
+
+
+\subsubsection{1. Naturaleza y función adaptativa de las emociones}
+
+Las emociones son \textbf{respuestas adaptativas del cuerpo} que favorecen la supervivencia: permiten evaluar rápidamente las situaciones y preparar una respuesta ajustada al entorno.
+
+
+
+\par\vspace{0.35em}\noindent\needspace{4\baselineskip}{\normalsize\bfseries\color{Primary!85}1.1. ¿Qué nos dicen nuestras emociones?}\par\vspace{0.15em}
+\begin{itemize}
+  \item \textbf{Sistema de señal interna}: las emociones informan sobre el estado de aquello que valoramos y revelan necesidades, metas, creencias y valores, incluso cuando son inconscientes.
+\begin{itemize}
+  \item \textbf{Frustración}: señala una meta bloqueada.
+  \item \textbf{Miedo}: señala una amenaza a la seguridad o estabilidad.
+\end{itemize}
+  \item \textbf{Mayor rapidez y eficacia que la razón}: actúan de forma inmediata sin requerir un análisis detallado. La evidencia neuropsicológica muestra que las personas sin conexión emocional toman peores decisiones.
+  \item \textbf{Analogía con el dolor físico}: al igual que el dolor físico alerta de un daño corporal, el malestar emocional señala que algo importante va mal; sin estas señales podríamos ignorar riesgos vitales.
+\end{itemize}
+
+\par\vspace{0.35em}\noindent\needspace{4\baselineskip}{\normalsize\bfseries\color{Primary!85}1.2. Emoción frente a estado de ánimo}\par\vspace{0.15em}
+
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=1.0\hsize\raggedright\arraybackslash}X >{\hsize=1.0\hsize\raggedright\arraybackslash}X >{\hsize=1.0\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Característica} & \textbf{Emoción} & \textbf{Estado de ánimo} \\
+\midrule
+\textbf{Duración} & Segundos a horas & Horas, días o incluso semanas \\
+\rowcolor{RowAlt} \textbf{Intensidad} & Alta & Baja o moderada \\
+\textbf{Causa identificable} & Suele ser clara y externa & A menudo difusa, no siempre evidente \\
+\rowcolor{RowAlt} \textbf{Función} & Reacción inmediata, rápida y adaptativa & Modulación general del comportamiento a largo plazo \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+
+\par\vspace{0.35em}\noindent\needspace{4\baselineskip}{\normalsize\bfseries\color{Primary!85}1.3. Los tres componentes de la emoción y las dos preguntas centrales}\par\vspace{0.15em}
+
+Toda emoción integra tres componentes básicos:
+
+\begin{itemize}
+  \item \textbf{Activación fisiológica o corporal (\textit{arousal})}: cambios autonómicos y corporales (p. ej., pálpitos del corazón, temblores, sudoración, boca seca).
+  \item \textbf{Componente conductual}: incluye las \textbf{expresiones faciales} (p. ej., expresión facial de miedo) y la \textbf{preparación para la acción} (p. ej., huir o atacar).
+  \item \textbf{Componente cognitivo-subjetivo}: abarca la \textbf{valoración e interpretación} de la situación (p. ej., «ese perro parece muy agresivo») y la \textbf{experiencia consciente o sentimiento} (p. ej., «siento miedo»).
+\end{itemize}
+Para explicar cómo encajan estos componentes y su valor adaptativo, las teorías psicológicas de la emoción giran en torno a \textbf{dos preguntas centrales}:
+
+\begin{enumerate}
+  \item ¿El patrón de activación corporal o \textbf{\textit{arousal}} antecede a la experiencia de la emoción u ocurre después?
+  \item ¿Cómo interacciona la \textbf{cognición} con la emoción? ¿La cognición siempre precede a la emoción?
+\end{enumerate}
+
+
+\subsubsection{2. Teorías clásicas sobre la secuencia \textit{arousal}--emoción}
+
+
+\par\vspace{0.35em}\noindent\needspace{4\baselineskip}{\normalsize\bfseries\color{Primary!85}2.1. Postura del sentido común frente a la teoría de James-Lange}\par\vspace{0.15em}
+\begin{itemize}
+  \item \textbf{Sentido común}: asume que primero sentimos la emoción de forma consciente y después aparecen las reacciones corporales («tiemblo porque tengo miedo»).
+\begin{itemize}
+  \item \texttt{Estímulo (oso / perro gruñendo) $\rightarrow$ Experiencia consciente (miedo) $\rightarrow$ Arousal corporal (temblor, palpitaciones)}
+\end{itemize}
+  \item \textbf{Teoría de James-Lange}: invierte la secuencia y propone que la \textbf{activación fisiológica aparece antes} que la consciencia emocional («nos sentimos tristes porque lloramos, no al revés»). Sentimos miedo al percibir la aceleración cardíaca, los temblores o la sequedad bucal.
+\begin{itemize}
+  \item \texttt{Estímulo (p. ej., nos preguntan en clase / oso) $\rightarrow$ Cambios corporales (boca seca / temblor) $\rightarrow$ Percepción de esos cambios («me noto la boca seca») $\rightarrow$ Emoción (ansiedad / miedo)}
+\end{itemize}
+  \item \textbf{Matiz clínico moderno}: aunque los investigadores actuales descartan en gran medida la teoría en sentido estricto, existen cuadros clínicos donde las respuestas fisiológicas desencadenan la emoción, como el \textbf{trastorno de pánico} y las \textbf{fobias específicas}.
+  \item \textbf{Apoyos}:
+\begin{itemize}
+  \item Adoptar expresiones faciales concretas modula la experiencia emocional consciente.
+  \item La percepción de los estados físicos internos influye en la vivencia emocional: las personas con mayor \textbf{sensibilidad interoceptiva} a sus señales corporales experimentan más emociones negativas como la \textbf{ansiedad}.
+\end{itemize}
+  \item \textbf{Críticas}:
+\begin{itemize}
+  \item Humanos y animales con \textbf{pérdidas sensoriales} importantes, \textbf{parálisis muscular} o falta de sensibilidad siguen experimentando emociones (alegría, miedo, ira).
+  \item Una misma respuesta fisiológica ante un estímulo puede dar lugar a emociones completamente distintas.
+  \item Las reacciones fisiológicas corporales son más lentas (\textbf{1--2 segundos}) que la experiencia emocional subjetiva.
+  \item La activación fisiológica provocada de forma artificial no genera emociones reales.
+\end{itemize}
+\end{itemize}
+
+\par\vspace{0.35em}\noindent\needspace{4\baselineskip}{\normalsize\bfseries\color{Primary!85}2.2. Teoría de Cannon-Bard}\par\vspace{0.15em}
+\begin{itemize}
+  \item \textbf{Planteamiento}: el patrón de activación fisiológica y la emoción ocurren \textbf{simultáneamente y en paralelo}, sin afectarse mutuamente.
+  \item \textbf{Justificación}: los estados corporales son demasiado lentos y demasiado similares entre emociones distintas (p. ej., pálpitos del corazón tanto en el \textbf{miedo} como en el \textbf{amor}) como para servir de base para distinguirlas cognitivamente.
+  \item \textbf{Mecanismo subcortical}: ante un evento, se produce una activación central en el \textbf{tálamo} (desinhibición talámica), que envía señales paralelas e independientes a dos vías:
+\begin{itemize}
+  \item A la \textbf{amígdala} (estructura cerebral clave en el procesamiento emocional) $\rightarrow$ \textbf{experiencia emocional consciente}.
+  \item Al \textbf{sistema nervioso autónomo (SNA)} $\rightarrow$ \textbf{cambios corporales periféricos} (tensión muscular, temblores, sudoración, boca seca).
+  \item \texttt{Estímulo (pregunta en clase / perro) $\rightarrow$ Actividad subcortical (tálamo) $\rightarrow$ [En paralelo] Respuesta autonómica (boca seca, temblor) + Emoción vía amígdala (ansiedad, miedo)}
+\end{itemize}
+  \item \textbf{Críticas}:
+\begin{itemize}
+  \item Atribuye un protagonismo excesivo al \textbf{tálamo}, ignorando otras estructuras cerebrales implicadas en un proceso mucho más complejo.
+  \item Su supuesto básico de independencia entre reacciones físicas y emociones ha sido refutado: forzar una expresión facial (sonreír o fruncir el ceño) aumenta la probabilidad de sentir la emoción correspondiente.
+\end{itemize}
+\end{itemize}
+
+\par\vspace{0.35em}\noindent\needspace{4\baselineskip}{\normalsize\bfseries\color{Primary!85}2.3. Hipótesis del Feedback Facial}\par\vspace{0.15em}
+\begin{itemize}
+  \item \textbf{Definición}: sostiene que nuestras expresiones faciales pueden influir directamente en lo que sentimos («para sentirte alegre, siéntate de modo alegre, mira a tu alrededor con expresión de alegría y compórtate como si la alegría ya estuviese ahí»).
+  \item \textbf{Evidencia experimental}:
+\begin{itemize}
+  \item \textbf{Strack, Martin y Stepper (1988)}: los participantes evaluaban el grado de diversión de viñetas cómicas mientras sujetaban un lápiz de tres formas distintas. Quienes lo sujetaban entre los \textbf{dientes} (\textit{teeth}, activando los músculos de la sonrisa) otorgaron las \textbf{puntuaciones de humor más altas} (\textasciitilde{}5,1), frente a quienes lo sujetaban con la \textbf{mano} (control, \textasciitilde{}4,8) y quienes lo sostenían con los \textbf{labios} (\textit{lips}, inhibiendo la sonrisa, \textasciitilde{}4,3).
+  \item \textbf{Paradigmas con bandas de goma y tiras adhesivas}: forzar mecánicamente los músculos faciales hacia una sonrisa o un gesto de enfado modula la tendencia a experimentar el estado emocional asociado.
+  \item \texttt{Expresión facial forzada (lápiz entre dientes vs. labios / bandas de goma) $\rightarrow$ Retroalimentación muscular facial $\rightarrow$ Modulación de la experiencia emocional}
+\end{itemize}
+\end{itemize}
+
+
+\subsubsection{3. Teorías cognitivas y de doble ruta}
+
+
+\par\vspace{0.35em}\noindent\needspace{4\baselineskip}{\normalsize\bfseries\color{Primary!85}3.1. Teoría de los Dos Factores de Schachter y Singer (1962)}\par\vspace{0.15em}
+\begin{itemize}
+  \item \textbf{Planteamiento}: la emoción requiere la combinación de \textbf{dos factores}:
+\begin{enumerate}
+  \item \textbf{Arousal fisiológico generalizado e indiferenciado} (de tonalidad afectiva neutra): \textbf{energiza} la emoción y determina su \textbf{intensidad}.
+  \item \textbf{Interpretación o etiquetado cognitivo consciente}: evalúa el contexto ambiental para \textbf{dirigir} la emoción y determinar su \textbf{cualidad}.
+\end{enumerate}
+  \item \textbf{Atribución causal ante activación «atípica»}: el modelo se centra especialmente en situaciones en las que el sujeto experimenta un aumento autonómico sin causa inmediata evidente; entonces inicia una \textbf{atribución causal}, buscando pistas en el entorno para realizar un \textbf{etiquetado verbal} de su estado interno.
+  \item \textbf{Esquema comparativo cotidiano (mismo \textit{arousal}, distinta etiqueta)}:
+\begin{itemize}
+  \item \texttt{Estímulo (me hacen una pregunta) $\rightarrow$ Activación fisiológica (se me acelera el corazón) [Intensidad] $\rightarrow$ Contexto («el profesor me pregunta y no me gusta hablar en público») [Cualidad] $\rightarrow$ Etiquetado: ANSIEDAD}
+  \item \texttt{Estímulo (me hacen una pregunta) $\rightarrow$ Activación fisiológica (se me acelera el corazón) [Intensidad] $\rightarrow$ Contexto («la persona que me gusta me pregunta algo, ¡qué bien!») [Cualidad] $\rightarrow$ Etiquetado: EUFORIA}
+\end{itemize}
+\end{itemize}
+
+\par\vspace{0.35em}\noindent\needspace{4\baselineskip}{\normalsize\bfseries\color{Primary!85}Experimento clásico de Schachter y Singer (1962): «Suproxin»}\par\vspace{0.15em}
+\begin{enumerate}
+  \item \textbf{Fase 1 (Disparador fisiológico)}: se administró una inyección supuestamente de una vitamina para la visión llamada \textbf{«Suproxin»}, que en realidad contenía \textbf{epinefrina} (activación simpática: taquicardia, temblor de manos, rubor facial) o \textbf{placebo} (solución salina).
+  \item \textbf{Fase 2 (Manipulación de la información)} --- 3 grupos:
+\begin{itemize}
+  \item \textbf{Grupo Informado}: advertido de los efectos reales del fármaco (disponía de explicación física para su agitación).
+  \item \textbf{Grupo Mal Informado}: informado con síntomas falsos (picor, entumecimiento; sin explicación válida para su agitación).
+  \item \textbf{Grupo No Informado}: sin información sobre efectos secundarios (sin explicación válida para su agitación).
+\end{itemize}
+  \item \textbf{Fase 3 (Contexto social --- el cómplice)}: durante la espera, cada participante compartía sala con un cómplice que actuaba en un \textbf{contexto de euforia} (alegre, bailando, jugando con aviones de papel, bromeando) o en un \textbf{contexto de ira} (indignado por un cuestionario invasivo, rompiéndolo y quejándose airadamente).
+  \item \textbf{Fase 4 (Resultados e interpretación)}: los sujetos \textbf{No Informados} y \textbf{Mal Informados} mostraron «contagio» ambiental, interpretando su activación como felicidad junto al cómplice eufórico y como ira junto al cómplice enojado. En cambio, los sujetos \textbf{Informados} se mantuvieron tranquilos e ignoraron al cómplice porque ya sabían el origen de sus síntomas. Conclusión: \textbf{Emoción = Arousal + Cognición} (si hay explicación física no buscamos en el entorno; si falta, el contexto dicta qué sentimos).
+\end{enumerate}
+
+\par\vspace{0.35em}\noindent\needspace{4\baselineskip}{\normalsize\bfseries\color{Primary!85}Evidencias adicionales a favor de los Dos Factores}\par\vspace{0.15em}
+\begin{itemize}
+  \item \textbf{Experimento del Puente Colgante de Dutton y Aron (1974)}: una entrevistadora abordaba a hombres en el centro de dos puentes colgantes: uno bajo, seguro y de poco peligro (\textit{puente de control}) y otro muy alto, inestable y «excitante» (\textit{puente peligroso}). Al acabar, la entrevistadora ---en actitud coqueta--- les entregaba su número de teléfono. Quienes cruzaron el puente peligroso la llamaron con mucha mayor frecuencia: atribuyeron erróneamente la \textbf{dosis adicional de adrenalina} provocada por el riesgo a una fuerte \textbf{atracción sexual} hacia ella.
+  \item \textbf{Paradigma de Transferencia de Excitación de Zillmann (1971)}: estudio en \textbf{3 etapas} sobre el efecto de distintas películas en la conducta agresiva:
+\begin{enumerate}
+  \item Un cómplice provocaba el \textbf{enfado inicial} en el participante.
+  \item El participante veía una película de contenido \textbf{violento/agresivo}, \textbf{erótico} o \textbf{neutral}.
+  \item El participante podía administrar \textbf{descargas eléctricas} de intensidad variable al cómplice.
+\end{enumerate}
+\begin{itemize}
+  \item \textbf{Concepto de \textit{arousal} residual}: cuando una persona se activa en un contexto A y poco después entra en un contexto B que suscita una emoción, arrastra parte de la activación previa (\textbf{arousal residual}), que se suma a la nueva y se atribuye erróneamente por completo al contexto B. Por ello, la intensidad de las descargas siguió el orden: \textbf{película erótica > película agresiva > película neutral}.
+\end{itemize}
+\end{itemize}
+
+\par\vspace{0.35em}\noindent\needspace{4\baselineskip}{\normalsize\bfseries\color{Primary!85}Críticas a Schachter y Singer}\par\vspace{0.15em}
+\begin{itemize}
+  \item \textbf{Especificidad autonómica}: la idea de un \textit{arousal} único e indiferenciado para todas las emociones resulta poco plausible; estudios posteriores han hallado \textbf{patrones de actividad del SNA específicos} por emoción (\textbf{Levenson et al., 1990}).
+  \item \textbf{Primacía emocional sin pensamiento consciente}: a menudo las emociones se experimentan \textbf{antes} de que realicemos una interpretación consciente.
+\end{itemize}
+\begin{cajaClave}[title={Clave de examen}]
+En \textbf{Schachter y Singer (1962)}, el \textbf{\textit{arousal}} aporta la \textbf{intensidad} (energiza) y la \textbf{cognición/contexto} aporta la \textbf{cualidad} (etiqueta qué emoción sentimos). En el estudio del \textbf{Suproxin}, los grupos \textbf{No Informado} y \textbf{Mal Informado} buscan explicación en el cómplice (euforia o ira), mientras que el \textbf{Informado} ya tiene atribución física y no se contagia. Este mismo mecanismo de \textbf{atribución errónea} explica el puente peligroso de \textbf{Dutton y Aron (1974)} y el \textbf{arousal residual} en \textbf{Zillmann (1971)} (descargas: \textbf{película erótica > agresiva > neutral}).
+\end{cajaClave}
+
+
+\par\vspace{0.35em}\noindent\needspace{4\baselineskip}{\normalsize\bfseries\color{Primary!85}3.2. Teoría de Zajonc y LeDoux (doble ruta neural)}\par\vspace{0.15em}
+\textbf{Zajonc y LeDoux} demuestran que muchas reacciones emocionales ocurren \textbf{con independencia de la interpretación consciente}, gracias a dos circuitos neurales desde los órganos sensoriales (ojo u oído):
+
+
+\begin{itemize}
+  \item \textbf{Vía alta (\textit{thinking high road})}: \texttt{Estímulo $\rightarrow$ Tálamo $\rightarrow$ Corteza sensorial $\rightarrow$ Corteza prefrontal (análisis y etiquetado) $\rightarrow$ Amígdala $\rightarrow$ Respuesta emocional}
+  \item \textbf{Vía baja (\textit{speedy low road})}: \texttt{Estímulo $\rightarrow$ Tálamo $\rightarrow$ Amígdala (atajo directo sin pasar por la corteza) $\rightarrow$ Respuesta emocional}
+\end{itemize}
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=0.944\hsize\raggedright\arraybackslash}X >{\hsize=0.997\hsize\raggedright\arraybackslash}X >{\hsize=1.059\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Dimensión} & \textbf{Vía alta (\textit{thinking high road})} & \textbf{Vía baja (\textit{speedy low road})} \\
+\midrule
+\textbf{Recorrido anatómico} & Estímulo $\rightarrow$ Tálamo $\rightarrow$ Corteza sensorial/prefrontal $\rightarrow$ Amígdala & Estímulo $\rightarrow$ Tálamo $\rightarrow$ Amígdala (sin corteza) \\
+\rowcolor{RowAlt} \textbf{Velocidad} & Más lenta & Muy rápida e inmediata \\
+\textbf{Procesamiento y detalle} & Analítico, consciente y con etiquetado & Automático, previo a toda valoración consciente \\
+\rowcolor{RowAlt} \textbf{Tipo de emociones} & Sentimientos complejos (p. ej., \textbf{amor}, \textbf{odio}) & Reacciones simples (p. ej., \textbf{gustos}, \textbf{disgustos}, \textbf{miedos}) \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+
+\par\vspace{0.35em}\noindent\needspace{4\baselineskip}{\normalsize\bfseries\color{Primary!85}3.3. Teoría de la Valoración Cognitiva (\textit{Cognitive Appraisal}) de Lazarus (1982)}\par\vspace{0.15em}
+\begin{itemize}
+  \item \textbf{Planteamiento}: tanto la emoción como la respuesta fisiológica requieren siempre una \textbf{valoración cognitiva} previa del estímulo ambiental.
+\begin{itemize}
+  \item \texttt{Estímulo $\rightarrow$ Valoración cognitiva («¿afecta a mi bienestar u objetivos?» / «¿puedo hacerle frente?») $\rightarrow$ Emoción (p. ej., miedo) + Respuesta autonómica/conductual}
+\end{itemize}
+  \item \textbf{Condición necesaria y suficiente}: para Lazarus, cierta actividad cognitiva es \textbf{condición necesaria y suficiente} para toda emoción.
+  \item \textbf{Cognición $\neq$ racionalidad o deliberación consciente}: Lazarus distingue conceptualmente la cognición del pensamiento lógico deliberado. Por \textbf{herencia neural y experiencia}, poseemos \textbf{esquemas cognitivos automáticos} (con una «lógica primitiva» inconsciente) que interpretan al instante un sonido brusco como peligro.
+  \item \textbf{Debate Lazarus vs. Zajonc}: Lazarus (1982) admite que la persona no necesita ser consciente de sus evaluaciones cognitivas, pero rechaza la tesis de Zajonc de que ciertas preferencias o reacciones emocionales carezcan de componente cognitivo.
+\end{itemize}
+\begin{cajaClave}[title={Clave de examen}]
+El debate \textbf{Zajonc--LeDoux vs. Lazarus (1982)} se resuelve atendiendo a qué entiende cada uno por «cognición»: para \textbf{Zajonc y LeDoux}, la \textbf{vía baja} tálamo--amígdala dispara miedos o preferencias \textit{antes} de cualquier análisis cortical consciente; para \textbf{Lazarus}, «cognición» \textbf{no equivale a deliberación consciente o racional}, sino que incluye esquemas automáticos e inconscientes, siendo así condición \textit{necesaria y suficiente} para toda emoción.
+\end{cajaClave}
+
+
+\par\vspace{0.35em}\noindent\needspace{4\baselineskip}{\normalsize\bfseries\color{Primary!85}3.4. Cuadro resumen integrador de las teorías de la emoción}\par\vspace{0.15em}
+
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=0.675\hsize\raggedright\arraybackslash}X >{\hsize=1.197\hsize\raggedright\arraybackslash}X >{\hsize=0.967\hsize\raggedright\arraybackslash}X >{\hsize=1.161\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Teoría} & \textbf{Secuencia y papel del \textit{arousal}/cognición} & \textbf{Ejemplo ilustrativo} & \textbf{Límite o crítica principal} \\
+\midrule
+\textbf{Sentido común} & \texttt{Estímulo $\rightarrow$ Emoción $\rightarrow$ Arousal}. La emoción consciente causa la activación corporal. & Veo un oso/perro, siento miedo y por eso tiemblo. & No explica el feedback corporal ni la rapidez subcortical. \\
+\rowcolor{RowAlt} \textbf{James-Lange} & \texttt{Estímulo $\rightarrow$ Arousal $\rightarrow$ Percepción corporal $\rightarrow$ Emoción}. El arousal precede y causa la emoción. & El corazón se acelera ante la amenaza; al percibirlo siento miedo. & Parálisis/pérdida sensorial no anula emociones; fisiología lenta (1--2 s) e inespecífica. \\
+\textbf{Cannon-Bard} & \texttt{Estímulo $\rightarrow$ Tálamo $\rightarrow$ Arousal + Emoción (en paralelo)}. Simultáneos e independientes. & Ante el perro gruñendo, el corazón late y siento miedo a la vez. & Sobrevalora el tálamo y niega la interacción cuerpo--emoción (refutada por feedback facial). \\
+\rowcolor{RowAlt} \textbf{Schachter y Singer} & \texttt{Estímulo $\rightarrow$ Arousal (intensidad) + Etiquetado contextual (cualidad) $\rightarrow$ Emoción}. & Mismo arousal: si hay amenaza lo etiqueto como miedo; si hay euforia, como alegría. & Existen patrones del SNA específicos (Levenson et al., 1990) y emociones sin pensamiento consciente. \\
+\textbf{Zajonc y LeDoux} & Dos vías: \textbf{vía baja} (\texttt{Tálamo $\rightarrow$ Amígdala}) instantánea sin corteza; \textbf{vía alta} cortical lenta. & Sobresalto automático ante un ruido en el bosque antes de valorarlo. & Debate sobre si esa evaluación rápida constituye cognición implícita. \\
+\rowcolor{RowAlt} \textbf{Lazarus} & \texttt{Estímulo $\rightarrow$ Valoración cognitiva (incluso automática) $\rightarrow$ Emoción + Arousal}. & El sonido en el bosque «es solo el viento» $\rightarrow$ no hay miedo. & Difícil separar empíricamente una valoración inconsciente muy rápida de un proceso no cognitivo. \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+\begin{cajaClave}[title={Clave de examen}]
+Para la pregunta estrella de \textbf{secuencia causal}: \textbf{James-Lange} sitúa el \textit{arousal} \textbf{antes}; \textbf{Cannon-Bard}, \textbf{en paralelo} al sentimiento; \textbf{Schachter-Singer}, \textbf{antes + etiquetado contextual consciente}; \textbf{Zajonc--LeDoux}, emoción \textbf{antes de la cognición consciente} por \textbf{vía baja}; y \textbf{Lazarus}, \textbf{valoración cognitiva previa} (aunque sea automática) como condición necesaria y suficiente.
+\end{cajaClave}
+
+
+
+\subsubsection{4. Comportamientos expresivos: evolución, cultura y género}
+
+
+\par\vspace{0.35em}\noindent\needspace{4\baselineskip}{\normalsize\bfseries\color{Primary!85}4.1. Evolución y universalidad de las expresiones faciales}\par\vspace{0.15em}
+\begin{itemize}
+  \item \textbf{Perspectiva de Darwin}: las expresiones faciales son la parte más conocida del comportamiento expresivo y constituyen «\textbf{un vestigio de la evolución humana}», mostrando continuidad evolutiva con otros primates (como los simios).
+  \item \textbf{Estudio transcultural de Ekman y Friesen (1975)}:
+\begin{itemize}
+  \item \textbf{Método}: fotografiaron a actores estadounidenses expresando seis emociones básicas (\textbf{felicidad, tristeza, sorpresa, asco, ira y miedo}) y mostraron las imágenes a personas de diversas culturas modernas y de una \textbf{tribu aislada ágrafa de Nueva Guinea} para que eligieran la etiqueta emocional. Luego invirtieron el procedimiento: miembros de la tribu de Nueva Guinea posaron las seis expresiones y estudiantes universitarios estadounidenses las identificaron.
+  \item \textbf{Resultados y conclusión}: todos los grupos, incluidos los de la cultura aislada, reconocieron las expresiones con notable acierto (siendo algunas como la felicidad reconocidas con mayor consistencia que otras como el miedo). El significado de las expresiones emocionales básicas \textbf{trasciende las fronteras culturales y geográficas}.
+\end{itemize}
+\end{itemize}
+
+\par\vspace{0.35em}\noindent\needspace{4\baselineskip}{\normalsize\bfseries\color{Primary!85}4.2. Influencia cultural (\textit{display rules}) y diferencias de género}\par\vspace{0.15em}
+\begin{itemize}
+  \item \textbf{Reglas de expresión emocional (\textit{display rules})}: normas aprendidas mediante la socialización que regulan \textbf{cuándo, dónde, ante quién y con qué intensidad} expresamos nuestras emociones.
+\begin{itemize}
+  \item \textbf{Estudio japoneses frente a estadounidenses}: al ver películas desagradables (operaciones quirúrgicas y accidentes) \textbf{a solas}, japoneses y estadounidenses mostraron las mismas expresiones faciales (\textbf{en privado, expresiones innatas}). Sin embargo, cuando un científico se sentaba con ellos a verlas, los japoneses ocultaban sus expresiones negativas esbozando una sonrisa mucho más que los estadounidenses (\textbf{en público, expresiones dirigidas}).
+\end{itemize}
+  \item \textbf{Diferencias de género}: aunque hombres y mujeres informan niveles similares de experiencia emocional subjetiva y presentan reacciones fisiológicas parecidas, \textbf{las mujeres tienen una mayor tendencia a expresar las emociones}.
+\end{itemize}
+\begin{cajaClave}[title={Clave de examen}]
+No confundir universalidad con ausencia de cultura: según \textbf{Ekman y Friesen (1975)}, el \textit{reconocimiento} de las expresiones faciales básicas es \textbf{universal}, pero las \textbf{\textit{display rules}} culturales modulan \textit{cómo y cuánto} se muestran en público (en privado son \textbf{innatas}, en público son \textbf{dirigidas}).
+\end{cajaClave}
+
+
+
+\subsubsection{5. Clasificaciones y modelos de la experiencia emocional}
+
+Para responder cuántas emociones distintas podemos sentir y qué dimensiones permiten diferenciarlas existen tres modelos principales:
+
+
+\begin{itemize}
+  \item \textbf{Emociones básicas universales de Paul Ekman (1972)}: identifica \textbf{6 emociones básicas universales} en todas las culturas humanas: \textbf{miedo, asco, enfado, sorpresa, felicidad y tristeza}.
+  \item \textbf{Rueda de las emociones de Robert Plutchik (década de 1980)}:
+\begin{itemize}
+  \item Propone \textbf{8 dimensiones emocionales primarias} organizadas en \textbf{4 pares contrapuestos}: \textbf{alegría / tristeza}, \textbf{ira / miedo}, \textbf{confianza / disgusto} y \textbf{sorpresa / anticipación}.
+  \item \textbf{Adyacencia}: las emociones contiguas en el círculo se parecen más entre sí que las opuestas o alejadas.
+  \item \textbf{Combinación}: las emociones primarias se combinan para generar experiencias más ricas (p. ej., \textbf{alegría + aceptación = amor}).
+  \item \textbf{Dimensión vertical de intensidad}: representa la variación de intensidad dentro de cada una de las 8 categorías; al descender hacia la base del modelo, cada emoción se vuelve menos intensa y las distinciones entre categorías se difuminan.
+\end{itemize}
+  \item \textbf{Círculo del afecto básico de Russell (2003)}: caracteriza las emociones mediante \textbf{dos dimensiones continuas ortogonales}:
+\begin{itemize}
+  \item \textbf{Valencia}: de \textbf{positiva} (agradable) a \textbf{negativa} (desagradable).
+  \item \textbf{\textit{Arousal} / activación}: de \textbf{alto} (activación) a \textbf{bajo} (desactivación).
+  \item Ejemplos por cuadrante: positiva + alta activación (\textit{alerta, entusiasmado, feliz}), positiva + baja activación (\textit{sereno, relajado, calmado}), negativa + alta activación (\textit{tenso, nervioso, estresado, asustado, enfadado}) y negativa + baja activación (\textit{triste, deprimido, fatigado, aletargado}).
+\end{itemize}
+\end{itemize}
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=0.751\hsize\raggedright\arraybackslash}X >{\hsize=0.751\hsize\raggedright\arraybackslash}X >{\hsize=1.318\hsize\raggedright\arraybackslash}X >{\hsize=1.18\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Modelo / Autor} & \textbf{Tipo de modelo} & \textbf{Categorías o dimensiones} & \textbf{Combinación e intensidad} \\
+\midrule
+\textbf{Paul Ekman (1972)} & Categorial (discreto) & \textbf{6 emociones básicas} universales: miedo, asco, enfado, sorpresa, felicidad y tristeza & Sin eje dimensional ni combinaciones geométricas explícitas \\
+\rowcolor{RowAlt} \textbf{Robert Plutchik (años 80)} & Categorial-estructural (rueda 3D) & \textbf{8 dimensiones primarias} en 4 pares opuestos (alegría/tristeza, ira/miedo, confianza/disgusto, sorpresa/anticipación) & Combinación por adyacencia (p. ej., \textbf{alegría + aceptación = amor}) y \textbf{eje vertical de intensidad} \\
+\textbf{James Russell (2003)} & Dimensional continuo (circumplejo) & \textbf{2 dimensiones}: \textbf{valencia} (positiva/negativa) y \textbf{\textit{arousal}} (alto/bajo) & Posición continua en el espacio bidimensional según grado de valencia y activación \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+
+
+\subsubsection{6. Funciones sociales y en la toma de decisiones}
+
+
+\par\vspace{0.35em}\noindent\needspace{4\baselineskip}{\normalsize\bfseries\color{Primary!85}6.1. Función social: referencia social (\textit{social referencing})}\par\vspace{0.15em}
+\begin{itemize}
+  \item \textbf{Definición}: utilizamos las expresiones emocionales de los demás para \textbf{interpretar situaciones ambiguas} y \textbf{regular nuestra conducta}.
+  \item \textbf{Experimento del precipicio visual de Sorce et al. (1985)}: ante la zona ambigua del precipicio visual, el bebé observa la expresión facial de su madre para decidir si cruzar:
+\begin{itemize}
+  \item \texttt{Expresión de alegría de la madre $\rightarrow$ aproximación (cruza)}
+  \item \texttt{Expresión de miedo de la madre $\rightarrow$ evitación (no cruza)}
+\end{itemize}
+\end{itemize}
+
+\par\vspace{0.35em}\noindent\needspace{4\baselineskip}{\normalsize\bfseries\color{Primary!85}6.2. Toma de decisiones: Hipótesis del marcador somático e \textit{Iowa Gambling Task} (IGT)}\par\vspace{0.15em}
+
+Conectando con la evidencia neuropsicológica del inicio del tema, la \textbf{hipótesis del marcador somático} explica por qué las señales emocionales mejoran nuestras decisiones:
+
+\begin{itemize}
+  \item \textbf{Mecanismo}: las experiencias previas asocian situaciones y consecuencias con estados corporales y emocionales. Ante una nueva decisión similar (p. ej., invertir o no), la anticipación reactiva esos estados en forma de \textbf{respuesta corporal y emocional anticipatoria} (tensión, aceleración cardíaca, malestar).
+  \item \textbf{Secuencia}: \texttt{Situación de decisión $\rightarrow$ Respuesta corporal y emocional anticipatoria (tensión, aceleración cardíaca, malestar) $\rightarrow$ Elección (antes del análisis consciente) $\rightarrow$ Análisis consciente (racional)}
+  \item \textbf{Alcance}: el marcador somático \textbf{orienta la decisión de forma rápida y no consciente}, pero \textbf{no decide por nosotros ni sustituye al razonamiento consciente}.
+\end{itemize}
+
+\par\vspace{0.35em}\noindent\needspace{4\baselineskip}{\normalsize\bfseries\color{Primary!85}Evidencia experimental: \textit{Iowa Gambling Task} (IGT)}\par\vspace{0.15em}
+En la tarea se comparan cuatro barajas de cartas mientras se registra la \textbf{conductancia de la piel} a lo largo del tiempo:
+
+\begin{itemize}
+  \item \texttt{Anticipación fisiológica (conductancia de la piel antes de elegir) $\rightarrow$ Elección $\rightarrow$ Consecuencia}
+\end{itemize}
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=1.0\hsize\raggedright\arraybackslash}X >{\hsize=1.0\hsize\raggedright\arraybackslash}X >{\hsize=1.0\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Tipo de baraja} & \textbf{Ganancia inmediata} & \textbf{Resultado a largo plazo} \\
+\midrule
+\textbf{Barajas desventajosas (A y B)} & Alta & Pérdidas a largo plazo \\
+\rowcolor{RowAlt} \textbf{Barajas ventajosas (C y D)} & Menor & Beneficios a largo plazo \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+
+\par\vspace{0.35em}
+\noindent{\footnotesize
+\begin{tabularx}{\linewidth}{>{\hsize=0.807\hsize\raggedright\arraybackslash}X >{\hsize=1.191\hsize\raggedright\arraybackslash}X >{\hsize=1.002\hsize\raggedright\arraybackslash}X}
+\toprule
+\textbf{Perfil evaluado} & \textbf{Conductancia de la piel anticipatoria (antes de elegir A o B)} & \textbf{Implicación en la decisión} \\
+\midrule
+\textbf{Participantes sanos} & \textbf{Activación anticipatoria} marcada ante las barajas desventajosas & La señal somática previa orienta a evitar las barajas A y B \\
+\rowcolor{RowAlt} \textbf{Lesión prefrontal ventromedial} & \textbf{Respuesta anticipatoria reducida} (sin pico previo) & Carecen de marcador somático anticipatorio y deciden peor \\
+\bottomrule
+\end{tabularx}
+}\par\vspace{0.45em}
+
+
+\begin{cajaClave}[title={Clave de examen}]
+El \textbf{marcador somático} \textbf{no sustituye} al análisis racional ni decide por nosotros; genera una \textbf{respuesta fisiológica anticipatoria} (\textit{antes} de la elección, medida por \textbf{conductancia de la piel} ante las barajas desventajosas \textbf{A y B} en la \textbf{IGT}) que guía rápidamente la elección y desaparece o se reduce en pacientes con \textbf{lesión prefrontal ventromedial}.
+\end{cajaClave}
+
+\end{document}

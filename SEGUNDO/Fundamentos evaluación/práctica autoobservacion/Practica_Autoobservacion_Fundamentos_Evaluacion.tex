@@ -1,0 +1,647 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Codificación, idioma y tipografía ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+
+% --- Márgenes y diseño de página ---
+\usepackage[margin=2.1cm,top=2.3cm,bottom=2.2cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{parskip}
+\usepackage{needspace}
+\usepackage{setspace}
+\onehalfspacing
+
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+
+% --- Colores y cajas ---
+\usepackage[table]{xcolor}
+\definecolor{Primary}{HTML}{1B4965}
+\definecolor{Accent}{HTML}{2A6F97}
+\definecolor{SoftBg}{HTML}{F0F6FA}
+\definecolor{WarmBg}{HTML}{FFF8E7}
+\definecolor{WarmBorder}{HTML}{D99B26}
+\definecolor{Muted}{HTML}{5C6B73}
+\definecolor{RowAlt}{HTML}{F5F9FC}
+\definecolor{TotalRow}{HTML}{E3EFF7}
+\definecolor{GrandTotal}{HTML}{D2E5F3}
+\definecolor{CasaColor}{HTML}{D97724}
+
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{float}
+
+% --- Gráficas con pgfplots ---
+\usepackage{pgfplots}
+\usetikzlibrary{babel}
+\pgfplotsset{compat=1.18}
+\pgfplotsset{
+  /pgf/number format/use comma,
+  /pgf/number format/1000 sep={.}
+}
+
+\usepackage[colorlinks=true,linkcolor=Primary,urlcolor=Accent,citecolor=Primary]{hyperref}
+
+% --- Cabeceras y pies de página ---
+\setlength{\headheight}{22pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{Muted}\textsc{Fundamentos de Evaluación Psicológica}}
+\fancyhead[R]{\small\color{Muted}Práctica de Autoobservación}
+\fancyfoot[C]{\small\color{Muted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Primary!25}\leaders\hrule height \headrulewidth\hfill}}
+
+% --- Estilo de títulos ---
+\titleformat{\section}
+  {\needspace{5\baselineskip}\Large\bfseries\color{Primary}}
+  {\thesection.}{0.5em}{}
+  [\vspace{-0.3em}{\color{Primary!30}\titlerule[0.8pt]}]
+
+\titleformat{\subsection}
+  {\needspace{3\baselineskip}\large\bfseries\color{Accent}}
+  {\thesubsection.}{0.5em}{}
+
+\captionsetup{font=small,labelfont={bf,color=Primary},skip=6pt}
+
+\begin{document}
+
+% ============================================================================
+% PORTADA
+% ============================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{0.2cm}
+
+{\large\textsc{\color{Muted}Universidad de Granada \textbullet{} Facultad de Psicología}\par}
+\vspace{0.15cm}
+{\normalsize\color{Muted}Grado en Psicología \textbullet{} 2.\textsuperscript{o} Curso\par}
+
+\vspace{0.9cm}
+{\color{Primary!35}\rule{0.75\textwidth}{1.2pt}\par}
+\vspace{0.6cm}
+
+{\Huge\bfseries\color{Primary} Práctica de Autoobservación de la Conducta de Estudio\par}
+\vspace{0.4cm}
+{\Large\color{Accent} Definición operacional, autorregistro de 7 días, análisis cuantitativo, representación gráfica e interpretación\par}
+
+\vspace{0.6cm}
+{\color{Primary!35}\rule{0.75\textwidth}{1.2pt}\par}
+
+\vspace{0.9cm}
+
+\begin{tcolorbox}[
+  colback=SoftBg,
+  colframe=Primary!45,
+  arc=4pt,
+  boxrule=0.8pt,
+  width=0.92\textwidth,
+  left=14pt,right=14pt,top=10pt,bottom=10pt
+]
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{} >{\bfseries\color{Primary}}l p{8.8cm} @{}}
+Asignatura: & Fundamentos de Evaluación Psicológica \\
+Profesora: & Elena Navarro \\
+Alumno/a: & Ares Contreras Lacasta \\
+Curso académico: & 2026--2027 \\
+Periodo de registro: & 25 de noviembre -- 6 de diciembre de 2026 (7 días no consecutivos) \\
+Fecha de entrega: & 14 de diciembre de 2026 \\
+\end{tabular}
+\end{tcolorbox}
+
+\vspace{0.6cm}
+
+\begin{tcolorbox}[
+  colback=WarmBg,
+  colframe=WarmBorder,
+  arc=3pt,
+  boxrule=0.6pt,
+  width=0.92\textwidth,
+  left=12pt,right=12pt,top=8pt,bottom=8pt
+]
+\small\color{black!85}
+\textbf{Contenido de la entrega:} (1) Definición operacional de la conducta de estudiar; (2) selección y justificación de variables y producto de conducta; (3) diseño y cumplimentación del autorregistro durante 7 días no consecutivos; (4) obtención de datos y cálculos descriptivos; (5) representación gráfica mediante cuatro gráficos; y (6) interpretación de resultados, análisis de reactividad, dificultades y reflexión personal.
+\end{tcolorbox}
+
+\vfill
+\end{titlepage}
+
+\setcounter{page}{2}
+
+% ============================================================================
+% 1. DEFINICIÓN OPERACIONAL DE LA CONDUCTA DE ESTUDIO
+% ============================================================================
+\section{Definición operacional de la conducta de estudio}
+
+En evaluación conductual, el paso previo imprescindible antes de iniciar cualquier procedimiento de autoobservación y autorregistro consiste en formular una \textbf{definición operacional} de la conducta objetivo (en este caso, la conducta de \emph{estudiar}). Dicha definición debe ser \textbf{empírica}, referirse exclusivamente a \textbf{manifestaciones observables} y a su \textbf{contexto físico de realización}, y estar redactada sin ambigüedades ni términos subjetivos (como «concentrarse mucho» o «aprovechar bien el tiempo») que puedan generar confusión a la hora de decidir si la conducta ha ocurrido o no.
+
+Siguiendo la estructura trabajada en la primera sesión práctica y el criterio adoptado desde el borrador inicial de la actividad, se establece la siguiente definición operacional de la conducta de estudiar:
+
+\begin{tcolorbox}[
+  colback=SoftBg,
+  colframe=Primary,
+  title={\textbf{Definición operacional de la conducta de ESTUDIAR}},
+  coltitle=white,
+  fonttitle=\normalsize,
+  arc=4pt,
+  boxrule=0.9pt,
+  left=12pt,right=12pt,top=10pt,bottom=10pt
+]
+\textbf{«Estudiar} implica realizar al menos \textbf{3} de las siguientes \textbf{5} actividades observables con el material académico de cualquier asignatura del Grado en Psicología:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=4pt]
+  \item \textbf{Leer} de forma activa los apuntes, manuales o presentaciones de la asignatura.
+  \item \textbf{Subrayar} o destacar con marcadores/rotuladores la información relevante de los apuntes.
+  \item \textbf{Realizar esquemas} o mapas conceptuales del contenido trabajado.
+  \item \textbf{Redactar resúmenes} propios o anotaciones estructuradas al margen sobre las ideas principales.
+  \item \textbf{Repasar mediante autoevaluación} el temario trabajado (recitado en voz alta o resolución de preguntas tipo test o desarrollo sin consultar los apuntes).
+\end{enumerate}
+en un \textbf{contexto} donde estén presentes los siguientes elementos: mesa o escritorio despejado de objetos ajenos al estudio, silla adecuada, iluminación suficiente (natural o artificial), material de escritura y subrayado (bolígrafos, subrayadores, folios o cuaderno), el material académico de la asignatura correspondiente y el teléfono móvil en modo silencio o «no molestar» situado fuera del alcance visual, durante un tiempo mínimo de \textbf{30 minutos consecutivos sin interrupciones} (excluyendo pausas superiores a 5 minutos, uso del teléfono móvil con fines no académicos o conversaciones ajenas al estudio).»
+\end{tcolorbox}
+
+\begin{tcolorbox}[
+  colback=WarmBg,
+  colframe=WarmBorder,
+  arc=3pt,
+  boxrule=0.6pt,
+  left=10pt,right=10pt,top=7pt,bottom=7pt
+]
+\small\textbf{Criterio estricto de registro:} Durante los 7 días de observación, únicamente se contabiliza un intervalo en la hoja de autorregistro cuando se cumplen de forma simultánea todos los requisitos recogidos en esta definición operacional (al menos 3 de las 5 actividades observables, presencia de los elementos contextuales y una duración mínima continua de 30 minutos sin interrupciones).
+\end{tcolorbox}
+
+% ============================================================================
+% 2. VARIABLES SELECCIONADAS Y PRODUCTO DE CONDUCTA
+% ============================================================================
+\section{Variables seleccionadas y producto de conducta}
+
+Una vez delimitada operativamente la conducta de estudiar, se seleccionan las unidades de medida y las variables necesarias para cuantificar tanto la extensión temporal de la conducta como su rendimiento objetivo y su relación con una variable contextual dicotómica:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=4pt]
+  \item \textbf{Variable objetiva de la conducta de estudio (Intervalo y Duración):} Se registra la \textbf{hora de inicio} y la \textbf{hora de fin} de cada episodio de estudio (\texttt{HH:MM}), y a partir de ese intervalo se calcula la \textbf{duración} de la conducta expresada en \textbf{minutos (min)}.
+  \item \textbf{Producto de conducta (indicador objetivo de rendimiento):} Siguiendo el criterio fijado en la sesión inicial, se selecciona el \textbf{número de páginas de apuntes trabajadas de forma completa} (leídas, subrayadas y con su esquema o resumen elaborado). Se contabiliza únicamente en unidades enteras de páginas completadas dentro del intervalo.
+  \item \textbf{Variable ambiental asociada (dicotómica):} Se elige el \textbf{lugar de estudio}, operativizado en dos condiciones mutuamente excluyentes y directamente observables:
+  \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Biblioteca:} estudio realizado en las salas de lectura de la biblioteca universitaria.
+    \item \textbf{Casa:} estudio realizado en el escritorio de la habitación propia en el domicilio.
+  \end{enumerate}
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Resumen operativo de las variables registradas en el autorregistro.}
+\small
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+\textbf{Dimensión} & \textbf{Variable} & \textbf{Definición operativa / Criterio} & \textbf{Unidad / Categorías} \\
+\midrule
+Ocurrencia temporal & Intervalo & Hora exacta de inicio y fin de cada episodio válido ($\geq 30$ min). & Formato \texttt{HH:MM--HH:MM} \\
+\rowcolor{RowAlt}
+Extensión & Duración & Diferencia entre la hora de fin y la hora de inicio del intervalo. & Minutos (\texttt{min}) \\
+Rendimiento & Producto de conducta & Páginas de apuntes leídas, subrayadas y con esquema/resumen propio terminado. & Páginas completas (\texttt{págs.}) \\
+\rowcolor{RowAlt}
+Variable ambiental & Lugar de estudio & Entorno físico en el que transcurre íntegramente el intervalo de estudio. & Dicotómica: \textbf{Biblioteca} / \textbf{Casa} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+% 3. HOJA DE AUTORREGISTRO COMPLETA (7 DÍAS NO CONSECUTIVOS)
+% ============================================================================
+\clearpage
+\section{Hoja de autorregistro completa (7 días no consecutivos)}
+
+Para el registro sistemático de la conducta se adopta el primer modelo de hoja de autorregistro presentado en clase (organización vertical por días e intervalos), ya que permite recoger varios periodos independientes dentro de una misma jornada junto con su total diario de duración y de producto de conducta. El autorregistro se llevó a cabo durante \textbf{7 días no consecutivos} comprendidos entre el miércoles 25 de noviembre y el domingo 6 de diciembre de 2026, anotando los datos inmediatamente al finalizar cada intervalo válido.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{} l l c >{\centering\arraybackslash}p{1.8cm} >{\centering\arraybackslash}p{1.8cm} c @{}}
+\caption{Autorregistro completo de la conducta de estudiar durante 7 días no consecutivos.} \label{tab:autorregistro} \\
+\toprule
+\textbf{Días (Fecha)} & \textbf{Intervalos} & \textbf{Inicio--Fin} & \textbf{Duración (min)} & \textbf{Producto (págs.)} & \textbf{Variable (Lugar)} \\
+\midrule
+\endfirsthead
+
+\multicolumn{6}{c}{\tablename\ \thetable\ (\textit{continuación})} \\
+\toprule
+\textbf{Días (Fecha)} & \textbf{Intervalos} & \textbf{Inicio--Fin} & \textbf{Duración (min)} & \textbf{Producto (págs.)} & \textbf{Variable (Lugar)} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{6}{r}{\footnotesize\textit{Continúa en la página siguiente...}} \\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+% --- DÍA 1 ---
+Día 1 (25/11/2026, Mié) & Intervalo 1 & 10:00--11:30 & 90 & 11 & Biblioteca \\
+                        & Intervalo 2 & 17:15--18:15 & 60 & 6  & Casa \\
+\rowcolor{TotalRow}
+\multicolumn{3}{@{}l}{\textbf{Total Día 1}} & \textbf{150} & \textbf{17} & \textbf{---} \\
+\midrule
+
+% --- DÍA 2 ---
+Día 2 (26/11/2026, Jue) & Intervalo 1 & 09:30--11:15 & 105 & 13 & Biblioteca \\
+                        & Intervalo 2 & 16:30--17:45 & 75  & 8  & Biblioteca \\
+\rowcolor{TotalRow}
+\multicolumn{3}{@{}l}{\textbf{Total Día 2}} & \textbf{180} & \textbf{21} & \textbf{---} \\
+\midrule
+
+% --- DÍA 3 ---
+Día 3 (28/11/2026, Sáb) & Intervalo 1 & 11:00--12:00 & 60 & 6 & Casa \\
+                        & Intervalo 2 & 18:00--18:45 & 45 & 4 & Casa \\
+\rowcolor{TotalRow}
+\multicolumn{3}{@{}l}{\textbf{Total Día 3}} & \textbf{105} & \textbf{10} & \textbf{---} \\
+\midrule
+
+% --- DÍA 4 ---
+Día 4 (30/11/2026, Lun) & Intervalo 1 & 10:15--11:45 & 90 & 11 & Biblioteca \\
+                        & Intervalo 2 & 12:00--13:00 & 60 & 7  & Biblioteca \\
+                        & Intervalo 3 & 18:30--19:15 & 45 & 4  & Casa \\
+\rowcolor{TotalRow}
+\multicolumn{3}{@{}l}{\textbf{Total Día 4}} & \textbf{195} & \textbf{22} & \textbf{---} \\
+\midrule
+
+% --- DÍA 5 ---
+Día 5 (02/12/2026, Mié) & Intervalo 1 & 16:00--17:00 & 60 & 6 & Casa \\
+                        & Intervalo 2 & 17:30--18:30 & 60 & 6 & Casa \\
+\rowcolor{TotalRow}
+\multicolumn{3}{@{}l}{\textbf{Total Día 5}} & \textbf{120} & \textbf{12} & \textbf{---} \\
+\midrule
+
+% --- DÍA 6 ---
+Día 6 (04/12/2026, Vie) & Intervalo 1 & 09:00--10:45 & 105 & 14 & Biblioteca \\
+                        & Intervalo 2 & 11:15--12:30 & 75  & 9  & Biblioteca \\
+                        & Intervalo 3 & 17:00--17:45 & 45  & 5  & Casa \\
+\rowcolor{TotalRow}
+\multicolumn{3}{@{}l}{\textbf{Total Día 6}} & \textbf{225} & \textbf{28} & \textbf{---} \\
+\midrule
+
+% --- DÍA 7 ---
+Día 7 (06/12/2026, Dom) & Intervalo 1 & 10:30--11:45 & 75 & 8 & Casa \\
+                        & Intervalo 2 & 16:30--17:30 & 60 & 6 & Casa \\
+                        & Intervalo 3 & 18:00--18:45 & 45 & 5 & Casa \\
+\rowcolor{TotalRow}
+\multicolumn{3}{@{}l}{\textbf{Total Día 7}} & \textbf{180} & \textbf{19} & \textbf{---} \\
+\midrule
+
+% --- TOTALES GLOBALES ---
+\rowcolor{GrandTotal}
+\multicolumn{3}{@{}l}{\textbf{TOTAL ACUMULADO (7 DÍAS / 17 INTERVALOS)}} & \textbf{1.155} & \textbf{129} & \textbf{---} \\
+\rowcolor{SoftBg}
+\multicolumn{3}{@{}l}{\textbf{MEDIA DIARIA (TOTAL / 7)}} & \textbf{165,00} & \textbf{18,43} & \textbf{---} \\
+\end{longtable}
+\end{center}
+
+\vspace{-0.5cm}
+\begin{tcolorbox}[
+  colback=SoftBg,
+  colframe=Primary!50,
+  arc=3pt,
+  boxrule=0.6pt,
+  left=10pt,right=10pt,top=7pt,bottom=7pt
+]
+\footnotesize
+\textbf{Pie de tabla (especificaciones obligatorias):}
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+  \item \textbf{Unidad de medida de la duración:} minutos (\texttt{min}).
+  \item \textbf{Producto de conducta:} número de páginas de apuntes trabajadas de forma completa (leídas, subrayadas y con esquema o resumen realizado).
+  \item \textbf{Condiciones de la variable ambiental asociada (Lugar de estudio):} (1) \textbf{Biblioteca} (sala de lectura universitaria) y (2) \textbf{Casa} (escritorio de la habitación propia).
+\end{itemize}
+\end{tcolorbox}
+
+% ============================================================================
+% 4. OBTENCIÓN DE DATOS Y CÁLCULOS DESCRIPTIVOS
+% ============================================================================
+\section{Obtención de datos tras el registro (8 cálculos requeridos)}
+
+A partir de los datos recogidos en la Tabla~\ref{tab:autorregistro}, se calculan los ocho parámetros descriptivos indicados en la tercera sesión práctica:
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=5pt]
+  \item \textbf{Total de duración de la conducta de estudio de cada día:}
+    \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+      \item Día 1 (25/11): $90 + 60 = \mathbf{150\text{ min}}$ (2,50 h)
+      \item Día 2 (26/11): $105 + 75 = \mathbf{180\text{ min}}$ (3,00 h)
+      \item Día 3 (28/11): $60 + 45 = \mathbf{105\text{ min}}$ (1,75 h)
+      \item Día 4 (30/11): $90 + 60 + 45 = \mathbf{195\text{ min}}$ (3,25 h)
+      \item Día 5 (02/12): $60 + 60 = \mathbf{120\text{ min}}$ (2,00 h)
+      \item Día 6 (04/12): $105 + 75 + 45 = \mathbf{225\text{ min}}$ (3,75 h)
+      \item Día 7 (06/12): $75 + 60 + 45 = \mathbf{180\text{ min}}$ (3,00 h)
+    \end{itemize}
+
+  \item \textbf{Total de la duración de la conducta de estudio de los 7 días:}
+    \[
+      150 + 180 + 105 + 195 + 120 + 225 + 180 = \mathbf{1.155\text{ minutos}} \quad (\text{19 horas y 15 minutos} = 19{,}25\text{ h})
+    \]
+
+  \item \textbf{Media diaria de duración de estudio ($\text{Total} / 7$):}
+    \[
+      \bar{X}_{\text{duración}} = \frac{1.155}{7} = \mathbf{165{,}00\text{ minutos/día}} \quad (\text{2 horas y 45 minutos} = 2{,}75\text{ h/día})
+    \]
+
+  \item \textbf{Total del producto de conducta de cada día:}
+    \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+      \item Día 1 (25/11): $11 + 6 = \mathbf{17\text{ páginas}}$
+      \item Día 2 (26/11): $13 + 8 = \mathbf{21\text{ páginas}}$
+      \item Día 3 (28/11): $6 + 4 = \mathbf{10\text{ páginas}}$
+      \item Día 4 (30/11): $11 + 7 + 4 = \mathbf{22\text{ páginas}}$
+      \item Día 5 (02/12): $6 + 6 = \mathbf{12\text{ páginas}}$
+      \item Día 6 (04/12): $14 + 9 + 5 = \mathbf{28\text{ páginas}}$
+      \item Día 7 (06/12): $8 + 6 + 5 = \mathbf{19\text{ páginas}}$
+    \end{itemize}
+
+  \item \textbf{Total del producto de conducta de los 7 días:}
+    \[
+      17 + 21 + 10 + 22 + 12 + 28 + 19 = \mathbf{129\text{ páginas}}
+    \]
+
+  \item \textbf{Media diaria del producto de conducta ($\text{Total} / 7$):}
+    \[
+      \bar{X}_{\text{producto}} = \frac{129}{7} = \mathbf{18{,}43\text{ páginas/día}}
+    \]
+
+  \item \textbf{Total de la duración de la conducta de estudio en cada condición de la variable:}
+    \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+      \item \textbf{Biblioteca:} $90 + 105 + 75 + 90 + 60 + 105 + 75 = \mathbf{600\text{ minutos}}$ (10,00 h; \textbf{51,95\,\%} del tiempo total).
+      \item \textbf{Casa:} $60 + 60 + 45 + 45 + 60 + 60 + 45 + 75 + 60 + 45 = \mathbf{555\text{ minutos}}$ (9,25 h; \textbf{48,05\,\%} del tiempo total).
+    \end{itemize}
+
+  \item \textbf{Total del producto de conducta en cada condición de la variable:}
+    \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+      \item \textbf{Biblioteca:} $11 + 13 + 8 + 11 + 7 + 14 + 9 = \mathbf{73\text{ páginas}}$ (\textbf{56,59\,\%} del producto total).
+      \item \textbf{Casa:} $6 + 6 + 4 + 4 + 6 + 6 + 5 + 8 + 6 + 5 = \mathbf{56\text{ páginas}}$ (\textbf{43,41\,\%} del producto total).
+    \end{itemize}
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\caption{Síntesis comparativa en función de la variable ambiental (Lugar de estudio).}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l c >{\centering\arraybackslash}X >{\centering\arraybackslash}p{2.3cm} >{\centering\arraybackslash}X >{\centering\arraybackslash}p{2.6cm}@{}}
+\toprule
+\textbf{Condición} & \textbf{Intervalos} & \textbf{Duración total} & \textbf{Dur. media/int.} & \textbf{Producto total} & \textbf{Rendimiento} \\
+\midrule
+Biblioteca & 7 & 600 min (51,95\,\%) & 85,71 min & 73 págs. (56,59\,\%) & 7,30 págs./h \\
+\rowcolor{RowAlt}
+Casa & 10 & 555 min (48,05\,\%) & 55,50 min & 56 págs. (43,41\,\%) & 6,05 págs./h \\
+\midrule
+\rowcolor{TotalRow}
+Total / Global & 17 & 1.155 min (100\,\%) & 67,94 min & 129 págs. (100\,\%) & 6,70 págs./h \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+% 5. REPRESENTACIÓN GRÁFICA
+% ============================================================================
+\clearpage
+\section{Representación gráfica}
+
+De acuerdo con las directrices de la tercera sesión práctica, se presentan las cuatro gráficas requeridas: evolución diaria de la duración junto con su media (Figura~\ref{fig:graf1}), evolución diaria del producto de conducta junto con su media (Figura~\ref{fig:graf2}), comparación de la duración total entre condiciones (Figura~\ref{fig:graf3}) y comparación del producto total entre condiciones (Figura~\ref{fig:graf4}).
+
+% --- GRÁFICA 1 ---
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  width=0.92\textwidth,
+  height=6.2cm,
+  bar width=22pt,
+  ymin=0,
+  ymax=265,
+  ylabel={Duración total (minutos)},
+  xlabel={Días de registro},
+  symbolic x coords={Día 1,Día 2,Día 3,Día 4,Día 5,Día 6,Día 7},
+  xtick=data,
+  xtick pos=left,
+  ytick pos=left,
+  x tick label style={font=\small},
+  ymajorgrids=true,
+  grid style={dashed,gray!30},
+  enlarge x limits=0.11,
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=-1,draw=Primary!30,fill=white,font=\small,/tikz/every even column/.append style={column sep=14pt}}
+]
+\addplot[
+  fill=Accent!80,
+  draw=Primary,
+  nodes near coords,
+  nodes near coords align={vertical},
+  every node near coord/.append style={font=\small\bfseries,color=Primary,fill=white,fill opacity=0.88,text opacity=1,inner sep=1.5pt,yshift=2pt}
+] coordinates {
+  (Día 1,150)
+  (Día 2,180)
+  (Día 3,105)
+  (Día 4,195)
+  (Día 5,120)
+  (Día 6,225)
+  (Día 7,180)
+};
+\addlegendentry{Duración diaria (min)}
+
+\addplot[sharp plot,draw=CasaColor,line width=1.4pt,dashed,update limits=false] coordinates {
+  (Día 1,165)
+  (Día 7,165)
+};
+\addlegendentry{Media diaria (165,00 min)}
+\end{axis}
+\end{tikzpicture}
+\caption{Duración total diaria de la conducta de estudio (en minutos) junto con la media de los 7 días.}
+\label{fig:graf1}
+\end{figure}
+
+% --- GRÁFICA 2 ---
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  width=0.92\textwidth,
+  height=6.2cm,
+  bar width=22pt,
+  ymin=0,
+  ymax=34,
+  ylabel={Producto de conducta (páginas)},
+  xlabel={Días de registro},
+  symbolic x coords={Día 1,Día 2,Día 3,Día 4,Día 5,Día 6,Día 7},
+  xtick=data,
+  xtick pos=left,
+  ytick pos=left,
+  x tick label style={font=\small},
+  ymajorgrids=true,
+  grid style={dashed,gray!30},
+  enlarge x limits=0.11,
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=-1,draw=Primary!30,fill=white,font=\small,/tikz/every even column/.append style={column sep=14pt}}
+]
+\addplot[
+  fill=Primary!75,
+  draw=Primary,
+  nodes near coords,
+  nodes near coords align={vertical},
+  every node near coord/.append style={font=\small\bfseries,color=Primary,fill=white,fill opacity=0.88,text opacity=1,inner sep=1.5pt,yshift=2pt}
+] coordinates {
+  (Día 1,17)
+  (Día 2,21)
+  (Día 3,10)
+  (Día 4,22)
+  (Día 5,12)
+  (Día 6,28)
+  (Día 7,19)
+};
+\addlegendentry{Producto diario (páginas)}
+
+\addplot[sharp plot,draw=CasaColor,line width=1.4pt,dashed,update limits=false] coordinates {
+  (Día 1,18.43)
+  (Día 7,18.43)
+};
+\addlegendentry{Media diaria (18,43 págs.)}
+\end{axis}
+\end{tikzpicture}
+\caption{Producto de conducta total diario (páginas trabajadas) junto con la media de los 7 días.}
+\label{fig:graf2}
+\end{figure}
+
+% --- GRÁFICAS 3 Y 4 ---
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  bar shift=0pt,
+  width=\textwidth,
+  height=6.2cm,
+  bar width=36pt,
+  ymin=0,
+  ymax=800,
+  ylabel={Duración total (minutos)},
+  xlabel={Condición de la variable (Lugar)},
+  symbolic x coords={Biblioteca,Casa},
+  xtick={Biblioteca,Casa},
+  xtick pos=left,
+  ytick pos=left,
+  ymajorgrids=true,
+  grid style={dashed,gray!30},
+  enlarge x limits=0.45,
+  point meta=explicit symbolic,
+  nodes near coords,
+  nodes near coords align={vertical},
+  every node near coord/.append style={font=\footnotesize\bfseries,color=Primary,align=center,yshift=2pt}
+]
+\addplot[fill=Accent!82,draw=Primary] coordinates {
+  (Biblioteca,600) [600 min\\(51,95\,\%)]
+};
+\addplot[fill=CasaColor!82,draw=CasaColor!80!black] coordinates {
+  (Casa,555) [555 min\\(48,05\,\%)]
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Duración total de estudio en función de la variable ambiental (Biblioteca vs. Casa).}
+\label{fig:graf3}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  bar shift=0pt,
+  width=\textwidth,
+  height=6.2cm,
+  bar width=36pt,
+  ymin=0,
+  ymax=98,
+  ylabel={Producto total (páginas)},
+  xlabel={Condición de la variable (Lugar)},
+  symbolic x coords={Biblioteca,Casa},
+  xtick={Biblioteca,Casa},
+  xtick pos=left,
+  ytick pos=left,
+  ymajorgrids=true,
+  grid style={dashed,gray!30},
+  enlarge x limits=0.45,
+  point meta=explicit symbolic,
+  nodes near coords,
+  nodes near coords align={vertical},
+  every node near coord/.append style={font=\footnotesize\bfseries,color=Primary,align=center,yshift=2pt}
+]
+\addplot[fill=Accent!82,draw=Primary] coordinates {
+  (Biblioteca,73) [73 págs.\\(56,59\,\%)]
+};
+\addplot[fill=CasaColor!82,draw=CasaColor!80!black] coordinates {
+  (Casa,56) [56 págs.\\(43,41\,\%)]
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Producto de conducta total en función de la variable ambiental (Biblioteca vs. Casa).}
+\label{fig:graf4}
+\end{minipage}
+\end{figure}
+
+% ============================================================================
+% 6. INTERPRETACIÓN DE RESULTADOS Y REFLEXIÓN PERSONAL
+% ============================================================================
+\section{Interpretación de resultados y reflexión personal}
+
+\subsection{Interpretación de los resultados obtenidos}
+
+A lo largo de los 7 días registrados se acumuló un total de \textbf{1.155 minutos} de estudio efectivo (19 horas y 15 minutos), con una media diaria de \textbf{165,00 minutos} (2 horas y 45 minutos), y un rendimiento global de \textbf{129 páginas} completas (media de \textbf{18,43 páginas/día}). La evolución diaria representada en las Figuras~\ref{fig:graf1} y~\ref{fig:graf2} muestra una marcada variabilidad entre jornadas, oscilando entre un mínimo en el Día~3 (105 min y 10 páginas, sábado) y un máximo en el Día~6 (225 min y 28 páginas, viernes). Cuatro de los siete días (Días 2, 4, 6 y 7) superaron la media tanto en duración como en producto de conducta, mientras que los Días 1, 3 y 5 quedaron por debajo de ambos promedios. Esta covariación casi lineal confirma que, al haber restringido el registro exclusivamente a periodos sin distracciones, un mayor tiempo de estudio se traduce de forma directa en un mayor número de páginas procesadas.
+
+El análisis según la variable ambiental \textbf{Lugar de estudio} (Figuras~\ref{fig:graf3} y~\ref{fig:graf4}) aporta el hallazgo más relevante de la práctica:
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+  \item Aunque la diferencia en tiempo total dedicado entre ambos entornos es moderada (\textbf{600 min} en Biblioteca frente a \textbf{555 min} en Casa; 51,95\,\% vs. 48,05\,\%, es decir, solo 45 minutos más en Biblioteca), la distancia en el \textbf{producto de conducta} es proporcionalmente mucho mayor: \textbf{73 páginas} completadas en Biblioteca frente a \textbf{56 páginas} en Casa (56,59\,\% vs. 43,41\,\%, una diferencia de 17 páginas).
+  \item Al examinar la estructura de los intervalos se observa que en \textbf{Biblioteca} las sesiones son más largas y sostenidas (7 intervalos con una duración media de \textbf{85,71 min/intervalo}), mientras que en \textbf{Casa} el estudio tiende a fragmentarse en bloques más cortos (10 intervalos con una media de \textbf{55,50 min/intervalo}).
+  \item Como consecuencia, la eficiencia relativa es superior en la Biblioteca (\textbf{7,30 páginas/hora}) que en Casa (\textbf{6,05 páginas/hora}), lo que supone aproximadamente un \textbf{20,7\,\% más de rendimiento por unidad de tiempo}. El control estimular del entorno bibliotecario (ausencia de estímulos distractores domésticos, modelado social de otros estudiantes trabajando en silencio y menor coste de transición para iniciar bloques largos) favorece tanto la persistencia conductual como la velocidad de procesamiento del material.
+\end{itemize}
+
+\subsection{Análisis de la reactividad}
+
+En evaluación conductual, la \textbf{reactividad} se refiere al cambio que experimenta la propia conducta observada por el mero hecho de estar siendo registrada. En este autorregistro sí se aprecia una \textbf{reactividad positiva moderada}, especialmente visible en tres aspectos:
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+  \item \textbf{Efecto de la definición operacional y el umbral mínimo:} Saber que solo podían contabilizarse intervalos de al menos 30 minutos sin interrupciones, con el móvil fuera del alcance visual y realizando al menos tres actividades activas (lectura, subrayado, esquema/resumen), actuó como un estímulo discriminativo que redujo la tendencia habitual a consultar el teléfono o levantarse antes de terminar el bloque.
+  \item \textbf{Incremento en días clave y habituación parcial:} En los Días 2, 4 y 6 la conciencia de estar registrando la productividad impulsó la planificación de bloques matutinos más extensos en la Biblioteca. Sin embargo, en los días de menor disponibilidad o mayor cansancio (Días 3 y 5) la conducta retornó a niveles más próximos a la línea base habitual, lo que sugiere una habituación parcial al procedimiento conforme avanzaron los días.
+  \item \textbf{Efecto motivacional del producto de conducta:} Anotar el número exacto de páginas completadas al cierre de cada intervalo funcionó como autorreforzamiento inmediato, animando en jornadas como el Día 6 o el Día 7 a añadir un tercer intervalo vespertino para superar el promedio diario.
+\end{enumerate}
+
+\subsection{Dificultades encontradas durante el autorregistro}
+
+Durante la semana de observación surgieron varias dificultades prácticas relevantes para valorar la fiabilidad del registro:
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+  \item \textbf{Exigencia del criterio de no interrupción:} En casa resultaba relativamente frecuente que un familiar interrumpiera brevemente o que surgiera la tentación de mirar una notificación; cuando se producía una interrupción no prevista antes de alcanzar los 30 minutos o superior a 5 minutos, dicho tiempo debía descartarse o cerrarse el intervalo, lo que explica la menor duración media de los bloques en casa.
+  \item \textbf{Heterogeneidad en la densidad del material:} No todas las asignaturas del Grado presentan la misma carga conceptual por página (por ejemplo, páginas densas con gráficos o tablas frente a temas más descriptivos), por lo que el producto «páginas trabajadas» introduce cierta variabilidad inherente al tipo de asignatura estudiada en cada bloque.
+  \item \textbf{Disciplina de registro inmediato:} En los intervalos encadenados por la mañana (como el Día~4, donde hubo solo 15 minutos de descanso entre el Intervalo 1 y el 2), fue necesario prestar atención para anotar la hora exacta de cierre y el recuento de páginas al instante y evitar así sesgos de recuerdo retrospectivo.
+\end{itemize}
+
+\subsection{Reflexión personal y propuestas de mejora}
+
+La realización completa de esta práctica ha permitido comprobar de primera mano la utilidad clínica y aplicada de la \textbf{autoobservación} como técnica de evaluación psicológica. Antes de realizar el autorregistro existía una percepción subjetiva de que las horas dedicadas en casa y en la biblioteca eran equivalentes; sin embargo, los datos objetivos y las gráficas han puesto de manifiesto que la fragmentación de los bloques en casa penaliza el rendimiento neto en más de una página por hora.
+
+Desde el punto de vista metodológico, la experiencia subraya la importancia decisiva de redactar una \textbf{definición operacional rigurosa}: definir «estudiar» a partir de conductas motoras observables (subrayar, esquematizar, resumir, autoevaluar) en lugar de estados internos («estar concentrado») elimina la ambigüedad y transforma el hábito de estudio en una variable medible y modificable.
+
+Como \textbf{propuestas concretas de mejora} derivadas de los resultados obtenidos, se plantean dos líneas de actuación para las próximas semanas de preparación de exámenes:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item Priorizar la \textbf{Biblioteca} para los bloques principales de estudio que requieran elaboración de esquemas y síntesis de temas complejos, consolidando franjas de 75 a 105 minutos.
+  \item Cuando sea necesario estudiar en \textbf{Casa}, replicar las condiciones estimulares de la biblioteca mediante bloques estructurados (por ejemplo, ciclos fijos de 50--60 minutos con el teléfono en otra habitación), reservando el domicilio preferentemente para tareas de repaso o autoevaluación con menor vulnerabilidad a las distracciones.
+\end{enumerate}
+
+\end{document}
