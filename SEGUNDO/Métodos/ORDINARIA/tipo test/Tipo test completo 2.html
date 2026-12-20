@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipo test completo 2 — Simulacro Métodos (Temas 1–7) | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../src/style.css?v=2" />
+  <style>
+    .quiz-shell { max-width: 840px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .quiz-header { margin-bottom: 1.25rem; }
+    .quiz-header h1 { font-size: 1.75rem; margin: 0.4rem 0 0.25rem; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(0,0,0,0.08); margin-bottom: 0.85rem; }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .pill { padding: 0.35rem 0.75rem; border-radius: 999px; border: 1px solid rgba(0,0,0,0.14); background: #fff; color: #444; font-size: 0.85rem; cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+    .pill:hover { border-color: #1b4965; color: #1b4965; }
+    .pill.active { background: #1b4965; border-color: #1b4965; color: #fff; font-weight: 500; }
+    .score-pill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; padding: 0.3rem 0.65rem; border-radius: 6px; background: #f0f6fa; color: #1b4965; border: 1px solid #cfe0ec; }
+    .progress-track { width: 100%; height: 6px; background: #e9eef2; border-radius: 999px; overflow: hidden; margin-bottom: 1rem; }
+    .progress-fill { height: 100%; background: #1b4965; transition: width 0.2s ease; }
+    .q-card { background: #fff; border: 1px solid rgba(0,0,0,0.09); border-radius: 12px; padding: 1.25rem; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    .q-meta { display: flex; justify-content: space-between; font-size: 0.82rem; color: #666; margin-bottom: 0.6rem; }
+    .q-text { font-size: 1.08rem; font-weight: 600; line-height: 1.45; margin-bottom: 1rem; color: #1a1a1a; }
+    .opts { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn { width: 100%; text-align: left; padding: 0.75rem 0.9rem; border-radius: 8px; border: 1px solid rgba(0,0,0,0.13); background: #fcfbfa; color: #222; font-size: 0.95rem; line-height: 1.4; cursor: pointer; display: flex; gap: 0.6rem; align-items: flex-start; font-family: inherit; transition: border-color 0.15s, background 0.15s; }
+    .opt-btn:hover:not(:disabled) { border-color: #1b4965; background: #f4f9fc; }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.correct { border-color: #1e7e34; background: #edf7ef; color: #155724; font-weight: 500; }
+    .opt-btn.wrong { border-color: #c82333; background: #fdf0f1; color: #721c24; }
+    .opt-btn.dimmed { opacity: 0.6; }
+    .opt-letter { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; flex-shrink: 0; }
+    .feedback { margin-top: 0.9rem; padding: 0.75rem 0.9rem; border-radius: 8px; font-size: 0.9rem; line-height: 1.45; border: 1px solid; }
+    .feedback.ok { background: #edf7ef; border-color: #b7dfb9; color: #155724; }
+    .feedback.ko { background: #fdf0f1; border-color: #f1b8be; color: #721c24; }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 1rem; flex-wrap: wrap; }
+    .btn-primary { background: #1b4965; color: #fff; border: 1px solid #1b4965; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.9rem; }
+    .btn-primary:disabled { opacity: 0.45; cursor: default; }
+    .btn-warn { background: #fff8e7; color: #8a5a00; border: 1px solid #d99b26; padding: 0.5rem 0.85rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.88rem; }
+    .pill.timer-running { background: #f0f6fa; border-color: #1b4965; color: #1b4965; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
+    .pill.timer-warn { background: #fff8e7; border-color: #d99b26; color: #8a5a00; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
+    .pill.timer-done { background: #fdf0f1; border-color: #c82333; color: #721c24; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a tipo test
+    </a>
+
+    <header class="quiz-header">
+      <h1>Tipo test completo 2 — Simulacro Métodos (Temas 1–7)</h1>
+      <p class="subtitle">40 preguntas rápidas de repaso · 45 min (4 alternativas · acierto +1 · fallo resta 1/3 proporcional)</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Aciertos: 0/0 · Nota: 0.00/10</span>
+        <button id="btn-timer" type="button" class="pill" title="Iniciar o pausar temporizador de 45 minutos">⏱ 45:00 · Iniciar</button>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 40</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar fallos (0)</button>
+        <button id="btn-finish" type="button" class="pill">Finalizar</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "En el muestreo aleatorio sistemático, el coeficiente de elevación k se obtiene dividiendo:",
+    "opts": [
+      "Tamaño de la población entre tamaño de la muestra.",
+      "Número de estratos entre número de cuotas.",
+      "Tamaño de la muestra entre tamaño de la población.",
+      "Número de encuestas válidas entre no respuestas."
+    ],
+    "ans": 0,
+    "exp": "En una lista de la población se selecciona uno cada k elementos, donde k = tamaño población / tamaño muestra.",
+    "id": 1
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "¿Qué es una «técnica» en investigación?",
+    "opts": [
+      "La representación abstracta de una parcela de la realidad.",
+      "Una hipótesis tentativa que ya ha sido confirmada por replicación.",
+      "Un concepto no observable al que se accede indirectamente.",
+      "Los modos específicos o procedimientos auxiliares que posibilitan la aplicación de los métodos."
+    ],
+    "ans": 3,
+    "exp": "La técnica constituye los modos específicos o procedimientos para realizar etapas particulares como dispositivos auxiliares del método.",
+    "id": 2
+  },
+  {
+    "tema": "Tema 7 - Ética",
+    "block": "Tema 7 - Ética",
+    "q": "¿En qué caso debe presentarse la «hoja de revocación de consentimiento» ante el CEIH?",
+    "opts": [
+      "En caso de datos no anonimizados.",
+      "Únicamente cuando se realiza un sorteo económico.",
+      "Solo en estudios con resonancia magnética sin defacing.",
+      "En ningún caso, pues el consentimiento es irrevocable."
+    ],
+    "ans": 0,
+    "exp": "Entre los 6 documentos del trámite CEIH, la hoja de revocación de consentimiento se exige en caso de datos no anonimizados.",
+    "id": 3
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "Una encuesta orientada a saber si covarían la autoestima y la depresión en una población tiene una finalidad:",
+    "opts": [
+      "Experimental de doble ciego.",
+      "De caso único clínico.",
+      "Puramente descriptiva de estatus.",
+      "Analítica y «explicativa»."
+    ],
+    "ans": 3,
+    "exp": "Descriptiva = prevalencia/características; analítica y explicativa = relaciones y asociaciones entre variables o subgrupos; mixta = ambas.",
+    "id": 4
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "El esquema XI O1 / --- / XII O1 corresponde a un diseño post test:",
+    "opts": [
+      "Con dos tratamientos.",
+      "De series temporales interrumpidas.",
+      "Simple de cohortes.",
+      "Con grupo control sin tratamiento."
+    ],
+    "ans": 0,
+    "exp": "Compara dos versiones alternativas de la intervención (p. ej., nuevo plan A: XI frente a nuevo plan B: XII).",
+    "id": 5
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "¿Qué representa el «efecto principal» en un diseño factorial?",
+    "opts": [
+      "El efecto de una VI únicamente dentro de un nivel concreto de la otra.",
+      "La diferencia entre la puntuación máxima y mínima.",
+      "El efecto global de cada VI sobre la VD evaluado a partir de los promedios.",
+      "El cruce de pendientes entre dos VIs."
+    ],
+    "ans": 2,
+    "exp": "El efecto principal recoge la influencia media de una VI sobre la VD con independencia de los niveles de la otra VI.",
+    "id": 6
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "¿Por qué en la investigación aplicada suele recurrirse a diseños cuasiexperimentales?",
+    "opts": [
+      "Porque requieren siempre menos de cinco participantes.",
+      "Porque en ocasiones se prioriza la validez externa (situaciones de la vida cotidiana) a costa de la validez interna.",
+      "Porque eliminan automáticamente la amenaza de historia.",
+      "Porque permiten manipular éticamente cualquier trastorno clínico."
+    ],
+    "ans": 1,
+    "exp": "En investigación aplicada no siempre es posible aleatorizar y se prioriza generalizar a situaciones reales (validez externa).",
+    "id": 7
+  },
+  {
+    "tema": "Tema 7 - Ética",
+    "block": "Tema 7 - Ética",
+    "q": "Según la guía CIMCYC/UGR, el estudiantado universitario es considerado:",
+    "opts": [
+      "Investigador principal del estudio.",
+      "Participante vulnerable.",
+      "Exclusivamente personal sanitario.",
+      "Participante exento de consentimiento informado."
+    ],
+    "ans": 1,
+    "exp": "Por su relación de dependencia académica, el estudiantado universitario se considera participante vulnerable.",
+    "id": 8
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "En los métodos SELECTIVOS, la aleatorización se utiliza fundamentalmente para:",
+    "opts": [
+      "Seleccionar aleatoriamente las unidades de la población (técnica de muestreo).",
+      "Aplicar el procedimiento de doble ciego.",
+      "Controlar el efecto de práctica en diseños intrasujeto.",
+      "Asignar sujetos a tratamientos manipulados por el experimentador."
+    ],
+    "ans": 0,
+    "exp": "En selectivos, la aleatorización permite extraer muestras aleatorias representativas de la población.",
+    "id": 9
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "¿Cuál es la desventaja principal del registro INMEDIATO en observación?",
+    "opts": [
+      "Obliga a dejar de observar para anotar lo ocurrido.",
+      "Solo es válido en observación participante.",
+      "Impide usar cualquier código arbitrario.",
+      "Conlleva un alto riesgo de olvidar lo observado."
+    ],
+    "ans": 0,
+    "exp": "Inmediato: recuerda todo, pero deja de observar para anotar. Demorado: no deja de observar, pero riesgo de olvidar.",
+    "id": 10
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "La influencia del entrevistador, del propio instrumento y de la actitud del entrevistado constituyen:",
+    "opts": [
+      "Efectos de cohorte.",
+      "Errores de medida.",
+      "Errores de procesamiento.",
+      "Errores de no observación."
+    ],
+    "ans": 1,
+    "exp": "Los errores de medida hacen que los datos no reflejen el verdadero valor de las características poblacionales.",
+    "id": 11
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "¿Qué distingue a una encuesta de estatus frente a una encuesta de investigación en el esquema selectivo?",
+    "opts": [
+      "La de estatus solo emplea observación natural y la de investigación estudio de casos.",
+      "La de estatus manipula la VI y la de investigación no.",
+      "La de estatus describe características de una población; la de investigación analiza relaciones subyacentes.",
+      "No se diferencian en finalidad, sino en el uso de ordenadores."
+    ],
+    "ans": 2,
+    "exp": "Dentro del esquema selectivo, las encuestas de estatus describen características poblacionales y las encuestas de investigación exploran relaciones subyacentes.",
+    "id": 12
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "En la escala ordinal, los números representan:",
+    "opts": [
+      "Únicamente etiquetas sin orden alguno.",
+      "Una clasificación («mayor que» o «menor que») sin unidad de medida constante.",
+      "Múltiplos significativos a partir de un cero absoluto.",
+      "Una unidad de medida con cero convencional."
+    ],
+    "ans": 1,
+    "exp": "Ejemplo de las diapositivas: 1 = estudios primarios, 2 = secundaria, 3 = bachillerato, 4 = estudios universitarios.",
+    "id": 13
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "¿Qué distingue la manipulación «directa» de la «indirecta» según la naturaleza de la variable?",
+    "opts": [
+      "En la directa no existe VI y en la indirecta sí.",
+      "La directa solo usa escalas nominales y la indirecta escalas de razón.",
+      "En la directa el investigador asigna el nivel a cada unidad; en la indirecta el sujeto ya posee la variable y es seleccionado por ese valor.",
+      "La directa es siempre intrasujeto y la indirecta siempre entregrupos."
+    ],
+    "ans": 2,
+    "exp": "Directa: cada unidad experimental recibe el nivel decidido por el investigador. Indirecta: la unidad ya posee la variable y se selecciona en función de ese valor.",
+    "id": 14
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "¿Por qué algunos autores consideran a los diseños de caso único como «cuasiexperimentos»?",
+    "opts": [
+      "Porque utilizan siempre asignación aleatoria entre grupos.",
+      "Porque emplean muestras probabilísticas muy grandes.",
+      "Porque pertenecen al esquema selectivo.",
+      "Por sus amenazas a la validez interna (historia personal, maduración, reactividad positiva, sujeto×tratamiento y límites del AB)."
+    ],
+    "ans": 3,
+    "exp": "Dadas dichas amenazas a la validez interna y la limitada generalización, algunos autores los consideran cuasiexperimentos.",
+    "id": 15
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "Un antropólogo que convive con los miembros de la etnia que estudia realiza una:",
+    "opts": [
+      "Observación no participante.",
+      "Discontinuidad en la regresión.",
+      "Encuesta transversal.",
+      "Observación participante."
+    ],
+    "ans": 3,
+    "exp": "En la observación participante el observador forma parte de la situación, accediendo a información más detallada.",
+    "id": 16
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "¿Qué son los «efectos simples» en un diseño factorial?",
+    "opts": [
+      "Calcular el promedio global ignorando la segunda VI.",
+      "Analizar únicamente la variable dependiente sin VIs.",
+      "Descomponer el efecto de una VI en función de cada nivel concreto de la otra VI.",
+      "Eliminar los niveles extremos de la escala."
+    ],
+    "ans": 2,
+    "exp": "Los efectos simples permiten mirar el factorial como tantos experimentos simples como niveles tenga la otra VI.",
+    "id": 17
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "Al ampliar los datos de Connecticut desde 1951 hasta 1959 (STI simple), ¿qué se observó?",
+    "opts": [
+      "Que los accidentes aumentaron drásticamente tras 1955.",
+      "Que los accidentes se mantuvieron exactamente constantes antes de 1955 y cayeron a cero en 1956.",
+      "Que las medidas de velocidad eran un experimento de laboratorio.",
+      "Que el descenso entre 1955 y 1956 fue equivalente a otros descensos en años sin nuevas medidas (1951–52, 1953–54 y 1957–58)."
+    ],
+    "ans": 3,
+    "exp": "Al observar la serie completa resulta dudoso atribuir causalmente el descenso de 1955–56 únicamente a las nuevas leyes.",
+    "id": 18
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "Utilizar participantes voluntarios que difieren en motivación entre condiciones ejemplifica la amenaza de:",
+    "opts": [
+      "Regresión a la media.",
+      "Selección.",
+      "Historia.",
+      "Instrumentación."
+    ],
+    "ans": 1,
+    "exp": "La amenaza de selección ocurre cuando las características de los participantes difieren sistemáticamente entre condiciones (ej.: voluntarios).",
+    "id": 19
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "Comparar 1º del plan antiguo y 1º del nuevo plan en la misma universidad (UJA) midiendo solo al final es un diseño:",
+    "opts": [
+      "Post test simple de cohortes.",
+      "Discontinuidad en la regresión.",
+      "Pre-post con segunda variable dependiente.",
+      "Post test simple simultáneo."
+    ],
+    "ans": 0,
+    "exp": "Mismo centro, cohortes sucesivas (C O1 / ~~~ / X O2), sin medida pre-test.",
+    "id": 20
+  },
+  {
+    "tema": "Tema 7 - Ética",
+    "block": "Tema 7 - Ética",
+    "q": "¿A qué dirección de correo hay que escribir para compartir noticias de resultados en la web y redes sociales del CIMCYC?",
+    "opts": [
+      "A la Comisión de Divulgación (cimcycmedia@go.ugr.es).",
+      "Al registro público de OpenNeuro.",
+      "Al servidor de LimeSurvey.",
+      "A la plataforma SONA directamente."
+    ],
+    "ans": 0,
+    "exp": "La difusión final debe ser correcta, precisa y sin exageraciones; para web/redes del CIMCYC se contacta con cimcycmedia@go.ugr.es.",
+    "id": 21
+  },
+  {
+    "tema": "Tema 7 - Ética",
+    "block": "Tema 7 - Ética",
+    "q": "¿Qué cinco derechos de protección de datos aparecen en la cláusula informativa modelo de la UGR?",
+    "opts": [
+      "Publicación, difusión, revocación, sorteo y cesión.",
+      "Observación, manipulación, covariación, control y azar.",
+      "Anonimización, seudonimización, defacing, copia y venta.",
+      "Acceso, rectificación, supresión, oposición y limitación."
+    ],
+    "ans": 3,
+    "exp": "Derechos recogidos en la cláusula modelo: acceso, rectificación, supresión, oposición y limitación.",
+    "id": 22
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "¿En qué se distingue la observación NO participante?",
+    "opts": [
+      "El observador manipula la VI dentro del grupo.",
+      "El observador convive con los sujetos estudiados.",
+      "El observador no forma parte de la situación que observa.",
+      "El observador nunca usa un código arbitrario."
+    ],
+    "ans": 2,
+    "exp": "La observación no participante mantiene al observador externo a la situación estudiada.",
+    "id": 23
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "Según la capacidad teórico-explicativa, ¿qué tres dimensiones puede presentar la respuesta o VD?",
+    "opts": [
+      "Nominal, ordinal y de razón.",
+      "Historia, maduración y regresión.",
+      "Cognitivo-subjetiva, conductual-motora y fisiológico-emocional.",
+      "Directa, indirecta e intermediaria."
+    ],
+    "ans": 2,
+    "exp": "En el modelo estímulo → respuesta (con intermediarias u organísmicas), la VD puede ser cognitivo-subjetiva, conductual-motora o fisiológico-emocional.",
+    "id": 24
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "La pérdida diferencial de participantes entre la condición experimental y la de control se denomina:",
+    "opts": [
+      "Instrumentación.",
+      "Atrición.",
+      "Reactivo de la prueba.",
+      "Maduración."
+    ],
+    "ans": 1,
+    "exp": "La atrición es la pérdida desigual de participantes entre condiciones, con riesgo de producir efectos artificiales.",
+    "id": 25
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "¿Cuál de las siguientes razones justifica usar un diseño ex post facto?",
+    "opts": [
+      "Que busquemos aplicar un cuadrado latino de 4 × 4.",
+      "Que queramos manipular la dosis exacta de un fármaco al azar.",
+      "Que necesitemos eliminar el error de no respuesta en una encuesta.",
+      "Que la variable de interés ya haya sucedido, no sea ético provocarla (accidentes) o no sea manipulable (edad, sexo)."
+    ],
+    "ans": 3,
+    "exp": "Esas tres causas justifican seleccionar sujetos por valores ya poseídos en lugar de manipularlos.",
+    "id": 26
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "En un diseño de grupos aleatorios con bloques, la variable extraña medida previamente (p. ej., CI):",
+    "opts": [
+      "Se elimina del experimento sin volver a considerarla.",
+      "Pasa de ser una variable extraña a ser una variable bloqueada.",
+      "Se mantiene constante en un único valor para toda la muestra.",
+      "Se convierte en la variable dependiente del estudio."
+    ],
+    "ans": 1,
+    "exp": "Se clasifica a los sujetos según esa variable (alto, medio, bajo) convirtiéndola en variable bloqueada y se asigna al azar dentro de cada bloque.",
+    "id": 27
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "¿Qué dos estrategias de cuasi control amplían la serie temporal interrumpida simple?",
+    "opts": [
+      "Añadir aleatorización simple o cuadrado latino.",
+      "Añadir un segundo grupo (cuasi control) o añadir una segunda variable (cuasi control).",
+      "Usar solo una observación final tras la intervención.",
+      "Eliminar las observaciones previas O1–O3."
+    ],
+    "ans": 1,
+    "exp": "Las diapositivas muestran STI con cuasi control en un 2º grupo y STI con cuasi control en una 2ª variable (Y tratada vs. Z control).",
+    "id": 28
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "La creciente experiencia del evaluador manejando el aparato de registro es un ejemplo clásico de:",
+    "opts": [
+      "Selección no aleatoria.",
+      "Maduración del participante.",
+      "Instrumentación.",
+      "Atrición."
+    ],
+    "ans": 2,
+    "exp": "La instrumentación refiere cambios en la VD provocados por cambios en el propio instrumento de medida o en quien lo opera.",
+    "id": 29
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "Un diseño con grupos duplicados simultáneo en el ejemplo de planes de estudio incluye:",
+    "opts": [
+      "Dos universidades con plan antiguo y dos universidades con plan nuevo.",
+      "Dos tratamientos distintos sin ningún grupo control.",
+      "Un único estudiante observado durante dos cursos.",
+      "Solo una universidad evaluada dos veces el mismo año."
+    ],
+    "ans": 0,
+    "exp": "Por ejemplo: antiguo (1º UMA, 1º UGR) frente a nuevo (1º UJA, 1º UCA).",
+    "id": 30
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "¿Cuál es la diferencia clave entre la escala de intervalo y la escala de razón?",
+    "opts": [
+      "En la de intervalo nunca pueden existir valores negativos.",
+      "En la de intervalo el cero es convencional; en la de razón el cero es absoluto (ausencia del atributo).",
+      "En la de razón no existe orden entre valores.",
+      "La de razón es una escala cualitativa y la de intervalo cuantitativa."
+    ],
+    "ans": 1,
+    "exp": "Intervalo: cero convencional y pueden existir negativos (temperatura). Razón: cero absoluto y múltiplos significativos (votos).",
+    "id": 31
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "La inteligencia o la creatividad son ejemplos de:",
+    "opts": [
+      "Técnicas auxiliares de recogida de datos.",
+      "Constructos, pues denominan variables no directamente observables.",
+      "Variables directamente medibles sin necesidad de indicadores.",
+      "Esquemas metodológicos experimentales."
+    ],
+    "ans": 1,
+    "exp": "Un constructo denomina una variable que no es directamente observable y a la que se accede de forma indirecta.",
+    "id": 32
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "¿Qué diferencia al muestreo probabilístico del no probabilístico?",
+    "opts": [
+      "En el probabilístico se elige siempre por comodidad del entrevistador.",
+      "El no probabilístico garantiza matemáticamente la representatividad.",
+      "En el probabilístico se puede calcular la probabilidad de pertenencia de cada elemento a la muestra.",
+      "En el no probabilístico no pueden usarse cuestionarios."
+    ],
+    "ans": 2,
+    "exp": "La característica clave del muestreo probabilístico es que permite calcular la probabilidad de pertenencia a la muestra.",
+    "id": 33
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "El nivel de dificultad percibido forma parte de la fuente de VE denominada:",
+    "opts": [
+      "Ambiente físico.",
+      "Variables estables de los participantes.",
+      "Efecto de orden.",
+      "Características de la demanda."
+    ],
+    "ans": 3,
+    "exp": "Las diapositivas ejemplifican las características de la demanda con el nivel de dificultad.",
+    "id": 34
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "Estudiar longitudinalmente varias cohortes añadiendo nuevas cohortes para comparar y ganar representatividad corresponde a un diseño:",
+    "opts": [
+      "De cohortes.",
+      "De caso único AB.",
+      "Transversal simple.",
+      "Post test simultáneo."
+    ],
+    "ans": 0,
+    "exp": "El diseño de cohortes combina comparaciones longitudinales entre cohortes y seguimiento repetido de una parte de ellas.",
+    "id": 35
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "¿Qué estadístico/técnica analiza un diseño factorial 2 (luz) × 2 (ejercicio)?",
+    "opts": [
+      "Ecuación de correlación bivariada.",
+      "Coeficiente de elevación k.",
+      "Prueba t simple sobre una sola variable.",
+      "ANOVA (evaluando los dos efectos principales y el efecto de interacción)."
+    ],
+    "ans": 3,
+    "exp": "El ANOVA evalúa el efecto principal de cada VI y el efecto de su interacción (luz × ejercicio).",
+    "id": 36
+  },
+  {
+    "tema": "Tema 7 - Ética",
+    "block": "Tema 7 - Ética",
+    "q": "¿Es posible comenzar la recogida de datos mientras se espera la respuesta del Comité de Ética?",
+    "opts": [
+      "No: la aprobación del comité es esencial y nunca deben realizarse investigaciones sin ella.",
+      "Sí, si se utiliza LimeSurvey.",
+      "Sí, siempre que los participantes sean estudiantes voluntarios.",
+      "Sí, si los datos se borran después de publicarlos."
+    ],
+    "ans": 0,
+    "exp": "La guía recalca que nunca se deben realizar investigaciones sin obtener previamente la aprobación del comité pertinente.",
+    "id": 37
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "¿Qué prueba estadística se utiliza conceptualmente en entregrupos para comparar dos grupos vs. más de dos?",
+    "opts": [
+      "Regresión lineal para dos grupos; prueba t para cuatro grupos.",
+      "Análisis categórico en ambos casos.",
+      "Prueba t para dos grupos; ANOVA (estadístico F) para dos o más grupos.",
+      "Ecuaciones estructurales para dos grupos; moda para tres grupos."
+    ],
+    "ans": 2,
+    "exp": "En entregrupos: prueba t (diferencia de medias de 2 grupos) y ANOVA (F, varianza entre 2 o más grupos).",
+    "id": 38
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "Si en un diseño factorial HAY interacción y las pendientes de los efectos simples tienen DISTINTO signo:",
+    "opts": [
+      "Se interpretan únicamente los efectos principales y se descartan los simples.",
+      "No puede extraerse ninguna conclusión ni siquiera de los efectos simples.",
+      "Los efectos principales no son interpretables (promedios engañosos) y se interpretan los efectos simples.",
+      "Se concluye que no existe interacción."
+    ],
+    "ans": 2,
+    "exp": "Cuando las pendientes se cruzan con signo opuesto, los promedios marginales se cancelan o resultan engañosos; solo deben interpretarse los efectos simples.",
+    "id": 39
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "¿En qué siglos deja la Psicología de formar parte de la Filosofía para convertirse en ciencia?",
+    "opts": [
+      "A finales del siglo XX.",
+      "En los siglos XV y XVI.",
+      "En los siglos XIII y XIV.",
+      "En los siglos XVIII y XIX."
+    ],
+    "ans": 3,
+    "exp": "En los siglos XVIII y XIX la Psicología se separa de la Filosofía al emplear los instrumentos y técnicas de las Ciencias Naturales (observaciones sistemáticas y experimentos controlados).",
+    "id": 40
+  }
+];
+    const EXAM_DURATION = 45 * 60;
+    const BLOCKS = ['Todos', ...Array.from(new Set(QUESTIONS.map(q => q.block)))];
+    let currentBlock = 'Todos';
+    let reviewMistakesMode = false;
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let answers = {};
+    let timerRemaining = EXAM_DURATION;
+    let timerInterval = null;
+    let timerStarted = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnFinish = document.getElementById('btn-finish');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+    const elBtnTimer = document.getElementById('btn-timer');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      elBtnTimer.className = 'pill';
+      if (timerRemaining <= 0) {
+        elBtnTimer.classList.add('timer-done');
+        elBtnTimer.textContent = '⏱ 00:00 · Tiempo';
+        return;
+      }
+      if (timerInterval !== null) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)}`;
+        return;
+      }
+      if (timerStarted) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)} · Pausa`;
+      } else {
+        elBtnTimer.textContent = `⏱ ${formatTime(EXAM_DURATION)} · Iniciar`;
+      }
+    }
+
+    function pauseTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        updateTimerUI();
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRemaining = EXAM_DURATION;
+      timerStarted = false;
+      updateTimerUI();
+    }
+
+    elBtnTimer.onclick = () => {
+      if (timerRemaining <= 0) return;
+      if (timerInterval !== null) {
+        pauseTimer();
+      } else {
+        timerStarted = true;
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            if (timerRemaining === 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+            }
+            updateTimerUI();
+          }
+        }, 1000);
+        updateTimerUI();
+      }
+    };
+
+    function calcScore(list) {
+      const answered = list.filter(q => answers[q.id] !== undefined);
+      const correct = answered.filter(q => answers[q.id] === q.ans).length;
+      const wrong = answered.length - correct;
+      const unanswered = list.length - answered.length;
+      const net = correct - wrong / 3;
+      const grade = list.length ? Math.max(0, (net / list.length) * 10) : 0;
+      return { answered, correct, wrong, unanswered, net, grade };
+    }
+
+    function getMistakes() {
+      return QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.ans);
+    }
+
+    function updateStats() {
+      const targetList = reviewMistakesMode ? deck : (currentBlock === 'Todos' ? QUESTIONS : QUESTIONS.filter(q => q.block === currentBlock));
+      const { answered, correct, grade } = calcScore(targetList);
+      elScore.textContent = `Aciertos: ${correct}/${answered.length} · Nota: ${grade.toFixed(2)}/10`;
+
+      const mistakes = getMistakes();
+      if (mistakes.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar fallos (${mistakes.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      BLOCKS.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const chosen = answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const letters = ['a', 'b', 'c', 'd'];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      const label = q.tema && q.block !== q.tema ? `${q.tema} · ${q.block}` : q.block;
+      meta.innerHTML = `<span>Bloque: <strong>${label}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+        let cls = 'opt-btn';
+        if (isAnswered) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        btn.className = cls;
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'opt-letter';
+        letterSpan.textContent = `${letters[i]})`;
+        const textSpan = document.createElement('span');
+        textSpan.textContent = optText;
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+        btn.onclick = () => {
+          answers[q.id] = i;
+          render();
+        };
+        optsWrap.appendChild(btn);
+      });
+      card.appendChild(optsWrap);
+
+      if (isAnswered) {
+        const ok = chosen === q.ans;
+        const fb = document.createElement('div');
+        fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+        const strong = document.createElement('strong');
+        strong.textContent = ok ? 'Correcta.' : `Incorrecta (era la ${letters[q.ans]}).`;
+        fb.appendChild(strong);
+        fb.appendChild(document.createTextNode(' ' + q.exp));
+        card.appendChild(fb);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      pauseTimer();
+      const { answered, correct, wrong, unanswered, net, grade } = calcScore(deck);
+      const mistakesInDeck = answered.filter(q => answers[q.id] !== q.ans);
+      const elapsedSec = EXAM_DURATION - timerRemaining;
+      const elapsedLine = timerStarted
+        ? `<p style="font-size:0.88rem;color:#1b4965;margin-bottom:0.85rem;"><strong>Tiempo empleado:</strong> ${formatTime(elapsedSec)} de 45:00</p>`
+        : '';
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+            <strong style="font-size:1.08rem;">Resultado (${reviewMistakesMode ? 'Repaso de fallos' : currentBlock})</strong>
+            <span class="score-pill" style="font-size:1.05rem;font-weight:600;">Nota: ${grade.toFixed(2)} / 10</span>
+          </div>
+          <p style="font-size:0.93rem;color:#444;margin-bottom:0.45rem;">
+            <strong>Aciertos:</strong> ${correct} (+1) &nbsp;|&nbsp;
+            <strong>Fallos:</strong> ${wrong} (-1/3) &nbsp;|&nbsp;
+            <strong>Sin responder:</strong> ${unanswered} (0)
+          </p>
+          <p style="font-size:0.88rem;color:#666;margin-bottom:${timerStarted ? '0.45rem' : '1rem'};">
+            Puntuación neta: ${net.toFixed(2)} de ${deck.length} preguntas (${correct} − ${wrong}/3). Nota proporcional sobre 10.
+          </p>
+          ${elapsedLine}
+          <div class="pill-group">
+            ${mistakesInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${mistakesInDeck.length} fallo(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = mistakesInDeck;
+          mistakesInDeck.forEach(q => delete answers[q.id]);
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnFinish.onclick = () => { renderSummary(); };
+    elBtnMistakes.onclick = () => {
+      const m = getMistakes();
+      if (!m.length) return;
+      reviewMistakesMode = true;
+      deck = [...m];
+      m.forEach(q => delete answers[q.id]);
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      answers = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      resetTimer();
+      render();
+    };
+
+    updateTimerUI();
+    render();
+  </script>
+</body>
+</html>

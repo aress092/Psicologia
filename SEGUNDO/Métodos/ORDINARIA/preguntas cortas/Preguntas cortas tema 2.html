@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preguntas cortas Tema 2 — El diseño de investigación (Prioritario) | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../src/style.css?v=2" />
+  <style>
+    .quiz-shell { max-width: 820px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .quiz-header { margin-bottom: 1.25rem; }
+    .quiz-header h1 { font-size: 1.75rem; margin: 0.4rem 0 0.25rem; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(0,0,0,0.08); margin-bottom: 0.85rem; }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .pill { padding: 0.35rem 0.75rem; border-radius: 999px; border: 1px solid rgba(0,0,0,0.14); background: #fff; color: #444; font-size: 0.85rem; cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+    .pill:hover { border-color: #1b4965; color: #1b4965; }
+    .pill.active { background: #1b4965; border-color: #1b4965; color: #fff; font-weight: 500; }
+    .score-pill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; padding: 0.3rem 0.65rem; border-radius: 6px; background: #f0f6fa; color: #1b4965; border: 1px solid #cfe0ec; }
+    .progress-track { width: 100%; height: 6px; background: #e9eef2; border-radius: 999px; overflow: hidden; margin-bottom: 1rem; }
+    .progress-fill { height: 100%; background: #1b4965; transition: width 0.2s ease; }
+    .q-card { background: #fff; border: 1px solid rgba(0,0,0,0.09); border-radius: 12px; padding: 1.25rem; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    .q-meta { display: flex; justify-content: space-between; font-size: 0.82rem; color: #666; margin-bottom: 0.6rem; }
+    .q-text { font-size: 1.08rem; font-weight: 600; line-height: 1.45; margin-bottom: 0.85rem; color: #1a1a1a; }
+    .dev-input { width: 100%; min-height: 110px; padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #fcfbfa; font-family: inherit; font-size: 0.95rem; line-height: 1.45; resize: vertical; }
+    .dev-input:focus { outline: none; border-color: #1b4965; box-shadow: 0 0 0 3px rgba(27,73,101,0.12); }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    .model-box { margin-top: 0.9rem; padding: 0.9rem 1rem; border-radius: 8px; background: #f0f6fa; border: 1px solid #cfe0ec; font-size: 0.92rem; line-height: 1.5; color: #162636; }
+    .model-box ul { margin: 0.45rem 0 0 1.2rem; }
+    .model-box li { margin-bottom: 0.25rem; }
+    .eval-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    .btn-ok { background: #edf7ef; color: #155724; border: 1px solid #1e7e34; padding: 0.45rem 0.9rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.88rem; font-weight: 500; }
+    .btn-ko { background: #fdf0f1; color: #721c24; border: 1px solid #c82333; padding: 0.45rem 0.9rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.88rem; font-weight: 500; }
+    .btn-ok.selected { background: #1e7e34; color: #fff; }
+    .btn-ko.selected { background: #c82333; color: #fff; }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 1rem; }
+    .btn-primary { background: #1b4965; color: #fff; border: 1px solid #1b4965; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.9rem; }
+    .btn-primary:disabled { opacity: 0.45; cursor: default; }
+    .btn-warn { background: #fff8e7; color: #8a5a00; border: 1px solid #d99b26; padding: 0.5rem 0.85rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a preguntas cortas
+    </a>
+
+    <header class="quiz-header">
+      <h1>Preguntas cortas Tema 2 — El diseño de investigación (Prioritario)</h1>
+      <p class="subtitle">25 preguntas breves (2–4 líneas): TOD, variables, fuentes de VE, validez interna y técnicas de control</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Dominadas: 0/0</span>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 25</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar pendientes (0)</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "id": 1,
+    "tema": "Tema 2",
+    "block": "Planificación y TOD",
+    "q": "¿Qué es el diseño de investigación y cómo se diferencian sus tres dimensiones: plan, estructura y estrategia?",
+    "model": "El diseño abarca las estrategias concretas y operaciones previas a la plasmación real de la investigación. El plan responde al qué (anticipa resultados, condiciones, procedimiento y medición); la estructura define operativamente las variables independientes y dependientes; y la estrategia responde al cómo (control de variables extrañas, muestreo y análisis estadístico).",
+    "keys": [
+      "Plan = qué (anticipación).",
+      "Estructura = definición de variables.",
+      "Estrategia = cómo (control VE, muestreo, análisis)."
+    ]
+  },
+  {
+    "id": 2,
+    "tema": "Tema 2",
+    "block": "Planificación y TOD",
+    "q": "¿En qué consiste la Teoría de la Optimización del Diseño (TOD) y cuáles son sus dos objetivos?",
+    "model": "La Teoría de la Optimización del Diseño integra los aspectos que permiten planificar adecuadamente un diseño científico. Su doble objetivo es maximizar la variación sistemática (la variabilidad de la VD atribuible a la manipulación de la VI) y minimizar la variación error (procedente de variables extrañas y errores ajenos a la VI).",
+    "keys": [
+      "Maximizar la variación sistemática (VI → VD).",
+      "Minimizar la variación error (VE y ruido)."
+    ]
+  },
+  {
+    "id": 3,
+    "tema": "Tema 2",
+    "block": "Planificación y TOD",
+    "q": "Señala los tres esquemas de investigación y la aproximación analítica que corresponde a cada uno en la planificación.",
+    "model": "El esquema descriptivo u observacional se vincula al análisis categórico; el esquema selectivo o de encuesta se asocia al análisis covariacional; y el esquema experimental se orienta al análisis de varianza.",
+    "keys": [
+      "Descriptivo → análisis categórico.",
+      "Selectivo → análisis covariacional.",
+      "Experimental → análisis de varianza."
+    ]
+  },
+  {
+    "id": 4,
+    "tema": "Tema 2",
+    "block": "Planificación y TOD",
+    "q": "Define brevemente los cuatro tipos de validez de la teoría de validez (sin cálculos).",
+    "model": "Validez de constructo: definición adecuada de las variables. Validez interna: descartar interpretaciones alternativas de los resultados. Validez externa: garantizar un grado adecuado de generalización de los datos. Validez estadística: asegurar que las inferencias realizadas a partir del análisis estadístico sean adecuadas.",
+    "keys": [
+      "Constructo (definición de variables) e interna (descartar alternativas).",
+      "Externa (generalización) y estadística (inferencias del análisis)."
+    ]
+  },
+  {
+    "id": 5,
+    "tema": "Tema 2",
+    "block": "Planificación y TOD",
+    "q": "¿Qué cuatro herramientas apoyan la planificación de una investigación?",
+    "model": "Se emplean heurísticos (para potenciar el desarrollo conceptual y mejorar predicciones), recursos informáticos (documentación conceptual y ejecución de experimentos), el meta-análisis y las fuentes documentales relevantes sobre aspectos técnicos (revistas especializadas).",
+    "keys": [
+      "Heurísticos y recursos informáticos.",
+      "Meta-análisis y fuentes documentales (revistas)."
+    ]
+  },
+  {
+    "id": 6,
+    "tema": "Tema 2",
+    "block": "Tipos de variables",
+    "q": "¿Qué es una variable en Psicología y por qué se distingue de las constantes de algunas ciencias físicas?",
+    "model": "Es la representación simbólica de una característica, atributo o propiedad de la unidad de observación. En Psicología trabajamos con variables porque los atributos estudiados adoptan valores numéricos que varían entre sujetos e incluso dentro del mismo sujeto según el momento, a diferencia de las constantes.",
+    "keys": [
+      "Representación simbólica de un atributo/propiedad.",
+      "Varía entre sujetos y dentro del mismo sujeto."
+    ]
+  },
+  {
+    "id": 7,
+    "tema": "Tema 2",
+    "block": "Tipos de variables",
+    "q": "Diferencia las cuatro escalas de medida: nominal, ordinal, de intervalo y de razón.",
+    "model": "En la nominal los números solo identifican categorías sin jerarquía (p. ej., sexo); en la ordinal indican orden («mayor/menor que») sin unidad de medida constante (p. ej., nivel de estudios); en la de intervalo existe unidad de medida arbitraria, cero convencional y posibles valores negativos (p. ej., temperatura); y en la de razón el cero es absoluto (ausencia del atributo) y los múltiplos son significativos (p. ej., votos).",
+    "keys": [
+      "Nominal (categoría) y ordinal (orden sin unidad).",
+      "Intervalo (cero convencional) vs. razón (cero absoluto)."
+    ]
+  },
+  {
+    "id": 8,
+    "tema": "Tema 2",
+    "block": "Tipos de variables",
+    "q": "Distingue variables cualitativas (no métricas) y cuantitativas (métricas), indicando los subtipos de estas últimas.",
+    "model": "Las cualitativas no implican magnitud e incluyen las nominales (género, estado civil) y las ordinales (nivel socioeconómico, respuesta a un tratamiento). Las cuantitativas sí implican magnitud numérica y se dividen en discretas (solo valores enteros sin intermedios con sentido, p. ej., número de hijos) y continuas (infinitos valores intermedios, p. ej., talla, peso o tiempo).",
+    "keys": [
+      "Cualitativas: nominal y ordinal (sin magnitud).",
+      "Cuantitativas: discretas (enteros) vs. continuas (infinitos valores)."
+    ]
+  },
+  {
+    "id": 9,
+    "tema": "Tema 2",
+    "block": "Tipos de variables",
+    "q": "Diferencia las variables según su función metodológica en un diseño experimental frente a uno no experimental.",
+    "model": "En el diseño experimental se distinguen variables relevantes o predictoras —la VI (manipulada explícitamente, con distintos niveles) y las variables extrañas (no de interés, a controlar)— y la VD o criterio (medida). En el diseño no experimental no hay manipulación, por lo que se habla de variables predictoras y variables criterio.",
+    "keys": [
+      "Experimental: VI (manipulada, niveles), VE (a controlar) y VD (criterio).",
+      "No experimental: variables predictoras y variables criterio."
+    ]
+  },
+  {
+    "id": 10,
+    "tema": "Tema 2",
+    "block": "Tipos de variables",
+    "q": "Explica los tipos de manipulación de la VI según la naturaleza de la variable y según la naturaleza de la investigación.",
+    "model": "Según la naturaleza de la variable, la manipulación es directa (cada unidad recibe el nivel que el investigador decide asignar) o indirecta (el sujeto ya posee la variable en cierta medida y se le selecciona por ese valor). Según la naturaleza de la investigación, es entregrupos (cada grupo recibe un nivel) o intrasujeto (cada sujeto recibe todos los niveles).",
+    "keys": [
+      "Naturaleza variable: directa vs. indirecta.",
+      "Naturaleza investigación: entregrupos vs. intrasujeto."
+    ]
+  },
+  {
+    "id": 11,
+    "tema": "Tema 2",
+    "block": "Tipos de variables",
+    "q": "Cómo se clasifican las variables según su capacidad teórico-explicativa y qué tres dimensiones abarca la respuesta o VD?",
+    "model": "Parten del modelo teórico estímulo → respuesta incorporando variables intermediarias (organísmicas). La respuesta o VD puede manifestarse en tres dimensiones: cognitivo-subjetiva, conductual-motora y fisiológico-emocional.",
+    "keys": [
+      "Estímulo, intermediarias (organísmicas) y respuesta.",
+      "VD: cognitivo-subjetiva, conductual-motora, fisiológico-emocional."
+    ]
+  },
+  {
+    "id": 12,
+    "tema": "Tema 2",
+    "block": "Fuentes de VE",
+    "q": "Describe las fuentes de variables extrañas originadas por los participantes.",
+    "model": "Comprenden características estables —biológicas (edad, sexo), psicológicas (inteligencia, aptitudes) y sociales (nivel sociocultural y económico)—, características fluctuantes (cambios conductuales, especialmente relevantes en estudios longitudinales) y otros factores como el «rol de sujeto experimental».",
+    "keys": [
+      "Estables (biológicas, psicológicas, sociales).",
+      "Fluctuantes (estudios longitudinales) y rol de sujeto experimental."
+    ]
+  },
+  {
+    "id": 13,
+    "tema": "Tema 2",
+    "block": "Fuentes de VE",
+    "q": "Enumera y explica brevemente las variables extrañas originadas por la situación.",
+    "model": "Son el ambiente físico (temperatura, luz, ruido), las características de la demanda (nivel de dificultad), el experimentador (su conducta y expectativas coherentes con su hipótesis, o efecto Rosenthal), la situación experimental (por no ser un contexto natural) y la tarea (necesidad de explicar correctamente las instrucciones).",
+    "keys": [
+      "Ambiente y características de la demanda.",
+      "Experimentador (efecto Rosenthal), situación experimental y tarea."
+    ]
+  },
+  {
+    "id": 14,
+    "tema": "Tema 2",
+    "block": "Fuentes de VE",
+    "q": "¿Qué es el efecto Rosenthal y a qué fuente de procedencia de variables extrañas pertenece?",
+    "model": "Es el sesgo introducido por el experimentador cuando su conducta y sus expectativas provocan en los participantes respuestas coherentes con la hipótesis de la investigación. Pertenece a las variables extrañas originadas por la situación.",
+    "keys": [
+      "Expectativas/conducta del experimentador coherentes con su hipótesis.",
+      "Fuente: originadas por la situación."
+    ]
+  },
+  {
+    "id": 15,
+    "tema": "Tema 2",
+    "block": "Fuentes de VE",
+    "q": "¿Qué es el efecto secuencial o carry over y qué dos subtipos distingue en diseños intrasujeto?",
+    "model": "Es una variable extraña inherente al diseño intrasujeto: al recibir el mismo sujeto todos los tratamientos en una secuencia, estos pueden afectarse mutuamente. Incluye los efectos de orden (debidos a la posición del nivel en la secuencia, como práctica o fatiga) y los efectos de transferencia (efecto relativamente permanente que un nivel previo deja en el participante).",
+    "keys": [
+      "Carry over: tratamientos sucesivos se afectan mutuamente.",
+      "Efectos de orden (práctica, fatiga) vs. transferencia (efecto permanente)."
+    ]
+  },
+  {
+    "id": 16,
+    "tema": "Tema 2",
+    "block": "Validez interna",
+    "q": "¿Qué significa asegurar la validez interna de una investigación y cómo se logra?",
+    "model": "Consiste en poder ofrecer explicaciones causales descartando explicaciones alternativas, de modo que los cambios en la VD solo puedan atribuirse a la VI. Se logra neutralizando las variables extrañas potenciales tras identificar sus fuentes de procedencia y aplicar las técnicas de control adecuadas.",
+    "keys": [
+      "Descartar explicaciones alternativas (VI causa VD).",
+      "Identificar fuentes de VE y aplicar técnicas de control."
+    ]
+  },
+  {
+    "id": 17,
+    "tema": "Tema 2",
+    "block": "Validez interna",
+    "q": "Define las amenazas directas a la validez interna: orden causal ambiguo y selección.",
+    "model": "El orden causal ambiguo ocurre cuando no queda claro el orden temporal de ocurrencia entre las variables y se desconoce qué es causa y qué efecto. La selección se produce cuando las características de los participantes difieren sistemáticamente entre las condiciones (por ejemplo, al recurrir a voluntarios).",
+    "keys": [
+      "Orden causal ambiguo: duda sobre causa vs. efecto.",
+      "Selección: grupos sistemáticamente distintos (p. ej., voluntarios)."
+    ]
+  },
+  {
+    "id": 18,
+    "tema": "Tema 2",
+    "block": "Validez interna",
+    "q": "Diferencia las amenazas de historia y maduración.",
+    "model": "La historia hace referencia a acontecimientos concomitantes al tratamiento (externos) que podrían explicar el resultado observado. La maduración se refiere a los cambios naturales que ocurren en los propios participantes con el paso del tiempo.",
+    "keys": [
+      "Historia: acontecimientos externos concomitantes al tratamiento.",
+      "Maduración: cambios naturales con el paso del tiempo."
+    ]
+  },
+  {
+    "id": 19,
+    "tema": "Tema 2",
+    "block": "Validez interna",
+    "q": "¿En qué consiste la regresión a la media como amenaza a la validez interna?",
+    "model": "Aparece cuando se selecciona a los participantes a partir de puntuaciones extremas; por la propia naturaleza estadística de las puntuaciones, en mediciones sucesivas tienden a resultar menos extremas y más cercanas a la media, pudiendo confundirse con un efecto del tratamiento.",
+    "keys": [
+      "Selección por puntuaciones extremas.",
+      "Tendencia natural a acercarse a la media al volver a medir."
+    ]
+  },
+  {
+    "id": 20,
+    "tema": "Tema 2",
+    "block": "Validez interna",
+    "q": "Define atrición y reactivo de la prueba (efecto a la medida pre).",
+    "model": "La atrición es la pérdida diferencial de participantes entre las distintas condiciones, con riesgo de producir efectos artificiales. El reactivo de la prueba ocurre cuando la VD se mide más de una vez y las puntuaciones posteriores se ven influidas en parte por las medidas tomadas previamente.",
+    "keys": [
+      "Atrición: pérdida diferencial de participantes entre condiciones.",
+      "Reactivo de la prueba: la medida previa altera las posteriores."
+    ]
+  },
+  {
+    "id": 21,
+    "tema": "Tema 2",
+    "block": "Validez interna",
+    "q": "Explica las amenazas de instrumentación y de efectos aditivos o interactivos.",
+    "model": "La instrumentación alude a cambios en la medida de la VD provocados por alteraciones en el propio instrumento (p. ej., la experiencia adquirida por el evaluador con el aparato de registro). Los efectos aditivos o interactivos consisten en la combinación conjunta de varias de las amenazas anteriores a la validez interna.",
+    "keys": [
+      "Instrumentación: cambios en el instrumento/evaluador.",
+      "Aditivos/interactivos: combinación de varias amenazas."
+    ]
+  },
+  {
+    "id": 22,
+    "tema": "Tema 2",
+    "block": "Técnicas de control",
+    "q": "Explica las técnicas de homogeneización (aleatorización completa, constancia e igualación) e indica el inconveniente de la constancia.",
+    "model": "Buscan que las VE produzcan el mismo efecto en todas las condiciones: la aleatorización completa reparte al azar a los sujetos; la constancia fija la VE en un único valor (temperatura, luz, ruido); y la igualación representa por igual los distintos valores de la VE en todos los niveles de la VI. El inconveniente de la constancia es que impide determinar si la VE era realmente relevante.",
+    "keys": [
+      "Aleatorización completa, constancia e igualación.",
+      "Inconveniente constancia: no saber si la VE era relevante."
+    ]
+  },
+  {
+    "id": 23,
+    "tema": "Tema 2",
+    "block": "Técnicas de control",
+    "q": "¿Qué es el contrabalanceo y en qué tipo de manipulación se utiliza?",
+    "model": "El contrabalanceo consiste en ordenar los tratamientos experimentales de modo que el error progresivo se distribuya equitativamente entre todas las condiciones. Se utiliza en diseños intrasujeto para controlar variables extrañas inherentes al diseño.",
+    "keys": [
+      "Ordena tratamientos para repartir el error progresivo.",
+      "Aplica a diseños intrasujeto (VE inherentes al diseño)."
+    ]
+  },
+  {
+    "id": 24,
+    "tema": "Tema 2",
+    "block": "Técnicas de control",
+    "q": "Resume la tabla de correspondencia entre fuente de VE (participantes, situación, diseño), manipulación (intrasujeto vs. entregrupos) y técnica de control.",
+    "model": "Las VE de participantes se controlan automáticamente en intrasujeto y por homogeneización (aleatorización) en entregrupos; las de situación, por homogeneización (constancia) en ambos; y las inherentes al diseño, por contrabalanceo en intrasujeto (no aplican en entregrupos).",
+    "keys": [
+      "Participantes: automático (intra) / aleatorización (entre).",
+      "Situación: constancia en ambos. Diseño: contrabalanceo (intra)."
+    ]
+  },
+  {
+    "id": 25,
+    "tema": "Tema 2",
+    "block": "Validez externa e instrumentos",
+    "q": "¿Qué cinco facetas deben considerarse al generalizar resultados (validez externa) y qué ventajas/inconvenientes tiene el uso de ordenadores?",
+    "model": "La validez externa se evalúa en muestra, tratamiento, VD, contexto y variables moduladoras. Los ordenadores permiten diseños complejos, gran precisión temporal y control experimental, pero implican elevado coste, programación y privan al investigador de observar directamente a los participantes durante la tarea.",
+    "keys": [
+      "Generalizar: muestra, tratamiento, VD, contexto, moduladoras.",
+      "Ordenadores: precisión/control vs. coste/sin observación directa."
+    ]
+  }
+];
+
+    let currentBlock = 'Todos';
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let drafts = {};
+    let revealed = {};
+    let statusMap = {};
+    let reviewMistakesMode = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+    const blocks = ['Todos', ...Array.from(new Set(QUESTIONS.map(q => q.block)))];
+
+    function getPending() {
+      return QUESTIONS.filter(q => statusMap[q.id] === 'ko');
+    }
+
+    function updateStats() {
+      const evaluated = Object.keys(statusMap);
+      const okCount = evaluated.filter(id => statusMap[id] === 'ok').length;
+      elScore.textContent = `Dominadas: ${okCount}/${evaluated.length}`;
+
+      const pending = getPending();
+      if (pending.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar pendientes (${pending.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      blocks.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const isRev = !!revealed[q.id];
+      const st = statusMap[q.id];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      const label = q.tema && q.block !== q.tema ? `${q.tema} · ${q.block}` : q.block;
+      meta.innerHTML = `<span>Bloque: <strong>${label}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const ta = document.createElement('textarea');
+      ta.className = 'dev-input';
+      ta.placeholder = 'Escribe aquí tu respuesta (2–4 líneas) antes de comprobar...';
+      ta.value = drafts[q.id] || '';
+      ta.oninput = (e) => { drafts[q.id] = e.target.value; };
+      card.appendChild(ta);
+
+      const actRow = document.createElement('div');
+      actRow.className = 'actions-row';
+      const btnRev = document.createElement('button');
+      btnRev.type = 'button';
+      btnRev.className = 'btn-primary';
+      btnRev.textContent = isRev ? 'Ocultar respuesta modelo' : 'Ver respuesta modelo';
+      btnRev.onclick = () => {
+        revealed[q.id] = !revealed[q.id];
+        render();
+      };
+      actRow.appendChild(btnRev);
+      card.appendChild(actRow);
+
+      if (isRev) {
+        const box = document.createElement('div');
+        box.className = 'model-box';
+        const keysHtml = q.keys.map(k => `<li>${k}</li>`).join('');
+        box.innerHTML = `<strong>Respuesta modelo (2–4 líneas):</strong><p style="margin-top:0.35rem;">${q.model}</p><strong style="display:block;margin-top:0.6rem;">Puntos clave de examen:</strong><ul>${keysHtml}</ul>`;
+        card.appendChild(box);
+
+        const evalRow = document.createElement('div');
+        evalRow.className = 'eval-row';
+        const btnOk = document.createElement('button');
+        btnOk.type = 'button';
+        btnOk.className = `btn-ok ${st === 'ok' ? 'selected' : ''}`;
+        btnOk.textContent = 'La sabía ✓';
+        btnOk.onclick = () => { statusMap[q.id] = 'ok'; render(); };
+
+        const btnKo = document.createElement('button');
+        btnKo.type = 'button';
+        btnKo.className = `btn-ko ${st === 'ko' ? 'selected' : ''}`;
+        btnKo.textContent = 'A repasar ✗';
+        btnKo.onclick = () => { statusMap[q.id] = 'ko'; render(); };
+
+        evalRow.appendChild(btnOk);
+        evalRow.appendChild(btnKo);
+        card.appendChild(evalRow);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      const evaluated = deck.filter(q => statusMap[q.id] !== undefined);
+      const okInDeck = evaluated.filter(q => statusMap[q.id] === 'ok').length;
+      const pendingInDeck = evaluated.filter(q => statusMap[q.id] === 'ko');
+      const pct = evaluated.length ? Math.round((okInDeck / evaluated.length) * 100) : 0;
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+            <strong>Resultado (${reviewMistakesMode ? 'Repaso' : currentBlock})</strong>
+            <span class="score-pill">${okInDeck} / ${evaluated.length} (${pct}%)</span>
+          </div>
+          <p style="font-size:0.9rem;color:#555;margin-bottom:0.9rem;">Autoevaluadas: ${evaluated.length} de ${deck.length}. Marcadas para repasar: ${pendingInDeck.length}.</p>
+          <div class="pill-group">
+            ${pendingInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${pendingInDeck.length} pendiente(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = pendingInDeck;
+          pendingInDeck.forEach(q => { delete statusMap[q.id]; revealed[q.id] = false; });
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnMistakes.onclick = () => {
+      const p = getPending();
+      if (!p.length) return;
+      reviewMistakesMode = true;
+      deck = [...p];
+      p.forEach(q => { delete statusMap[q.id]; revealed[q.id] = false; });
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      drafts = {};
+      revealed = {};
+      statusMap = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      render();
+    };
+
+    render();
+  </script>
+</body>
+</html>

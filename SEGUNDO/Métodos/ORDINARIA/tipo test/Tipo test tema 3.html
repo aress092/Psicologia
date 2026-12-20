@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipo test Tema 3 y 3.2 — Diseños experimentales y Aleatorización | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../src/style.css?v=2" />
+  <style>
+    .quiz-shell { max-width: 840px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .quiz-header { margin-bottom: 1.25rem; }
+    .quiz-header h1 { font-size: 1.75rem; margin: 0.4rem 0 0.25rem; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(0,0,0,0.08); margin-bottom: 0.85rem; }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .pill { padding: 0.35rem 0.75rem; border-radius: 999px; border: 1px solid rgba(0,0,0,0.14); background: #fff; color: #444; font-size: 0.85rem; cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+    .pill:hover { border-color: #1b4965; color: #1b4965; }
+    .pill.active { background: #1b4965; border-color: #1b4965; color: #fff; font-weight: 500; }
+    .score-pill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; padding: 0.3rem 0.65rem; border-radius: 6px; background: #f0f6fa; color: #1b4965; border: 1px solid #cfe0ec; }
+    .progress-track { width: 100%; height: 6px; background: #e9eef2; border-radius: 999px; overflow: hidden; margin-bottom: 1rem; }
+    .progress-fill { height: 100%; background: #1b4965; transition: width 0.2s ease; }
+    .q-card { background: #fff; border: 1px solid rgba(0,0,0,0.09); border-radius: 12px; padding: 1.25rem; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    .q-meta { display: flex; justify-content: space-between; font-size: 0.82rem; color: #666; margin-bottom: 0.6rem; }
+    .q-text { font-size: 1.08rem; font-weight: 600; line-height: 1.45; margin-bottom: 1rem; color: #1a1a1a; }
+    .opts { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn { width: 100%; text-align: left; padding: 0.75rem 0.9rem; border-radius: 8px; border: 1px solid rgba(0,0,0,0.13); background: #fcfbfa; color: #222; font-size: 0.95rem; line-height: 1.4; cursor: pointer; display: flex; gap: 0.6rem; align-items: flex-start; font-family: inherit; transition: border-color 0.15s, background 0.15s; }
+    .opt-btn:hover:not(:disabled) { border-color: #1b4965; background: #f4f9fc; }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.correct { border-color: #1e7e34; background: #edf7ef; color: #155724; font-weight: 500; }
+    .opt-btn.wrong { border-color: #c82333; background: #fdf0f1; color: #721c24; }
+    .opt-btn.dimmed { opacity: 0.6; }
+    .opt-letter { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; flex-shrink: 0; }
+    .feedback { margin-top: 0.9rem; padding: 0.75rem 0.9rem; border-radius: 8px; font-size: 0.9rem; line-height: 1.45; border: 1px solid; }
+    .feedback.ok { background: #edf7ef; border-color: #b7dfb9; color: #155724; }
+    .feedback.ko { background: #fdf0f1; border-color: #f1b8be; color: #721c24; }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 1rem; flex-wrap: wrap; }
+    .btn-primary { background: #1b4965; color: #fff; border: 1px solid #1b4965; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.9rem; }
+    .btn-primary:disabled { opacity: 0.45; cursor: default; }
+    .btn-warn { background: #fff8e7; color: #8a5a00; border: 1px solid #d99b26; padding: 0.5rem 0.85rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.88rem; }
+    .pill.timer-running { background: #f0f6fa; border-color: #1b4965; color: #1b4965; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
+    .pill.timer-warn { background: #fff8e7; border-color: #d99b26; color: #8a5a00; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
+    .pill.timer-done { background: #fdf0f1; border-color: #c82333; color: #721c24; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a tipo test
+    </a>
+
+    <header class="quiz-header">
+      <h1>Tipo test Tema 3 y 3.2 — Diseños experimentales y Aleatorización</h1>
+      <p class="subtitle">45 preguntas rápidas de repaso · 45 min (4 alternativas · acierto +1 · fallo resta 1/3 proporcional)</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Aciertos: 0/0 · Nota: 0.00/10</span>
+        <button id="btn-timer" type="button" class="pill" title="Iniciar o pausar temporizador de 45 minutos">⏱ 45:00 · Iniciar</button>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 45</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar fallos (0)</button>
+        <button id="btn-finish" type="button" class="pill">Finalizar</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "tema": "Tema 3",
+    "block": "Conceptos y entregrupos",
+    "q": "¿Cuál de los siguientes NO es uno de los cinco requisitos para establecer relaciones causales en metodología experimental?",
+    "opts": [
+      "Utilizar necesariamente un diseño de caso único AB.",
+      "Covariación entre VI y VD.",
+      "Manipulación de la VI y antecedencia temporal de la VI respecto a la VD.",
+      "Control experimental (descartar causas alternativas) y aleatorización."
+    ],
+    "ans": 0,
+    "exp": "Los cinco requisitos son: manipular VI, covariar, anteceder, descartar causas alternativas y aleatorización.",
+    "id": 1
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Conceptos y entregrupos",
+    "q": "En el experimento de Loftus y Burns (1982), la VI y la VD operativizadas fueron respectivamente:",
+    "opts": [
+      "Edad de los participantes y número de horas de sueño.",
+      "Choque emocional (vídeo emocional/no emocional) y recuerdo en un cuestionario.",
+      "Recuerdo previo y tipo de música de fondo.",
+      "Nivel de CI y calificaciones escolares."
+    ],
+    "ans": 1,
+    "exp": "VI: choque emocional (vídeo emocional vs. no emocional). VD: recuerdo de lo ocurrido antes del choque medido mediante cuestionario.",
+    "id": 2
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Conceptos y entregrupos",
+    "q": "En un intervalo o nivel de confianza simbolizado como (1 − α) × 100 %, ¿qué representa α?",
+    "opts": [
+      "El porcentaje de participantes perdidos por atrición.",
+      "La proporción de las colas de la distribución que quedan fuera del intervalo de confianza.",
+      "El promedio aritmético del grupo control.",
+      "El número de niveles de la variable independiente."
+    ],
+    "ans": 1,
+    "exp": "α representa la proporción de las colas de la distribución fuera del intervalo de confianza (p. ej., con nivel de confianza 95 %, α = 0,05).",
+    "id": 3
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Conceptos y entregrupos",
+    "q": "¿Qué función cumple el grupo control en un diseño de grupos aleatorios?",
+    "opts": [
+      "Sustituye al análisis estadístico.",
+      "Recibe el doble de dosis de tratamiento que el experimental.",
+      "No recibe tratamiento y sirve de línea de base.",
+      "Elimina automáticamente la necesidad de validez externa."
+    ],
+    "ans": 2,
+    "exp": "El grupo experimental recibe el tratamiento y el grupo control no lo recibe, sirviendo como línea de base de comparación.",
+    "id": 4
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Conceptos y entregrupos",
+    "q": "En un diseño de grupos aleatorios con bloques, la variable extraña medida previamente (p. ej., CI):",
+    "opts": [
+      "Se elimina del experimento sin volver a considerarla.",
+      "Se convierte en la variable dependiente del estudio.",
+      "Se mantiene constante en un único valor para toda la muestra.",
+      "Pasa de ser una variable extraña a ser una variable bloqueada."
+    ],
+    "ans": 3,
+    "exp": "Se clasifica a los sujetos según esa variable (alto, medio, bajo) convirtiéndola en variable bloqueada y se asigna al azar dentro de cada bloque.",
+    "id": 5
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Conceptos y entregrupos",
+    "q": "En un estudio educativo donde se asigna aleatoriamente cada curso escolar completo a experimental o control, estamos ante:",
+    "opts": [
+      "Una encuesta transversal por cuotas.",
+      "Un diseño intrasujeto con reequilibrado.",
+      "Asignación de grupos frente a asignación de individuos.",
+      "Un diseño de caso único de línea de base múltiple."
+    ],
+    "ans": 2,
+    "exp": "Cuando no es viable aleatorizar individuos aislados, pueden asignarse aleatoriamente grupos intactos (como cursos completos).",
+    "id": 6
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Conceptos y entregrupos",
+    "q": "¿Qué controla específicamente un grupo placebo?",
+    "opts": [
+      "La fatiga acumulada en sesiones largas.",
+      "El efecto techo en cuestionarios de matemáticas.",
+      "La pérdida de participantes por atrición.",
+      "Las expectativas del participante de que el tratamiento tiene poder curativo."
+    ],
+    "ans": 3,
+    "exp": "El efecto placebo es la mejora debida a las expectativas del participante y no a las propiedades reales de la sustancia o tratamiento.",
+    "id": 7
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Conceptos y entregrupos",
+    "q": "En un experimento de «doble ciego»:",
+    "opts": [
+      "Ni el participante ni quien administra la prueba saben quién pertenece al grupo experimental o al control.",
+      "Solo se utiliza una variable dependiente con dos escalas.",
+      "Se aplican dos tratamientos sucesivos al mismo sujeto.",
+      "El participante no sabe en qué grupo está, pero el evaluador sí."
+    ],
+    "ans": 0,
+    "exp": "En el doble ciego se ocultan las condiciones tanto al participante como a la persona que administra la prueba.",
+    "id": 8
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Conceptos y entregrupos",
+    "q": "¿Qué prueba estadística se utiliza conceptualmente en entregrupos para comparar dos grupos vs. más de dos?",
+    "opts": [
+      "Ecuaciones estructurales para dos grupos; moda para tres grupos.",
+      "Análisis categórico en ambos casos.",
+      "Prueba t para dos grupos; ANOVA (estadístico F) para dos o más grupos.",
+      "Regresión lineal para dos grupos; prueba t para cuatro grupos."
+    ],
+    "ans": 2,
+    "exp": "En entregrupos: prueba t (diferencia de medias de 2 grupos) y ANOVA (F, varianza entre 2 o más grupos).",
+    "id": 9
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Conceptos y entregrupos",
+    "q": "¿Cómo afecta una alta variabilidad dentro de cada grupo al comparar sus medias?",
+    "opts": [
+      "Separa las curvas y facilita siempre encontrar significación.",
+      "Transforma el diseño entregrupos en un diseño intrasujeto.",
+      "Garantiza la validez externa de la muestra.",
+      "Las distribuciones se solapan mucho y resulta más difícil detectar diferencias reales."
+    ],
+    "ans": 3,
+    "exp": "Con baja variabilidad las curvas son estrechas y claramente separadas; con alta variabilidad se solapan ampliamente.",
+    "id": 10
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Diseños intrasujeto",
+    "q": "¿Cuáles son las dos ventajas principales de los diseños intrasujeto?",
+    "opts": [
+      "Ausencia total de fatiga y posibilidad de estudiar el género como VI intrasujeto.",
+      "No requieren ninguna técnica de control del orden.",
+      "Eliminan siempre la necesidad de pruebas estadísticas.",
+      "Menor número de participantes (economía) y menor variabilidad entre condiciones."
+    ],
+    "ans": 3,
+    "exp": "Al comparar a los mismos participantes en todas las condiciones se economizan sujetos y se controlan las diferencias individuales.",
+    "id": 11
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Diseños intrasujeto",
+    "q": "¿En qué tipo de estudios NO es posible utilizar un diseño intrasujeto?",
+    "opts": [
+      "Estudios donde la VI son atributos permanentes como edad, género o lesiones.",
+      "Comparación de tres listas equivalentes de aprendizaje.",
+      "Estudios de reconocimiento de palabras con 3 niveles de procesamiento.",
+      "Evaluación de tiempos de reacción ante estímulos visuales."
+    ],
+    "ans": 0,
+    "exp": "Cuando la VI es inmodificable o irreversible en un mismo sujeto (edad, género, lesiones), debe recurrirse a entregrupos.",
+    "id": 12
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Diseños intrasujeto",
+    "q": "Si un mismo sujeto resuelve el mismo tipo de puzle bajo dos niveles de música, la principal amenaza intrasujeto es:",
+    "opts": [
+      "Efecto de cohorte.",
+      "Efecto del aprendizaje.",
+      "Regresión a la media.",
+      "Selección diferencial de voluntarios."
+    ],
+    "ans": 1,
+    "exp": "Las diapositivas ponen exactamente el ejemplo de resolver un puzle con música para ilustrar el efecto del aprendizaje.",
+    "id": 13
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Diseños intrasujeto",
+    "q": "Probar un segundo medicamento cuando aún no se ha extinguido el efecto del primero ilustra:",
+    "opts": [
+      "Efecto placebo.",
+      "Efecto de la fatiga.",
+      "Efecto de la persistencia.",
+      "Efecto de la motivación."
+    ],
+    "ans": 2,
+    "exp": "El efecto de persistencia ocurre cuando el efecto de un nivel previo de la VI permanece activo al pasar al siguiente nivel.",
+    "id": 14
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Diseños intrasujeto",
+    "q": "Separar el experimento en dos sesiones distintas para evitar la fatiga puede provocar:",
+    "opts": [
+      "Efecto de la motivación (disminuye el interés en la segunda sesión).",
+      "Eliminación del sesgo de selección.",
+      "Efecto techo automático en la primera sesión.",
+      "Transformación en un diseño de grupos aleatorios."
+    ],
+    "ans": 0,
+    "exp": "Las diapositivas advierten que al espaciar sesiones para evitar la fatiga puede aparecer pérdida de interés o efecto de la motivación.",
+    "id": 15
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Diseños intrasujeto",
+    "q": "¿Qué ventaja concreta aporta la aleatorización por bloques frente a la simple en intrasujeto?",
+    "opts": [
+      "Permite eliminar la variable dependiente.",
+      "Convierte el diseño en entregrupos.",
+      "Impide que un mismo tipo de ensayo se repita más de dos veces seguidas y reparte el efecto de práctica.",
+      "Garantiza que no haya efecto de persistencia farmacológica."
+    ],
+    "ans": 2,
+    "exp": "Con bloques aleatorizados que contienen todos los niveles, como máximo un nivel se repite dos veces seguidas (final de un bloque e inicio del siguiente) y se reparte la práctica.",
+    "id": 16
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Diseños intrasujeto",
+    "q": "¿En qué consiste la técnica de «reequilibrado» en diseños intrasujeto?",
+    "opts": [
+      "Construir siempre una tabla de 4 × 4.",
+      "Asignar al azar a dos grupos de sujetos distintos.",
+      "Repetir el mismo bloque diez veces seguidas en igual orden.",
+      "Presentar la misma secuencia primero en un orden y luego en orden inverso (p. ej., AB y BA)."
+    ],
+    "ans": 3,
+    "exp": "En el reequilibrado la mitad recibe la secuencia AB y la otra mitad la inversa BA para equilibrar el efecto de práctica.",
+    "id": 17
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Diseños intrasujeto",
+    "q": "En un cuadrado latino aplicado a una VI con K = 3 niveles (A, B, C), ¿cuál es el número de celdas/posiciones (K²) y la regla?",
+    "opts": [
+      "6 celdas: se ordenan solo en AB y BA.",
+      "9 celdas (3²): cada nivel aparece exactamente una vez en cada posición ordinal (p. ej., ABC, BCA, CAB).",
+      "12 celdas: se duplica cada secuencia al azar.",
+      "3 celdas: cada sujeto ve únicamente un nivel."
+    ],
+    "ans": 1,
+    "exp": "En el cuadrado latino para K niveles se construye una matriz K² donde cada nivel ocupa una vez cada posición.",
+    "id": 18
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Diseños intrasujeto",
+    "q": "¿Qué técnica estadística analiza un diseño intrasujeto con tres condiciones?",
+    "opts": [
+      "ANOVA de medidas repetidas.",
+      "Regresión lineal simple.",
+      "Prueba t para muestras independientes.",
+      "Análisis categórico."
+    ],
+    "ans": 0,
+    "exp": "Dos condiciones: diferencia de medias. Dos o más condiciones intrasujeto: ANOVA de medidas repetidas.",
+    "id": 19
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Diseños factoriales",
+    "q": "Un diseño factorial 4 × 2 × 2 tiene:",
+    "opts": [
+      "Dos VIs con 4 y 2 niveles.",
+      "Ocho variables dependientes.",
+      "Tres VIs con 4, 2 y 2 niveles respectivamente.",
+      "Cuatro VIs con 2 niveles cada una."
+    ],
+    "ans": 2,
+    "exp": "Cada número separado por × representa el número de niveles de una variable independiente.",
+    "id": 20
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Diseños factoriales",
+    "q": "¿Qué representa el «efecto principal» en un diseño factorial?",
+    "opts": [
+      "La diferencia entre la puntuación máxima y mínima.",
+      "El cruce de pendientes entre dos VIs.",
+      "El efecto global de cada VI sobre la VD evaluado a partir de los promedios.",
+      "El efecto de una VI únicamente dentro de un nivel concreto de la otra."
+    ],
+    "ans": 2,
+    "exp": "El efecto principal recoge la influencia media de una VI sobre la VD con independencia de los niveles de la otra VI.",
+    "id": 21
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Diseños factoriales",
+    "q": "Gráficamente, la presencia de «interacción» entre dos VIs se reconoce porque las líneas son:",
+    "opts": [
+      "Estrictamente paralelas.",
+      "Verticales respecto al eje Y.",
+      "Siempre horizontales.",
+      "NO paralelas."
+    ],
+    "ans": 3,
+    "exp": "Interacción = líneas NO paralelas (el efecto de una VI cambia según el nivel de la otra). Sin interacción = líneas paralelas.",
+    "id": 22
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Diseños factoriales",
+    "q": "¿Qué son los «efectos simples» en un diseño factorial?",
+    "opts": [
+      "Descomponer el efecto de una VI en función de cada nivel concreto de la otra VI.",
+      "Eliminar los niveles extremos de la escala.",
+      "Analizar únicamente la variable dependiente sin VIs.",
+      "Calcular el promedio global ignorando la segunda VI."
+    ],
+    "ans": 0,
+    "exp": "Los efectos simples permiten mirar el factorial como tantos experimentos simples como niveles tenga la otra VI.",
+    "id": 23
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Diseños factoriales",
+    "q": "¿Cuál es el PRIMER paso obligatorio al interpretar los resultados de un diseño factorial?",
+    "opts": [
+      "Interpretar directamente los efectos principales ignorando las rectas.",
+      "Comprobar si existe o no interacción.",
+      "Calcular la mediana del grupo control.",
+      "Aplicar un reequilibrado AB/BA."
+    ],
+    "ans": 1,
+    "exp": "Primero se comprueba la interacción: condiciona si los efectos principales son interpretables o engañosos.",
+    "id": 24
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Diseños factoriales",
+    "q": "Si en un diseño factorial HAY interacción y las pendientes de los efectos simples tienen DISTINTO signo:",
+    "opts": [
+      "Los efectos principales no son interpretables (promedios engañosos) y se interpretan los efectos simples.",
+      "No puede extraerse ninguna conclusión ni siquiera de los efectos simples.",
+      "Se concluye que no existe interacción.",
+      "Se interpretan únicamente los efectos principales y se descartan los simples."
+    ],
+    "ans": 0,
+    "exp": "Cuando las pendientes se cruzan con signo opuesto, los promedios marginales se cancelan o resultan engañosos; solo deben interpretarse los efectos simples.",
+    "id": 25
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Diseños factoriales",
+    "q": "En el ejemplo Terapia A/B × Edad (Jóvenes: A=2, B=4; Ancianos: A=4, B=2), ¿qué ocurre con los promedios marginales?",
+    "opts": [
+      "Los ancianos mejoran siempre más que los jóvenes.",
+      "Terapia A es globalmente muy superior a B para todas las edades.",
+      "Ambos promedios valen 3 (engañosos): no interpretamos efectos principales, sino efectos simples.",
+      "No hay interacción porque las líneas son paralelas."
+    ],
+    "ans": 2,
+    "exp": "Los promedios se cancelan (3 vs. 3) al cruzarse con pendientes de distinto signo; deben interpretarse los efectos simples.",
+    "id": 26
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Diseños factoriales",
+    "q": "En el ejemplo Luz × Ejercicio (Con luz: Ejercicio=10, Sin=4; Sin luz: Ejercicio=2, Sin=2), ¿qué tipo de relación hay?",
+    "opts": [
+      "El ejercicio empeora la depresión cuando hay luz.",
+      "Existe un efecto suelo únicamente en el grupo de Luz con Ejercicio.",
+      "No hay interacción porque ambas líneas son exactamente paralelas.",
+      "Existe interacción: el ejercicio solo mejora la depresión cuando hay exposición a la luz."
+    ],
+    "ans": 3,
+    "exp": "Las líneas no son paralelas (+6 con luz, 0 sin luz), evidenciando interacción entre exposición a la luz y ejercicio aeróbico.",
+    "id": 27
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Diseños factoriales",
+    "q": "¿Qué es una «falsa interacción» provocada por efecto techo?",
+    "opts": [
+      "No poder obtener puntuaciones inferiores a un mínimo en la VD.",
+      "A partir de cierto valor de la VD no pueden obtenerse puntuaciones más altas aunque cambie la VI, aplanando la curva.",
+      "Un error tipográfico al rotular los ejes del ANOVA.",
+      "Que los participantes abandonen el grupo experimental."
+    ],
+    "ans": 1,
+    "exp": "Efecto techo: límite superior en la VD. Efecto suelo: límite inferior en la VD. Ambos pueden simular una falsa interacción.",
+    "id": 28
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Diseños factoriales",
+    "q": "Un diseño factorial puede estar formado por VIs manipuladas a nivel:",
+    "opts": [
+      "Únicamente mediante caso único AB.",
+      "Únicamente intrasujeto.",
+      "Únicamente entregrupos.",
+      "Entregrupos, intrasujeto o de ambos tipos (mixto)."
+    ],
+    "ans": 3,
+    "exp": "Las diapositivas señalan explícitamente que los factoriales cuentan con 2 o más VIs entregrupos, intrasujeto o mixtas.",
+    "id": 29
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Diseños factoriales",
+    "q": "¿Qué estadístico/técnica analiza un diseño factorial 2 (luz) × 2 (ejercicio)?",
+    "opts": [
+      "Prueba t simple sobre una sola variable.",
+      "Coeficiente de elevación k.",
+      "Ecuación de correlación bivariada.",
+      "ANOVA (evaluando los dos efectos principales y el efecto de interacción)."
+    ],
+    "ans": 3,
+    "exp": "El ANOVA evalúa el efecto principal de cada VI y el efecto de su interacción (luz × ejercicio).",
+    "id": 30
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Caso único",
+    "q": "¿Cuál de las siguientes situaciones NO justifica usar un diseño de caso único?",
+    "opts": [
+      "Cuando se estudian procesos muy básicos con clara base biológica.",
+      "Cuando es posible usar grupos y se desea comparar tratamientos para generalizar su eficacia.",
+      "Cuando se requiere una intervención inmediata y no hay sujetos control.",
+      "Cuando no es posible conseguir más participantes (p. ej., ámbito clínico)."
+    ],
+    "ans": 1,
+    "exp": "Las diapositivas indican no usar caso único si se pueden usar grupos, si la LB es muy variable, para comparar tratamientos o para buscar eficacia generalizada.",
+    "id": 31
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Caso único",
+    "q": "¿Cuál es el orden correcto de las tres fases de la experimentación de caso único?",
+    "opts": [
+      "Aplicar la intervención → retirar el tratamiento → crear grupos aleatorios.",
+      "Interpretar los resultados → medir la LB → aplicar doble ciego.",
+      "Establecer la línea de base → aplicar la intervención → interpretar los resultados.",
+      "Aplicar dos tratamientos a la vez → medir la LB → aleatorizar."
+    ],
+    "ans": 2,
+    "exp": "Las tres fases son: 1) establecer la línea de base (LB), 2) aplicar la intervención y 3) interpretar los resultados.",
+    "id": 32
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Caso único",
+    "q": "¿Cuál es la principal desventaja del diseño AB?",
+    "opts": [
+      "No permite desechar explicaciones alternativas de variables enmascaradas (p. ej., efecto placebo).",
+      "Solo sirve para medir escalas nominales.",
+      "Exige retirar el tratamiento provocando siempre recaída.",
+      "Requiere al menos 30 sujetos por condición."
+    ],
+    "ans": 0,
+    "exp": "Al no retirar ni replicar el tratamiento, el diseño AB no descarta variables enmascaradas como el efecto placebo o la historia.",
+    "id": 33
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Caso único",
+    "q": "¿Qué ventaja fundamental ofrece el diseño ABAB frente al AB?",
+    "opts": [
+      "Mayor validez interna al volver a la línea de base y disociar el tratamiento de vivencias personales o expectativas.",
+      "Permite generalizar los datos automáticamente a toda la población.",
+      "Evita completamente cualquier retroceso temporal en la mejoría del paciente.",
+      "Elimina la necesidad de registrar una línea de base."
+    ],
+    "ans": 0,
+    "exp": "El ABAB refuerza la validez interna gracias a la retirada y reintroducción, aunque su inconveniente clínico es el retroceso temporal.",
+    "id": 34
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Caso único",
+    "q": "¿Cuál es el esquema temporal de un diseño de línea de base múltiple para tres conductas?",
+    "opts": [
+      "Las tres conductas empiezan el tratamiento exactamente el mismo día.",
+      "1ª conducta: AB; 2ª conducta: AAB; 3ª conducta: AAAB.",
+      "Solo se registra la primera conducta y las otras se omiten.",
+      "1ª conducta: ABAB; 2ª conducta: BA; 3ª conducta: AABB."
+    ],
+    "ans": 1,
+    "exp": "El tratamiento se aplica secuencial y escalonadamente: AB, AAB, AAAB.",
+    "id": 35
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Caso único",
+    "q": "¿Qué requisito imprescindible deben cumplir las conductas en un diseño de línea de base múltiple?",
+    "opts": [
+      "Estar fuertemente correlacionadas para cambiar todas a la vez.",
+      "Pertenecer siempre a sujetos distintos.",
+      "Ser independientes entre sí.",
+      "Ser medidas únicamente con escalas de razón."
+    ],
+    "ans": 2,
+    "exp": "Si las conductas no son independientes (si una influye en otra), no podremos establecer relaciones causales.",
+    "id": 36
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Caso único",
+    "q": "Aplicar economía de fichas para fomentar la asertividad primero en casa, luego con amigos y después en el trabajo es un diseño de LB múltiple:",
+    "opts": [
+      "De grupos aleatorios con bloques.",
+      "De varios individuos observados en la misma variable y condición.",
+      "De diferentes variables del mismo individuo en una sola condición.",
+      "De varios registros del mismo individuo en diferentes condiciones."
+    ],
+    "ans": 3,
+    "exp": "Es el mismo individuo y la misma conducta observados secuencialmente en distintas condiciones (casa, amigos, trabajo).",
+    "id": 37
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Caso único",
+    "q": "¿Qué es la «reactividad positiva» en los diseños de caso único?",
+    "opts": [
+      "El cambio positivo en el paciente por el mero hecho de estar en tratamiento y no por el tratamiento en sí.",
+      "Que la línea de base muestre gran estabilidad antes de intervenir.",
+      "Que el paciente mejore más rápido en la segunda fase B que en la primera.",
+      "La generalización total del resultado a toda la población."
+    ],
+    "ans": 0,
+    "exp": "La reactividad positiva es una amenaza a la validez interna: el paciente mejora simplemente por saberse bajo tratamiento.",
+    "id": 38
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Caso único",
+    "q": "¿Por qué algunos autores consideran a los diseños de caso único como «cuasiexperimentos»?",
+    "opts": [
+      "Porque pertenecen al esquema selectivo.",
+      "Por sus amenazas a la validez interna (historia personal, maduración, reactividad positiva, sujeto×tratamiento y límites del AB).",
+      "Porque utilizan siempre asignación aleatoria entre grupos.",
+      "Porque emplean muestras probabilísticas muy grandes."
+    ],
+    "ans": 1,
+    "exp": "Dadas dichas amenazas a la validez interna y la limitada generalización, algunos autores los consideran cuasiexperimentos.",
+    "id": 39
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Caso único",
+    "q": "¿En qué caso NO conviene emplear un diseño de caso único según las diapositivas?",
+    "opts": [
+      "Cuando se trata de un paciente único que requiere atención inmediata.",
+      "Cuando no hay sujetos control disponibles.",
+      "Cuando se investiga un proceso muy básico con clara base biológica.",
+      "Cuando la conducta de la línea de base es muy variable."
+    ],
+    "ans": 3,
+    "exp": "Una LB muy variable impide valorar claramente el efecto de la intervención.",
+    "id": 40
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Caso único",
+    "q": "La validez externa de un diseño de caso único suele limitarse a:",
+    "opts": [
+      "Estudios con al menos tres VIs.",
+      "Personas con el mismo problema.",
+      "Únicamente muestras obtenidas por conglomerados.",
+      "Toda la población humana general."
+    ],
+    "ans": 1,
+    "exp": "Generalmente los resultados de un sujeto único solo se generalizan a otras personas con el mismo problema.",
+    "id": 41
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Aleatorización",
+    "q": "En los métodos EXPERIMENTALES, la aleatorización se utiliza fundamentalmente para:",
+    "opts": [
+      "Asignar aleatoriamente las unidades de investigación a los niveles de la VI (técnica de control de VE).",
+      "Sustituir la medición de la variable dependiente.",
+      "Eliminar la necesidad de formular una hipótesis.",
+      "Seleccionar al azar la muestra de la población para generalizar resultados."
+    ],
+    "ans": 0,
+    "exp": "En experimentales, la aleatorización asigna unidades a los niveles de la VI para controlar variables extrañas.",
+    "id": 42
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Aleatorización",
+    "q": "En los métodos SELECTIVOS, la aleatorización se utiliza fundamentalmente para:",
+    "opts": [
+      "Seleccionar aleatoriamente las unidades de la población (técnica de muestreo).",
+      "Controlar el efecto de práctica en diseños intrasujeto.",
+      "Asignar sujetos a tratamientos manipulados por el experimentador.",
+      "Aplicar el procedimiento de doble ciego."
+    ],
+    "ans": 0,
+    "exp": "En selectivos, la aleatorización permite extraer muestras aleatorias representativas de la población.",
+    "id": 43
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Aleatorización",
+    "q": "¿Qué afirmación distingue correctamente el uso de la aleatorización en métodos experimentales frente a selectivos?",
+    "opts": [
+      "En selectivos sirve para manipular la VI y en experimentales no se usa.",
+      "No cumple ninguna función distinta en ambos esquemas.",
+      "En experimentales refuerza el control de VE (validez interna); en selectivos garantiza el muestreo representativo (validez externa).",
+      "En ambos métodos sirve exclusivamente para calcular el coeficiente de elevación."
+    ],
+    "ans": 2,
+    "exp": "Experimental → asignación aleatoria → control de VE (validez interna). Selectivo → selección aleatoria → muestreo (validez externa).",
+    "id": 44
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Aleatorización",
+    "q": "Evaluar tres métodos de aprendizaje de inglés asignando al azar 30 participantes a los métodos A, B y C ejemplifica la aleatorización como:",
+    "opts": [
+      "Observación natural participante.",
+      "Técnica para controlar variables extrañas en un método experimental.",
+      "Técnica de muestreo por conglomerados.",
+      "Diseño ex post facto retrospectivo."
+    ],
+    "ans": 1,
+    "exp": "Los 30 sujetos ya están reclutados y se asignan aleatoriamente a los tres niveles de la VI (A, B, C) para controlar VE.",
+    "id": 45
+  }
+];
+    const EXAM_DURATION = 45 * 60;
+    const BLOCKS = ['Todos', ...Array.from(new Set(QUESTIONS.map(q => q.block)))];
+    let currentBlock = 'Todos';
+    let reviewMistakesMode = false;
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let answers = {};
+    let timerRemaining = EXAM_DURATION;
+    let timerInterval = null;
+    let timerStarted = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnFinish = document.getElementById('btn-finish');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+    const elBtnTimer = document.getElementById('btn-timer');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      elBtnTimer.className = 'pill';
+      if (timerRemaining <= 0) {
+        elBtnTimer.classList.add('timer-done');
+        elBtnTimer.textContent = '⏱ 00:00 · Tiempo';
+        return;
+      }
+      if (timerInterval !== null) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)}`;
+        return;
+      }
+      if (timerStarted) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)} · Pausa`;
+      } else {
+        elBtnTimer.textContent = `⏱ ${formatTime(EXAM_DURATION)} · Iniciar`;
+      }
+    }
+
+    function pauseTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        updateTimerUI();
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRemaining = EXAM_DURATION;
+      timerStarted = false;
+      updateTimerUI();
+    }
+
+    elBtnTimer.onclick = () => {
+      if (timerRemaining <= 0) return;
+      if (timerInterval !== null) {
+        pauseTimer();
+      } else {
+        timerStarted = true;
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            if (timerRemaining === 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+            }
+            updateTimerUI();
+          }
+        }, 1000);
+        updateTimerUI();
+      }
+    };
+
+    function calcScore(list) {
+      const answered = list.filter(q => answers[q.id] !== undefined);
+      const correct = answered.filter(q => answers[q.id] === q.ans).length;
+      const wrong = answered.length - correct;
+      const unanswered = list.length - answered.length;
+      const net = correct - wrong / 3;
+      const grade = list.length ? Math.max(0, (net / list.length) * 10) : 0;
+      return { answered, correct, wrong, unanswered, net, grade };
+    }
+
+    function getMistakes() {
+      return QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.ans);
+    }
+
+    function updateStats() {
+      const targetList = reviewMistakesMode ? deck : (currentBlock === 'Todos' ? QUESTIONS : QUESTIONS.filter(q => q.block === currentBlock));
+      const { answered, correct, grade } = calcScore(targetList);
+      elScore.textContent = `Aciertos: ${correct}/${answered.length} · Nota: ${grade.toFixed(2)}/10`;
+
+      const mistakes = getMistakes();
+      if (mistakes.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar fallos (${mistakes.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      BLOCKS.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const chosen = answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const letters = ['a', 'b', 'c', 'd'];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      const label = q.tema && q.block !== q.tema ? `${q.tema} · ${q.block}` : q.block;
+      meta.innerHTML = `<span>Bloque: <strong>${label}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+        let cls = 'opt-btn';
+        if (isAnswered) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        btn.className = cls;
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'opt-letter';
+        letterSpan.textContent = `${letters[i]})`;
+        const textSpan = document.createElement('span');
+        textSpan.textContent = optText;
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+        btn.onclick = () => {
+          answers[q.id] = i;
+          render();
+        };
+        optsWrap.appendChild(btn);
+      });
+      card.appendChild(optsWrap);
+
+      if (isAnswered) {
+        const ok = chosen === q.ans;
+        const fb = document.createElement('div');
+        fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+        const strong = document.createElement('strong');
+        strong.textContent = ok ? 'Correcta.' : `Incorrecta (era la ${letters[q.ans]}).`;
+        fb.appendChild(strong);
+        fb.appendChild(document.createTextNode(' ' + q.exp));
+        card.appendChild(fb);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      pauseTimer();
+      const { answered, correct, wrong, unanswered, net, grade } = calcScore(deck);
+      const mistakesInDeck = answered.filter(q => answers[q.id] !== q.ans);
+      const elapsedSec = EXAM_DURATION - timerRemaining;
+      const elapsedLine = timerStarted
+        ? `<p style="font-size:0.88rem;color:#1b4965;margin-bottom:0.85rem;"><strong>Tiempo empleado:</strong> ${formatTime(elapsedSec)} de 45:00</p>`
+        : '';
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+            <strong style="font-size:1.08rem;">Resultado (${reviewMistakesMode ? 'Repaso de fallos' : currentBlock})</strong>
+            <span class="score-pill" style="font-size:1.05rem;font-weight:600;">Nota: ${grade.toFixed(2)} / 10</span>
+          </div>
+          <p style="font-size:0.93rem;color:#444;margin-bottom:0.45rem;">
+            <strong>Aciertos:</strong> ${correct} (+1) &nbsp;|&nbsp;
+            <strong>Fallos:</strong> ${wrong} (-1/3) &nbsp;|&nbsp;
+            <strong>Sin responder:</strong> ${unanswered} (0)
+          </p>
+          <p style="font-size:0.88rem;color:#666;margin-bottom:${timerStarted ? '0.45rem' : '1rem'};">
+            Puntuación neta: ${net.toFixed(2)} de ${deck.length} preguntas (${correct} − ${wrong}/3). Nota proporcional sobre 10.
+          </p>
+          ${elapsedLine}
+          <div class="pill-group">
+            ${mistakesInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${mistakesInDeck.length} fallo(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = mistakesInDeck;
+          mistakesInDeck.forEach(q => delete answers[q.id]);
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnFinish.onclick = () => { renderSummary(); };
+    elBtnMistakes.onclick = () => {
+      const m = getMistakes();
+      if (!m.length) return;
+      reviewMistakesMode = true;
+      deck = [...m];
+      m.forEach(q => delete answers[q.id]);
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      answers = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      resetTimer();
+      render();
+    };
+
+    updateTimerUI();
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipo test Tema 4 — Esquema metodológico cuasiexperimental | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../src/style.css?v=2" />
+  <style>
+    .quiz-shell { max-width: 840px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .quiz-header { margin-bottom: 1.25rem; }
+    .quiz-header h1 { font-size: 1.75rem; margin: 0.4rem 0 0.25rem; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(0,0,0,0.08); margin-bottom: 0.85rem; }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .pill { padding: 0.35rem 0.75rem; border-radius: 999px; border: 1px solid rgba(0,0,0,0.14); background: #fff; color: #444; font-size: 0.85rem; cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+    .pill:hover { border-color: #1b4965; color: #1b4965; }
+    .pill.active { background: #1b4965; border-color: #1b4965; color: #fff; font-weight: 500; }
+    .score-pill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; padding: 0.3rem 0.65rem; border-radius: 6px; background: #f0f6fa; color: #1b4965; border: 1px solid #cfe0ec; }
+    .progress-track { width: 100%; height: 6px; background: #e9eef2; border-radius: 999px; overflow: hidden; margin-bottom: 1rem; }
+    .progress-fill { height: 100%; background: #1b4965; transition: width 0.2s ease; }
+    .q-card { background: #fff; border: 1px solid rgba(0,0,0,0.09); border-radius: 12px; padding: 1.25rem; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    .q-meta { display: flex; justify-content: space-between; font-size: 0.82rem; color: #666; margin-bottom: 0.6rem; }
+    .q-text { font-size: 1.08rem; font-weight: 600; line-height: 1.45; margin-bottom: 1rem; color: #1a1a1a; }
+    .opts { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn { width: 100%; text-align: left; padding: 0.75rem 0.9rem; border-radius: 8px; border: 1px solid rgba(0,0,0,0.13); background: #fcfbfa; color: #222; font-size: 0.95rem; line-height: 1.4; cursor: pointer; display: flex; gap: 0.6rem; align-items: flex-start; font-family: inherit; transition: border-color 0.15s, background 0.15s; }
+    .opt-btn:hover:not(:disabled) { border-color: #1b4965; background: #f4f9fc; }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.correct { border-color: #1e7e34; background: #edf7ef; color: #155724; font-weight: 500; }
+    .opt-btn.wrong { border-color: #c82333; background: #fdf0f1; color: #721c24; }
+    .opt-btn.dimmed { opacity: 0.6; }
+    .opt-letter { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; flex-shrink: 0; }
+    .feedback { margin-top: 0.9rem; padding: 0.75rem 0.9rem; border-radius: 8px; font-size: 0.9rem; line-height: 1.45; border: 1px solid; }
+    .feedback.ok { background: #edf7ef; border-color: #b7dfb9; color: #155724; }
+    .feedback.ko { background: #fdf0f1; border-color: #f1b8be; color: #721c24; }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 1rem; flex-wrap: wrap; }
+    .btn-primary { background: #1b4965; color: #fff; border: 1px solid #1b4965; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.9rem; }
+    .btn-primary:disabled { opacity: 0.45; cursor: default; }
+    .btn-warn { background: #fff8e7; color: #8a5a00; border: 1px solid #d99b26; padding: 0.5rem 0.85rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.88rem; }
+    .pill.timer-running { background: #f0f6fa; border-color: #1b4965; color: #1b4965; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
+    .pill.timer-warn { background: #fff8e7; border-color: #d99b26; color: #8a5a00; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
+    .pill.timer-done { background: #fdf0f1; border-color: #c82333; color: #721c24; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a tipo test
+    </a>
+
+    <header class="quiz-header">
+      <h1>Tipo test Tema 4 — Esquema metodológico cuasiexperimental</h1>
+      <p class="subtitle">35 preguntas rápidas de repaso · 45 min (4 alternativas · acierto +1 · fallo resta 1/3 proporcional)</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Aciertos: 0/0 · Nota: 0.00/10</span>
+        <button id="btn-timer" type="button" class="pill" title="Iniciar o pausar temporizador de 45 minutos">⏱ 45:00 · Iniciar</button>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 35</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar fallos (0)</button>
+        <button id="btn-finish" type="button" class="pill">Finalizar</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "tema": "Tema 4",
+    "block": "Fundamentos",
+    "q": "¿Qué caracteriza principalmente a los diseños cuasiexperimentales frente a los experimentales?",
+    "opts": [
+      "Carecen completamente de variable independiente y dependiente.",
+      "Tienen control insuficiente (por lo general no asignan aleatoriamente ni invierten el orden), dificultando las inferencias causales estrictas.",
+      "Se centran exclusivamente en encuestas telefónicas masivas.",
+      "Ofrecen mayor validez interna que los diseños experimentales."
+    ],
+    "ans": 1,
+    "exp": "Los diseños cuasiexperimentales se asemejan a los experimentales pero sufren control insuficiente (sin aleatorización), dificultando establecer causalidad estricta.",
+    "id": 1
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Fundamentos",
+    "q": "¿Por qué en la investigación aplicada suele recurrirse a diseños cuasiexperimentales?",
+    "opts": [
+      "Porque requieren siempre menos de cinco participantes.",
+      "Porque en ocasiones se prioriza la validez externa (situaciones de la vida cotidiana) a costa de la validez interna.",
+      "Porque eliminan automáticamente la amenaza de historia.",
+      "Porque permiten manipular éticamente cualquier trastorno clínico."
+    ],
+    "ans": 1,
+    "exp": "En investigación aplicada no siempre es posible aleatorizar y se prioriza generalizar a situaciones reales (validez externa).",
+    "id": 2
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Notación",
+    "q": "En la notación de los esquemas cuasiexperimentales, ¿qué indica la presencia de una línea discontinua entre dos filas?",
+    "opts": [
+      "Que se ha aplicado una técnica de cuadrado latino.",
+      "Que se trata de cohortes contiguas del mismo centro.",
+      "Que se trata exactamente de los mismos sujetos.",
+      "Que se trata de grupos de sujetos distintos no asignados aleatoriamente."
+    ],
+    "ans": 3,
+    "exp": "Línea discontinua = grupos distintos no aleatorizados; ausencia de línea = mismos sujetos; línea ondulada = cohortes contiguas del mismo centro.",
+    "id": 3
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Notación",
+    "q": "¿Qué indica la AUSENCIA de línea entre dos filas (p. ej., O1.Y X O2.Y / O1.Z C O2.Z)?",
+    "opts": [
+      "Que son dos cohortes de años consecutivos.",
+      "Que se trata de los mismos sujetos.",
+      "Que se trata de un muestreo por conglomerados.",
+      "Que los participantes fueron asignados al azar a dos hospitales."
+    ],
+    "ans": 1,
+    "exp": "La ausencia de línea indica que las observaciones corresponden a los mismos sujetos.",
+    "id": 4
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Notación",
+    "q": "¿Qué representa la línea ondulada en diseños como O1 C O2 / ~~~ / O3 X O4?",
+    "opts": [
+      "Una retirada temporal del tratamiento (fase A).",
+      "Una cohorte contigua y del mismo centro.",
+      "Un efecto de regresión a la media.",
+      "Una asignación aleatoria por bloques."
+    ],
+    "ans": 1,
+    "exp": "En las diapositivas del Tema 4, la línea ondulada identifica cohortes contiguas del mismo centro.",
+    "id": 5
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Notación",
+    "q": "¿Qué simbolizan respectivamente O, X y C en los diseños cuasiexperimentales?",
+    "opts": [
+      "O = observador; X = sexo; C = correlación.",
+      "O = observación/medida de la VD; X = tratamiento/intervención; C = condición control (sin tratamiento).",
+      "O = orden aleatorio; X = variable extraña; C = cohorte.",
+      "O = ocurrencia; X = error; C = covariación."
+    ],
+    "ans": 1,
+    "exp": "O representa la observación de la VD, X la aplicación del tratamiento (VI) y C la condición de control sin tratamiento.",
+    "id": 6
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Pre-post test",
+    "q": "¿Cuál es el esquema del diseño pre-post test simple con un solo grupo?",
+    "opts": [
+      "O1 O2 O3 X O4 O5 O6.",
+      "O1 X O2 / --- / O1 C O2.",
+      "O1 X O2.",
+      "C O1 / --- / X O1."
+    ],
+    "ans": 2,
+    "exp": "El pre-post test simple mide antes (O1), aplica la intervención (X) y mide después (O2) en un único grupo.",
+    "id": 7
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Pre-post test",
+    "q": "En el diseño pre-post con grupo control no equivalente, ¿cuándo se considera eficaz el tratamiento?",
+    "opts": [
+      "Cuando ambos grupos obtienen idéntica puntuación en O1 y O2.",
+      "Cuando el grupo control mejora más que el experimental.",
+      "Cuando los sujetos tratados muestran un cambio significativamente mayor que el grupo cuasi control.",
+      "Cuando se omite la medida pre-test en ambos grupos."
+    ],
+    "ans": 2,
+    "exp": "Si el tratamiento funciona, la reducción/mejora entre O1 y O2 en el grupo tratado debe superar significativamente la del grupo cuasi control.",
+    "id": 8
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Pre-post test",
+    "q": "¿Cómo deberían ser idealmente los participantes del grupo cuasi control no equivalente?",
+    "opts": [
+      "Lo más parecidos posible al grupo que recibe el tratamiento (p. ej., similar historia clínica, edad, etc.).",
+      "Los mismos sujetos del grupo experimental evaluados una década después.",
+      "Completamente opuestos en edad y gravedad clínica.",
+      "Seleccionados mediante voluntariado exclusivo."
+    ],
+    "ans": 0,
+    "exp": "Al no existir asignación aleatoria, el grupo cuasi control se busca lo más similar posible al grupo tratado.",
+    "id": 9
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Pre-post test",
+    "q": "¿Qué añaden los «cuatro grupos de Solomon» presentados en el Tema 4 al pre-post con grupo control?",
+    "opts": [
+      "Una asignación por punto de corte cuantitativo.",
+      "Cinco observaciones sucesivas antes del tratamiento.",
+      "Una tercera variable dependiente no sensible al tratamiento.",
+      "Dos grupos sin medida pre-test (uno experimental X O3 y otro control C O4)."
+    ],
+    "ans": 3,
+    "exp": "Los cuatro grupos de Solomon suman dos grupos sin pre-test (XO3 y CO4), ofreciendo mayor verificación del efecto de la VI.",
+    "id": 10
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Pre-post test",
+    "q": "En el diseño pre-post con cuasi control en una segunda variable dependiente (Y y Z), ¿qué requisito deben cumplir Y y Z?",
+    "opts": [
+      "Ambas deben ser igualmente sensibles de ser modificadas por el mismo tratamiento.",
+      "La variable Y debe ser cualitativa y Z cuantitativa continua.",
+      "El tratamiento debe aplicarse obligatoriamente sobre ambas a la vez.",
+      "La variable Z debe pertenecer a otro centro educativo distinto."
+    ],
+    "ans": 0,
+    "exp": "Y y Z deben ser igualmente sensibles al mismo tratamiento (p. ej., economía de fichas para recoger vasos y ordenar el cuarto), aplicándolo solo sobre Y.",
+    "id": 11
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Pre-post test",
+    "q": "En el diseño pre-post con cuasi control en una segunda VD, el tratamiento se considera eficaz si:",
+    "opts": [
+      "Ninguna de las dos variables sufre cambios.",
+      "Solo cambia Z y permanece estable Y.",
+      "Cambia la conducta Y (intervenida) y no se produce modificación en la conducta Z (no intervenida).",
+      "Cambian exactamente igual tanto Y como Z."
+    ],
+    "ans": 2,
+    "exp": "Si solo cambia la conducta premiada (Y) y no la otra igualmente sensible (Z), se apoya el efecto específico del tratamiento.",
+    "id": 12
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Pre-post test",
+    "q": "En el diseño pre-post con cuasi control en una cohorte anterior (O1 C O2 / ~~~ / O3 X O4), ¿qué comparación evalúa la influencia de X?",
+    "opts": [
+      "Comparar (O4 − O3) respecto a (O2 − O1).",
+      "Dividir O3 entre O2.",
+      "Comparar únicamente O4 frente a O1 ignorando O2 y O3.",
+      "Sumar O1 + O2 + O3 + O4."
+    ],
+    "ans": 0,
+    "exp": "Se contrasta la mejora adquirida por la cohorte tratada (O4 − O3) frente a la de la cohorte anterior sin tratamiento (O2 − O1).",
+    "id": 13
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Pre-post test",
+    "q": "En el estudio antitabaco con 20 voluntarios fumadores (autorregistro antes, 1 mes de tratamiento, registro después), el diseño es:",
+    "opts": [
+      "Post test simple simultáneo.",
+      "Serie temporal interrumpida con grupo control.",
+      "Pre-post test simple.",
+      "Discontinuidad en la regresión."
+    ],
+    "ans": 2,
+    "exp": "Solo hay un grupo evaluado antes y después de un tratamiento de un mes (O1 X O2), vulnerable a historia, maduración, voluntarios y autorregistro.",
+    "id": 14
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Post test",
+    "q": "¿Cuándo se recurre a diseños post test en investigación cuasiexperimental?",
+    "opts": [
+      "Cuando se cuenta con aleatorización completa y doble ciego.",
+      "Cuando se repiten diez mediciones antes de la intervención.",
+      "Cuando se desea controlar el efecto de la regresión con un punto de corte.",
+      "Cuando únicamente es posible medir la VD después de la intervención (no hay medida pre)."
+    ],
+    "ans": 3,
+    "exp": "Ej. de las diapositivas: cuando solo se tienen calificaciones a final de curso y no al principio.",
+    "id": 15
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Post test",
+    "q": "Comparar 1º del plan antiguo en la UMA frente a 1º del nuevo plan en la UJA (ambos evaluados al final) es un diseño:",
+    "opts": [
+      "Post test simple simultáneo.",
+      "Pre-post con cohorte anterior.",
+      "Serie temporal interrumpida.",
+      "Post test simple de cohortes."
+    ],
+    "ans": 0,
+    "exp": "Grupos distintos (C O1 / --- / X O1) evaluados simultáneamente solo tras la implantación del plan.",
+    "id": 16
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Post test",
+    "q": "Comparar 1º del plan antiguo y 1º del nuevo plan en la misma universidad (UJA) midiendo solo al final es un diseño:",
+    "opts": [
+      "Pre-post con segunda variable dependiente.",
+      "Post test simple de cohortes.",
+      "Discontinuidad en la regresión.",
+      "Post test simple simultáneo."
+    ],
+    "ans": 1,
+    "exp": "Mismo centro, cohortes sucesivas (C O1 / ~~~ / X O2), sin medida pre-test.",
+    "id": 17
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Post test",
+    "q": "¿Cuál es el problema fundamental de los diseños post test simples (simultáneo y de cohortes)?",
+    "opts": [
+      "Implican siempre retirar un tratamiento clínico eficaz.",
+      "Solo permiten analizar variables en escala de razón.",
+      "Al no existir medida pre ni asignación aleatoria, no puede saberse si la mejora se debe al tratamiento o a diferencias previas.",
+      "Son demasiado costosos por exigir 10 observaciones previas."
+    ],
+    "ans": 2,
+    "exp": "Sin medida pre ni azar, la ventaja del grupo tratado puede deberse a que los participantes ya eran mejores previamente.",
+    "id": 18
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Post test",
+    "q": "Un diseño con grupos duplicados simultáneo en el ejemplo de planes de estudio incluye:",
+    "opts": [
+      "Dos tratamientos distintos sin ningún grupo control.",
+      "Dos universidades con plan antiguo y dos universidades con plan nuevo.",
+      "Un único estudiante observado durante dos cursos.",
+      "Solo una universidad evaluada dos veces el mismo año."
+    ],
+    "ans": 1,
+    "exp": "Por ejemplo: antiguo (1º UMA, 1º UGR) frente a nuevo (1º UJA, 1º UCA).",
+    "id": 19
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Post test",
+    "q": "El esquema XI O1 / --- / XII O1 corresponde a un diseño post test:",
+    "opts": [
+      "Simple de cohortes.",
+      "De series temporales interrumpidas.",
+      "Con dos tratamientos.",
+      "Con grupo control sin tratamiento."
+    ],
+    "ans": 2,
+    "exp": "Compara dos versiones alternativas de la intervención (p. ej., nuevo plan A: XI frente a nuevo plan B: XII).",
+    "id": 20
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Post test",
+    "q": "En el ejemplo del programa de educación ambiental en patios escolares evaluado al final mediante dibujos comparando dos colegios, el diseño es:",
+    "opts": [
+      "Post test simple simultáneo.",
+      "Post test con grupos duplicados de cohortes.",
+      "Pre-post con grupo control no equivalente.",
+      "Caso único ABAB."
+    ],
+    "ans": 0,
+    "exp": "Dos colegios distintos evaluados únicamente al final del curso (C O1 / --- / X O1); amenazas principales: historia y sesgo de selección.",
+    "id": 21
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Diseños especiales",
+    "q": "¿Cuál es la notación del diseño de serie temporal interrumpida (STI) simple?",
+    "opts": [
+      "X O1 / --- / C O1.",
+      "O1.Y X O2.Y / O1.Z C O2.Z.",
+      "O1 X O2.",
+      "O1 O2 O3 X O4 O5 O6."
+    ],
+    "ans": 3,
+    "exp": "La STI registra múltiples observaciones antes y después del tratamiento en los mismos sujetos.",
+    "id": 22
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Diseños especiales",
+    "q": "¿Qué dos estrategias de cuasi control amplían la serie temporal interrumpida simple?",
+    "opts": [
+      "Añadir un segundo grupo (cuasi control) o añadir una segunda variable (cuasi control).",
+      "Eliminar las observaciones previas O1–O3.",
+      "Usar solo una observación final tras la intervención.",
+      "Añadir aleatorización simple o cuadrado latino."
+    ],
+    "ans": 0,
+    "exp": "Las diapositivas muestran STI con cuasi control en un 2º grupo y STI con cuasi control en una 2ª variable (Y tratada vs. Z control).",
+    "id": 23
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Diseños especiales",
+    "q": "En el ejemplo de Connecticut (1955), ¿por qué mostrar solo 1955 y 1956 era engañoso?",
+    "opts": [
+      "Porque en 1956 no se registraron accidentes de tráfico.",
+      "Porque utilizaba un diseño de discontinuidad en la regresión.",
+      "Porque asignaba aleatoriamente a los conductores.",
+      "Actuaba como un pre-post simple muy vulnerable a historia o tendencias previas."
+    ],
+    "ans": 3,
+    "exp": "Solo con 1955 y 1956 (pre-post simple) no se veía la fluctuación habitual de la serie temporal.",
+    "id": 24
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Diseños especiales",
+    "q": "Al ampliar los datos de Connecticut desde 1951 hasta 1959 (STI simple), ¿qué se observó?",
+    "opts": [
+      "Que las medidas de velocidad eran un experimento de laboratorio.",
+      "Que los accidentes aumentaron drásticamente tras 1955.",
+      "Que los accidentes se mantuvieron exactamente constantes antes de 1955 y cayeron a cero en 1956.",
+      "Que el descenso entre 1955 y 1956 fue equivalente a otros descensos en años sin nuevas medidas (1951–52, 1953–54 y 1957–58)."
+    ],
+    "ans": 3,
+    "exp": "Al observar la serie completa resulta dudoso atribuir causalmente el descenso de 1955–56 únicamente a las nuevas leyes.",
+    "id": 25
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Diseños especiales",
+    "q": "¿Por qué el diseño de discontinuidad en la regresión ofrece mejor validez interna que otros cuasiexperimentos?",
+    "opts": [
+      "Porque prescinde de cualquier variable medida antes del tratamiento.",
+      "Porque asigna siempre a los participantes con una moneda al azar.",
+      "Porque se aplica exclusivamente en estudios de caso único.",
+      "Aunque la asignación no es aleatoria, se conoce exactamente la variable cuantitativa y el punto de corte que asigna a los grupos."
+    ],
+    "ans": 3,
+    "exp": "Conocer con exactitud la regla de asignación (variable cuantitativa pre-tratamiento y punto de corte) mejora sustancialmente la validez interna.",
+    "id": 26
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Diseños especiales",
+    "q": "En el ejemplo de notas de Métodos (<5 recibe clases de apoyo; ≥5 no), el efecto del tratamiento se comprueba observando:",
+    "opts": [
+      "Una ruptura o discontinuidad en la tendencia lineal de la relación entre variables.",
+      "Una ausencia total de correlación previa.",
+      "Que los alumnos con <5 obtienen notas idénticas a la línea de base sin salto.",
+      "Un descenso en el número de alumnos evaluados."
+    ],
+    "ans": 0,
+    "exp": "Si las clases de apoyo funcionan, provocan una ruptura o discontinuidad en la tendencia lineal en torno al punto de corte.",
+    "id": 27
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Diseños especiales",
+    "q": "Según Trochim (1984) citado en las diapositivas, ¿en qué ámbito se ha utilizado sobre todo la discontinuidad en la regresión?",
+    "opts": [
+      "Encuestas domiciliarias sobre drogas.",
+      "Educación compensatoria.",
+      "Observación etnográfica participante.",
+      "Psicología animal en laboratorio."
+    ],
+    "ans": 1,
+    "exp": "En la práctica su uso se ha concentrado en el ámbito de la investigación sobre educación compensatoria (Trochim, 1984).",
+    "id": 28
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Análisis y validez",
+    "q": "¿Qué diferencia el análisis estadístico cuasiexperimental del experimental?",
+    "opts": [
+      "Solo emplea porcentajes descriptivos.",
+      "Sustituye los datos por juicios cualitativos.",
+      "Prohíbe el uso de pruebas t y ANOVA.",
+      "Suele analizar medias ajustadas en función de las diferencias previas (p. ej., diferencias post − pre o ANCOVA)."
+    ],
+    "ans": 3,
+    "exp": "Se usan las mismas técnicas (t, ANOVA, regresión) pero ajustando las posibles diferencias previas debidas a la falta de aleatorización.",
+    "id": 29
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Análisis y validez",
+    "q": "¿Qué permite el ANCOVA en un diseño cuasiexperimental?",
+    "opts": [
+      "Evaluar el efecto del tratamiento controlando estadísticamente el influjo de las diferencias pretest.",
+      "Reemplazar el grupo control por un observador ciego.",
+      "Convertir variables nominales en escalas de razón.",
+      "Asignar aleatoriamente sujetos a los grupos."
+    ],
+    "ans": 0,
+    "exp": "El ANCOVA ajusta el efecto del tratamiento controlando el influjo de las diferencias previas en el pretest.",
+    "id": 30
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Análisis y validez",
+    "q": "¿Qué técnica estadística es propia del diseño de discontinuidad en la regresión?",
+    "opts": [
+      "Ecuaciones de muestreo sistemático.",
+      "Regresión lineal.",
+      "Análisis categórico.",
+      "Prueba t de muestras relacionadas sin corte."
+    ],
+    "ans": 1,
+    "exp": "La regresión lineal analiza los cambios o rupturas en la tendencia lineal provocados por la VI.",
+    "id": 31
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Análisis y validez",
+    "q": "A diferencia del esquema experimental (que descarta amenazas mediante aleatorización), el cuasiexperimental exige:",
+    "opts": [
+      "Usar siempre cuatro grupos de Solomon.",
+      "Asumir que todos los grupos son equivalentes de partida.",
+      "Descartar explícitamente las fuentes de invalidez una a una.",
+      "Ignorar cualquier amenaza a la validez interna."
+    ],
+    "ans": 2,
+    "exp": "Al perseguir causalidad en un contexto imperfecto sin azar, las amenazas internas deben descartarse explícitamente una a una.",
+    "id": 32
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Análisis y validez",
+    "q": "¿Qué es la «adaptación de los participantes a las pruebas» (reactivo de la prueba) en el Tema 4?",
+    "opts": [
+      "El sesgo causado por elegir únicamente voluntarios.",
+      "La pérdida desigual de participantes en un grupo.",
+      "La distorsión debida a la práctica inherente de realizar varias tareas y familiarizarse con el material.",
+      "La sustitución de un instrumento defectuoso por otro nuevo."
+    ],
+    "ans": 2,
+    "exp": "El reactivo de la prueba/adaptación refleja el efecto de la práctica y familiarización por repetir la evaluación.",
+    "id": 33
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Análisis y validez",
+    "q": "En el Tema 4, ¿qué inconvenientes se señalan específicamente para la validez EXTERNA?",
+    "opts": [
+      "Efectos de instrumentación y atrición.",
+      "Regresión a la media y maduración.",
+      "Procedimiento que no garantice la representatividad de la muestra y elección de sujetos voluntarios.",
+      "Falta de punto de corte en la regresión."
+    ],
+    "ans": 2,
+    "exp": "La validez externa se ve amenazada por la falta de representatividad muestral y el sesgo introducido al elegir voluntarios.",
+    "id": 34
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Análisis y validez",
+    "q": "¿Cuál de los siguientes pares contiene únicamente amenazas a la validez INTERNA del esquema cuasiexperimental?",
+    "opts": [
+      "Historia y regresión a la media.",
+      "Muestreo estratificado y validez de constructo.",
+      "Diseminación y parsimonia.",
+      "Representatividad de la muestra y elección de voluntarios."
+    ],
+    "ans": 0,
+    "exp": "Las amenazas internas son selección no aleatoria, historia, maduración, reactivo de la prueba, instrumentación, regresión a la media y atrición.",
+    "id": 35
+  }
+];
+    const EXAM_DURATION = 45 * 60;
+    const BLOCKS = ['Todos', ...Array.from(new Set(QUESTIONS.map(q => q.block)))];
+    let currentBlock = 'Todos';
+    let reviewMistakesMode = false;
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let answers = {};
+    let timerRemaining = EXAM_DURATION;
+    let timerInterval = null;
+    let timerStarted = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnFinish = document.getElementById('btn-finish');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+    const elBtnTimer = document.getElementById('btn-timer');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      elBtnTimer.className = 'pill';
+      if (timerRemaining <= 0) {
+        elBtnTimer.classList.add('timer-done');
+        elBtnTimer.textContent = '⏱ 00:00 · Tiempo';
+        return;
+      }
+      if (timerInterval !== null) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)}`;
+        return;
+      }
+      if (timerStarted) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)} · Pausa`;
+      } else {
+        elBtnTimer.textContent = `⏱ ${formatTime(EXAM_DURATION)} · Iniciar`;
+      }
+    }
+
+    function pauseTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        updateTimerUI();
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRemaining = EXAM_DURATION;
+      timerStarted = false;
+      updateTimerUI();
+    }
+
+    elBtnTimer.onclick = () => {
+      if (timerRemaining <= 0) return;
+      if (timerInterval !== null) {
+        pauseTimer();
+      } else {
+        timerStarted = true;
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            if (timerRemaining === 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+            }
+            updateTimerUI();
+          }
+        }, 1000);
+        updateTimerUI();
+      }
+    };
+
+    function calcScore(list) {
+      const answered = list.filter(q => answers[q.id] !== undefined);
+      const correct = answered.filter(q => answers[q.id] === q.ans).length;
+      const wrong = answered.length - correct;
+      const unanswered = list.length - answered.length;
+      const net = correct - wrong / 3;
+      const grade = list.length ? Math.max(0, (net / list.length) * 10) : 0;
+      return { answered, correct, wrong, unanswered, net, grade };
+    }
+
+    function getMistakes() {
+      return QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.ans);
+    }
+
+    function updateStats() {
+      const targetList = reviewMistakesMode ? deck : (currentBlock === 'Todos' ? QUESTIONS : QUESTIONS.filter(q => q.block === currentBlock));
+      const { answered, correct, grade } = calcScore(targetList);
+      elScore.textContent = `Aciertos: ${correct}/${answered.length} · Nota: ${grade.toFixed(2)}/10`;
+
+      const mistakes = getMistakes();
+      if (mistakes.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar fallos (${mistakes.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      BLOCKS.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const chosen = answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const letters = ['a', 'b', 'c', 'd'];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      const label = q.tema && q.block !== q.tema ? `${q.tema} · ${q.block}` : q.block;
+      meta.innerHTML = `<span>Bloque: <strong>${label}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+        let cls = 'opt-btn';
+        if (isAnswered) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        btn.className = cls;
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'opt-letter';
+        letterSpan.textContent = `${letters[i]})`;
+        const textSpan = document.createElement('span');
+        textSpan.textContent = optText;
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+        btn.onclick = () => {
+          answers[q.id] = i;
+          render();
+        };
+        optsWrap.appendChild(btn);
+      });
+      card.appendChild(optsWrap);
+
+      if (isAnswered) {
+        const ok = chosen === q.ans;
+        const fb = document.createElement('div');
+        fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+        const strong = document.createElement('strong');
+        strong.textContent = ok ? 'Correcta.' : `Incorrecta (era la ${letters[q.ans]}).`;
+        fb.appendChild(strong);
+        fb.appendChild(document.createTextNode(' ' + q.exp));
+        card.appendChild(fb);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      pauseTimer();
+      const { answered, correct, wrong, unanswered, net, grade } = calcScore(deck);
+      const mistakesInDeck = answered.filter(q => answers[q.id] !== q.ans);
+      const elapsedSec = EXAM_DURATION - timerRemaining;
+      const elapsedLine = timerStarted
+        ? `<p style="font-size:0.88rem;color:#1b4965;margin-bottom:0.85rem;"><strong>Tiempo empleado:</strong> ${formatTime(elapsedSec)} de 45:00</p>`
+        : '';
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+            <strong style="font-size:1.08rem;">Resultado (${reviewMistakesMode ? 'Repaso de fallos' : currentBlock})</strong>
+            <span class="score-pill" style="font-size:1.05rem;font-weight:600;">Nota: ${grade.toFixed(2)} / 10</span>
+          </div>
+          <p style="font-size:0.93rem;color:#444;margin-bottom:0.45rem;">
+            <strong>Aciertos:</strong> ${correct} (+1) &nbsp;|&nbsp;
+            <strong>Fallos:</strong> ${wrong} (-1/3) &nbsp;|&nbsp;
+            <strong>Sin responder:</strong> ${unanswered} (0)
+          </p>
+          <p style="font-size:0.88rem;color:#666;margin-bottom:${timerStarted ? '0.45rem' : '1rem'};">
+            Puntuación neta: ${net.toFixed(2)} de ${deck.length} preguntas (${correct} − ${wrong}/3). Nota proporcional sobre 10.
+          </p>
+          ${elapsedLine}
+          <div class="pill-group">
+            ${mistakesInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${mistakesInDeck.length} fallo(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = mistakesInDeck;
+          mistakesInDeck.forEach(q => delete answers[q.id]);
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnFinish.onclick = () => { renderSummary(); };
+    elBtnMistakes.onclick = () => {
+      const m = getMistakes();
+      if (!m.length) return;
+      reviewMistakesMode = true;
+      deck = [...m];
+      m.forEach(q => delete answers[q.id]);
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      answers = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      resetTimer();
+      render();
+    };
+
+    updateTimerUI();
+    render();
+  </script>
+</body>
+</html>

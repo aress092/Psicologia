@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preguntas cortas Tema 5 — Diseños selectivos y ex post facto | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../src/style.css?v=2" />
+  <style>
+    .quiz-shell { max-width: 820px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .quiz-header { margin-bottom: 1.25rem; }
+    .quiz-header h1 { font-size: 1.75rem; margin: 0.4rem 0 0.25rem; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(0,0,0,0.08); margin-bottom: 0.85rem; }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .pill { padding: 0.35rem 0.75rem; border-radius: 999px; border: 1px solid rgba(0,0,0,0.14); background: #fff; color: #444; font-size: 0.85rem; cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+    .pill:hover { border-color: #1b4965; color: #1b4965; }
+    .pill.active { background: #1b4965; border-color: #1b4965; color: #fff; font-weight: 500; }
+    .score-pill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; padding: 0.3rem 0.65rem; border-radius: 6px; background: #f0f6fa; color: #1b4965; border: 1px solid #cfe0ec; }
+    .progress-track { width: 100%; height: 6px; background: #e9eef2; border-radius: 999px; overflow: hidden; margin-bottom: 1rem; }
+    .progress-fill { height: 100%; background: #1b4965; transition: width 0.2s ease; }
+    .q-card { background: #fff; border: 1px solid rgba(0,0,0,0.09); border-radius: 12px; padding: 1.25rem; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    .q-meta { display: flex; justify-content: space-between; font-size: 0.82rem; color: #666; margin-bottom: 0.6rem; }
+    .q-text { font-size: 1.08rem; font-weight: 600; line-height: 1.45; margin-bottom: 0.85rem; color: #1a1a1a; }
+    .dev-input { width: 100%; min-height: 110px; padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #fcfbfa; font-family: inherit; font-size: 0.95rem; line-height: 1.45; resize: vertical; }
+    .dev-input:focus { outline: none; border-color: #1b4965; box-shadow: 0 0 0 3px rgba(27,73,101,0.12); }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    .model-box { margin-top: 0.9rem; padding: 0.9rem 1rem; border-radius: 8px; background: #f0f6fa; border: 1px solid #cfe0ec; font-size: 0.92rem; line-height: 1.5; color: #162636; }
+    .model-box ul { margin: 0.45rem 0 0 1.2rem; }
+    .model-box li { margin-bottom: 0.25rem; }
+    .eval-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    .btn-ok { background: #edf7ef; color: #155724; border: 1px solid #1e7e34; padding: 0.45rem 0.9rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.88rem; font-weight: 500; }
+    .btn-ko { background: #fdf0f1; color: #721c24; border: 1px solid #c82333; padding: 0.45rem 0.9rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.88rem; font-weight: 500; }
+    .btn-ok.selected { background: #1e7e34; color: #fff; }
+    .btn-ko.selected { background: #c82333; color: #fff; }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 1rem; }
+    .btn-primary { background: #1b4965; color: #fff; border: 1px solid #1b4965; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.9rem; }
+    .btn-primary:disabled { opacity: 0.45; cursor: default; }
+    .btn-warn { background: #fff8e7; color: #8a5a00; border: 1px solid #d99b26; padding: 0.5rem 0.85rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a preguntas cortas
+    </a>
+
+    <header class="quiz-header">
+      <h1>Preguntas cortas Tema 5 — Diseños selectivos y ex post facto</h1>
+      <p class="subtitle">16 preguntas breves (2–4 líneas): muestreo, transversales/longitudinales/cohortes, errores y ex post facto</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Dominadas: 0/0</span>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 16</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar pendientes (0)</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "id": 1,
+    "tema": "Tema 5",
+    "block": "Características",
+    "q": "Define la investigación selectiva (Dalenius, 1988) e indica sus cuatro características definitorias.",
+    "model": "Es la recogida sistemática de datos de poblaciones o muestras mediante entrevistas u otros instrumentos, sobre grupos amplios o dispersos. Sus características son: 1) ausencia de manipulación; 2) objetivo cuantitativo descriptivo; 3) preguntas como medio y respuestas como fuente; y 4) estudio de una muestra representativa.",
+    "keys": [
+      "Sin manipulación; datos cuantitativos.",
+      "Preguntas/respuestas sobre una muestra representativa."
+    ]
+  },
+  {
+    "id": 2,
+    "tema": "Tema 5",
+    "block": "Características",
+    "q": "¿Cuáles son las cuatro razones que justifican el uso del esquema selectivo?",
+    "model": "1) El tiempo y el costo impiden evaluar a toda la población; 2) el muestreo probabilístico garantiza la representatividad; 3) los procedimientos de medida estandarizados aseguran comparabilidad; y 4) aporta datos difícilmente disponibles con igual seguridad y validez en otras fuentes.",
+    "keys": [
+      "Tiempo/costo y muestreo probabilístico (representatividad).",
+      "Estandarización (comparabilidad) y acceso a datos válidos."
+    ]
+  },
+  {
+    "id": 3,
+    "tema": "Tema 5",
+    "block": "Muestreo",
+    "q": "Diferencia el muestreo no probabilístico del probabilístico y describe los tipos circunstancial, intencional y bola de nieve.",
+    "model": "En el no probabilístico no puede calcularse la probabilidad de pertenencia; en el probabilístico sí. El circunstancial (errático o sin normas) elige por comodidad; el intencional procura representatividad según el criterio del investigador; y la bola de nieve identifica nuevos casos a partir de las unidades iniciales.",
+    "keys": [
+      "No probabilístico (sin probabilidad conocida) vs. probabilístico.",
+      "Circunstancial (comodidad), intencional (criterio), bola de nieve (en cadena)."
+    ]
+  },
+  {
+    "id": 4,
+    "tema": "Tema 5",
+    "block": "Muestreo",
+    "q": "Distingue entre muestreo por cuotas y muestreo por rutas.",
+    "model": "Ambos son no probabilísticos. El muestreo por cuotas busca similitud con la población en criterios control prefijados (p. ej., sexo, edad, nacionalidad) fijando cuotas por categoría. El muestreo por rutas marca un recorrido al entrevistador, pero deja a su libre elección los criterios concretos de selección.",
+    "keys": [
+      "Cuotas: criterios control y cuotas por categoría.",
+      "Rutas: ruta fijada, selección a libre criterio."
+    ]
+  },
+  {
+    "id": 5,
+    "tema": "Tema 5",
+    "block": "Muestreo",
+    "q": "Diferencia el muestreo aleatorio sin reposición del muestreo con reposición.",
+    "model": "En el aleatorio sin reposición (el más usado en Psicología), una vez elegido al azar un elemento de la población, no puede volver a ser seleccionado. En el aleatorio con reposición, cada elemento extraído se devuelve a la población antes de realizar la siguiente extracción.",
+    "keys": [
+      "Sin reposición: no vuelve a elegirse (más usado en Psicología).",
+      "Con reposición: se devuelve antes del siguiente sorteo."
+    ]
+  },
+  {
+    "id": 6,
+    "tema": "Tema 5",
+    "block": "Muestreo",
+    "q": "Explica los subtipos probabilísticos: aleatorio sistemático, estratificado y por conglomerados.",
+    "model": "En el sistemático se selecciona un elemento cada k (coeficiente de elevación = población/muestra) sobre una lista. En el estratificado se divide la población en subpoblaciones y se extrae una submuestra de cada una. En conglomerados se seleccionan conglomerados al azar e ingresan en la muestra todos sus elementos.",
+    "keys": [
+      "Sistemático (cada k), estratificado (submuestra por estrato).",
+      "Conglomerados (todos los elementos del grupo elegido)."
+    ]
+  },
+  {
+    "id": 7,
+    "tema": "Tema 5",
+    "block": "Diseños selectivos",
+    "q": "Clasifica las encuestas según su finalidad.",
+    "model": "Pueden ser descriptivas (información de grandes grupos, como la prevalencia de depresión), analíticas y «explicativas» (relaciones entre variables y comparaciones entre subgrupos) o mixtas (combinan ambos propósitos).",
+    "keys": [
+      "Descriptivas (prevalencia).",
+      "Analíticas/explicativas (relaciones) y mixtas."
+    ]
+  },
+  {
+    "id": 8,
+    "tema": "Tema 5",
+    "block": "Diseños selectivos",
+    "q": "¿Qué es una encuesta transversal y qué permite estudiar?",
+    "model": "Recoge información en una muestra una sola vez y en un período de corta duración. Permite estimar la prevalencia de un problema y analizar diferencias entre subgrupos (sexo, nivel socioeconómico, escolaridad) para detectar posibles factores de riesgo.",
+    "keys": [
+      "Una sola recogida en período corto.",
+      "Prevalencia y diferencias entre subgrupos."
+    ]
+  },
+  {
+    "id": 9,
+    "tema": "Tema 5",
+    "block": "Diseños selectivos",
+    "q": "Compara los diseños longitudinales de poblaciones (series temporales) con los diseños de panel.",
+    "model": "Ambos miden dos o más veces para estudiar el cambio temporal. Los de poblaciones usan muestras diferentes de la misma población y sufren efectos de cohorte. Los de panel siguen a la misma muestra, evitando efectos de cohorte, pero sufren historia, condicionamiento de la muestra, altos costes y mortalidad experimental.",
+    "keys": [
+      "Poblaciones: muestras distintas → efectos de cohorte.",
+      "Panel: misma muestra → sin cohorte, pero condicionamiento/mortalidad/coste."
+    ]
+  },
+  {
+    "id": 10,
+    "tema": "Tema 5",
+    "block": "Diseños selectivos",
+    "q": "¿En qué consiste un diseño de cohortes y cuáles son sus tres inconvenientes principales?",
+    "model": "Estudia longitudinalmente varias cohortes de sujetos añadiendo nuevas cohortes para comparar y lograr representatividad (combinando lógica de poblaciones entre cohortes y de panel en los seguidos varias veces). Sus inconvenientes son el elevado costo, la mortalidad experimental y la complejidad del análisis de datos.",
+    "keys": [
+      "Varias cohortes seguidas longitudinalmente añadiendo nuevas.",
+      "Inconvenientes: costo, mortalidad y análisis complejo."
+    ]
+  },
+  {
+    "id": 11,
+    "tema": "Tema 5",
+    "block": "Análisis y errores",
+    "q": "Define conceptualmente el coeficiente de correlación (r), la regresión y las ecuaciones estructurales (sin cálculos).",
+    "model": "La correlación r (entre −1 y 1) mide la intensidad y dirección lineal entre dos variables (0 = ausencia). La regresión (simple o múltiple) relaciona una criterio (Y) con una o más predictoras (X) con fines predictivos. Las ecuaciones estructurales son modelos multivariantes que permiten incluir errores de medida en ambos tipos de variables.",
+    "keys": [
+      "r (−1 a 1): intensidad/dirección.",
+      "Regresión: predictora(s) → criterio; ecuaciones estructurales: incluyen error de medida."
+    ]
+  },
+  {
+    "id": 12,
+    "tema": "Tema 5",
+    "block": "Análisis y errores",
+    "q": "Explica los errores de no observación en el esquema selectivo.",
+    "model": "Ocurren cuando no se logra observar a toda la población objetivo. Comprenden errores de no cobertura (por fallos en el marco muestral), errores de no respuesta y errores muestrales.",
+    "keys": [
+      "No cobertura (marco muestral).",
+      "No respuesta y errores muestrales."
+    ]
+  },
+  {
+    "id": 13,
+    "tema": "Tema 5",
+    "block": "Análisis y errores",
+    "q": "Explica los errores de medida y los errores de procesamiento en una encuesta.",
+    "model": "Los errores de medida impiden reflejar el verdadero valor de las características poblacionales y proceden del entrevistador, del propio instrumento y de la actitud del entrevistado. Los de procesamiento surgen en la codificación, la edición, la grabación de datos y la selección de la técnica estadística.",
+    "keys": [
+      "Medida: entrevistador, instrumento, entrevistado.",
+      "Procesamiento: codificación, edición, grabación y análisis."
+    ]
+  },
+  {
+    "id": 14,
+    "tema": "Tema 5",
+    "block": "Ex post facto",
+    "q": "¿Qué son los diseños ex post facto y en qué tres situaciones se utilizan?",
+    "model": "Significa «después de los hechos»: estudian fenómenos ya producidos sin manipulación experimental ni asignación aleatoria (se selecciona por valores ya poseídos). Se usan cuando la variable ya ocurrió, no es ético provocarla (accidentes) o es imposible manipularla (edad, sexo). Permiten inferencias razonables, no causalidad estricta.",
+    "keys": [
+      "Sin manipulación ni azar (seleccionar valores existentes).",
+      "Ya ocurrió, no ético o no manipulable; inferencias razonables."
+    ]
+  },
+  {
+    "id": 15,
+    "tema": "Tema 5",
+    "block": "Ex post facto",
+    "q": "Diferencia un diseño ex post facto retrospectivo de uno prospectivo con un ejemplo de cada uno.",
+    "model": "En el retrospectivo tanto la VI como la VD ya han sucedido: se mide la VD y se buscan posibles VIs hacia atrás (p. ej., personas que se han suicidado). En el prospectivo la VI ya tomó su valor pero la VD está por suceder: se selecciona según la VI y luego se mide la VD (p. ej., autoestima al inicio → rendimiento al final del curso).",
+    "keys": [
+      "Retrospectivo: VI y VD ya sucedieron (ej. suicidio).",
+      "Prospectivo: VI ya ocurrió, VD por suceder (ej. autoestima → rendimiento)."
+    ]
+  },
+  {
+    "id": 16,
+    "tema": "Tema 5",
+    "block": "Ex post facto",
+    "q": "¿Por qué en un estudio ex post facto prospectivo no puede hablarse de relación causal estricta pese a que la VI preceda a la VD?",
+    "model": "Porque el investigador no manipula activamente la VI ni asigna aleatoriamente a los participantes a sus niveles; simplemente los selecciona por poseer ya un determinado valor en dicha variable, impidiendo descartar otras variables extrañas asociadas.",
+    "keys": [
+      "No hay manipulación ni asignación aleatoria de la VI.",
+      "No se controlan totalmente variables extrañas previas."
+    ]
+  }
+];
+
+    let currentBlock = 'Todos';
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let drafts = {};
+    let revealed = {};
+    let statusMap = {};
+    let reviewMistakesMode = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+    const blocks = ['Todos', ...Array.from(new Set(QUESTIONS.map(q => q.block)))];
+
+    function getPending() {
+      return QUESTIONS.filter(q => statusMap[q.id] === 'ko');
+    }
+
+    function updateStats() {
+      const evaluated = Object.keys(statusMap);
+      const okCount = evaluated.filter(id => statusMap[id] === 'ok').length;
+      elScore.textContent = `Dominadas: ${okCount}/${evaluated.length}`;
+
+      const pending = getPending();
+      if (pending.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar pendientes (${pending.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      blocks.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const isRev = !!revealed[q.id];
+      const st = statusMap[q.id];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      const label = q.tema && q.block !== q.tema ? `${q.tema} · ${q.block}` : q.block;
+      meta.innerHTML = `<span>Bloque: <strong>${label}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const ta = document.createElement('textarea');
+      ta.className = 'dev-input';
+      ta.placeholder = 'Escribe aquí tu respuesta (2–4 líneas) antes de comprobar...';
+      ta.value = drafts[q.id] || '';
+      ta.oninput = (e) => { drafts[q.id] = e.target.value; };
+      card.appendChild(ta);
+
+      const actRow = document.createElement('div');
+      actRow.className = 'actions-row';
+      const btnRev = document.createElement('button');
+      btnRev.type = 'button';
+      btnRev.className = 'btn-primary';
+      btnRev.textContent = isRev ? 'Ocultar respuesta modelo' : 'Ver respuesta modelo';
+      btnRev.onclick = () => {
+        revealed[q.id] = !revealed[q.id];
+        render();
+      };
+      actRow.appendChild(btnRev);
+      card.appendChild(actRow);
+
+      if (isRev) {
+        const box = document.createElement('div');
+        box.className = 'model-box';
+        const keysHtml = q.keys.map(k => `<li>${k}</li>`).join('');
+        box.innerHTML = `<strong>Respuesta modelo (2–4 líneas):</strong><p style="margin-top:0.35rem;">${q.model}</p><strong style="display:block;margin-top:0.6rem;">Puntos clave de examen:</strong><ul>${keysHtml}</ul>`;
+        card.appendChild(box);
+
+        const evalRow = document.createElement('div');
+        evalRow.className = 'eval-row';
+        const btnOk = document.createElement('button');
+        btnOk.type = 'button';
+        btnOk.className = `btn-ok ${st === 'ok' ? 'selected' : ''}`;
+        btnOk.textContent = 'La sabía ✓';
+        btnOk.onclick = () => { statusMap[q.id] = 'ok'; render(); };
+
+        const btnKo = document.createElement('button');
+        btnKo.type = 'button';
+        btnKo.className = `btn-ko ${st === 'ko' ? 'selected' : ''}`;
+        btnKo.textContent = 'A repasar ✗';
+        btnKo.onclick = () => { statusMap[q.id] = 'ko'; render(); };
+
+        evalRow.appendChild(btnOk);
+        evalRow.appendChild(btnKo);
+        card.appendChild(evalRow);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      const evaluated = deck.filter(q => statusMap[q.id] !== undefined);
+      const okInDeck = evaluated.filter(q => statusMap[q.id] === 'ok').length;
+      const pendingInDeck = evaluated.filter(q => statusMap[q.id] === 'ko');
+      const pct = evaluated.length ? Math.round((okInDeck / evaluated.length) * 100) : 0;
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+            <strong>Resultado (${reviewMistakesMode ? 'Repaso' : currentBlock})</strong>
+            <span class="score-pill">${okInDeck} / ${evaluated.length} (${pct}%)</span>
+          </div>
+          <p style="font-size:0.9rem;color:#555;margin-bottom:0.9rem;">Autoevaluadas: ${evaluated.length} de ${deck.length}. Marcadas para repasar: ${pendingInDeck.length}.</p>
+          <div class="pill-group">
+            ${pendingInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${pendingInDeck.length} pendiente(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = pendingInDeck;
+          pendingInDeck.forEach(q => { delete statusMap[q.id]; revealed[q.id] = false; });
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnMistakes.onclick = () => {
+      const p = getPending();
+      if (!p.length) return;
+      reviewMistakesMode = true;
+      deck = [...p];
+      p.forEach(q => { delete statusMap[q.id]; revealed[q.id] = false; });
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      drafts = {};
+      revealed = {};
+      statusMap = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      render();
+    };
+
+    render();
+  </script>
+</body>
+</html>

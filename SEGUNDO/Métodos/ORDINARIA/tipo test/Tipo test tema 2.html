@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipo test Tema 2 — El diseño de investigación | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../src/style.css?v=2" />
+  <style>
+    .quiz-shell { max-width: 840px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .quiz-header { margin-bottom: 1.25rem; }
+    .quiz-header h1 { font-size: 1.75rem; margin: 0.4rem 0 0.25rem; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(0,0,0,0.08); margin-bottom: 0.85rem; }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .pill { padding: 0.35rem 0.75rem; border-radius: 999px; border: 1px solid rgba(0,0,0,0.14); background: #fff; color: #444; font-size: 0.85rem; cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+    .pill:hover { border-color: #1b4965; color: #1b4965; }
+    .pill.active { background: #1b4965; border-color: #1b4965; color: #fff; font-weight: 500; }
+    .score-pill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; padding: 0.3rem 0.65rem; border-radius: 6px; background: #f0f6fa; color: #1b4965; border: 1px solid #cfe0ec; }
+    .progress-track { width: 100%; height: 6px; background: #e9eef2; border-radius: 999px; overflow: hidden; margin-bottom: 1rem; }
+    .progress-fill { height: 100%; background: #1b4965; transition: width 0.2s ease; }
+    .q-card { background: #fff; border: 1px solid rgba(0,0,0,0.09); border-radius: 12px; padding: 1.25rem; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    .q-meta { display: flex; justify-content: space-between; font-size: 0.82rem; color: #666; margin-bottom: 0.6rem; }
+    .q-text { font-size: 1.08rem; font-weight: 600; line-height: 1.45; margin-bottom: 1rem; color: #1a1a1a; }
+    .opts { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn { width: 100%; text-align: left; padding: 0.75rem 0.9rem; border-radius: 8px; border: 1px solid rgba(0,0,0,0.13); background: #fcfbfa; color: #222; font-size: 0.95rem; line-height: 1.4; cursor: pointer; display: flex; gap: 0.6rem; align-items: flex-start; font-family: inherit; transition: border-color 0.15s, background 0.15s; }
+    .opt-btn:hover:not(:disabled) { border-color: #1b4965; background: #f4f9fc; }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.correct { border-color: #1e7e34; background: #edf7ef; color: #155724; font-weight: 500; }
+    .opt-btn.wrong { border-color: #c82333; background: #fdf0f1; color: #721c24; }
+    .opt-btn.dimmed { opacity: 0.6; }
+    .opt-letter { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; flex-shrink: 0; }
+    .feedback { margin-top: 0.9rem; padding: 0.75rem 0.9rem; border-radius: 8px; font-size: 0.9rem; line-height: 1.45; border: 1px solid; }
+    .feedback.ok { background: #edf7ef; border-color: #b7dfb9; color: #155724; }
+    .feedback.ko { background: #fdf0f1; border-color: #f1b8be; color: #721c24; }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 1rem; flex-wrap: wrap; }
+    .btn-primary { background: #1b4965; color: #fff; border: 1px solid #1b4965; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.9rem; }
+    .btn-primary:disabled { opacity: 0.45; cursor: default; }
+    .btn-warn { background: #fff8e7; color: #8a5a00; border: 1px solid #d99b26; padding: 0.5rem 0.85rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.88rem; }
+    .pill.timer-running { background: #f0f6fa; border-color: #1b4965; color: #1b4965; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
+    .pill.timer-warn { background: #fff8e7; border-color: #d99b26; color: #8a5a00; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
+    .pill.timer-done { background: #fdf0f1; border-color: #c82333; color: #721c24; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a tipo test
+    </a>
+
+    <header class="quiz-header">
+      <h1>Tipo test Tema 2 — El diseño de investigación</h1>
+      <p class="subtitle">45 preguntas rápidas de repaso · 45 min (4 alternativas · acierto +1 · fallo resta 1/3 proporcional)</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Aciertos: 0/0 · Nota: 0.00/10</span>
+        <button id="btn-timer" type="button" class="pill" title="Iniciar o pausar temporizador de 45 minutos">⏱ 45:00 · Iniciar</button>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 45</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar fallos (0)</button>
+        <button id="btn-finish" type="button" class="pill">Finalizar</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "tema": "Tema 2",
+    "block": "Planificación y TOD",
+    "q": "¿A qué pregunta responde la dimensión «plan» del diseño de investigación frente a la «estrategia»?",
+    "opts": [
+      "El plan responde al qué (anticipación de cuestiones) y la estrategia al cómo (solución del problema).",
+      "Ambas responden al qué, mientras que la estructura responde al cómo.",
+      "El plan define únicamente el análisis estadístico y la estrategia la hipótesis.",
+      "El plan responde al cómo y la estrategia al qué."
+    ],
+    "ans": 0,
+    "exp": "Plan = QUÉ (anticipa resultados, condiciones, tareas, medición); estructura = definición de variables; estrategia = CÓMO (control VE, muestreo, análisis).",
+    "id": 1
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Planificación y TOD",
+    "q": "¿Qué tres aspectos concretos integran la «estrategia» del diseño?",
+    "opts": [
+      "Planteamiento teórico, redacción del informe y difusión.",
+      "Control de variables extrañas, muestreo y análisis estadístico.",
+      "Definición nominal, ordinal e intervalar de los constructos.",
+      "Área temática, enfoque básico/aplicado y heurísticos."
+    ],
+    "ans": 1,
+    "exp": "En la diapositiva de planificación-estructura-estrategia, la estrategia agrupa control de VE, muestreo y análisis estadístico.",
+    "id": 2
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Planificación y TOD",
+    "q": "En la planificación del diseño, ¿qué aproximación analítica corresponde al esquema descriptivo u observacional?",
+    "opts": [
+      "Análisis covariacional.",
+      "Análisis categórico.",
+      "Ecuaciones estructurales.",
+      "Análisis de varianza."
+    ],
+    "ans": 1,
+    "exp": "Descriptivo/observacional → análisis categórico; selectivo/encuesta → análisis covariacional; experimental → análisis de varianza.",
+    "id": 3
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Planificación y TOD",
+    "q": "¿Qué aproximación analítica corresponde al esquema selectivo o de encuesta?",
+    "opts": [
+      "Análisis covariacional.",
+      "Pruebas de doble ciego.",
+      "Análisis de varianza.",
+      "Análisis categórico."
+    ],
+    "ans": 0,
+    "exp": "Según las coordenadas de planificación del Tema 2, el esquema selectivo o de encuesta se asocia al análisis covariacional.",
+    "id": 4
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Planificación y TOD",
+    "q": "¿Qué define la «validez de constructo» dentro de la teoría de validez?",
+    "opts": [
+      "Descartar interpretaciones alternativas de la relación causal.",
+      "La definición adecuada de las variables.",
+      "Que las inferencias del análisis estadístico sean correctas.",
+      "El grado en que los datos pueden generalizarse a la población."
+    ],
+    "ans": 1,
+    "exp": "Constructo = definición adecuada de variables; interna = descartar interpretaciones alternativas; externa = generalización; estadística = inferencias adecuadas.",
+    "id": 5
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Planificación y TOD",
+    "q": "¿Qué define la «validez estadística» según las diapositivas?",
+    "opts": [
+      "Que el experimentador desconozca la hipótesis del estudio.",
+      "Garantizar que las inferencias realizadas a partir del análisis estadístico de los datos sean adecuadas.",
+      "Que la muestra sea siempre elegida mediante conglomerados.",
+      "Que la variable dependiente se mida en escala de razón."
+    ],
+    "ans": 1,
+    "exp": "La validez estadística asegura que las inferencias derivadas del análisis estadístico sean adecuadas.",
+    "id": 6
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Planificación y TOD",
+    "q": "¿Cuál es el doble objetivo de la Teoría de la Optimización del Diseño?",
+    "opts": [
+      "Maximizar la variación sistemática y minimizar la variación error.",
+      "Minimizar la variación sistemática y maximizar la variación error.",
+      "Maximizar tanto las variables extrañas como el error de medida.",
+      "Sustituir el control experimental por el muestreo intencional."
+    ],
+    "ans": 0,
+    "exp": "La Teoría de la Optimización del Diseño persigue maximizar la variación sistemática (VI → VD) y minimizar la variación error.",
+    "id": 7
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Planificación y TOD",
+    "q": "¿Qué se entiende exactamente por «variación sistemática» en la Teoría de la Optimización del Diseño?",
+    "opts": [
+      "La variabilidad de la VD producida a partir de la manipulación de la VI.",
+      "Los cambios naturales ocurridos por maduración.",
+      "La diferencia entre la media y la moda de los sujetos.",
+      "La variabilidad causada por la fatiga y el azar."
+    ],
+    "ans": 0,
+    "exp": "Las diapositivas definen la variación sistemática como la variabilidad de la VD a partir de la manipulación de la VI.",
+    "id": 8
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Planificación y TOD",
+    "q": "¿Cuál de los siguientes recursos NO se cita como herramienta de planificación en el Tema 2?",
+    "opts": [
+      "Meta-análisis y revistas especializadas.",
+      "Heurísticos para potenciar el desarrollo conceptual.",
+      "Revisión mediante comités de prensa generalista.",
+      "Recursos informáticos para documentación y experimentos."
+    ],
+    "ans": 2,
+    "exp": "Las herramientas citadas son heurísticos, recursos informáticos, meta-análisis y fuentes documentales técnicas (revistas especializadas).",
+    "id": 9
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tipos de variables",
+    "q": "¿Por qué en Psicología trabajamos con «variables»?",
+    "opts": [
+      "Porque los atributos estudiados adoptan valores que varían entre sujetos e incluso dentro del mismo sujeto según el momento.",
+      "Porque es obligatorio ignorar las diferencias individuales.",
+      "Porque solo existen variables cualitativas nominales.",
+      "Porque en Psicología todos los atributos permanecen siempre constantes."
+    ],
+    "ans": 0,
+    "exp": "Una variable representa un atributo cuyos valores varían de un sujeto a otro y dentro del mismo sujeto en función del momento.",
+    "id": 10
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tipos de variables",
+    "q": "¿Qué característica define a la escala nominal?",
+    "opts": [
+      "Existe una unidad de medida arbitraria y un cero convencional.",
+      "Los números identifican pertenencia a un grupo o categoría sin jerarquía entre sí.",
+      "Los números indican orden pero no distancia constante.",
+      "Posee un cero absoluto que implica ausencia del atributo."
+    ],
+    "ans": 1,
+    "exp": "En la escala nominal los números sirven únicamente para etiquetar categorías sin orden ni magnitud (p. ej., 1 = hombres, 2 = mujeres).",
+    "id": 11
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tipos de variables",
+    "q": "En la escala ordinal, los números representan:",
+    "opts": [
+      "Múltiplos significativos a partir de un cero absoluto.",
+      "Una clasificación («mayor que» o «menor que») sin unidad de medida constante.",
+      "Una unidad de medida con cero convencional.",
+      "Únicamente etiquetas sin orden alguno."
+    ],
+    "ans": 1,
+    "exp": "Ejemplo de las diapositivas: 1 = estudios primarios, 2 = secundaria, 3 = bachillerato, 4 = estudios universitarios.",
+    "id": 12
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tipos de variables",
+    "q": "¿Cuál es la diferencia clave entre la escala de intervalo y la escala de razón?",
+    "opts": [
+      "En la de intervalo nunca pueden existir valores negativos.",
+      "En la de intervalo el cero es convencional; en la de razón el cero es absoluto (ausencia del atributo).",
+      "En la de razón no existe orden entre valores.",
+      "La de razón es una escala cualitativa y la de intervalo cuantitativa."
+    ],
+    "ans": 1,
+    "exp": "Intervalo: cero convencional y pueden existir negativos (temperatura). Razón: cero absoluto y múltiplos significativos (votos).",
+    "id": 13
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tipos de variables",
+    "q": "El número de pacientes atendidos en una clínica es una variable:",
+    "opts": [
+      "Cualitativa ordinal.",
+      "Cuantitativa continua.",
+      "Cualitativa nominal.",
+      "Cuantitativa discreta."
+    ],
+    "ans": 3,
+    "exp": "Las variables cuantitativas discretas solo adoptan valores enteros, careciendo de sentido los valores intermedios.",
+    "id": 14
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tipos de variables",
+    "q": "La talla, el peso o el tiempo de reacción son ejemplos de variables:",
+    "opts": [
+      "Cualitativas ordinales.",
+      "Cualitativas nominales.",
+      "Cuantitativas continuas.",
+      "Cuantitativas discretas."
+    ],
+    "ans": 2,
+    "exp": "En las continuas existen infinitas posibilidades de valores entre dos valores cualesquiera.",
+    "id": 15
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tipos de variables",
+    "q": "En un diseño experimental, ¿qué se entiende por «niveles» de una variable?",
+    "opts": [
+      "Las fuentes de error de medida de la encuesta.",
+      "Los valores que puede adoptar la variable independiente.",
+      "Las fases del método científico.",
+      "Los instrumentos empleados para registrar la VD."
+    ],
+    "ans": 1,
+    "exp": "En el esquema experimental, los niveles son los valores que adopta la VI.",
+    "id": 16
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tipos de variables",
+    "q": "¿Qué distingue la manipulación «directa» de la «indirecta» según la naturaleza de la variable?",
+    "opts": [
+      "En la directa el investigador asigna el nivel a cada unidad; en la indirecta el sujeto ya posee la variable y es seleccionado por ese valor.",
+      "La directa solo usa escalas nominales y la indirecta escalas de razón.",
+      "La directa es siempre intrasujeto y la indirecta siempre entregrupos.",
+      "En la directa no existe VI y en la indirecta sí."
+    ],
+    "ans": 0,
+    "exp": "Directa: cada unidad experimental recibe el nivel decidido por el investigador. Indirecta: la unidad ya posee la variable y se selecciona en función de ese valor.",
+    "id": 17
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tipos de variables",
+    "q": "Según la naturaleza de la investigación, cuando cada sujeto recibe todos los niveles de la VI hablamos de manipulación:",
+    "opts": [
+      "Indirecta.",
+      "No experimental.",
+      "Intrasujeto.",
+      "Entregrupos."
+    ],
+    "ans": 2,
+    "exp": "Entregrupos: cada grupo recibe un nivel de la VI. Intrasujeto: cada sujeto recibe todos los niveles.",
+    "id": 18
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tipos de variables",
+    "q": "En un diseño NO experimental, ¿cómo se denominan las variables según su función metodológica?",
+    "opts": [
+      "Solo variables dependientes.",
+      "Variables de intervalo y de razón.",
+      "Variables manipuladas directamente y variables bloqueadas.",
+      "Variables predictoras y variables criterio."
+    ],
+    "ans": 3,
+    "exp": "En diseños no experimentales se evita hablar de manipulación y se emplean los términos variables predictoras y variables criterio.",
+    "id": 19
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tipos de variables",
+    "q": "Según la capacidad teórico-explicativa, ¿qué tres dimensiones puede presentar la respuesta o VD?",
+    "opts": [
+      "Historia, maduración y regresión.",
+      "Cognitivo-subjetiva, conductual-motora y fisiológico-emocional.",
+      "Directa, indirecta e intermediaria.",
+      "Nominal, ordinal y de razón."
+    ],
+    "ans": 1,
+    "exp": "En el modelo estímulo → respuesta (con intermediarias u organísmicas), la VD puede ser cognitivo-subjetiva, conductual-motora o fisiológico-emocional.",
+    "id": 20
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Fuentes de VE",
+    "q": "El «rol de sujeto experimental» pertenece a las variables extrañas:",
+    "opts": [
+      "Originadas por la situación.",
+      "Exclusivas de la escala nominal.",
+      "Inherentes al diseño de investigación.",
+      "Originadas por los participantes."
+    ],
+    "ans": 3,
+    "exp": "Las VE originadas por los participantes comprenden características estables, fluctuantes y otros factores como el rol de sujeto experimental.",
+    "id": 21
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Fuentes de VE",
+    "q": "Las características fluctuantes de los participantes cobran especial importancia en:",
+    "opts": [
+      "Escalas nominales dicotómicas.",
+      "Encuestas transversales únicas.",
+      "Diseños post test simples de un minuto.",
+      "Investigaciones longitudinales."
+    ],
+    "ans": 3,
+    "exp": "Las diapositivas señalan explícitamente que las características fluctuantes (cambios conductuales) importan sobre todo en investigaciones longitudinales.",
+    "id": 22
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Fuentes de VE",
+    "q": "¿En qué consiste el «efecto Rosenthal»?",
+    "opts": [
+      "Sesgos de respuesta inducidos por la conducta y las expectativas del experimentador coherentes con su hipótesis.",
+      "Pérdida diferencial de participantes entre grupos.",
+      "Mejora debida únicamente al paso natural del tiempo.",
+      "Acercamiento a la media de puntuaciones extremas repetidas."
+    ],
+    "ans": 0,
+    "exp": "El efecto Rosenthal procede del experimentador (VE originada por la situación): sus expectativas y conducta sesgan las respuestas hacia su hipótesis.",
+    "id": 23
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Fuentes de VE",
+    "q": "La temperatura, la luz y el ruido pertenecen a la fuente de VE situacional denominada:",
+    "opts": [
+      "Tarea.",
+      "Características de la demanda.",
+      "Ambiente.",
+      "Efecto de transferencia."
+    ],
+    "ans": 2,
+    "exp": "Dentro de las VE originadas por la situación, el ambiente incluye temperatura, luz y ruido.",
+    "id": 24
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Fuentes de VE",
+    "q": "El nivel de dificultad percibido forma parte de la fuente de VE denominada:",
+    "opts": [
+      "Ambiente físico.",
+      "Efecto de orden.",
+      "Características de la demanda.",
+      "Variables estables de los participantes."
+    ],
+    "ans": 2,
+    "exp": "Las diapositivas ejemplifican las características de la demanda con el nivel de dificultad.",
+    "id": 25
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Fuentes de VE",
+    "q": "El efecto secuencial o carry over es una variable extraña:",
+    "opts": [
+      "Originada únicamente por el ambiente físico.",
+      "Propia exclusivamente de los diseños entregrupos.",
+      "Inherente al diseño de investigación (especialmente en diseños intrasujeto).",
+      "Equivalente a la validez externa de la muestra."
+    ],
+    "ans": 2,
+    "exp": "En los diseños intrasujeto, al pasar el sujeto por todos los tratamientos en una secuencia, estos pueden afectarse mutuamente (carry over).",
+    "id": 26
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Fuentes de VE",
+    "q": "¿Qué diferencia a los efectos de orden de los efectos de transferencia dentro del carry over?",
+    "opts": [
+      "Ambos significan exactamente lo mismo que el efecto Rosenthal.",
+      "La transferencia solo ocurre en entregrupos y el orden en encuestas.",
+      "El orden es permanente y la transferencia desaparece instantáneamente.",
+      "El orden depende de la posición en la secuencia (práctica, fatiga); la transferencia es un efecto relativamente permanente de un nivel previo."
+    ],
+    "ans": 3,
+    "exp": "Efectos de orden: práctica, fatiga (posición del nivel). Efectos de transferencia: efecto relativamente permanente de un nivel previo sobre el participante.",
+    "id": 27
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Validez interna",
+    "q": "¿Qué amenaza a la validez interna se produce cuando no queda claro qué variable es la causa y cuál el efecto?",
+    "opts": [
+      "Orden causal ambiguo.",
+      "Instrumentación.",
+      "Atrición.",
+      "Maduración."
+    ],
+    "ans": 0,
+    "exp": "El orden causal ambiguo surge cuando no está clara la secuencia temporal entre las variables.",
+    "id": 28
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Validez interna",
+    "q": "Utilizar participantes voluntarios que difieren en motivación entre condiciones ejemplifica la amenaza de:",
+    "opts": [
+      "Historia.",
+      "Instrumentación.",
+      "Selección.",
+      "Regresión a la media."
+    ],
+    "ans": 2,
+    "exp": "La amenaza de selección ocurre cuando las características de los participantes difieren sistemáticamente entre condiciones (ej.: voluntarios).",
+    "id": 29
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Validez interna",
+    "q": "Un acontecimiento externo concomitante al tratamiento que podría explicar el cambio observado se denomina:",
+    "opts": [
+      "Atrición.",
+      "Historia.",
+      "Maduración.",
+      "Reactivo de la prueba."
+    ],
+    "ans": 1,
+    "exp": "La historia alude a acontecimientos concomitantes al tratamiento que ofrecen una explicación alternativa del resultado.",
+    "id": 30
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Validez interna",
+    "q": "Los cambios naturales producidos en los participantes simplemente por el paso del tiempo constituyen la amenaza de:",
+    "opts": [
+      "Instrumentación.",
+      "Historia.",
+      "Selección.",
+      "Maduración."
+    ],
+    "ans": 3,
+    "exp": "La maduración son los cambios naturales asociados al paso del tiempo (crecimiento, experiencia propia, cansancio cíclico).",
+    "id": 31
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Validez interna",
+    "q": "Si seleccionamos a los alumnos con peores notas en un examen y en el siguiente mejoran sin intervención, debemos sospechar:",
+    "opts": [
+      "Regresión a la media.",
+      "Efecto Rosenthal.",
+      "Atrición diferencial.",
+      "Orden causal ambiguo."
+    ],
+    "ans": 0,
+    "exp": "Cuando se seleccionan puntuaciones extremas, en mediciones sucesivas tienden naturalmente a resultar menos extremas y más próximas a la media.",
+    "id": 32
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Validez interna",
+    "q": "La pérdida diferencial de participantes entre la condición experimental y la de control se denomina:",
+    "opts": [
+      "Instrumentación.",
+      "Atrición.",
+      "Maduración.",
+      "Reactivo de la prueba."
+    ],
+    "ans": 1,
+    "exp": "La atrición es la pérdida desigual de participantes entre condiciones, con riesgo de producir efectos artificiales.",
+    "id": 33
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Validez interna",
+    "q": "¿Qué amenaza ocurre cuando medir la VD más de una vez hace que la medida previa influya en la posterior?",
+    "opts": [
+      "Historia.",
+      "Instrumentación.",
+      "Reactivo de la prueba (efecto a la medida pre).",
+      "Regresión a la media."
+    ],
+    "ans": 2,
+    "exp": "El reactivo de la prueba o efecto a la medida pre aparece cuando las puntuaciones posteriores se deben en parte a haber realizado la medida previa.",
+    "id": 34
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Validez interna",
+    "q": "La creciente experiencia del evaluador manejando el aparato de registro es un ejemplo clásico de:",
+    "opts": [
+      "Selección no aleatoria.",
+      "Atrición.",
+      "Maduración del participante.",
+      "Instrumentación."
+    ],
+    "ans": 3,
+    "exp": "La instrumentación refiere cambios en la VD provocados por cambios en el propio instrumento de medida o en quien lo opera.",
+    "id": 35
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Validez interna",
+    "q": "¿A qué se refiere la amenaza denominada «efectos aditivos o interactivos»?",
+    "opts": [
+      "Al uso combinado de media y mediana.",
+      "A la suma de las medias marginales en un diseño factorial.",
+      "Al efecto de utilizar únicamente dos niveles en la VI.",
+      "A la combinación conjunta de varias de las amenazas anteriores a la validez interna."
+    ],
+    "ans": 3,
+    "exp": "Los efectos aditivos o interactivos suponen la actuación combinada de varias amenazas a la validez interna.",
+    "id": 36
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Técnicas de control",
+    "q": "¿Qué persiguen las técnicas de homogeneización?",
+    "opts": [
+      "Que las variables extrañas produzcan el mismo efecto en todas las condiciones experimentales.",
+      "Evitar medir la variable dependiente.",
+      "Asignar deliberadamente a los sujetos más motivados al grupo experimental.",
+      "Aumentar la variabilidad error entre grupos."
+    ],
+    "ans": 0,
+    "exp": "La homogeneización abarca aleatorización completa, constancia e igualación para igualar el impacto de las VE entre condiciones.",
+    "id": 37
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Técnicas de control",
+    "q": "¿Cuál es el principal inconveniente de la técnica de «constancia»?",
+    "opts": [
+      "Aumenta necesariamente la tasa de atrición.",
+      "No puede aplicarse a variables del ambiente como temperatura o ruido.",
+      "Solo funciona en encuestas transversales.",
+      "Impide determinar si la variable mantenida constante era efectivamente una variable relevante."
+    ],
+    "ans": 3,
+    "exp": "Al anular una VE dejándola fija en un único valor, no podemos comprobar si realmente tenía efecto sobre la VD.",
+    "id": 38
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Técnicas de control",
+    "q": "¿En qué consiste la técnica de «igualación»?",
+    "opts": [
+      "Hacer que los diferentes valores de la VE estén representados por igual en todos los niveles de la VI.",
+      "Mantener un único valor fijo de la VE para todos los sujetos.",
+      "Distribuir a los sujetos sin ningún criterio previo.",
+      "Eliminar la condición control del experimento."
+    ],
+    "ans": 0,
+    "exp": "A diferencia de la constancia (un único valor), la igualación reparte por igual todos los valores de la VE en cada nivel de la VI.",
+    "id": 39
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Técnicas de control",
+    "q": "Según la tabla del Tema 2, ¿cómo se controlan las VE procedentes de los «participantes» en un diseño intrasujeto?",
+    "opts": [
+      "No pueden controlarse.",
+      "Mediante contrabalanceo.",
+      "De forma automática.",
+      "Mediante aleatorización entre grupos."
+    ],
+    "ans": 2,
+    "exp": "Al pasar el mismo sujeto por todas las condiciones, las VE de los participantes quedan controladas automáticamente.",
+    "id": 40
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Técnicas de control",
+    "q": "Según la tabla del Tema 2, ¿qué técnica controla las VE procedentes de la «situación» tanto en entregrupos como en intrasujeto?",
+    "opts": [
+      "Control automático.",
+      "Contrabalanceo.",
+      "Homogeneización (constancia).",
+      "Ninguna técnica."
+    ],
+    "ans": 2,
+    "exp": "Las VE situacionales (luz, ruido, temperatura, instrucciones) se controlan mediante homogeneización por constancia en ambos tipos de manipulación.",
+    "id": 41
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Técnicas de control",
+    "q": "Según la tabla del Tema 2, ¿qué técnica controla las VE inherentes al «diseño» en estudios intrasujeto?",
+    "opts": [
+      "Constancia ambiental.",
+      "Control automático.",
+      "Muestreo por conglomerados.",
+      "Contrabalanceo."
+    ],
+    "ans": 3,
+    "exp": "El contrabalanceo ordena los tratamientos para distribuir equitativamente el error progresivo entre las condiciones intrasujeto.",
+    "id": 42
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Validez externa e instrumentos",
+    "q": "¿Cuál de las siguientes NO es una de las cinco facetas de generalización (validez externa) listadas en el Tema 2?",
+    "opts": [
+      "Contexto y variables moduladoras.",
+      "Muestra y tratamiento.",
+      "Variable dependiente.",
+      "Desviación típica."
+    ],
+    "ans": 3,
+    "exp": "Las cinco facetas de validez externa citadas son: muestra, tratamiento, variable dependiente, contexto y variables moduladoras.",
+    "id": 43
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Validez externa e instrumentos",
+    "q": "¿Cuál es un inconveniente señalado para el uso de ordenadores en investigación psicológica?",
+    "opts": [
+      "Imposibilidad de medir tiempos de reacción con precisión.",
+      "Reducen necesariamente el control experimental.",
+      "La aplicación automática puede privar al investigador de observar a sus participantes durante la tarea.",
+      "Impiden diseñar experimentos con varias variables."
+    ],
+    "ans": 2,
+    "exp": "Ventajas: complejidad, precisión temporal y control. Inconvenientes: elevado coste, programación y pérdida de observación directa.",
+    "id": 44
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Validez externa e instrumentos",
+    "q": "¿Qué medida de tendencia central separa por la mitad las observaciones ordenadas (50 % por debajo y 50 % por encima)?",
+    "opts": [
+      "Mediana.",
+      "Media.",
+      "Moda.",
+      "Desviación típica."
+    ],
+    "ans": 0,
+    "exp": "Media = promedio aritmético; mediana = valor que divide las observaciones al 50 %; moda = valor más frecuente; desviación típica = dispersión.",
+    "id": 45
+  }
+];
+    const EXAM_DURATION = 45 * 60;
+    const BLOCKS = ['Todos', ...Array.from(new Set(QUESTIONS.map(q => q.block)))];
+    let currentBlock = 'Todos';
+    let reviewMistakesMode = false;
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let answers = {};
+    let timerRemaining = EXAM_DURATION;
+    let timerInterval = null;
+    let timerStarted = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnFinish = document.getElementById('btn-finish');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+    const elBtnTimer = document.getElementById('btn-timer');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      elBtnTimer.className = 'pill';
+      if (timerRemaining <= 0) {
+        elBtnTimer.classList.add('timer-done');
+        elBtnTimer.textContent = '⏱ 00:00 · Tiempo';
+        return;
+      }
+      if (timerInterval !== null) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)}`;
+        return;
+      }
+      if (timerStarted) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)} · Pausa`;
+      } else {
+        elBtnTimer.textContent = `⏱ ${formatTime(EXAM_DURATION)} · Iniciar`;
+      }
+    }
+
+    function pauseTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        updateTimerUI();
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRemaining = EXAM_DURATION;
+      timerStarted = false;
+      updateTimerUI();
+    }
+
+    elBtnTimer.onclick = () => {
+      if (timerRemaining <= 0) return;
+      if (timerInterval !== null) {
+        pauseTimer();
+      } else {
+        timerStarted = true;
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            if (timerRemaining === 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+            }
+            updateTimerUI();
+          }
+        }, 1000);
+        updateTimerUI();
+      }
+    };
+
+    function calcScore(list) {
+      const answered = list.filter(q => answers[q.id] !== undefined);
+      const correct = answered.filter(q => answers[q.id] === q.ans).length;
+      const wrong = answered.length - correct;
+      const unanswered = list.length - answered.length;
+      const net = correct - wrong / 3;
+      const grade = list.length ? Math.max(0, (net / list.length) * 10) : 0;
+      return { answered, correct, wrong, unanswered, net, grade };
+    }
+
+    function getMistakes() {
+      return QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.ans);
+    }
+
+    function updateStats() {
+      const targetList = reviewMistakesMode ? deck : (currentBlock === 'Todos' ? QUESTIONS : QUESTIONS.filter(q => q.block === currentBlock));
+      const { answered, correct, grade } = calcScore(targetList);
+      elScore.textContent = `Aciertos: ${correct}/${answered.length} · Nota: ${grade.toFixed(2)}/10`;
+
+      const mistakes = getMistakes();
+      if (mistakes.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar fallos (${mistakes.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      BLOCKS.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const chosen = answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const letters = ['a', 'b', 'c', 'd'];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      const label = q.tema && q.block !== q.tema ? `${q.tema} · ${q.block}` : q.block;
+      meta.innerHTML = `<span>Bloque: <strong>${label}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+        let cls = 'opt-btn';
+        if (isAnswered) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        btn.className = cls;
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'opt-letter';
+        letterSpan.textContent = `${letters[i]})`;
+        const textSpan = document.createElement('span');
+        textSpan.textContent = optText;
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+        btn.onclick = () => {
+          answers[q.id] = i;
+          render();
+        };
+        optsWrap.appendChild(btn);
+      });
+      card.appendChild(optsWrap);
+
+      if (isAnswered) {
+        const ok = chosen === q.ans;
+        const fb = document.createElement('div');
+        fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+        const strong = document.createElement('strong');
+        strong.textContent = ok ? 'Correcta.' : `Incorrecta (era la ${letters[q.ans]}).`;
+        fb.appendChild(strong);
+        fb.appendChild(document.createTextNode(' ' + q.exp));
+        card.appendChild(fb);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      pauseTimer();
+      const { answered, correct, wrong, unanswered, net, grade } = calcScore(deck);
+      const mistakesInDeck = answered.filter(q => answers[q.id] !== q.ans);
+      const elapsedSec = EXAM_DURATION - timerRemaining;
+      const elapsedLine = timerStarted
+        ? `<p style="font-size:0.88rem;color:#1b4965;margin-bottom:0.85rem;"><strong>Tiempo empleado:</strong> ${formatTime(elapsedSec)} de 45:00</p>`
+        : '';
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+            <strong style="font-size:1.08rem;">Resultado (${reviewMistakesMode ? 'Repaso de fallos' : currentBlock})</strong>
+            <span class="score-pill" style="font-size:1.05rem;font-weight:600;">Nota: ${grade.toFixed(2)} / 10</span>
+          </div>
+          <p style="font-size:0.93rem;color:#444;margin-bottom:0.45rem;">
+            <strong>Aciertos:</strong> ${correct} (+1) &nbsp;|&nbsp;
+            <strong>Fallos:</strong> ${wrong} (-1/3) &nbsp;|&nbsp;
+            <strong>Sin responder:</strong> ${unanswered} (0)
+          </p>
+          <p style="font-size:0.88rem;color:#666;margin-bottom:${timerStarted ? '0.45rem' : '1rem'};">
+            Puntuación neta: ${net.toFixed(2)} de ${deck.length} preguntas (${correct} − ${wrong}/3). Nota proporcional sobre 10.
+          </p>
+          ${elapsedLine}
+          <div class="pill-group">
+            ${mistakesInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${mistakesInDeck.length} fallo(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = mistakesInDeck;
+          mistakesInDeck.forEach(q => delete answers[q.id]);
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnFinish.onclick = () => { renderSummary(); };
+    elBtnMistakes.onclick = () => {
+      const m = getMistakes();
+      if (!m.length) return;
+      reviewMistakesMode = true;
+      deck = [...m];
+      m.forEach(q => delete answers[q.id]);
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      answers = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      resetTimer();
+      render();
+    };
+
+    updateTimerUI();
+    render();
+  </script>
+</body>
+</html>

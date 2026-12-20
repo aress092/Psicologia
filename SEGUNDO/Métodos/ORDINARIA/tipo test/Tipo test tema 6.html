@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipo test Tema 6 — Esquema metodológico descriptivo | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../src/style.css?v=2" />
+  <style>
+    .quiz-shell { max-width: 840px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .quiz-header { margin-bottom: 1.25rem; }
+    .quiz-header h1 { font-size: 1.75rem; margin: 0.4rem 0 0.25rem; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(0,0,0,0.08); margin-bottom: 0.85rem; }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .pill { padding: 0.35rem 0.75rem; border-radius: 999px; border: 1px solid rgba(0,0,0,0.14); background: #fff; color: #444; font-size: 0.85rem; cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+    .pill:hover { border-color: #1b4965; color: #1b4965; }
+    .pill.active { background: #1b4965; border-color: #1b4965; color: #fff; font-weight: 500; }
+    .score-pill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; padding: 0.3rem 0.65rem; border-radius: 6px; background: #f0f6fa; color: #1b4965; border: 1px solid #cfe0ec; }
+    .progress-track { width: 100%; height: 6px; background: #e9eef2; border-radius: 999px; overflow: hidden; margin-bottom: 1rem; }
+    .progress-fill { height: 100%; background: #1b4965; transition: width 0.2s ease; }
+    .q-card { background: #fff; border: 1px solid rgba(0,0,0,0.09); border-radius: 12px; padding: 1.25rem; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    .q-meta { display: flex; justify-content: space-between; font-size: 0.82rem; color: #666; margin-bottom: 0.6rem; }
+    .q-text { font-size: 1.08rem; font-weight: 600; line-height: 1.45; margin-bottom: 1rem; color: #1a1a1a; }
+    .opts { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn { width: 100%; text-align: left; padding: 0.75rem 0.9rem; border-radius: 8px; border: 1px solid rgba(0,0,0,0.13); background: #fcfbfa; color: #222; font-size: 0.95rem; line-height: 1.4; cursor: pointer; display: flex; gap: 0.6rem; align-items: flex-start; font-family: inherit; transition: border-color 0.15s, background 0.15s; }
+    .opt-btn:hover:not(:disabled) { border-color: #1b4965; background: #f4f9fc; }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.correct { border-color: #1e7e34; background: #edf7ef; color: #155724; font-weight: 500; }
+    .opt-btn.wrong { border-color: #c82333; background: #fdf0f1; color: #721c24; }
+    .opt-btn.dimmed { opacity: 0.6; }
+    .opt-letter { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; flex-shrink: 0; }
+    .feedback { margin-top: 0.9rem; padding: 0.75rem 0.9rem; border-radius: 8px; font-size: 0.9rem; line-height: 1.45; border: 1px solid; }
+    .feedback.ok { background: #edf7ef; border-color: #b7dfb9; color: #155724; }
+    .feedback.ko { background: #fdf0f1; border-color: #f1b8be; color: #721c24; }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 1rem; flex-wrap: wrap; }
+    .btn-primary { background: #1b4965; color: #fff; border: 1px solid #1b4965; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.9rem; }
+    .btn-primary:disabled { opacity: 0.45; cursor: default; }
+    .btn-warn { background: #fff8e7; color: #8a5a00; border: 1px solid #d99b26; padding: 0.5rem 0.85rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.88rem; }
+    .pill.timer-running { background: #f0f6fa; border-color: #1b4965; color: #1b4965; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
+    .pill.timer-warn { background: #fff8e7; border-color: #d99b26; color: #8a5a00; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
+    .pill.timer-done { background: #fdf0f1; border-color: #c82333; color: #721c24; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a tipo test
+    </a>
+
+    <header class="quiz-header">
+      <h1>Tipo test Tema 6 — Esquema metodológico descriptivo</h1>
+      <p class="subtitle">25 preguntas rápidas de repaso · 45 min (4 alternativas · acierto +1 · fallo resta 1/3 proporcional)</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Aciertos: 0/0 · Nota: 0.00/10</span>
+        <button id="btn-timer" type="button" class="pill" title="Iniciar o pausar temporizador de 45 minutos">⏱ 45:00 · Iniciar</button>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 25</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar fallos (0)</button>
+        <button id="btn-finish" type="button" class="pill">Finalizar</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "tema": "Tema 6",
+    "block": "Características",
+    "q": "¿Qué demostró el estudio de Berk (1986) sobre el habla privada frente a los estudios de laboratorio?",
+    "opts": [
+      "Que el habla privada no existe en niños en edad escolar.",
+      "Que observar en el contexto natural del aula con un plan riguroso superaba las limitaciones del laboratorio.",
+      "Que Vygotsky y Piaget no estudiaron nunca el habla infantil.",
+      "Que el laboratorio siempre ofrece mayor validez externa que el aula."
+    ],
+    "ans": 1,
+    "exp": "Berk registró el habla privada en el aula durante periodos diarios aleatorizando el orden de observación de cada niño.",
+    "id": 1
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Características",
+    "q": "¿Cuáles son las cinco preguntas definitorias del diseño observacional en el Tema 6?",
+    "opts": [
+      "Qué, cómo, a quién, cuándo y dónde observar.",
+      "Hipótesis, VI, VD, VE y prueba t.",
+      "Plan, estructura, estrategia, muestra y estadística.",
+      "Quién, por qué, cuánto, validez y presupuesto."
+    ],
+    "ans": 0,
+    "exp": "El índice y desarrollo del Tema 6 giran en torno a qué, cómo, a quién, cuándo y dónde observar.",
+    "id": 2
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Características",
+    "q": "¿Cuál de los siguientes es un «nivel de análisis» recogido al decidir qué observar?",
+    "opts": [
+      "Continuo o por intervalos.",
+      "Especie, cultura, grupo, diada, individuo, proceso psicológico o componente psicológico.",
+      "Nominal, ordinal, intervalo o razón.",
+      "Retrospectivo o prospectivo."
+    ],
+    "ans": 1,
+    "exp": "La diapositiva 7 enumera exactamente esos siete niveles de análisis.",
+    "id": 3
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Características",
+    "q": "La relación madre-hijo, profesor-alumno o pareja corresponde al nivel de análisis:",
+    "opts": [
+      "Cultura.",
+      "Diada.",
+      "Especie.",
+      "Componente psicológico."
+    ],
+    "ans": 1,
+    "exp": "Las díadas agrupan interacciones de dos personas (madre-hijo, profesor-alumno, pareja).",
+    "id": 4
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Características",
+    "q": "Medir cuánto tiempo transcurre ANTES de que aparezca la conducta observada corresponde al parámetro:",
+    "opts": [
+      "Frecuencia.",
+      "Duración.",
+      "Latencia.",
+      "Intensidad."
+    ],
+    "ans": 2,
+    "exp": "Ocurrencia (¿aparece?), frecuencia (¿cuántas veces?), latencia (tiempo hasta que aparece), duración (cuánto dura), intensidad (magnitud).",
+    "id": 5
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Características",
+    "q": "Registrar únicamente si la conducta aparece o no durante el periodo de observación mide su:",
+    "opts": [
+      "Latencia.",
+      "Intensidad.",
+      "Frecuencia.",
+      "Ocurrencia."
+    ],
+    "ans": 3,
+    "exp": "La ocurrencia responde a si el fenómeno aparece durante el periodo de observación.",
+    "id": 6
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Características",
+    "q": "Medir la magnitud de un fenómeno (si es muy intenso o poco intenso) corresponde al parámetro:",
+    "opts": [
+      "Duración.",
+      "Latencia.",
+      "Intensidad.",
+      "Frecuencia."
+    ],
+    "ans": 2,
+    "exp": "La intensidad indica la magnitud de la conducta observada.",
+    "id": 7
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Características",
+    "q": "¿Cuál es la desventaja principal del registro INMEDIATO en observación?",
+    "opts": [
+      "Conlleva un alto riesgo de olvidar lo observado.",
+      "Impide usar cualquier código arbitrario.",
+      "Obliga a dejar de observar para anotar lo ocurrido.",
+      "Solo es válido en observación participante."
+    ],
+    "ans": 2,
+    "exp": "Inmediato: recuerda todo, pero deja de observar para anotar. Demorado: no deja de observar, pero riesgo de olvidar.",
+    "id": 8
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Características",
+    "q": "¿Cuál es el inconveniente principal del registro DEMORADO?",
+    "opts": [
+      "Riesgo de olvidar lo observado.",
+      "No poder registrar la frecuencia.",
+      "Interrumpir continuamente la observación para escribir.",
+      "Aumentar la reactividad por espejos unidireccionales."
+    ],
+    "ans": 0,
+    "exp": "El registro demorado permite observar sin pausas, pero se corre el riesgo de olvidar detalles.",
+    "id": 9
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Características",
+    "q": "¿Qué ventaja ofrece un código arbitrario frente a un registro narrativo?",
+    "opts": [
+      "Permite mezclar categorías solapadas sin problema.",
+      "No requiere observar previamente ni partir de estudios previos.",
+      "Es más claro, económico y sigue un proceso de elaboración más riguroso.",
+      "Carece de categorías definidas."
+    ],
+    "ans": 2,
+    "exp": "El código arbitrario se apoya en investigación previa, observación piloto y categorías homogéneas, exhaustivas y excluyentes.",
+    "id": 10
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Características",
+    "q": "¿Qué tres propiedades deben cumplir las categorías de un código arbitrario?",
+    "opts": [
+      "Homogéneas (mismo nivel de generalidad/especificidad), exhaustivas y excluyentes.",
+      "Subjetivas, variables y no excluyentes.",
+      "Heterogéneas, parciales y redundantes.",
+      "Continuas, aleatorias y demoradas."
+    ],
+    "ans": 0,
+    "exp": "Esas propiedades aseguran que toda conducta relevante tenga una única categoría al mismo nivel de análisis.",
+    "id": 11
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tipos de diseños",
+    "q": "¿Qué define a la «observación natural»?",
+    "opts": [
+      "Tiene lugar en el contexto natural y el observador es un mero espectador que no interviene.",
+      "Se realiza en laboratorio con espejos unidireccionales y tres grupos aleatorios.",
+      "Se parte de dos condiciones experimentales manipuladas.",
+      "El observador introduce tareas estructuradas para provocar la conducta."
+    ],
+    "ans": 0,
+    "exp": "Ejemplo de las diapositivas: el estudio de Berk sobre habla privada en el aula.",
+    "id": 12
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tipos de diseños",
+    "q": "Pedir al profesor que muestre un cuento al niño para observar sus habilidades lectoras en el aula ejemplifica:",
+    "opts": [
+      "Experimento de campo con bloqueo.",
+      "Registro narrativo demorado.",
+      "Observación natural pura.",
+      "Observación estructurada."
+    ],
+    "ans": 3,
+    "exp": "La observación estructurada mantiene el contexto natural pero introduce tareas estructuradas para facilitar una conducta.",
+    "id": 13
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tipos de diseños",
+    "q": "¿Qué caracteriza al «experimento de campo» dentro de los tipos de diseños descriptivos?",
+    "opts": [
+      "El observador no puede comparar distintas situaciones.",
+      "Se desarrolla exclusivamente fuera del contexto natural.",
+      "Ausencia total de teoría previa y de intervención.",
+      "Contexto natural, teoría tentativa, mayor estructuración y al menos dos situaciones distintas de observación."
+    ],
+    "ans": 3,
+    "exp": "Ejemplo: Lepper, Greene y Nisbett (1973), con tres condiciones sobre recompensa y motivación intrínseca en el aula.",
+    "id": 14
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tipos de diseños",
+    "q": "En el estudio de Lepper, Greene y Nisbett (1973), ¿qué grupo pasó menos tiempo dibujando tras la intervención?",
+    "opts": [
+      "El grupo que recibió un premio inesperado al terminar.",
+      "El grupo al que se le prometió un premio antes de dibujar y esperaba recibirlo.",
+      "El grupo al que no se le ofreció ni dio premio.",
+      "Todos los grupos pasaron exactamente el mismo tiempo."
+    ],
+    "ans": 1,
+    "exp": "Prometer y esperar una recompensa externa redujo la motivación intrínseca frente a no ofrecerla o darla por sorpresa.",
+    "id": 15
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tipos de diseños",
+    "q": "Un antropólogo que convive con los miembros de la etnia que estudia realiza una:",
+    "opts": [
+      "Discontinuidad en la regresión.",
+      "Encuesta transversal.",
+      "Observación no participante.",
+      "Observación participante."
+    ],
+    "ans": 3,
+    "exp": "En la observación participante el observador forma parte de la situación, accediendo a información más detallada.",
+    "id": 16
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tipos de diseños",
+    "q": "¿En qué se distingue la observación NO participante?",
+    "opts": [
+      "El observador convive con los sujetos estudiados.",
+      "El observador no forma parte de la situación que observa.",
+      "El observador manipula la VI dentro del grupo.",
+      "El observador nunca usa un código arbitrario."
+    ],
+    "ans": 1,
+    "exp": "La observación no participante mantiene al observador externo a la situación estudiada.",
+    "id": 17
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Muestreo y registro",
+    "q": "A la hora de decidir «a quién observar», debe buscarse un equilibrio entre:",
+    "opts": [
+      "Reactividad y sesgo.",
+      "Representatividad y accesibilidad.",
+      "Inmediatez y olvido.",
+      "Latencia y duración."
+    ],
+    "ans": 1,
+    "exp": "La muestra debe ser representativa de la población equilibrando representatividad y accesibilidad.",
+    "id": 18
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Muestreo y registro",
+    "q": "Observar los primeros 10 segundos de interacción del niño con un juguete nuevo es un ejemplo de muestreo temporal:",
+    "opts": [
+      "Aleatorio.",
+      "Por intervalos aleatorios.",
+      "Sistemático.",
+      "De situaciones."
+    ],
+    "ans": 2,
+    "exp": "En el muestreo temporal sistemático el investigador aplica un criterio fijo para elegir los periodos de observación.",
+    "id": 19
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Muestreo y registro",
+    "q": "Seleccionar periodos al azar como las 10:31, 11:13 y 12:59 corresponde al muestreo temporal:",
+    "opts": [
+      "Aleatorio.",
+      "Sistemático.",
+      "Continuo demorado.",
+      "Por cuotas."
+    ],
+    "ans": 0,
+    "exp": "En el muestreo temporal aleatorio los periodos de observación se seleccionan al azar.",
+    "id": 20
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Muestreo y registro",
+    "q": "¿Qué diferencia el registro continuo del registro por intervalos dentro de los periodos seleccionados?",
+    "opts": [
+      "El continuo registra todo el tiempo del periodo; el de intervalos intercala periodos de observación y de registro.",
+      "El continuo se realiza al azar y el de intervalos siempre de forma sistemática.",
+      "No existe diferencia práctica entre ambos.",
+      "El continuo solo sirve para latencia y el de intervalos para intensidad."
+    ],
+    "ans": 0,
+    "exp": "Continuo: registra sin interrupción durante el periodo. Por intervalos: intercala observación y registro.",
+    "id": 21
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Muestreo y registro",
+    "q": "¿Cuál es el objetivo del muestreo de situaciones («dónde observar»)?",
+    "opts": [
+      "Garantizar que las conductas observadas en un escenario sean representativas de otras situaciones.",
+      "Sustituir la muestra de participantes por una sola persona.",
+      "Eliminar la diferencia entre observación participante y no participante.",
+      "Evitar tener que definir categorías de observación."
+    ],
+    "ans": 0,
+    "exp": "Si solo observamos habla privada en el aula, debemos preguntarnos si es representativa de otros entornos.",
+    "id": 22
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Validez",
+    "q": "¿Qué problema ocurre cuando la presencia del observador altera la conducta espontánea de la persona observada?",
+    "opts": [
+      "Regresión a la media.",
+      "Sesgo del observador.",
+      "Reactividad.",
+      "Efecto techo."
+    ],
+    "ans": 2,
+    "exp": "La reactividad es la modificación de la conducta observada provocada por la presencia del observador.",
+    "id": 23
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Validez",
+    "q": "¿Qué dos soluciones propone el Tema 6 para reducir la reactividad?",
+    "opts": [
+      "Aumentar el número de preguntas del código arbitrario.",
+      "Informar detalladamente al observado de la hipótesis antes de empezar.",
+      "Convertir la observación natural en una encuesta postal.",
+      "Pasar desapercibido (p. ej., espejos unidireccionales) o introducirse gradualmente desestimando las primeras observaciones."
+    ],
+    "ans": 3,
+    "exp": "Ambas estrategias buscan minimizar la alteración conductual causada por sentirse observado.",
+    "id": 24
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Validez",
+    "q": "¿Cómo se soluciona el «sesgo del observador»?",
+    "opts": [
+      "Introduciendo al observador con espejos unidireccionales.",
+      "Pidiendo al observador que registre solo de forma demorada.",
+      "Eliminando el entrenamiento previo en el código.",
+      "Asegurando que el observador sea ciego a los objetivos e hipótesis de la investigación."
+    ],
+    "ans": 3,
+    "exp": "Si el observador conoce la hipótesis puede codificar en función de ella; se controla manteniéndolo ciego a los objetivos.",
+    "id": 25
+  }
+];
+    const EXAM_DURATION = 45 * 60;
+    const BLOCKS = ['Todos', ...Array.from(new Set(QUESTIONS.map(q => q.block)))];
+    let currentBlock = 'Todos';
+    let reviewMistakesMode = false;
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let answers = {};
+    let timerRemaining = EXAM_DURATION;
+    let timerInterval = null;
+    let timerStarted = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnFinish = document.getElementById('btn-finish');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+    const elBtnTimer = document.getElementById('btn-timer');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      elBtnTimer.className = 'pill';
+      if (timerRemaining <= 0) {
+        elBtnTimer.classList.add('timer-done');
+        elBtnTimer.textContent = '⏱ 00:00 · Tiempo';
+        return;
+      }
+      if (timerInterval !== null) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)}`;
+        return;
+      }
+      if (timerStarted) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)} · Pausa`;
+      } else {
+        elBtnTimer.textContent = `⏱ ${formatTime(EXAM_DURATION)} · Iniciar`;
+      }
+    }
+
+    function pauseTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        updateTimerUI();
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRemaining = EXAM_DURATION;
+      timerStarted = false;
+      updateTimerUI();
+    }
+
+    elBtnTimer.onclick = () => {
+      if (timerRemaining <= 0) return;
+      if (timerInterval !== null) {
+        pauseTimer();
+      } else {
+        timerStarted = true;
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            if (timerRemaining === 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+            }
+            updateTimerUI();
+          }
+        }, 1000);
+        updateTimerUI();
+      }
+    };
+
+    function calcScore(list) {
+      const answered = list.filter(q => answers[q.id] !== undefined);
+      const correct = answered.filter(q => answers[q.id] === q.ans).length;
+      const wrong = answered.length - correct;
+      const unanswered = list.length - answered.length;
+      const net = correct - wrong / 3;
+      const grade = list.length ? Math.max(0, (net / list.length) * 10) : 0;
+      return { answered, correct, wrong, unanswered, net, grade };
+    }
+
+    function getMistakes() {
+      return QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.ans);
+    }
+
+    function updateStats() {
+      const targetList = reviewMistakesMode ? deck : (currentBlock === 'Todos' ? QUESTIONS : QUESTIONS.filter(q => q.block === currentBlock));
+      const { answered, correct, grade } = calcScore(targetList);
+      elScore.textContent = `Aciertos: ${correct}/${answered.length} · Nota: ${grade.toFixed(2)}/10`;
+
+      const mistakes = getMistakes();
+      if (mistakes.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar fallos (${mistakes.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      BLOCKS.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const chosen = answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const letters = ['a', 'b', 'c', 'd'];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      const label = q.tema && q.block !== q.tema ? `${q.tema} · ${q.block}` : q.block;
+      meta.innerHTML = `<span>Bloque: <strong>${label}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+        let cls = 'opt-btn';
+        if (isAnswered) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        btn.className = cls;
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'opt-letter';
+        letterSpan.textContent = `${letters[i]})`;
+        const textSpan = document.createElement('span');
+        textSpan.textContent = optText;
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+        btn.onclick = () => {
+          answers[q.id] = i;
+          render();
+        };
+        optsWrap.appendChild(btn);
+      });
+      card.appendChild(optsWrap);
+
+      if (isAnswered) {
+        const ok = chosen === q.ans;
+        const fb = document.createElement('div');
+        fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+        const strong = document.createElement('strong');
+        strong.textContent = ok ? 'Correcta.' : `Incorrecta (era la ${letters[q.ans]}).`;
+        fb.appendChild(strong);
+        fb.appendChild(document.createTextNode(' ' + q.exp));
+        card.appendChild(fb);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      pauseTimer();
+      const { answered, correct, wrong, unanswered, net, grade } = calcScore(deck);
+      const mistakesInDeck = answered.filter(q => answers[q.id] !== q.ans);
+      const elapsedSec = EXAM_DURATION - timerRemaining;
+      const elapsedLine = timerStarted
+        ? `<p style="font-size:0.88rem;color:#1b4965;margin-bottom:0.85rem;"><strong>Tiempo empleado:</strong> ${formatTime(elapsedSec)} de 45:00</p>`
+        : '';
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+            <strong style="font-size:1.08rem;">Resultado (${reviewMistakesMode ? 'Repaso de fallos' : currentBlock})</strong>
+            <span class="score-pill" style="font-size:1.05rem;font-weight:600;">Nota: ${grade.toFixed(2)} / 10</span>
+          </div>
+          <p style="font-size:0.93rem;color:#444;margin-bottom:0.45rem;">
+            <strong>Aciertos:</strong> ${correct} (+1) &nbsp;|&nbsp;
+            <strong>Fallos:</strong> ${wrong} (-1/3) &nbsp;|&nbsp;
+            <strong>Sin responder:</strong> ${unanswered} (0)
+          </p>
+          <p style="font-size:0.88rem;color:#666;margin-bottom:${timerStarted ? '0.45rem' : '1rem'};">
+            Puntuación neta: ${net.toFixed(2)} de ${deck.length} preguntas (${correct} − ${wrong}/3). Nota proporcional sobre 10.
+          </p>
+          ${elapsedLine}
+          <div class="pill-group">
+            ${mistakesInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${mistakesInDeck.length} fallo(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = mistakesInDeck;
+          mistakesInDeck.forEach(q => delete answers[q.id]);
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnFinish.onclick = () => { renderSummary(); };
+    elBtnMistakes.onclick = () => {
+      const m = getMistakes();
+      if (!m.length) return;
+      reviewMistakesMode = true;
+      deck = [...m];
+      m.forEach(q => delete answers[q.id]);
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      answers = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      resetTimer();
+      render();
+    };
+
+    updateTimerUI();
+    render();
+  </script>
+</body>
+</html>

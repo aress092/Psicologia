@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preguntas cortas completo — Métodos y Diseños de Investigación | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../src/style.css?v=2" />
+  <style>
+    .quiz-shell { max-width: 820px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .quiz-header { margin-bottom: 1.25rem; }
+    .quiz-header h1 { font-size: 1.75rem; margin: 0.4rem 0 0.25rem; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(0,0,0,0.08); margin-bottom: 0.85rem; }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .pill { padding: 0.35rem 0.75rem; border-radius: 999px; border: 1px solid rgba(0,0,0,0.14); background: #fff; color: #444; font-size: 0.85rem; cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+    .pill:hover { border-color: #1b4965; color: #1b4965; }
+    .pill.active { background: #1b4965; border-color: #1b4965; color: #fff; font-weight: 500; }
+    .score-pill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; padding: 0.3rem 0.65rem; border-radius: 6px; background: #f0f6fa; color: #1b4965; border: 1px solid #cfe0ec; }
+    .progress-track { width: 100%; height: 6px; background: #e9eef2; border-radius: 999px; overflow: hidden; margin-bottom: 1rem; }
+    .progress-fill { height: 100%; background: #1b4965; transition: width 0.2s ease; }
+    .q-card { background: #fff; border: 1px solid rgba(0,0,0,0.09); border-radius: 12px; padding: 1.25rem; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    .q-meta { display: flex; justify-content: space-between; font-size: 0.82rem; color: #666; margin-bottom: 0.6rem; }
+    .q-text { font-size: 1.08rem; font-weight: 600; line-height: 1.45; margin-bottom: 0.85rem; color: #1a1a1a; }
+    .dev-input { width: 100%; min-height: 110px; padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #fcfbfa; font-family: inherit; font-size: 0.95rem; line-height: 1.45; resize: vertical; }
+    .dev-input:focus { outline: none; border-color: #1b4965; box-shadow: 0 0 0 3px rgba(27,73,101,0.12); }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    .model-box { margin-top: 0.9rem; padding: 0.9rem 1rem; border-radius: 8px; background: #f0f6fa; border: 1px solid #cfe0ec; font-size: 0.92rem; line-height: 1.5; color: #162636; }
+    .model-box ul { margin: 0.45rem 0 0 1.2rem; }
+    .model-box li { margin-bottom: 0.25rem; }
+    .eval-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    .btn-ok { background: #edf7ef; color: #155724; border: 1px solid #1e7e34; padding: 0.45rem 0.9rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.88rem; font-weight: 500; }
+    .btn-ko { background: #fdf0f1; color: #721c24; border: 1px solid #c82333; padding: 0.45rem 0.9rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.88rem; font-weight: 500; }
+    .btn-ok.selected { background: #1e7e34; color: #fff; }
+    .btn-ko.selected { background: #c82333; color: #fff; }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 1rem; }
+    .btn-primary { background: #1b4965; color: #fff; border: 1px solid #1b4965; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.9rem; }
+    .btn-primary:disabled { opacity: 0.45; cursor: default; }
+    .btn-warn { background: #fff8e7; color: #8a5a00; border: 1px solid #d99b26; padding: 0.5rem 0.85rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a preguntas cortas
+    </a>
+
+    <header class="quiz-header">
+      <h1>Preguntas cortas — Banco Completo (Temas 1–7 y Mini-casos)</h1>
+      <p class="subtitle">124 preguntas breves de desarrollo (2–4 líneas) filtrables por tema</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Dominadas: 0/0</span>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 124</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar pendientes (0)</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "id": 1,
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "¿Qué es la ciencia según las diapositivas y qué ámbitos quedan fuera de su objeto de estudio?",
+    "model": "Es la información que el ser humano ha ido adquiriendo sobre la Naturaleza y sobre sí mismo para obtener leyes universales, mediante el método científico y apoyada en la replicabilidad y el consenso. No todo es objeto de la ciencia: quedan fuera la astrología, la religión y la legislación.",
+    "keys": [
+      "Leyes universales mediante método científico.",
+      "Replicabilidad y consenso.",
+      "Fuera: astrología, religión y legislación."
+    ]
+  },
+  {
+    "id": 2,
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "Define brevemente qué es la metaciencia y qué relación guarda con la filosofía de la ciencia (Platón vs. Hume).",
+    "model": "La metaciencia es el estudio científico de la propia ciencia, impulsado por la evidencia sobre amenazas a la acumulación fiable de conocimiento. La filosofía de la ciencia ya planteó la dicotomía teoría-datos entre Platón (la realidad está en el mundo de las ideas) y el empirismo de Hume (la realidad procede de los sentidos y la experiencia).",
+    "keys": [
+      "Metaciencia: estudio científico de la propia ciencia.",
+      "Platón (mundo de las ideas) vs. Hume (experiencia/sentidos)."
+    ]
+  },
+  {
+    "id": 3,
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "¿Qué son el p-hacking y el HARKing, y qué medidas proponen Munafò et al. (2017) y Chambers (2017; 2019)?",
+    "model": "El p-hacking (data fishing o pesca de datos) es la comprobación automática de un gran número de hipótesis sobre un mismo conjunto de datos buscando combinaciones que muestren correlación, elevando falsos descubrimientos. El HARKing consiste en elaborar las hipótesis después de conocer los resultados. Frente a ello se propone el prerregistro, el apoyo y entrenamiento metodológico, fomentar la replicación, compartir datos en repositorios y el acceso abierto.",
+    "keys": [
+      "p-hacking: pesca de datos sobre un único conjunto.",
+      "HARKing: elaborar hipótesis tras ver resultados.",
+      "Mejoras: prerregistro, replicación, repositorios, acceso abierto."
+    ]
+  },
+  {
+    "id": 4,
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "Diferencia entre modelo, constructo y técnica en investigación psicológica.",
+    "model": "Un modelo es la representación de una parcela de la realidad para simular su funcionamiento (p. ej., memoria y ordenador). Un constructo denomina una variable no directamente observable a la que se accede de forma indirecta (p. ej., inteligencia). Una técnica son los procedimientos auxiliares específicos para realizar etapas particulares del método.",
+    "keys": [
+      "Modelo: simulación de la realidad.",
+      "Constructo: variable no observable directamente.",
+      "Técnica: procedimiento auxiliar específico."
+    ]
+  },
+  {
+    "id": 5,
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "Distingue método científico frente a diseño de investigación, e indica las dos vías de contrastación de una hipótesis.",
+    "model": "El método científico es el plan general de actuación y normativa reglada que emplea la ciencia para ampliar conocimientos; el diseño es la estrategia concreta para llevar a cabo una acción (decisiones de método, medida u organización de grupos). Una hipótesis (explicación tentativa) puede contrastarse por confirmación (buscar datos que la apoyen) o por falsación (buscar datos que la refuten).",
+    "keys": [
+      "Método: plan general reglado; diseño: estrategia concreta.",
+      "Hipótesis: confirmación vs. falsación."
+    ]
+  },
+  {
+    "id": 6,
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "Explica los tres supuestos del método científico: orden, determinismo y comprobabilidad.",
+    "model": "El orden supone que los fenómenos no ocurren aleatoriamente sino de forma ordenada (condición para teorías generales). El determinismo asume que existen acontecimientos anteriores que determinan cada hecho observado (cadenas causales). La comprobabilidad establece que cada eslabón de la cadena causal puede medirse y probarse, haciendo los problemas resolubles.",
+    "keys": [
+      "Orden: fenómenos no aleatorios.",
+      "Determinismo: causas anteriores.",
+      "Comprobabilidad: cada eslabón se mide y prueba."
+    ]
+  },
+  {
+    "id": 7,
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "Enumera los cinco requisitos y los tres objetivos del método científico.",
+    "model": "Los requisitos son objetividad (sin prejuicios ni sesgos), empiricismo (limitado a lo observable), repetibilidad (contrastable por otros científicos), parsimonia (explicaciones simples frente a complejas) y diseminación (publicación de hallazgos). Los objetivos son descripción, explicación y predicción.",
+    "keys": [
+      "Requisitos: objetividad, empiricismo, repetibilidad, parsimonia, diseminación.",
+      "Objetivos: descripción, explicación y predicción."
+    ]
+  },
+  {
+    "id": 8,
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "Diferencia los esquemas inductivo, deductivo e hipotético-deductivo, y señala los tres niveles del proceso de investigación.",
+    "model": "El esquema inductivo va de los datos a la teoría, el deductivo de la teoría a los datos y el hipotético-deductivo integra ambos (teoría → datos y datos → teoría). El proceso recorre de forma interactiva el nivel teórico-conceptual, el nivel técnico-metodológico y el nivel estadístico-analítico.",
+    "keys": [
+      "Inductivo (datos→teoría), deductivo (teoría→datos), hipotético-deductivo (ambos).",
+      "Niveles: teórico-conceptual, técnico-metodológico, estadístico-analítico."
+    ]
+  },
+  {
+    "id": 9,
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "Enumera en orden las seis fases de una investigación científica.",
+    "model": "1) Definición e identificación del problema; 2) elaboración de preguntas concretas e hipótesis contrastables; 3) establecimiento del procedimiento de recogida de datos y diseño; 4) análisis de los resultados obtenidos; 5) discusión de los resultados y conclusiones; y 6) elaboración del informe de investigación.",
+    "keys": [
+      "Problema → hipótesis → diseño/recogida.",
+      "Análisis → discusión/conclusiones → informe."
+    ]
+  },
+  {
+    "id": 10,
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "Cita y define brevemente las cuatro condiciones de causalidad.",
+    "model": "1) Contigüidad espacio-temporal y prioridad: el predictor ocurre antes del criterio en un intervalo óptimo. 2) Relevancia causal: ciertos eventos se asocian mejor con ciertas consecuencias. 3) Contingencia y covariación: aparición conjunta causa-efecto. 4) Conocimiento del individuo: conocimientos y creencias sobre la situación.",
+    "keys": [
+      "Contigüidad espacio-temporal y prioridad.",
+      "Relevancia causal, contingencia/covariación y conocimiento del individuo."
+    ]
+  },
+  {
+    "id": 11,
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "¿Qué es el diseño de investigación y cómo se diferencian sus tres dimensiones: plan, estructura y estrategia?",
+    "model": "El diseño abarca las estrategias concretas y operaciones previas a la plasmación real de la investigación. El plan responde al qué (anticipa resultados, condiciones, procedimiento y medición); la estructura define operativamente las variables independientes y dependientes; y la estrategia responde al cómo (control de variables extrañas, muestreo y análisis estadístico).",
+    "keys": [
+      "Plan = qué (anticipación).",
+      "Estructura = definición de variables.",
+      "Estrategia = cómo (control VE, muestreo, análisis)."
+    ]
+  },
+  {
+    "id": 12,
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "¿En qué consiste la Teoría de la Optimización del Diseño (TOD) y cuáles son sus dos objetivos?",
+    "model": "La Teoría de la Optimización del Diseño integra los aspectos que permiten planificar adecuadamente un diseño científico. Su doble objetivo es maximizar la variación sistemática (la variabilidad de la VD atribuible a la manipulación de la VI) y minimizar la variación error (procedente de variables extrañas y errores ajenos a la VI).",
+    "keys": [
+      "Maximizar la variación sistemática (VI → VD).",
+      "Minimizar la variación error (VE y ruido)."
+    ]
+  },
+  {
+    "id": 13,
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "Señala los tres esquemas de investigación y la aproximación analítica que corresponde a cada uno en la planificación.",
+    "model": "El esquema descriptivo u observacional se vincula al análisis categórico; el esquema selectivo o de encuesta se asocia al análisis covariacional; y el esquema experimental se orienta al análisis de varianza.",
+    "keys": [
+      "Descriptivo → análisis categórico.",
+      "Selectivo → análisis covariacional.",
+      "Experimental → análisis de varianza."
+    ]
+  },
+  {
+    "id": 14,
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "Define brevemente los cuatro tipos de validez de la teoría de validez (sin cálculos).",
+    "model": "Validez de constructo: definición adecuada de las variables. Validez interna: descartar interpretaciones alternativas de los resultados. Validez externa: garantizar un grado adecuado de generalización de los datos. Validez estadística: asegurar que las inferencias realizadas a partir del análisis estadístico sean adecuadas.",
+    "keys": [
+      "Constructo (definición de variables) e interna (descartar alternativas).",
+      "Externa (generalización) y estadística (inferencias del análisis)."
+    ]
+  },
+  {
+    "id": 15,
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "¿Qué cuatro herramientas apoyan la planificación de una investigación?",
+    "model": "Se emplean heurísticos (para potenciar el desarrollo conceptual y mejorar predicciones), recursos informáticos (documentación conceptual y ejecución de experimentos), el meta-análisis y las fuentes documentales relevantes sobre aspectos técnicos (revistas especializadas).",
+    "keys": [
+      "Heurísticos y recursos informáticos.",
+      "Meta-análisis y fuentes documentales (revistas)."
+    ]
+  },
+  {
+    "id": 16,
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "¿Qué es una variable en Psicología y por qué se distingue de las constantes de algunas ciencias físicas?",
+    "model": "Es la representación simbólica de una característica, atributo o propiedad de la unidad de observación. En Psicología trabajamos con variables porque los atributos estudiados adoptan valores numéricos que varían entre sujetos e incluso dentro del mismo sujeto según el momento, a diferencia de las constantes.",
+    "keys": [
+      "Representación simbólica de un atributo/propiedad.",
+      "Varía entre sujetos y dentro del mismo sujeto."
+    ]
+  },
+  {
+    "id": 17,
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "Diferencia las cuatro escalas de medida: nominal, ordinal, de intervalo y de razón.",
+    "model": "En la nominal los números solo identifican categorías sin jerarquía (p. ej., sexo); en la ordinal indican orden («mayor/menor que») sin unidad de medida constante (p. ej., nivel de estudios); en la de intervalo existe unidad de medida arbitraria, cero convencional y posibles valores negativos (p. ej., temperatura); y en la de razón el cero es absoluto (ausencia del atributo) y los múltiplos son significativos (p. ej., votos).",
+    "keys": [
+      "Nominal (categoría) y ordinal (orden sin unidad).",
+      "Intervalo (cero convencional) vs. razón (cero absoluto)."
+    ]
+  },
+  {
+    "id": 18,
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "Distingue variables cualitativas (no métricas) y cuantitativas (métricas), indicando los subtipos de estas últimas.",
+    "model": "Las cualitativas no implican magnitud e incluyen las nominales (género, estado civil) y las ordinales (nivel socioeconómico, respuesta a un tratamiento). Las cuantitativas sí implican magnitud numérica y se dividen en discretas (solo valores enteros sin intermedios con sentido, p. ej., número de hijos) y continuas (infinitos valores intermedios, p. ej., talla, peso o tiempo).",
+    "keys": [
+      "Cualitativas: nominal y ordinal (sin magnitud).",
+      "Cuantitativas: discretas (enteros) vs. continuas (infinitos valores)."
+    ]
+  },
+  {
+    "id": 19,
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "Diferencia las variables según su función metodológica en un diseño experimental frente a uno no experimental.",
+    "model": "En el diseño experimental se distinguen variables relevantes o predictoras —la VI (manipulada explícitamente, con distintos niveles) y las variables extrañas (no de interés, a controlar)— y la VD o criterio (medida). En el diseño no experimental no hay manipulación, por lo que se habla de variables predictoras y variables criterio.",
+    "keys": [
+      "Experimental: VI (manipulada, niveles), VE (a controlar) y VD (criterio).",
+      "No experimental: variables predictoras y variables criterio."
+    ]
+  },
+  {
+    "id": 20,
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "Explica los tipos de manipulación de la VI según la naturaleza de la variable y según la naturaleza de la investigación.",
+    "model": "Según la naturaleza de la variable, la manipulación es directa (cada unidad recibe el nivel que el investigador decide asignar) o indirecta (el sujeto ya posee la variable en cierta medida y se le selecciona por ese valor). Según la naturaleza de la investigación, es entregrupos (cada grupo recibe un nivel) o intrasujeto (cada sujeto recibe todos los niveles).",
+    "keys": [
+      "Naturaleza variable: directa vs. indirecta.",
+      "Naturaleza investigación: entregrupos vs. intrasujeto."
+    ]
+  },
+  {
+    "id": 21,
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "Cómo se clasifican las variables según su capacidad teórico-explicativa y qué tres dimensiones abarca la respuesta o VD?",
+    "model": "Parten del modelo teórico estímulo → respuesta incorporando variables intermediarias (organísmicas). La respuesta o VD puede manifestarse en tres dimensiones: cognitivo-subjetiva, conductual-motora y fisiológico-emocional.",
+    "keys": [
+      "Estímulo, intermediarias (organísmicas) y respuesta.",
+      "VD: cognitivo-subjetiva, conductual-motora, fisiológico-emocional."
+    ]
+  },
+  {
+    "id": 22,
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "Describe las fuentes de variables extrañas originadas por los participantes.",
+    "model": "Comprenden características estables —biológicas (edad, sexo), psicológicas (inteligencia, aptitudes) y sociales (nivel sociocultural y económico)—, características fluctuantes (cambios conductuales, especialmente relevantes en estudios longitudinales) y otros factores como el «rol de sujeto experimental».",
+    "keys": [
+      "Estables (biológicas, psicológicas, sociales).",
+      "Fluctuantes (estudios longitudinales) y rol de sujeto experimental."
+    ]
+  },
+  {
+    "id": 23,
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "Enumera y explica brevemente las variables extrañas originadas por la situación.",
+    "model": "Son el ambiente físico (temperatura, luz, ruido), las características de la demanda (nivel de dificultad), el experimentador (su conducta y expectativas coherentes con su hipótesis, o efecto Rosenthal), la situación experimental (por no ser un contexto natural) y la tarea (necesidad de explicar correctamente las instrucciones).",
+    "keys": [
+      "Ambiente y características de la demanda.",
+      "Experimentador (efecto Rosenthal), situación experimental y tarea."
+    ]
+  },
+  {
+    "id": 24,
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "¿Qué es el efecto Rosenthal y a qué fuente de procedencia de variables extrañas pertenece?",
+    "model": "Es el sesgo introducido por el experimentador cuando su conducta y sus expectativas provocan en los participantes respuestas coherentes con la hipótesis de la investigación. Pertenece a las variables extrañas originadas por la situación.",
+    "keys": [
+      "Expectativas/conducta del experimentador coherentes con su hipótesis.",
+      "Fuente: originadas por la situación."
+    ]
+  },
+  {
+    "id": 25,
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "¿Qué es el efecto secuencial o carry over y qué dos subtipos distingue en diseños intrasujeto?",
+    "model": "Es una variable extraña inherente al diseño intrasujeto: al recibir el mismo sujeto todos los tratamientos en una secuencia, estos pueden afectarse mutuamente. Incluye los efectos de orden (debidos a la posición del nivel en la secuencia, como práctica o fatiga) y los efectos de transferencia (efecto relativamente permanente que un nivel previo deja en el participante).",
+    "keys": [
+      "Carry over: tratamientos sucesivos se afectan mutuamente.",
+      "Efectos de orden (práctica, fatiga) vs. transferencia (efecto permanente)."
+    ]
+  },
+  {
+    "id": 26,
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "¿Qué significa asegurar la validez interna de una investigación y cómo se logra?",
+    "model": "Consiste en poder ofrecer explicaciones causales descartando explicaciones alternativas, de modo que los cambios en la VD solo puedan atribuirse a la VI. Se logra neutralizando las variables extrañas potenciales tras identificar sus fuentes de procedencia y aplicar las técnicas de control adecuadas.",
+    "keys": [
+      "Descartar explicaciones alternativas (VI causa VD).",
+      "Identificar fuentes de VE y aplicar técnicas de control."
+    ]
+  },
+  {
+    "id": 27,
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "Define las amenazas directas a la validez interna: orden causal ambiguo y selección.",
+    "model": "El orden causal ambiguo ocurre cuando no queda claro el orden temporal de ocurrencia entre las variables y se desconoce qué es causa y qué efecto. La selección se produce cuando las características de los participantes difieren sistemáticamente entre las condiciones (por ejemplo, al recurrir a voluntarios).",
+    "keys": [
+      "Orden causal ambiguo: duda sobre causa vs. efecto.",
+      "Selección: grupos sistemáticamente distintos (p. ej., voluntarios)."
+    ]
+  },
+  {
+    "id": 28,
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "Diferencia las amenazas de historia y maduración.",
+    "model": "La historia hace referencia a acontecimientos concomitantes al tratamiento (externos) que podrían explicar el resultado observado. La maduración se refiere a los cambios naturales que ocurren en los propios participantes con el paso del tiempo.",
+    "keys": [
+      "Historia: acontecimientos externos concomitantes al tratamiento.",
+      "Maduración: cambios naturales con el paso del tiempo."
+    ]
+  },
+  {
+    "id": 29,
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "¿En qué consiste la regresión a la media como amenaza a la validez interna?",
+    "model": "Aparece cuando se selecciona a los participantes a partir de puntuaciones extremas; por la propia naturaleza estadística de las puntuaciones, en mediciones sucesivas tienden a resultar menos extremas y más cercanas a la media, pudiendo confundirse con un efecto del tratamiento.",
+    "keys": [
+      "Selección por puntuaciones extremas.",
+      "Tendencia natural a acercarse a la media al volver a medir."
+    ]
+  },
+  {
+    "id": 30,
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "Define atrición y reactivo de la prueba (efecto a la medida pre).",
+    "model": "La atrición es la pérdida diferencial de participantes entre las distintas condiciones, con riesgo de producir efectos artificiales. El reactivo de la prueba ocurre cuando la VD se mide más de una vez y las puntuaciones posteriores se ven influidas en parte por las medidas tomadas previamente.",
+    "keys": [
+      "Atrición: pérdida diferencial de participantes entre condiciones.",
+      "Reactivo de la prueba: la medida previa altera las posteriores."
+    ]
+  },
+  {
+    "id": 31,
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "Explica las amenazas de instrumentación y de efectos aditivos o interactivos.",
+    "model": "La instrumentación alude a cambios en la medida de la VD provocados por alteraciones en el propio instrumento (p. ej., la experiencia adquirida por el evaluador con el aparato de registro). Los efectos aditivos o interactivos consisten en la combinación conjunta de varias de las amenazas anteriores a la validez interna.",
+    "keys": [
+      "Instrumentación: cambios en el instrumento/evaluador.",
+      "Aditivos/interactivos: combinación de varias amenazas."
+    ]
+  },
+  {
+    "id": 32,
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "Explica las técnicas de homogeneización (aleatorización completa, constancia e igualación) e indica el inconveniente de la constancia.",
+    "model": "Buscan que las VE produzcan el mismo efecto en todas las condiciones: la aleatorización completa reparte al azar a los sujetos; la constancia fija la VE en un único valor (temperatura, luz, ruido); y la igualación representa por igual los distintos valores de la VE en todos los niveles de la VI. El inconveniente de la constancia es que impide determinar si la VE era realmente relevante.",
+    "keys": [
+      "Aleatorización completa, constancia e igualación.",
+      "Inconveniente constancia: no saber si la VE era relevante."
+    ]
+  },
+  {
+    "id": 33,
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "¿Qué es el contrabalanceo y en qué tipo de manipulación se utiliza?",
+    "model": "El contrabalanceo consiste en ordenar los tratamientos experimentales de modo que el error progresivo se distribuya equitativamente entre todas las condiciones. Se utiliza en diseños intrasujeto para controlar variables extrañas inherentes al diseño.",
+    "keys": [
+      "Ordena tratamientos para repartir el error progresivo.",
+      "Aplica a diseños intrasujeto (VE inherentes al diseño)."
+    ]
+  },
+  {
+    "id": 34,
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "Resume la tabla de correspondencia entre fuente de VE (participantes, situación, diseño), manipulación (intrasujeto vs. entregrupos) y técnica de control.",
+    "model": "Las VE de participantes se controlan automáticamente en intrasujeto y por homogeneización (aleatorización) en entregrupos; las de situación, por homogeneización (constancia) en ambos; y las inherentes al diseño, por contrabalanceo en intrasujeto (no aplican en entregrupos).",
+    "keys": [
+      "Participantes: automático (intra) / aleatorización (entre).",
+      "Situación: constancia en ambos. Diseño: contrabalanceo (intra)."
+    ]
+  },
+  {
+    "id": 35,
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "¿Qué cinco facetas deben considerarse al generalizar resultados (validez externa) y qué ventajas/inconvenientes tiene el uso de ordenadores?",
+    "model": "La validez externa se evalúa en muestra, tratamiento, VD, contexto y variables moduladoras. Los ordenadores permiten diseños complejos, gran precisión temporal y control experimental, pero implican elevado coste, programación y privan al investigador de observar directamente a los participantes durante la tarea.",
+    "keys": [
+      "Generalizar: muestra, tratamiento, VD, contexto, moduladoras.",
+      "Ordenadores: precisión/control vs. coste/sin observación directa."
+    ]
+  },
+  {
+    "id": 36,
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "¿Qué cinco requisitos debe cumplir el esquema experimental para establecer relaciones causales?",
+    "model": "El investigador manipula la VI; la VD debe covariar al cambiar los niveles de la VI; la VI debe anteceder temporalmente a la medición de la VD; deben descartarse causas alternativas mediante control experimental; y se aplica la aleatorización para asignar las unidades de observación a los grupos.",
+    "keys": [
+      "Manipulación, covariación y antecedencia.",
+      "Control experimental (descartar alternativas) y aleatorización."
+    ]
+  },
+  {
+    "id": 37,
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "Diferencia el diseño de grupos aleatorios del diseño de grupos aleatorios con bloques.",
+    "model": "En el de grupos aleatorios los participantes se asignan directamente al azar al grupo experimental o al control. En el de bloques se mide previamente una VE relevante (p. ej., CI), se agrupa a los sujetos en bloques homogéneos (alto, medio, bajo) —pasando de variable extraña a bloqueada— y se asigna al azar dentro de cada bloque.",
+    "keys": [
+      "Grupos aleatorios: azar directo a experimental/control.",
+      "Con bloques: mide VE, crea bloques y asigna al azar dentro de cada uno."
+    ]
+  },
+  {
+    "id": 38,
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "¿Qué diferencia la asignación de grupos frente a la asignación de individuos en diseños entregrupos?",
+    "model": "Cuando no es posible asignar aleatoriamente a cada individuo por separado (p. ej., evaluar un método educativo en dos colegios), se asignan aleatoriamente grupos intactos (como cursos completos) a la condición experimental o a la condición control.",
+    "keys": [
+      "Imposibilidad práctica de aleatorizar individuos aislados.",
+      "Asignación aleatoria de grupos completos (p. ej., cursos)."
+    ]
+  },
+  {
+    "id": 39,
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "Explica qué son el control por placebo y el procedimiento de doble ciego.",
+    "model": "El control por placebo añade un grupo que recibe una sustancia o intervención inerte para aislar el efecto placebo (mejora debida a las expectativas del participante). En el doble ciego, ni el participante ni quien administra la prueba conocen si se pertenece al grupo experimental o al control.",
+    "keys": [
+      "Placebo: controla expectativas del participante.",
+      "Doble ciego: ni sujeto ni evaluador conocen la condición."
+    ]
+  },
+  {
+    "id": 40,
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "¿Qué prueba estadística se emplea en entregrupos para dos grupos frente a más de dos, y cómo influye la variabilidad interna?",
+    "model": "Para comparar dos grupos se emplea la prueba t de diferencia de medias; para comparar dos o más grupos se utiliza el ANOVA (estadístico F, basado en la varianza). Una alta variabilidad dentro de cada grupo solapa las distribuciones y dificulta detectar diferencias, problema que se reduce con grupos homogéneos (asignación aleatoria, bloqueo o gemelos).",
+    "keys": [
+      "2 grupos: prueba t; ≥2 grupos: ANOVA (F).",
+      "Alta variabilidad solapa distribuciones; reducirla homogeneizando."
+    ]
+  },
+  {
+    "id": 41,
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "¿Qué ventajas ofrecen los diseños intrasujeto y en qué situaciones no es posible aplicarlos?",
+    "model": "Al comparar a los mismos participantes en todas las condiciones, requieren menos sujetos (economía) y reducen la variabilidad entre condiciones controlando automáticamente las variables individuales. No pueden aplicarse cuando la VI implica atributos permanentes o irreversibles como la edad, el género o las lesiones.",
+    "keys": [
+      "Ventajas: menos participantes y menos variabilidad entre condiciones.",
+      "Límites: edad, género, lesiones."
+    ]
+  },
+  {
+    "id": 42,
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "Explica las cinco amenazas a la validez interna propias de los diseños intrasujeto.",
+    "model": "Aprendizaje (una condición enseña a resolver mejor la siguiente), fatiga (experimento más largo que cansa), motivación (pérdida de interés si se separan sesiones), persistencia (el efecto de un nivel previo no se ha extinguido al pasar al siguiente) y práctica (la repetición mejora las últimas tareas).",
+    "keys": [
+      "Aprendizaje, fatiga y motivación.",
+      "Persistencia (no extinción previa) y práctica."
+    ]
+  },
+  {
+    "id": 43,
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "¿En qué se diferencian la aleatorización simple y la aleatorización por bloques en diseños intrasujeto, y qué ventajas aporta la segunda?",
+    "model": "En la simple los ensayos o preguntas se presentan completamente al azar; en la por bloques se crea un bloque con todos los niveles de la VI, se aleatoriza el orden dentro de él y se repiten bloques sucesivos. La ventaja del bloqueo es evitar que un mismo tipo aparezca más de dos veces seguidas y repartir el efecto de práctica entre todas las condiciones.",
+    "keys": [
+      "Simple (azar total) vs. bloques (todos los niveles aleatorizados por bloque).",
+      "Ventajas: no más de 2 seguidos iguales y reparte práctica."
+    ]
+  },
+  {
+    "id": 44,
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "Explica las técnicas de control de reequilibrado y cuadrado latino.",
+    "model": "El reequilibrado presenta la misma secuencia en un orden y después en orden inverso (p. ej., mitad AB y mitad BA) para equilibrar la práctica. El cuadrado latino se emplea cuando hay más de dos niveles: forma una matriz de K² combinaciones donde cada nivel aparece exactamente una vez en cada posición ordinal (p. ej., ABC, BCA, CAB).",
+    "keys": [
+      "Reequilibrado: secuencia directa e inversa (AB / BA).",
+      "Cuadrado latino: K niveles = K², cada nivel una vez por posición."
+    ]
+  },
+  {
+    "id": 45,
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "¿Qué análisis estadísticos corresponden conceptualmente a los diseños intrasujeto?",
+    "model": "Cuando existen únicamente dos condiciones se recurre a una prueba de diferencia de medias (para muestras relacionadas). Cuando se comparan dos o más condiciones intrasujeto se emplea el ANOVA de medidas repetidas.",
+    "keys": [
+      "2 condiciones: diferencia de medias.",
+      "≥2 condiciones: ANOVA de medidas repetidas."
+    ]
+  },
+  {
+    "id": 46,
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "¿Qué es un diseño factorial y cómo se interpreta su nomenclatura (ej. 3×2 o 4×2×2)?",
+    "model": "Es un plan de investigación con más de una VI cuyos niveles se combinan para medir la VD. Cada número indica los niveles de una VI: un 3×2 tiene dos VIs (una de 3 niveles y otra de 2), y un 4×2×2 tiene tres VIs con 4, 2 y 2 niveles respectivamente. Pueden ser entregrupos, intrasujeto o mixtos.",
+    "keys": [
+      "Más de una VI con niveles combinados.",
+      "Cada dígito = niveles de una VI (3×2: dos VIs; 4×2×2: tres VIs)."
+    ]
+  },
+  {
+    "id": 47,
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "Define efecto principal, interacción entre VIs y efecto simple en un diseño factorial.",
+    "model": "El efecto principal es el efecto global de cada VI sobre la VD observando los promedios marginales. Existe interacción cuando el efecto de una VI depende del nivel de la otra (líneas no paralelas en el gráfico). Los efectos simples resultan de descomponer el efecto de una VI por separado en cada nivel de la otra.",
+    "keys": [
+      "Principal: efecto global (promedios).",
+      "Interacción: efecto depende de otra VI (no paralelas).",
+      "Simples: una VI dentro de cada nivel de la otra."
+    ]
+  },
+  {
+    "id": 48,
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "Explica los pasos exactos para interpretar un diseño factorial según exista o no interacción.",
+    "model": "Primero se comprueba si hay interacción. Si no la hay, se interpretan los efectos simples y los efectos principales (promedios). Si hay interacción y las pendientes de los efectos simples tienen el mismo signo, se interpretan ambos; si tienen distinto signo, los efectos principales no son interpretables (los promedios engañan) y solo se interpretan los efectos simples.",
+    "keys": [
+      "1º comprobar interacción.",
+      "No interacción o pendientes mismo signo → principales y simples.",
+      "Pendientes distinto signo → solo efectos simples."
+    ]
+  },
+  {
+    "id": 49,
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "¿Qué son los efectos techo y suelo y por qué generan falsas interacciones?",
+    "model": "Son límites en la escala de la VD: en el efecto techo no pueden obtenerse valores más altos aunque cambie la VI, y en el efecto suelo no pueden obtenerse valores más bajos. Ambos achatan las curvas en un extremo y pueden llevar a concluir falsamente que existe interacción entre las VIs.",
+    "keys": [
+      "Techo: límite superior de la VD; suelo: límite inferior.",
+      "Producen falsas interacciones."
+    ]
+  },
+  {
+    "id": 50,
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "En el ejemplo Luz/Sin Luz × Ejercicio/Sin Ejercicio sobre mejora en depresión (con luz: 10 vs 4; sin luz: 2 vs 2), ¿hay interacción? ¿Son interpretables los efectos principales?",
+    "model": "Sí hay interacción, pues las rectas no son paralelas (el ejercicio mejora 6 puntos con luz y 0 sin luz). Como las pendientes no son de signo opuesto (una es descendente y otra plana), en la interpretación de clase sí se analizan los efectos simples junto con la tendencia general, teniendo presente el papel modulador de la luz.",
+    "keys": [
+      "Sí hay interacción (líneas no paralelas: +6 con luz, 0 sin luz).",
+      "No hay inversión de signo: interpretar efectos simples."
+    ]
+  },
+  {
+    "id": 51,
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "¿En qué cuatro situaciones está indicado utilizar diseños de caso único y cuáles son sus tres fases?",
+    "model": "Se usan cuando no pueden conseguirse más participantes (p. ej., clínica), se requiere intervención inmediata, no hay sujetos control (el sujeto es su propio control) o se estudian procesos básicos con base biológica. Constan de tres fases: establecer la línea de base (LB), aplicar la intervención e interpretar los resultados.",
+    "keys": [
+      "Sin más sujetos, urgencia, sin control, procesos básicos.",
+      "Fases: línea de base, intervención, interpretación."
+    ]
+  },
+  {
+    "id": 52,
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "Compara las ventajas y limitaciones de los diseños de caso único AB y ABAB.",
+    "model": "El AB (línea de base y tratamiento) evita retirar el tratamiento cuando hacerlo implicaría un retroceso, pero no descarta variables enmascaradas como el efecto placebo. El ABAB añade retirada y reintroducción, logrando mayor validez interna al disociar el tratamiento de las vivencias del paciente, aunque provoca un retroceso temporal.",
+    "keys": [
+      "AB: no retira tratamiento; vulnerable a enmascaradas/placebo.",
+      "ABAB: mayor validez interna, pero retroceso en segunda fase A."
+    ]
+  },
+  {
+    "id": 53,
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "Explica la lógica del diseño de línea de base múltiple (AB, AAB, AAAB) y su requisito esencial.",
+    "model": "Evita retirar el tratamiento registrando la línea de base de varias conductas, situaciones o sujetos y aplicando la intervención de forma secuencial y escalonada. Su requisito esencial es que las conductas seleccionadas sean independientes entre sí; de lo contrario no pueden establecerse relaciones causales.",
+    "keys": [
+      "Aplicación escalonada (AB, AAB, AAAB) sin retirada.",
+      "Requisito: conductas independientes."
+    ]
+  },
+  {
+    "id": 54,
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "Enumera las tres modalidades del diseño de línea de base múltiple.",
+    "model": "1) Varios registros del mismo individuo en diferentes condiciones (p. ej., casa, amigos, trabajo); 2) diferentes variables del mismo individuo en una sola condición (p. ej., asertividad y relajación antes de beber); y 3) varios individuos observados en la misma variable y condición (p. ej., en una institución).",
+    "keys": [
+      "Mismo sujeto en distintas condiciones.",
+      "Distintas variables en una condición; varios individuos en la misma."
+    ]
+  },
+  {
+    "id": 55,
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "¿Qué es la reactividad positiva y qué otras amenazas afectan a la validez interna y externa en caso único?",
+    "model": "La reactividad positiva es el cambio favorable producido por el mero hecho de estar en tratamiento y no por el tratamiento en sí. Además amenazan la validez interna la historia personal, la maduración, la interacción sujeto×tratamiento y los límites del diseño AB (por ello algunos autores los consideran cuasiexperimentos). La validez externa es limitada, generalizándose solo a personas con el mismo problema.",
+    "keys": [
+      "Reactividad positiva: mejora por estar en tratamiento.",
+      "Interna: historia, maduración, sujeto×tratamiento, AB. Externa: limitada."
+    ]
+  },
+  {
+    "id": 56,
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "¿En qué cuatro situaciones NO conviene utilizar un diseño de caso único?",
+    "model": "No debe emplearse cuando es posible utilizar grupos, cuando la conducta de la línea de base es muy variable, cuando se desea comparar tratamientos (por problemas de interacción) o cuando se busca conocer la eficacia de un tratamiento para aplicarlo de forma generalizada.",
+    "keys": [
+      "Posible usar grupos o LB muy variable.",
+      "Comparar tratamientos o eficacia generalizada."
+    ]
+  },
+  {
+    "id": 57,
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "Resume brevemente la doble función de la aleatorización en métodos experimentales frente a métodos selectivos.",
+    "model": "En métodos experimentales, la aleatorización asigna al azar las unidades de investigación a los niveles de la VI, funcionando como una técnica para controlar variables extrañas (validez interna). En métodos selectivos, permite seleccionar al azar las unidades de la población, funcionando como una técnica de muestreo para asegurar la representatividad (validez externa).",
+    "keys": [
+      "Experimentales: asignación aleatoria → control de VE (validez interna).",
+      "Selectivos: selección aleatoria → muestreo representativo (validez externa)."
+    ]
+  },
+  {
+    "id": 58,
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "¿Qué caracteriza a los diseños cuasiexperimentales respecto a los experimentales y por qué se emplean en investigación aplicada?",
+    "model": "Se asemejan a los experimentales pero tienen un control insuficiente (generalmente no permiten asignación aleatoria ni invertir el orden de las condiciones), lo que dificulta establecer relaciones causales estrictas. Se emplean en investigación aplicada cuando se prioriza la validez externa y la generalización a la vida cotidiana.",
+    "keys": [
+      "Control insuficiente (sin asignación aleatoria).",
+      "Prioriza validez externa en contextos aplicados."
+    ]
+  },
+  {
+    "id": 59,
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "Explica el significado de los símbolos y líneas en los esquemas cuasiexperimentales (O, X, C, línea discontinua, ausencia de línea, línea ondulada).",
+    "model": "O representa observación/medida de la VD, X la aplicación del tratamiento (VI) y C la condición control. La línea discontinua separa grupos distintos no aleatorizados; la ausencia de línea indica que se trata de los mismos sujetos; y la línea ondulada señala cohortes contiguas del mismo centro.",
+    "keys": [
+      "O=medida, X=tratamiento, C=control.",
+      "Discontinua=grupos distintos; sin línea=mismos sujetos; ondulada=cohortes contiguas."
+    ]
+  },
+  {
+    "id": 60,
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "Describe el esquema del diseño pre-post test simple (O1 X O2) y su principal limitación.",
+    "model": "Se mide la VD una primera vez (O1), se aplica la intervención (X) y se vuelve a medir (O2) en un único grupo. Aunque una diferencia entre O2 y O1 sugiere eficacia, al carecer de grupo de comparación no permite descartar amenazas como historia, maduración o efectos de la medida previa.",
+    "keys": [
+      "Un solo grupo: O1 X O2.",
+      "Sin control externo: no descarta historia, maduración ni pretest."
+    ]
+  },
+  {
+    "id": 61,
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "¿En qué consiste el diseño pre-post con grupo control no equivalente (cuasi control en un segundo grupo)?",
+    "model": "Añade tras una línea discontinua un segundo grupo no asignado al azar pero lo más parecido posible al tratado (O1 C O2 frente a O1 X O2), medido en los mismos momentos. La intervención es eficaz si la mejoría del grupo tratado supera significativamente a la del grupo cuasi control.",
+    "keys": [
+      "O1 X O2 / línea discontinua / O1 C O2.",
+      "Sin aleatorización; comparar cambios entre ambos grupos."
+    ]
+  },
+  {
+    "id": 62,
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "Describe el esquema de los cuatro grupos de Solomon tal como aparece en el tema y su ventaja.",
+    "model": "Combina dos grupos con medida pre-test (O1 X O2 y O1 C O2) con dos grupos adicionales sin medida pre-test (X O3 y C O4), separados por líneas discontinuas. La repetición de mediciones proporciona una mayor verificación del efecto de la VI.",
+    "keys": [
+      "Dos grupos con pretest + dos sin pretest (XO3, CO4).",
+      "Mayor verificación del efecto de la VI."
+    ]
+  },
+  {
+    "id": 63,
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "¿Cómo funciona el diseño pre-post con cuasi control en una segunda variable dependiente y qué requisito deben cumplir Y y Z?",
+    "model": "Se aplica a los mismos sujetos (sin línea discontinua), midiendo dos conductas antes y después (O1.Y X O2.Y y O1.Z C O2.Z), pero interviniendo solo sobre Y. Requiere que Y y Z sean igualmente sensibles al mismo tratamiento (p. ej., economía de fichas); X es eficaz si cambia Y sin alterarse Z.",
+    "keys": [
+      "Mismos sujetos; dos VD igualmente sensibles (Y tratada, Z control).",
+      "Eficaz si varía Y y no varía Z."
+    ]
+  },
+  {
+    "id": 64,
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "Explica el diseño pre-post con cuasi control en una cohorte anterior y cómo se evalúa el efecto de X.",
+    "model": "Compara una cohorte previa sin tratamiento (O1 C O2) con una cohorte contigua y del mismo centro que recibe el tratamiento (O3 X O4), separadas por una línea ondulada. Para evaluar la influencia de X se compara la diferencia (O4 − O3) respecto a (O2 − O1).",
+    "keys": [
+      "Línea ondulada: cohortes contiguas mismo centro.",
+      "Comparar (O4 − O3) frente a (O2 − O1)."
+    ]
+  },
+  {
+    "id": 65,
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "Diferencia el diseño post test simple simultáneo del de cohortes, e indica su problema común.",
+    "model": "El simultáneo compara a la vez un grupo control y otro tratado en el mismo momento (C O1 / discontinua / X O1), mientras el de cohortes compara cohortes sucesivas en el mismo centro (C O1 / ondulada / X O2). En ambos falta medida pre-test y azar, por lo que no se sabe si las diferencias se deben al tratamiento o a que los grupos ya eran distintos.",
+    "keys": [
+      "Simultáneo (distintos centros a la vez) vs. cohortes (sucesivas mismo centro).",
+      "Problema: sin pretest ni azar."
+    ]
+  },
+  {
+    "id": 66,
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "¿Qué variantes amplían los diseños post test simples para mejorar la inferencia?",
+    "model": "Se utilizan los diseños con grupos duplicados (añadiendo un segundo grupo control y un segundo grupo tratado, tanto en versión simultánea como de cohortes) y los diseños con dos tratamientos alternativos (XI O1 y XII O1).",
+    "keys": [
+      "Grupos duplicados (simultáneo o cohortes).",
+      "Con dos tratamientos (XI O1 vs. XII O1)."
+    ]
+  },
+  {
+    "id": 67,
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "Define el diseño de series temporales interrumpidas (STI) simple y sus dos variantes de cuasi control.",
+    "model": "La STI simple toma múltiples observaciones antes y después del tratamiento en los mismos sujetos (O1 O2 O3 X O4 O5 O6). Puede reforzarse con cuasi control en un segundo grupo (añadiendo O1 O2 O3 C O4 O5 O6 tras línea discontinua) o con cuasi control en una segunda variable (Y tratada frente a Z no tratada).",
+    "keys": [
+      "Múltiples observaciones pre y post (O1 O2 O3 X O4 O5 O6).",
+      "Variantes: cuasi control en 2º grupo o en 2ª variable."
+    ]
+  },
+  {
+    "id": 68,
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "¿Por qué el ejemplo de las leyes de velocidad en Connecticut (1955) muestra la superioridad de la STI frente al pre-post simple?",
+    "model": "Mostrando solo 1955 y 1956 (pre-post simple), parecía que las medidas redujeron los accidentes, aunque era vulnerable a historia o tendencias previas. Al analizar la serie 1951–1959 se comprueba que el descenso 1955–1956 es equivalente a otras bajadas sin intervención (1951–1952, 1953–1954 y 1957–1958).",
+    "keys": [
+      "Pre-post (1955–1956): vulnerable a historia y tendencia previa.",
+      "STI (1951–1959): descensos similares ocurrieron sin nuevas medidas."
+    ]
+  },
+  {
+    "id": 69,
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "Explica el diseño de discontinuidad en la regresión y por qué tiene mejor validez interna que otros cuasiexperimentos.",
+    "model": "Aunque no haya asignación aleatoria, se conoce exactamente la variable cuantitativa pre-tratamiento y el punto de corte que asigna a los grupos (p. ej., <5 en Métodos recibe apoyo, ≥5 no). Si el tratamiento es eficaz, provoca una ruptura o discontinuidad en la tendencia lineal. Su uso típico es la educación compensatoria (Trochim, 1984).",
+    "keys": [
+      "Asignación conocida mediante variable cuantitativa y punto de corte.",
+      "Eficaz si produce discontinuidad en la tendencia lineal."
+    ]
+  },
+  {
+    "id": 70,
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "¿Qué función cumplen la prueba t, ANOVA/ANCOVA y la regresión lineal en los diseños cuasiexperimentales?",
+    "model": "Se usan para analizar los efectos del tratamiento ajustando las diferencias previas: pruebas t sobre puntuaciones de diferencias (post − pre), ANOVA para más de dos medias —con ANCOVA para controlar el influjo del pretest— y regresión lineal en la discontinuidad en la regresión para detectar cambios en la tendencia.",
+    "keys": [
+      "Prueba t (diferencias post−pre) y ANOVA/ANCOVA (ajuste pretest).",
+      "Regresión lineal (discontinuidad en la regresión)."
+    ]
+  },
+  {
+    "id": 71,
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "Enumera las siete amenazas a la validez interna destacadas en el esquema cuasiexperimental.",
+    "model": "Selección no aleatoria de la muestra, historia, maduración, reactivo de la prueba o adaptación a las pruebas, efectos de la instrumentación, regresión a la media y pérdidas no aleatorias de participantes (sesgos de atrición). En este esquema deben descartarse explícitamente una a una.",
+    "keys": [
+      "Selección, historia, maduración, reactivo de la prueba.",
+      "Instrumentación, regresión a la media y atrición."
+    ]
+  },
+  {
+    "id": 72,
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "¿Qué dos inconvenientes principales amenazan la validez externa en el esquema cuasiexperimental?",
+    "model": "Emplear un procedimiento que no garantice la representatividad de la muestra y seleccionar sujetos voluntarios, lo que introduce un sesgo muestral que limita la generalización de los resultados.",
+    "keys": [
+      "Falta de representatividad de la muestra.",
+      "Sesgo por elección de sujetos voluntarios."
+    ]
+  },
+  {
+    "id": 73,
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "Define la investigación selectiva (Dalenius, 1988) e indica sus cuatro características definitorias.",
+    "model": "Es la recogida sistemática de datos de poblaciones o muestras mediante entrevistas u otros instrumentos, sobre grupos amplios o dispersos. Sus características son: 1) ausencia de manipulación; 2) objetivo cuantitativo descriptivo; 3) preguntas como medio y respuestas como fuente; y 4) estudio de una muestra representativa.",
+    "keys": [
+      "Sin manipulación; datos cuantitativos.",
+      "Preguntas/respuestas sobre una muestra representativa."
+    ]
+  },
+  {
+    "id": 74,
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "¿Cuáles son las cuatro razones que justifican el uso del esquema selectivo?",
+    "model": "1) El tiempo y el costo impiden evaluar a toda la población; 2) el muestreo probabilístico garantiza la representatividad; 3) los procedimientos de medida estandarizados aseguran comparabilidad; y 4) aporta datos difícilmente disponibles con igual seguridad y validez en otras fuentes.",
+    "keys": [
+      "Tiempo/costo y muestreo probabilístico (representatividad).",
+      "Estandarización (comparabilidad) y acceso a datos válidos."
+    ]
+  },
+  {
+    "id": 75,
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "Diferencia el muestreo no probabilístico del probabilístico y describe los tipos circunstancial, intencional y bola de nieve.",
+    "model": "En el no probabilístico no puede calcularse la probabilidad de pertenencia; en el probabilístico sí. El circunstancial (errático o sin normas) elige por comodidad; el intencional procura representatividad según el criterio del investigador; y la bola de nieve identifica nuevos casos a partir de las unidades iniciales.",
+    "keys": [
+      "No probabilístico (sin probabilidad conocida) vs. probabilístico.",
+      "Circunstancial (comodidad), intencional (criterio), bola de nieve (en cadena)."
+    ]
+  },
+  {
+    "id": 76,
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "Distingue entre muestreo por cuotas y muestreo por rutas.",
+    "model": "Ambos son no probabilísticos. El muestreo por cuotas busca similitud con la población en criterios control prefijados (p. ej., sexo, edad, nacionalidad) fijando cuotas por categoría. El muestreo por rutas marca un recorrido al entrevistador, pero deja a su libre elección los criterios concretos de selección.",
+    "keys": [
+      "Cuotas: criterios control y cuotas por categoría.",
+      "Rutas: ruta fijada, selección a libre criterio."
+    ]
+  },
+  {
+    "id": 77,
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "Diferencia el muestreo aleatorio sin reposición del muestreo con reposición.",
+    "model": "En el aleatorio sin reposición (el más usado en Psicología), una vez elegido al azar un elemento de la población, no puede volver a ser seleccionado. En el aleatorio con reposición, cada elemento extraído se devuelve a la población antes de realizar la siguiente extracción.",
+    "keys": [
+      "Sin reposición: no vuelve a elegirse (más usado en Psicología).",
+      "Con reposición: se devuelve antes del siguiente sorteo."
+    ]
+  },
+  {
+    "id": 78,
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "Explica los subtipos probabilísticos: aleatorio sistemático, estratificado y por conglomerados.",
+    "model": "En el sistemático se selecciona un elemento cada k (coeficiente de elevación = población/muestra) sobre una lista. En el estratificado se divide la población en subpoblaciones y se extrae una submuestra de cada una. En conglomerados se seleccionan conglomerados al azar e ingresan en la muestra todos sus elementos.",
+    "keys": [
+      "Sistemático (cada k), estratificado (submuestra por estrato).",
+      "Conglomerados (todos los elementos del grupo elegido)."
+    ]
+  },
+  {
+    "id": 79,
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "Clasifica las encuestas según su finalidad.",
+    "model": "Pueden ser descriptivas (información de grandes grupos, como la prevalencia de depresión), analíticas y «explicativas» (relaciones entre variables y comparaciones entre subgrupos) o mixtas (combinan ambos propósitos).",
+    "keys": [
+      "Descriptivas (prevalencia).",
+      "Analíticas/explicativas (relaciones) y mixtas."
+    ]
+  },
+  {
+    "id": 80,
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "¿Qué es una encuesta transversal y qué permite estudiar?",
+    "model": "Recoge información en una muestra una sola vez y en un período de corta duración. Permite estimar la prevalencia de un problema y analizar diferencias entre subgrupos (sexo, nivel socioeconómico, escolaridad) para detectar posibles factores de riesgo.",
+    "keys": [
+      "Una sola recogida en período corto.",
+      "Prevalencia y diferencias entre subgrupos."
+    ]
+  },
+  {
+    "id": 81,
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "Compara los diseños longitudinales de poblaciones (series temporales) con los diseños de panel.",
+    "model": "Ambos miden dos o más veces para estudiar el cambio temporal. Los de poblaciones usan muestras diferentes de la misma población y sufren efectos de cohorte. Los de panel siguen a la misma muestra, evitando efectos de cohorte, pero sufren historia, condicionamiento de la muestra, altos costes y mortalidad experimental.",
+    "keys": [
+      "Poblaciones: muestras distintas → efectos de cohorte.",
+      "Panel: misma muestra → sin cohorte, pero condicionamiento/mortalidad/coste."
+    ]
+  },
+  {
+    "id": 82,
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "¿En qué consiste un diseño de cohortes y cuáles son sus tres inconvenientes principales?",
+    "model": "Estudia longitudinalmente varias cohortes de sujetos añadiendo nuevas cohortes para comparar y lograr representatividad (combinando lógica de poblaciones entre cohortes y de panel en los seguidos varias veces). Sus inconvenientes son el elevado costo, la mortalidad experimental y la complejidad del análisis de datos.",
+    "keys": [
+      "Varias cohortes seguidas longitudinalmente añadiendo nuevas.",
+      "Inconvenientes: costo, mortalidad y análisis complejo."
+    ]
+  },
+  {
+    "id": 83,
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "Define conceptualmente el coeficiente de correlación (r), la regresión y las ecuaciones estructurales (sin cálculos).",
+    "model": "La correlación r (entre −1 y 1) mide la intensidad y dirección lineal entre dos variables (0 = ausencia). La regresión (simple o múltiple) relaciona una criterio (Y) con una o más predictoras (X) con fines predictivos. Las ecuaciones estructurales son modelos multivariantes que permiten incluir errores de medida en ambos tipos de variables.",
+    "keys": [
+      "r (−1 a 1): intensidad/dirección.",
+      "Regresión: predictora(s) → criterio; ecuaciones estructurales: incluyen error de medida."
+    ]
+  },
+  {
+    "id": 84,
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "Explica los errores de no observación en el esquema selectivo.",
+    "model": "Ocurren cuando no se logra observar a toda la población objetivo. Comprenden errores de no cobertura (por fallos en el marco muestral), errores de no respuesta y errores muestrales.",
+    "keys": [
+      "No cobertura (marco muestral).",
+      "No respuesta y errores muestrales."
+    ]
+  },
+  {
+    "id": 85,
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "Explica los errores de medida y los errores de procesamiento en una encuesta.",
+    "model": "Los errores de medida impiden reflejar el verdadero valor de las características poblacionales y proceden del entrevistador, del propio instrumento y de la actitud del entrevistado. Los de procesamiento surgen en la codificación, la edición, la grabación de datos y la selección de la técnica estadística.",
+    "keys": [
+      "Medida: entrevistador, instrumento, entrevistado.",
+      "Procesamiento: codificación, edición, grabación y análisis."
+    ]
+  },
+  {
+    "id": 86,
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "¿Qué son los diseños ex post facto y en qué tres situaciones se utilizan?",
+    "model": "Significa «después de los hechos»: estudian fenómenos ya producidos sin manipulación experimental ni asignación aleatoria (se selecciona por valores ya poseídos). Se usan cuando la variable ya ocurrió, no es ético provocarla (accidentes) o es imposible manipularla (edad, sexo). Permiten inferencias razonables, no causalidad estricta.",
+    "keys": [
+      "Sin manipulación ni azar (seleccionar valores existentes).",
+      "Ya ocurrió, no ético o no manipulable; inferencias razonables."
+    ]
+  },
+  {
+    "id": 87,
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "Diferencia un diseño ex post facto retrospectivo de uno prospectivo con un ejemplo de cada uno.",
+    "model": "En el retrospectivo tanto la VI como la VD ya han sucedido: se mide la VD y se buscan posibles VIs hacia atrás (p. ej., personas que se han suicidado). En el prospectivo la VI ya tomó su valor pero la VD está por suceder: se selecciona según la VI y luego se mide la VD (p. ej., autoestima al inicio → rendimiento al final del curso).",
+    "keys": [
+      "Retrospectivo: VI y VD ya sucedieron (ej. suicidio).",
+      "Prospectivo: VI ya ocurrió, VD por suceder (ej. autoestima → rendimiento)."
+    ]
+  },
+  {
+    "id": 88,
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "¿Por qué en un estudio ex post facto prospectivo no puede hablarse de relación causal estricta pese a que la VI preceda a la VD?",
+    "model": "Porque el investigador no manipula activamente la VI ni asigna aleatoriamente a los participantes a sus niveles; simplemente los selecciona por poseer ya un determinado valor en dicha variable, impidiendo descartar otras variables extrañas asociadas.",
+    "keys": [
+      "No hay manipulación ni asignación aleatoria de la VI.",
+      "No se controlan totalmente variables extrañas previas."
+    ]
+  },
+  {
+    "id": 89,
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "¿Qué cinco preguntas definitorias estructuran el diseño observacional y qué mostró el estudio de Berk (1986)?",
+    "model": "Responde a qué, cómo, a quién, cuándo y dónde observar. Berk (1986) mostró que estudiar el habla privada en el aula (entorno natural, periodos diarios y orden aleatorizado) corregía la baja tasa hallada en el laboratorio al resolver adecuadamente esas decisiones.",
+    "keys": [
+      "Qué, cómo, a quién, cuándo y dónde.",
+      "Berk (1986): aula natural frente a laboratorio."
+    ]
+  },
+  {
+    "id": 90,
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "Enumera los siete niveles de análisis posibles al decidir qué observar.",
+    "model": "Los siete niveles contemplados en las diapositivas son: especie, cultura, grupo, diada, individuo, proceso psicológico y componente psicológico.",
+    "keys": [
+      "Especie, cultura, grupo, diada.",
+      "Individuo, proceso psicológico y componente psicológico."
+    ]
+  },
+  {
+    "id": 91,
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "Define los cinco parámetros conductuales que pueden registrarse en una observación: ocurrencia, frecuencia, latencia, duración e intensidad.",
+    "model": "Ocurrencia: si aparece el fenómeno en el periodo. Frecuencia: cuántas veces aparece. Latencia: tiempo que pasa antes de que ocurra. Duración: cuánto tiempo dura. Intensidad: magnitud del fenómeno (muy o poco intenso).",
+    "keys": [
+      "Ocurrencia (¿aparece?), frecuencia (¿cuántas veces?), latencia (antes de ocurrir).",
+      "Duración (cuánto dura) e intensidad (magnitud)."
+    ]
+  },
+  {
+    "id": 92,
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "Compara el registro inmediato con el registro demorado en observación.",
+    "model": "El registro inmediato permite recordar todo lo acontecido con fidelidad, pero obliga al observador a dejar de observar para anotar. El registro demorado permite observar de forma continua sin interrumpir la vigilancia, pero implica el riesgo de olvidar lo observado.",
+    "keys": [
+      "Inmediato: recuerda todo / deja de observar.",
+      "Demorado: no deja de observar / riesgo de olvidar."
+    ]
+  },
+  {
+    "id": 93,
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "Diferencia el registro narrativo del código arbitrario y señala qué requisitos deben cumplir las categorías de este último.",
+    "model": "El registro narrativo es un relato detallado de lo observado; el código arbitrario resulta más claro, económico y riguroso, apoyándose en estudios previos y observación piloto. Sus categorías deben ser homogéneas (mismo nivel de generalidad/especificidad), exhaustivas y excluyentes.",
+    "keys": [
+      "Narrativo (relato) vs. código arbitrario (más riguroso/económico).",
+      "Categorías: homogéneas, exhaustivas y excluyentes."
+    ]
+  },
+  {
+    "id": 94,
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "Diferencia la observación natural de la observación estructurada según el grado de estructuración.",
+    "model": "Ambas se desarrollan en el contexto natural. En la observación natural el observador es un mero espectador que no interviene en la actividad (p. ej., Berk). En la observación estructurada se introducen tareas estructuradas para facilitar que aparezca la conducta de interés (p. ej., pedir al profesor que muestre un cuento).",
+    "keys": [
+      "Natural: mero espectador sin intervención.",
+      "Estructurada: tareas estructuradas en contexto natural."
+    ]
+  },
+  {
+    "id": 95,
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "¿Qué caracteriza a un experimento de campo frente a la observación natural y estructurada?",
+    "model": "Se realiza en contexto natural, parte de una teoría tentativa y tiene el mayor nivel de estructuración, estableciendo al menos dos situaciones distintas cuya diferencia se atribuye a la causa investigada (como Lepper, Greene y Nisbett, 1973, sobre recompensa prometida y motivación intrínseca).",
+    "keys": [
+      "Contexto natural, teoría tentativa, mayor estructuración.",
+      "Al menos dos situaciones distintas (ej. Lepper et al., 1973)."
+    ]
+  },
+  {
+    "id": 96,
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "Distingue entre observación participante y observación no participante.",
+    "model": "En la observación participante el observador forma parte de la situación que observa, lo que facilita el acceso a información más detallada (p. ej., un antropólogo que convive con una etnia). En la no participante el observador permanece fuera de la situación observada.",
+    "keys": [
+      "Participante: forma parte, mayor detalle.",
+      "No participante: externo a la situación."
+    ]
+  },
+  {
+    "id": 97,
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "Explica el muestreo temporal sistemático frente al aleatorio, e indica qué es el muestreo de situaciones.",
+    "model": "En el muestreo temporal sistemático se aplica un criterio fijo para elegir los periodos (p. ej., primeros 10 s con un juguete); en el aleatorio los periodos se eligen al azar (p. ej., 10:31, 11:13, 12:59). El muestreo de situaciones («dónde observar») busca que los escenarios estudiados sean representativos de otros contextos.",
+    "keys": [
+      "Temporal sistemático (criterio) vs. aleatorio (azar).",
+      "Situaciones: representatividad entre escenarios."
+    ]
+  },
+  {
+    "id": 98,
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "Diferencia entre registro continuo y registro por intervalos una vez seleccionados los periodos.",
+    "model": "En el registro continuo se registra durante todo el tiempo que dura el periodo seleccionado. En el registro por intervalos solo se registran ciertos intervalos dentro del periodo, intercalando periodos de observación y periodos de registro.",
+    "keys": [
+      "Continuo: registra todo el periodo.",
+      "Por intervalos: intercala observación y registro."
+    ]
+  },
+  {
+    "id": 99,
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "¿Qué es la reactividad en observación y de qué dos maneras puede solucionarse?",
+    "model": "Es la alteración de la conducta de la persona observada causada por la presencia del observador. Se soluciona haciendo que el observador pase desapercibido (p. ej., con espejos unidireccionales) o introduciéndolo gradualmente en la situación y desestimando los datos de las primeras observaciones.",
+    "keys": [
+      "Presencia del observador altera conducta.",
+      "Espejos unidireccionales o entrada gradual descartando primeras medidas."
+    ]
+  },
+  {
+    "id": 100,
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "¿Qué es el sesgo del observador y cómo se controla?",
+    "model": "Ocurre cuando el observador conoce la hipótesis de la investigación y tiende a codificar las conductas en función de ella. Se soluciona haciendo que el observador sea ciego a los objetivos de la investigación.",
+    "keys": [
+      "Conocer la hipótesis distorsiona la codificación.",
+      "Solución: observador ciego a los objetivos."
+    ]
+  },
+  {
+    "id": 101,
+    "tema": "Tema 7 - Ética",
+    "block": "Tema 7 - Ética",
+    "q": "¿Qué dos comités existen antes de comenzar la investigación (SICEIA vs. CEIH) y cuándo corresponde acudir a cada uno?",
+    "model": "El Comité de Ética Provincial (SICEIA) es obligatorio cuando la investigación incluye pacientes del sistema sanitario (público o privado), datos clínicos o muestras biológicas. El Comité de Ética en Investigación Humana (CEIH) de la UGR corresponde al resto de investigaciones con humanos. Nunca debe investigarse sin su aprobación previa.",
+    "keys": [
+      "SICEIA: pacientes sanitarios, datos clínicos o muestras biológicas.",
+      "CEIH (UGR): resto de investigaciones. Aprobación esencial."
+    ]
+  },
+  {
+    "id": 102,
+    "tema": "Tema 7 - Ética",
+    "block": "Tema 7 - Ética",
+    "q": "Enumera los documentos requeridos en el trámite de solicitud ante el CEIH.",
+    "model": "1) Solicitud obligatoria al comité (modelo para proyectos, tesis o TFG/TFM); 2) hoja de información a participantes; 3) hoja de consentimiento informado; 4) hoja de revocación de consentimiento (si los datos no están anonimizados); 5) memoria del proyecto; y 6) cualquier otro documento relevante.",
+    "keys": [
+      "Solicitud, hoja de información, consentimiento.",
+      "Revocación (si no anonimizado), memoria y otros relevantes."
+    ]
+  },
+  {
+    "id": 103,
+    "tema": "Tema 7 - Ética",
+    "block": "Tema 7 - Ética",
+    "q": "¿Qué normas rigen la difusión de estudios y qué canales son prioritarios en la UGR?",
+    "model": "La información debe ser correcta y precisa, sin crear falsas expectativas (especialmente en estudios clínicos, para no confundir investigación con intervención probada). Son prioritarios los canales institucionales UGR (listas oficiales de correo, Canal UGR «Participación en estudios UGR» y SONA); si se difunde en redes para población no universitaria, la encuesta debe cumplir la LPD (p. ej., LimeSurvey).",
+    "keys": [
+      "Información precisa, sin falsas expectativas clínicas.",
+      "Canales: correo oficial, Canal UGR, SONA; encuestas en LimeSurvey."
+    ]
+  },
+  {
+    "id": 104,
+    "tema": "Tema 7 - Ética",
+    "block": "Tema 7 - Ética",
+    "q": "¿Qué canales de reclutamiento/comunicación están permitidos y cuáles incumplen la normativa de protección de datos?",
+    "model": "Están permitidos la plataforma SONA, el correo electrónico institucional y el teléfono/SMS (con autorización), aportando siempre nombre completo y correo institucional del responsable. Las aplicaciones comerciales de mensajería instantánea (WhatsApp, Telegram) y las redes sociales incumplen la normativa de protección de datos.",
+    "keys": [
+      "Permitidos: SONA, correo institucional, teléfono/SMS autorizado.",
+      "Prohibidos: WhatsApp, Telegram y redes sociales."
+    ]
+  },
+  {
+    "id": 105,
+    "tema": "Tema 7 - Ética",
+    "block": "Tema 7 - Ética",
+    "q": "¿Cómo se considera al estudiantado universitario y qué normas obligatorias aplican a su reclutamiento?",
+    "model": "El estudiantado universitario se considera participante vulnerable. Debe reclutarse siempre a través de SONA (CIMCYC) para garantizar anonimización/seudonimización y libre elección, comunicarse con él mediante PRADO o correo institucional (nunca WhatsApp/Telegram) y está prohibido pedir participación o realizar estudios durante las clases.",
+    "keys": [
+      "Participante vulnerable; reclutar mediante SONA.",
+      "PRADO/correo institucional; prohibido captar o hacer estudios en clase."
+    ]
+  },
+  {
+    "id": 106,
+    "tema": "Tema 7 - Ética",
+    "block": "Tema 7 - Ética",
+    "q": "¿Qué establece el principio de minimización en la recogida de datos personales?",
+    "model": "Establece que los datos personales recogidos deben ser adecuados, pertinentes y limitados a lo necesario en relación con los fines para los que son tratados. En la práctica, no deben recogerse datos que no se planee analizar.",
+    "keys": [
+      "Adecuados, pertinentes y limitados a lo necesario.",
+      "No recoger datos que no se vayan a analizar."
+    ]
+  },
+  {
+    "id": 107,
+    "tema": "Tema 7 - Ética",
+    "block": "Tema 7 - Ética",
+    "q": "¿Qué pasos deben seguirse en la recogida de datos en el laboratorio antes y después de la participación?",
+    "model": "Antes hay que explicar el objetivo y en qué consiste participar, entregar la hoja de información, recoger la firma del consentimiento informado (incluyendo repositorios o terceros) y disponer de hoja de revocación si procede. Al finalizar debe entregarse una hoja de información final sobre los objetivos y detalles relevantes.",
+    "keys": [
+      "Hoja de información, firma de consentimiento y revocación.",
+      "Hoja de información final al acabar."
+    ]
+  },
+  {
+    "id": 108,
+    "tema": "Tema 7 - Ética",
+    "block": "Tema 7 - Ética",
+    "q": "¿Qué exigencia específica existe en los estudios con resonancia magnética para publicar los datos en repositorios abiertos?",
+    "model": "Dado que en resonancia magnética no es posible una anonimización completa (ni siquiera tras técnicas como el defacing), es obligatorio solicitar un consentimiento expreso específico del participante para poder publicar sus datos en repositorios abiertos especializados (como OpenNeuro).",
+    "keys": [
+      "No es posible anonimización completa (ni con defacing).",
+      "Requiere consentimiento expreso para repositorios abiertos."
+    ]
+  },
+  {
+    "id": 109,
+    "tema": "Tema 7 - Ética",
+    "block": "Tema 7 - Ética",
+    "q": "¿Qué herramienta recomienda el CSIRC para encuestas online y qué elementos debe contener la cláusula informativa de protección de datos?",
+    "model": "Se recomienda LimeSurvey por las medidas de seguridad que aplica el CSIRC. La cláusula debe indicar el responsable (Universidad de Granada), la legitimación (arts. 6.1.e y 6.1.a RGPD), la finalidad, los destinatarios (avisando si hay sorteo de que se publicará el ganador) y los derechos de acceso, rectificación, supresión, oposición y limitación.",
+    "keys": [
+      "Herramienta: LimeSurvey (CSIRC).",
+      "Cláusula: responsable, legitimación, finalidad, destinatarios, derechos."
+    ]
+  },
+  {
+    "id": 110,
+    "tema": "Tema 7 - Ética",
+    "block": "Tema 7 - Ética",
+    "q": "¿Cómo y dónde deben almacenarse los datos personales o seudonimizados durante el estudio?",
+    "model": "En soporte digital deben guardarse en documentos protegidos con contraseña y ordenadores con contraseña y/o cifrado. En soporte impreso deben permanecer bajo llave en una habitación con acceso restringido. Solo pueden acceder los miembros del equipo de investigación.",
+    "keys": [
+      "Digital: contraseña y/o cifrado.",
+      "Impreso: bajo llave y acceso restringido al equipo."
+    ]
+  },
+  {
+    "id": 111,
+    "tema": "Tema 7 - Ética",
+    "block": "Tema 7 - Ética",
+    "q": "¿Quién debe custodiar los consentimientos informados al terminar la recogida y cuánto tiempo se conservan los datos personales?",
+    "model": "Al finalizar la recogida deben entregarse los consentimientos informados al/la Investigador/a Principal (IP), responsable de su custodia, archivo seguro y cumplimiento normativo. Los datos personales solo se conservan el tiempo necesario para la finalidad recabada (art. 5.1.e RGPD), aplicando los procedimientos CIMCYC de almacenamiento o destrucción.",
+    "keys": [
+      "Custodia: Investigador/a Principal (IP).",
+      "Conservación solo el tiempo necesario (art. 5.1.e RGPD)."
+    ]
+  },
+  {
+    "id": 112,
+    "tema": "Tema 7 - Ética",
+    "block": "Tema 7 - Ética",
+    "q": "Diferencia claramente entre anonimización y seudonimización.",
+    "model": "La anonimización convierte los datos personales en datos que no permiten identificar a ninguna persona (elimina identificadores directos y modifica indirectos para hacer imposible la reidentificación). La seudonimización mantiene la posibilidad de reidentificar a las personas si se dispone de información adicional.",
+    "keys": [
+      "Anonimización: reidentificación imposible.",
+      "Seudonimización: reidentificación posible con información adicional."
+    ]
+  },
+  {
+    "id": 113,
+    "tema": "Tema 7 - Ética",
+    "block": "Tema 7 - Ética",
+    "q": "¿Qué tres requisitos hacen que una base de datos depositada en un repositorio sea citable y reutilizable?",
+    "model": "1) Depositarla en un repositorio que asigne un identificador persistente (DOI), como Zenodo, OSF o Figshare; 2) incluir una licencia adecuada (CC0 1.0, CC BY 4.0 o CC BY-SA 4.0); y 3) documentar adecuadamente los datos (p. ej., un archivo Readme explicando variables opacas).",
+    "keys": [
+      "DOI (Zenodo, OSF, Figshare) y licencia (CC0/CC BY/CC BY-SA).",
+      "Documentación (archivo Readme)."
+    ]
+  },
+  {
+    "id": 114,
+    "tema": "Tema 7 - Ética",
+    "block": "Tema 7 - Ética",
+    "q": "¿Qué principios rigen la difusión final de resultados y a quién debe contactarse en el CIMCYC para publicarlos en la web?",
+    "model": "La información debe ser correcta y precisa, sin inducir a errores ni exagerar conclusiones no respaldadas por los datos. Para compartir noticias de resultados en la web o redes sociales del CIMCYC es necesario escribir a la Comisión de Divulgación (cimcycmedia@go.ugr.es).",
+    "keys": [
+      "Precisa, sin exageraciones ni conclusiones sin respaldo.",
+      "Comisión de Divulgación: cimcycmedia@go.ugr.es."
+    ]
+  },
+  {
+    "id": 115,
+    "tema": "Análisis de investigaciones",
+    "block": "Análisis de investigaciones",
+    "q": "Caso 1 (Loftus y Burns, 1982): Se asigna aleatoriamente a unos sujetos a ver un vídeo con choque emocional y a otros un vídeo sin choque emocional, midiendo después el recuerdo de lo ocurrido antes mediante cuestionario. Indica diseño, VI, VD, hipótesis y tipo de control.",
+    "model": "Es un diseño experimental entregrupos de grupos aleatorios. VI: choque emocional (vídeo emocional vs. no emocional); VD: recuerdo de lo previo (cuestionario). Hipótesis: el grupo con choque emocional recordará menos que el grupo sin choque. Control de VE de participantes mediante asignación aleatoria.",
+    "keys": [
+      "Experimental entregrupos de grupos aleatorios.",
+      "VI: choque emocional; VD: recuerdo; control: aleatorización."
+    ]
+  },
+  {
+    "id": 116,
+    "tema": "Análisis de investigaciones",
+    "block": "Análisis de investigaciones",
+    "q": "Caso 2: Para evaluar un nuevo método de estudio sobre las calificaciones, se mide el CI de los alumnos, se clasifican en alto, medio y bajo, y se asignan al azar dentro de cada nivel al grupo experimental o control. ¿Qué diseño es y cómo controla la VE?",
+    "model": "Es un diseño experimental entregrupos de grupos aleatorios con bloques. VI: método de estudio (nuevo vs. control); VD: calificaciones. La VE potencial (CI) se transforma en variable bloqueada, garantizando que los tres niveles de CI queden igualmente repartidos entre ambos grupos.",
+    "keys": [
+      "Grupos aleatorios con bloques.",
+      "VI: método de estudio; VD: calificaciones; VE CI bloqueada."
+    ]
+  },
+  {
+    "id": 117,
+    "tema": "Análisis de investigaciones",
+    "block": "Análisis de investigaciones",
+    "q": "Caso 3 (Niveles de procesamiento): Los mismos participantes responden preguntas de rasgos, fonología y semántica sobre palabras en bloques aleatorizados, midiéndose después el reconocimiento. Indica diseño, posibles VE inherentes y técnica de control.",
+    "model": "Es un diseño experimental intrasujeto (medidas repetidas). VI: nivel de procesamiento (rasgos, fonología, semántica); VD: reconocimiento de palabras. Amenazas inherentes: aprendizaje, fatiga, motivación, persistencia y práctica (efecto carry over). Se controla el efecto de práctica mediante aleatorización por bloques (o cuadrado latino).",
+    "keys": [
+      "Experimental intrasujeto.",
+      "Amenazas: práctica, fatiga, aprendizaje, persistencia, motivación.",
+      "Control: aleatorización por bloques / cuadrado latino."
+    ]
+  },
+  {
+    "id": 118,
+    "tema": "Análisis de investigaciones",
+    "block": "Análisis de investigaciones",
+    "q": "Caso 4: Se asignan 40 personas al azar a 4 combinaciones de Luz (con/sin) y Ejercicio (con/sin) para medir la mejora en depresión en el test de Beck. Indica diseño, VIs, VD y qué se comprueba primero al analizar resultados.",
+    "model": "Es un diseño factorial 2×2 entregrupos. VIs: exposición a la luz y ejercicio aeróbico (dos niveles cada una); VD: mejora en depresión (Beck). Se analiza mediante ANOVA y lo primero es comprobar si existe interacción (líneas no paralelas) antes de interpretar efectos principales o simples.",
+    "keys": [
+      "Factorial 2×2 entregrupos.",
+      "VIs: luz y ejercicio; VD: mejora en depresión.",
+      "1º comprobar interacción."
+    ]
+  },
+  {
+    "id": 119,
+    "tema": "Análisis de investigaciones",
+    "block": "Análisis de investigaciones",
+    "q": "Caso 5: Un niño de 7 años con miedo a dormir solo es registrado durante 1 semana (despertares nocturnos) y luego recibe tratamiento 3 semanas sin retirarlo. Indica diseño, VI, VD y comentario de validez interna y externa.",
+    "model": "Diseño de caso único AB. VI: tratamiento (fase sin vs. con tratamiento); VD: número de despertares por noche. Ventaja: evita retrocesos al no retirar el tratamiento. Validez interna limitada (no descarta historia, maduración, placebo ni reactividad positiva); validez externa restringida a casos similares.",
+    "keys": [
+      "Caso único AB.",
+      "VI: tratamiento; VD: despertares.",
+      "Interna comprometida (sin retirada); externa limitada."
+    ]
+  },
+  {
+    "id": 120,
+    "tema": "Análisis de investigaciones",
+    "block": "Análisis de investigaciones",
+    "q": "Caso 6: Un paciente con TOC registra rituales de lavado 2 semanas (A), recibe tratamiento 5 sesiones (B), lo abandona 2 semanas y recae (A), y retoma 12 sesiones hasta remitir (B). Indica diseño, ventaja y desventaja.",
+    "model": "Diseño de caso único ABAB. VI: tratamiento (sin vs. con); VD: rituales de lavado de manos. Ventaja: la vuelta a la línea de base mejora la validez interna al disociar el tratamiento de factores personales o placebo. Desventaja: implica un retroceso temporal en la mejoría del paciente.",
+    "keys": [
+      "Caso único ABAB.",
+      "Ventaja: vuelta a LB (más validez interna).",
+      "Desventaja: retroceso clínico."
+    ]
+  },
+  {
+    "id": 121,
+    "tema": "Análisis de investigaciones",
+    "block": "Análisis de investigaciones",
+    "q": "Caso 7 (Educación ambiental): Un colegio implanta espacios verdes durante un curso y al final mide referencias naturales en dibujos de sus alumnos comparándolos con otro colegio sin programa. Indica diseño, VI, VD y amenazas.",
+    "model": "Diseño cuasiexperimental post test simple simultáneo (C O1 / discontinua / X O1). VI: programa de educación ambiental (con/sin); VD: referencias a espacios naturales en el dibujo. Amenazas a la validez interna: historia y sesgo de selección (sin pretest ni azar, los colegios pueden diferir previamente).",
+    "keys": [
+      "Post test simple simultáneo.",
+      "VI: programa; VD: dibujo.",
+      "Amenazas: historia y sesgo de selección."
+    ]
+  },
+  {
+    "id": 122,
+    "tema": "Análisis de investigaciones",
+    "block": "Análisis de investigaciones",
+    "q": "Caso 8 (Antitabaco): Se selecciona a 20 voluntarios fumadores, registran cigarrillos diarios, reciben tratamiento 1 mes y vuelven a registrar el consumo. Indica diseño, VI, VD y amenazas a validez interna y externa.",
+    "model": "Diseño cuasiexperimental pre-post test simple (O1 X O2). VI: tratamiento (con/sin); VD: cigarrillos diarios. Amenazas internas: historia, maduración, reactivo de la prueba (autorregistro). Amenaza externa e interna por selección: participantes voluntarios (mayor motivación, menor representatividad).",
+    "keys": [
+      "Pre-post test simple (O1 X O2).",
+      "Amenazas: historia, maduración, autorregistro, voluntarios."
+    ]
+  },
+  {
+    "id": 123,
+    "tema": "Análisis de investigaciones",
+    "block": "Análisis de investigaciones",
+    "q": "Caso 9 (Connecticut, 1955): Se evalúan las leyes contra el exceso de velocidad comparando accidentes mortales de 1951 a 1959 con la intervención en 1955–1956. Indica diseño, VI, VD y conclusión sobre validez interna.",
+    "model": "Diseño cuasiexperimental de serie temporal interrumpida (STI) simple. VI: medidas contra exceso de velocidad (con/sin); VD: número de accidentes mortales. Amenazas: historia y variabilidad en las medidas. No demuestra causalidad inequívoca porque hubo descensos equivalentes sin medidas (1951–52, 1953–54 y 1957–58).",
+    "keys": [
+      "STI simple (1951–1959).",
+      "VI: medidas de velocidad; VD: accidentes mortales.",
+      "Descensos equivalentes previos/posteriores sin medidas."
+    ]
+  },
+  {
+    "id": 124,
+    "tema": "Análisis de investigaciones",
+    "block": "Análisis de investigaciones",
+    "q": "Caso 10: Se selecciona a estudiantes con alta y baja autoestima al inicio del curso y se mide su rendimiento académico al terminar el año. Indica diseño, variables, causalidad y comentario de validez.",
+    "model": "Diseño ex post facto prospectivo (esquema selectivo). Variable predictora/VI (no manipulada): autoestima (alta/baja, ya poseída); VD/criterio: rendimiento académico (por suceder). No permite causalidad estricta por falta de manipulación y azar, pero sí inferencias razonables.",
+    "keys": [
+      "Ex post facto prospectivo.",
+      "VI ya ocurrida (autoestima); VD futura (rendimiento).",
+      "No causalidad estricta; inferencias razonables."
+    ]
+  }
+];
+
+    let currentBlock = 'Todos';
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let drafts = {};
+    let revealed = {};
+    let statusMap = {};
+    let reviewMistakesMode = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+    const blocks = ['Todos', ...Array.from(new Set(QUESTIONS.map(q => q.block)))];
+
+    function getPending() {
+      return QUESTIONS.filter(q => statusMap[q.id] === 'ko');
+    }
+
+    function updateStats() {
+      const evaluated = Object.keys(statusMap);
+      const okCount = evaluated.filter(id => statusMap[id] === 'ok').length;
+      elScore.textContent = `Dominadas: ${okCount}/${evaluated.length}`;
+
+      const pending = getPending();
+      if (pending.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar pendientes (${pending.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      blocks.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const isRev = !!revealed[q.id];
+      const st = statusMap[q.id];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      const label = q.tema && q.block !== q.tema ? `${q.tema} · ${q.block}` : q.block;
+      meta.innerHTML = `<span>Bloque: <strong>${label}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const ta = document.createElement('textarea');
+      ta.className = 'dev-input';
+      ta.placeholder = 'Escribe aquí tu respuesta (2–4 líneas) antes de comprobar...';
+      ta.value = drafts[q.id] || '';
+      ta.oninput = (e) => { drafts[q.id] = e.target.value; };
+      card.appendChild(ta);
+
+      const actRow = document.createElement('div');
+      actRow.className = 'actions-row';
+      const btnRev = document.createElement('button');
+      btnRev.type = 'button';
+      btnRev.className = 'btn-primary';
+      btnRev.textContent = isRev ? 'Ocultar respuesta modelo' : 'Ver respuesta modelo';
+      btnRev.onclick = () => {
+        revealed[q.id] = !revealed[q.id];
+        render();
+      };
+      actRow.appendChild(btnRev);
+      card.appendChild(actRow);
+
+      if (isRev) {
+        const box = document.createElement('div');
+        box.className = 'model-box';
+        const keysHtml = q.keys.map(k => `<li>${k}</li>`).join('');
+        box.innerHTML = `<strong>Respuesta modelo (2–4 líneas):</strong><p style="margin-top:0.35rem;">${q.model}</p><strong style="display:block;margin-top:0.6rem;">Puntos clave de examen:</strong><ul>${keysHtml}</ul>`;
+        card.appendChild(box);
+
+        const evalRow = document.createElement('div');
+        evalRow.className = 'eval-row';
+        const btnOk = document.createElement('button');
+        btnOk.type = 'button';
+        btnOk.className = `btn-ok ${st === 'ok' ? 'selected' : ''}`;
+        btnOk.textContent = 'La sabía ✓';
+        btnOk.onclick = () => { statusMap[q.id] = 'ok'; render(); };
+
+        const btnKo = document.createElement('button');
+        btnKo.type = 'button';
+        btnKo.className = `btn-ko ${st === 'ko' ? 'selected' : ''}`;
+        btnKo.textContent = 'A repasar ✗';
+        btnKo.onclick = () => { statusMap[q.id] = 'ko'; render(); };
+
+        evalRow.appendChild(btnOk);
+        evalRow.appendChild(btnKo);
+        card.appendChild(evalRow);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      const evaluated = deck.filter(q => statusMap[q.id] !== undefined);
+      const okInDeck = evaluated.filter(q => statusMap[q.id] === 'ok').length;
+      const pendingInDeck = evaluated.filter(q => statusMap[q.id] === 'ko');
+      const pct = evaluated.length ? Math.round((okInDeck / evaluated.length) * 100) : 0;
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+            <strong>Resultado (${reviewMistakesMode ? 'Repaso' : currentBlock})</strong>
+            <span class="score-pill">${okInDeck} / ${evaluated.length} (${pct}%)</span>
+          </div>
+          <p style="font-size:0.9rem;color:#555;margin-bottom:0.9rem;">Autoevaluadas: ${evaluated.length} de ${deck.length}. Marcadas para repasar: ${pendingInDeck.length}.</p>
+          <div class="pill-group">
+            ${pendingInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${pendingInDeck.length} pendiente(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = pendingInDeck;
+          pendingInDeck.forEach(q => { delete statusMap[q.id]; revealed[q.id] = false; });
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnMistakes.onclick = () => {
+      const p = getPending();
+      if (!p.length) return;
+      reviewMistakesMode = true;
+      deck = [...p];
+      p.forEach(q => { delete statusMap[q.id]; revealed[q.id] = false; });
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      drafts = {};
+      revealed = {};
+      statusMap = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      render();
+    };
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,8 +1,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const IGNORE_LIST = ['.git', '.github', 'src', 'node_modules', 'build.js', 'README.md', '.DS_Store', 'practica.html', 'practica.js', 'introducción', 'markdown', 'práctica autoobservacion', 'trabajo divulgación'];
-const EMPTY_WEB_DIRS = ['Métodos'];
+const IGNORE_LIST = ['.git', '.github', 'src', 'node_modules', 'build.js', 'README.md', '.DS_Store', 'practica.html', 'practica.js', 'introducción', 'markdown', 'práctica autoobservacion', 'trabajo divulgación', 'guion_fomo.pdf', 'presentacion_fomo.pdf', 'poster.pdf', 'img', 'MÉTODOS ORDINARIA.png'];
+const EMPTY_WEB_DIRS = [];
 const ROOT_DIR = __dirname;
 const SITE_TITLE = "PSICOLOGIA";
 

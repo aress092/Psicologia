@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preguntas cortas — Análisis de investigaciones (mini-casos) | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../src/style.css?v=2" />
+  <style>
+    .quiz-shell { max-width: 820px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .quiz-header { margin-bottom: 1.25rem; }
+    .quiz-header h1 { font-size: 1.75rem; margin: 0.4rem 0 0.25rem; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(0,0,0,0.08); margin-bottom: 0.85rem; }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .pill { padding: 0.35rem 0.75rem; border-radius: 999px; border: 1px solid rgba(0,0,0,0.14); background: #fff; color: #444; font-size: 0.85rem; cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+    .pill:hover { border-color: #1b4965; color: #1b4965; }
+    .pill.active { background: #1b4965; border-color: #1b4965; color: #fff; font-weight: 500; }
+    .score-pill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; padding: 0.3rem 0.65rem; border-radius: 6px; background: #f0f6fa; color: #1b4965; border: 1px solid #cfe0ec; }
+    .progress-track { width: 100%; height: 6px; background: #e9eef2; border-radius: 999px; overflow: hidden; margin-bottom: 1rem; }
+    .progress-fill { height: 100%; background: #1b4965; transition: width 0.2s ease; }
+    .q-card { background: #fff; border: 1px solid rgba(0,0,0,0.09); border-radius: 12px; padding: 1.25rem; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    .q-meta { display: flex; justify-content: space-between; font-size: 0.82rem; color: #666; margin-bottom: 0.6rem; }
+    .q-text { font-size: 1.08rem; font-weight: 600; line-height: 1.45; margin-bottom: 0.85rem; color: #1a1a1a; }
+    .dev-input { width: 100%; min-height: 110px; padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #fcfbfa; font-family: inherit; font-size: 0.95rem; line-height: 1.45; resize: vertical; }
+    .dev-input:focus { outline: none; border-color: #1b4965; box-shadow: 0 0 0 3px rgba(27,73,101,0.12); }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    .model-box { margin-top: 0.9rem; padding: 0.9rem 1rem; border-radius: 8px; background: #f0f6fa; border: 1px solid #cfe0ec; font-size: 0.92rem; line-height: 1.5; color: #162636; }
+    .model-box ul { margin: 0.45rem 0 0 1.2rem; }
+    .model-box li { margin-bottom: 0.25rem; }
+    .eval-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    .btn-ok { background: #edf7ef; color: #155724; border: 1px solid #1e7e34; padding: 0.45rem 0.9rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.88rem; font-weight: 500; }
+    .btn-ko { background: #fdf0f1; color: #721c24; border: 1px solid #c82333; padding: 0.45rem 0.9rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.88rem; font-weight: 500; }
+    .btn-ok.selected { background: #1e7e34; color: #fff; }
+    .btn-ko.selected { background: #c82333; color: #fff; }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 1rem; }
+    .btn-primary { background: #1b4965; color: #fff; border: 1px solid #1b4965; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.9rem; }
+    .btn-primary:disabled { opacity: 0.45; cursor: default; }
+    .btn-warn { background: #fff8e7; color: #8a5a00; border: 1px solid #d99b26; padding: 0.5rem 0.85rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a preguntas cortas
+    </a>
+
+    <header class="quiz-header">
+      <h1>Preguntas cortas — Análisis de investigaciones (mini-casos)</h1>
+      <p class="subtitle">10 mini-casos prácticos basados en las diapositivas: diseño, VI/VD, hipótesis, VE, control y validez (sin cálculos)</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Dominadas: 0/0</span>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 10</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar pendientes (0)</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "id": 1,
+    "tema": "Análisis de investigaciones",
+    "block": "Experimental",
+    "q": "Caso 1 (Loftus y Burns, 1982): Se asigna aleatoriamente a unos sujetos a ver un vídeo con choque emocional y a otros un vídeo sin choque emocional, midiendo después el recuerdo de lo ocurrido antes mediante cuestionario. Indica diseño, VI, VD, hipótesis y tipo de control.",
+    "model": "Es un diseño experimental entregrupos de grupos aleatorios. VI: choque emocional (vídeo emocional vs. no emocional); VD: recuerdo de lo previo (cuestionario). Hipótesis: el grupo con choque emocional recordará menos que el grupo sin choque. Control de VE de participantes mediante asignación aleatoria.",
+    "keys": [
+      "Experimental entregrupos de grupos aleatorios.",
+      "VI: choque emocional; VD: recuerdo; control: aleatorización."
+    ]
+  },
+  {
+    "id": 2,
+    "tema": "Análisis de investigaciones",
+    "block": "Experimental",
+    "q": "Caso 2: Para evaluar un nuevo método de estudio sobre las calificaciones, se mide el CI de los alumnos, se clasifican en alto, medio y bajo, y se asignan al azar dentro de cada nivel al grupo experimental o control. ¿Qué diseño es y cómo controla la VE?",
+    "model": "Es un diseño experimental entregrupos de grupos aleatorios con bloques. VI: método de estudio (nuevo vs. control); VD: calificaciones. La VE potencial (CI) se transforma en variable bloqueada, garantizando que los tres niveles de CI queden igualmente repartidos entre ambos grupos.",
+    "keys": [
+      "Grupos aleatorios con bloques.",
+      "VI: método de estudio; VD: calificaciones; VE CI bloqueada."
+    ]
+  },
+  {
+    "id": 3,
+    "tema": "Análisis de investigaciones",
+    "block": "Experimental",
+    "q": "Caso 3 (Niveles de procesamiento): Los mismos participantes responden preguntas de rasgos, fonología y semántica sobre palabras en bloques aleatorizados, midiéndose después el reconocimiento. Indica diseño, posibles VE inherentes y técnica de control.",
+    "model": "Es un diseño experimental intrasujeto (medidas repetidas). VI: nivel de procesamiento (rasgos, fonología, semántica); VD: reconocimiento de palabras. Amenazas inherentes: aprendizaje, fatiga, motivación, persistencia y práctica (efecto carry over). Se controla el efecto de práctica mediante aleatorización por bloques (o cuadrado latino).",
+    "keys": [
+      "Experimental intrasujeto.",
+      "Amenazas: práctica, fatiga, aprendizaje, persistencia, motivación.",
+      "Control: aleatorización por bloques / cuadrado latino."
+    ]
+  },
+  {
+    "id": 4,
+    "tema": "Análisis de investigaciones",
+    "block": "Experimental",
+    "q": "Caso 4: Se asignan 40 personas al azar a 4 combinaciones de Luz (con/sin) y Ejercicio (con/sin) para medir la mejora en depresión en el test de Beck. Indica diseño, VIs, VD y qué se comprueba primero al analizar resultados.",
+    "model": "Es un diseño factorial 2×2 entregrupos. VIs: exposición a la luz y ejercicio aeróbico (dos niveles cada una); VD: mejora en depresión (Beck). Se analiza mediante ANOVA y lo primero es comprobar si existe interacción (líneas no paralelas) antes de interpretar efectos principales o simples.",
+    "keys": [
+      "Factorial 2×2 entregrupos.",
+      "VIs: luz y ejercicio; VD: mejora en depresión.",
+      "1º comprobar interacción."
+    ]
+  },
+  {
+    "id": 5,
+    "tema": "Análisis de investigaciones",
+    "block": "Caso único",
+    "q": "Caso 5: Un niño de 7 años con miedo a dormir solo es registrado durante 1 semana (despertares nocturnos) y luego recibe tratamiento 3 semanas sin retirarlo. Indica diseño, VI, VD y comentario de validez interna y externa.",
+    "model": "Diseño de caso único AB. VI: tratamiento (fase sin vs. con tratamiento); VD: número de despertares por noche. Ventaja: evita retrocesos al no retirar el tratamiento. Validez interna limitada (no descarta historia, maduración, placebo ni reactividad positiva); validez externa restringida a casos similares.",
+    "keys": [
+      "Caso único AB.",
+      "VI: tratamiento; VD: despertares.",
+      "Interna comprometida (sin retirada); externa limitada."
+    ]
+  },
+  {
+    "id": 6,
+    "tema": "Análisis de investigaciones",
+    "block": "Caso único",
+    "q": "Caso 6: Un paciente con TOC registra rituales de lavado 2 semanas (A), recibe tratamiento 5 sesiones (B), lo abandona 2 semanas y recae (A), y retoma 12 sesiones hasta remitir (B). Indica diseño, ventaja y desventaja.",
+    "model": "Diseño de caso único ABAB. VI: tratamiento (sin vs. con); VD: rituales de lavado de manos. Ventaja: la vuelta a la línea de base mejora la validez interna al disociar el tratamiento de factores personales o placebo. Desventaja: implica un retroceso temporal en la mejoría del paciente.",
+    "keys": [
+      "Caso único ABAB.",
+      "Ventaja: vuelta a LB (más validez interna).",
+      "Desventaja: retroceso clínico."
+    ]
+  },
+  {
+    "id": 7,
+    "tema": "Análisis de investigaciones",
+    "block": "Cuasiexperimental",
+    "q": "Caso 7 (Educación ambiental): Un colegio implanta espacios verdes durante un curso y al final mide referencias naturales en dibujos de sus alumnos comparándolos con otro colegio sin programa. Indica diseño, VI, VD y amenazas.",
+    "model": "Diseño cuasiexperimental post test simple simultáneo (C O1 / discontinua / X O1). VI: programa de educación ambiental (con/sin); VD: referencias a espacios naturales en el dibujo. Amenazas a la validez interna: historia y sesgo de selección (sin pretest ni azar, los colegios pueden diferir previamente).",
+    "keys": [
+      "Post test simple simultáneo.",
+      "VI: programa; VD: dibujo.",
+      "Amenazas: historia y sesgo de selección."
+    ]
+  },
+  {
+    "id": 8,
+    "tema": "Análisis de investigaciones",
+    "block": "Cuasiexperimental",
+    "q": "Caso 8 (Antitabaco): Se selecciona a 20 voluntarios fumadores, registran cigarrillos diarios, reciben tratamiento 1 mes y vuelven a registrar el consumo. Indica diseño, VI, VD y amenazas a validez interna y externa.",
+    "model": "Diseño cuasiexperimental pre-post test simple (O1 X O2). VI: tratamiento (con/sin); VD: cigarrillos diarios. Amenazas internas: historia, maduración, reactivo de la prueba (autorregistro). Amenaza externa e interna por selección: participantes voluntarios (mayor motivación, menor representatividad).",
+    "keys": [
+      "Pre-post test simple (O1 X O2).",
+      "Amenazas: historia, maduración, autorregistro, voluntarios."
+    ]
+  },
+  {
+    "id": 9,
+    "tema": "Análisis de investigaciones",
+    "block": "Cuasiexperimental",
+    "q": "Caso 9 (Connecticut, 1955): Se evalúan las leyes contra el exceso de velocidad comparando accidentes mortales de 1951 a 1959 con la intervención en 1955–1956. Indica diseño, VI, VD y conclusión sobre validez interna.",
+    "model": "Diseño cuasiexperimental de serie temporal interrumpida (STI) simple. VI: medidas contra exceso de velocidad (con/sin); VD: número de accidentes mortales. Amenazas: historia y variabilidad en las medidas. No demuestra causalidad inequívoca porque hubo descensos equivalentes sin medidas (1951–52, 1953–54 y 1957–58).",
+    "keys": [
+      "STI simple (1951–1959).",
+      "VI: medidas de velocidad; VD: accidentes mortales.",
+      "Descensos equivalentes previos/posteriores sin medidas."
+    ]
+  },
+  {
+    "id": 10,
+    "tema": "Análisis de investigaciones",
+    "block": "Ex post facto",
+    "q": "Caso 10: Se selecciona a estudiantes con alta y baja autoestima al inicio del curso y se mide su rendimiento académico al terminar el año. Indica diseño, variables, causalidad y comentario de validez.",
+    "model": "Diseño ex post facto prospectivo (esquema selectivo). Variable predictora/VI (no manipulada): autoestima (alta/baja, ya poseída); VD/criterio: rendimiento académico (por suceder). No permite causalidad estricta por falta de manipulación y azar, pero sí inferencias razonables.",
+    "keys": [
+      "Ex post facto prospectivo.",
+      "VI ya ocurrida (autoestima); VD futura (rendimiento).",
+      "No causalidad estricta; inferencias razonables."
+    ]
+  }
+];
+
+    let currentBlock = 'Todos';
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let drafts = {};
+    let revealed = {};
+    let statusMap = {};
+    let reviewMistakesMode = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+    const blocks = ['Todos', ...Array.from(new Set(QUESTIONS.map(q => q.block)))];
+
+    function getPending() {
+      return QUESTIONS.filter(q => statusMap[q.id] === 'ko');
+    }
+
+    function updateStats() {
+      const evaluated = Object.keys(statusMap);
+      const okCount = evaluated.filter(id => statusMap[id] === 'ok').length;
+      elScore.textContent = `Dominadas: ${okCount}/${evaluated.length}`;
+
+      const pending = getPending();
+      if (pending.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar pendientes (${pending.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      blocks.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const isRev = !!revealed[q.id];
+      const st = statusMap[q.id];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      const label = q.tema && q.block !== q.tema ? `${q.tema} · ${q.block}` : q.block;
+      meta.innerHTML = `<span>Bloque: <strong>${label}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const ta = document.createElement('textarea');
+      ta.className = 'dev-input';
+      ta.placeholder = 'Escribe aquí tu respuesta (2–4 líneas) antes de comprobar...';
+      ta.value = drafts[q.id] || '';
+      ta.oninput = (e) => { drafts[q.id] = e.target.value; };
+      card.appendChild(ta);
+
+      const actRow = document.createElement('div');
+      actRow.className = 'actions-row';
+      const btnRev = document.createElement('button');
+      btnRev.type = 'button';
+      btnRev.className = 'btn-primary';
+      btnRev.textContent = isRev ? 'Ocultar respuesta modelo' : 'Ver respuesta modelo';
+      btnRev.onclick = () => {
+        revealed[q.id] = !revealed[q.id];
+        render();
+      };
+      actRow.appendChild(btnRev);
+      card.appendChild(actRow);
+
+      if (isRev) {
+        const box = document.createElement('div');
+        box.className = 'model-box';
+        const keysHtml = q.keys.map(k => `<li>${k}</li>`).join('');
+        box.innerHTML = `<strong>Respuesta modelo (2–4 líneas):</strong><p style="margin-top:0.35rem;">${q.model}</p><strong style="display:block;margin-top:0.6rem;">Puntos clave de examen:</strong><ul>${keysHtml}</ul>`;
+        card.appendChild(box);
+
+        const evalRow = document.createElement('div');
+        evalRow.className = 'eval-row';
+        const btnOk = document.createElement('button');
+        btnOk.type = 'button';
+        btnOk.className = `btn-ok ${st === 'ok' ? 'selected' : ''}`;
+        btnOk.textContent = 'La sabía ✓';
+        btnOk.onclick = () => { statusMap[q.id] = 'ok'; render(); };
+
+        const btnKo = document.createElement('button');
+        btnKo.type = 'button';
+        btnKo.className = `btn-ko ${st === 'ko' ? 'selected' : ''}`;
+        btnKo.textContent = 'A repasar ✗';
+        btnKo.onclick = () => { statusMap[q.id] = 'ko'; render(); };
+
+        evalRow.appendChild(btnOk);
+        evalRow.appendChild(btnKo);
+        card.appendChild(evalRow);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      const evaluated = deck.filter(q => statusMap[q.id] !== undefined);
+      const okInDeck = evaluated.filter(q => statusMap[q.id] === 'ok').length;
+      const pendingInDeck = evaluated.filter(q => statusMap[q.id] === 'ko');
+      const pct = evaluated.length ? Math.round((okInDeck / evaluated.length) * 100) : 0;
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+            <strong>Resultado (${reviewMistakesMode ? 'Repaso' : currentBlock})</strong>
+            <span class="score-pill">${okInDeck} / ${evaluated.length} (${pct}%)</span>
+          </div>
+          <p style="font-size:0.9rem;color:#555;margin-bottom:0.9rem;">Autoevaluadas: ${evaluated.length} de ${deck.length}. Marcadas para repasar: ${pendingInDeck.length}.</p>
+          <div class="pill-group">
+            ${pendingInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${pendingInDeck.length} pendiente(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = pendingInDeck;
+          pendingInDeck.forEach(q => { delete statusMap[q.id]; revealed[q.id] = false; });
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnMistakes.onclick = () => {
+      const p = getPending();
+      if (!p.length) return;
+      reviewMistakesMode = true;
+      deck = [...p];
+      p.forEach(q => { delete statusMap[q.id]; revealed[q.id] = false; });
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      drafts = {};
+      revealed = {};
+      statusMap = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      render();
+    };
+
+    render();
+  </script>
+</body>
+</html>

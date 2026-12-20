@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipo test Tema 1 — Ciencia y método científico | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../src/style.css?v=2" />
+  <style>
+    .quiz-shell { max-width: 840px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .quiz-header { margin-bottom: 1.25rem; }
+    .quiz-header h1 { font-size: 1.75rem; margin: 0.4rem 0 0.25rem; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(0,0,0,0.08); margin-bottom: 0.85rem; }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .pill { padding: 0.35rem 0.75rem; border-radius: 999px; border: 1px solid rgba(0,0,0,0.14); background: #fff; color: #444; font-size: 0.85rem; cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+    .pill:hover { border-color: #1b4965; color: #1b4965; }
+    .pill.active { background: #1b4965; border-color: #1b4965; color: #fff; font-weight: 500; }
+    .score-pill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; padding: 0.3rem 0.65rem; border-radius: 6px; background: #f0f6fa; color: #1b4965; border: 1px solid #cfe0ec; }
+    .progress-track { width: 100%; height: 6px; background: #e9eef2; border-radius: 999px; overflow: hidden; margin-bottom: 1rem; }
+    .progress-fill { height: 100%; background: #1b4965; transition: width 0.2s ease; }
+    .q-card { background: #fff; border: 1px solid rgba(0,0,0,0.09); border-radius: 12px; padding: 1.25rem; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    .q-meta { display: flex; justify-content: space-between; font-size: 0.82rem; color: #666; margin-bottom: 0.6rem; }
+    .q-text { font-size: 1.08rem; font-weight: 600; line-height: 1.45; margin-bottom: 1rem; color: #1a1a1a; }
+    .opts { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn { width: 100%; text-align: left; padding: 0.75rem 0.9rem; border-radius: 8px; border: 1px solid rgba(0,0,0,0.13); background: #fcfbfa; color: #222; font-size: 0.95rem; line-height: 1.4; cursor: pointer; display: flex; gap: 0.6rem; align-items: flex-start; font-family: inherit; transition: border-color 0.15s, background 0.15s; }
+    .opt-btn:hover:not(:disabled) { border-color: #1b4965; background: #f4f9fc; }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.correct { border-color: #1e7e34; background: #edf7ef; color: #155724; font-weight: 500; }
+    .opt-btn.wrong { border-color: #c82333; background: #fdf0f1; color: #721c24; }
+    .opt-btn.dimmed { opacity: 0.6; }
+    .opt-letter { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; flex-shrink: 0; }
+    .feedback { margin-top: 0.9rem; padding: 0.75rem 0.9rem; border-radius: 8px; font-size: 0.9rem; line-height: 1.45; border: 1px solid; }
+    .feedback.ok { background: #edf7ef; border-color: #b7dfb9; color: #155724; }
+    .feedback.ko { background: #fdf0f1; border-color: #f1b8be; color: #721c24; }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 1rem; flex-wrap: wrap; }
+    .btn-primary { background: #1b4965; color: #fff; border: 1px solid #1b4965; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.9rem; }
+    .btn-primary:disabled { opacity: 0.45; cursor: default; }
+    .btn-warn { background: #fff8e7; color: #8a5a00; border: 1px solid #d99b26; padding: 0.5rem 0.85rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.88rem; }
+    .pill.timer-running { background: #f0f6fa; border-color: #1b4965; color: #1b4965; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
+    .pill.timer-warn { background: #fff8e7; border-color: #d99b26; color: #8a5a00; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
+    .pill.timer-done { background: #fdf0f1; border-color: #c82333; color: #721c24; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a tipo test
+    </a>
+
+    <header class="quiz-header">
+      <h1>Tipo test Tema 1 — Ciencia y método científico</h1>
+      <p class="subtitle">25 preguntas rápidas de repaso · 45 min (4 alternativas · acierto +1 · fallo resta 1/3 proporcional)</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Aciertos: 0/0 · Nota: 0.00/10</span>
+        <button id="btn-timer" type="button" class="pill" title="Iniciar o pausar temporizador de 45 minutos">⏱ 45:00 · Iniciar</button>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 25</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar fallos (0)</button>
+        <button id="btn-finish" type="button" class="pill">Finalizar</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "tema": "Tema 1",
+    "block": "Ciencia y metaciencia",
+    "q": "¿Cuál es el objetivo principal de la ciencia según el Tema 1?",
+    "opts": [
+      "Recoger datos aislados sin aspirar a la replicabilidad.",
+      "Elaborar normas legislativas consensuadas por la comunidad.",
+      "Obtener leyes universales de la mayor generalidad posible mediante el método científico.",
+      "Confirmar siempre las teorías previas evitando cualquier refutación."
+    ],
+    "ans": 2,
+    "exp": "La ciencia busca leyes universales (de la mayor generalidad posible) a través del método científico, apoyándose en la replicabilidad y el consenso.",
+    "id": 1
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Ciencia y metaciencia",
+    "q": "¿Cuál de los siguientes ámbitos queda explícitamente fuera del objeto de la ciencia en las diapositivas?",
+    "opts": [
+      "El estudio de la Naturaleza mediante observaciones sistemáticas.",
+      "La metaciencia como estudio científico de la propia ciencia.",
+      "La astrología, la religión y la legislación.",
+      "La conducta manifiesta y los procesos cognitivos."
+    ],
+    "ans": 2,
+    "exp": "Aunque no todo lo relacionado con la Naturaleza y el Hombre es objeto de la ciencia, las diapositivas excluyen expresamente la astrología, la religión y la legislación.",
+    "id": 2
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Ciencia y metaciencia",
+    "q": "En la dicotomía teoría-datos planteada por la filosofía de la ciencia, Hume (empirismo) defiende que:",
+    "opts": [
+      "La realidad procede de la información de los sentidos y el conocimiento se adquiere por experiencia.",
+      "Las teorías deben formularse al margen de toda observación empírica.",
+      "La auténtica realidad reside exclusivamente en el mundo de las ideas.",
+      "El conocimiento científico solo es posible mediante deducción pura sin datos."
+    ],
+    "ans": 0,
+    "exp": "Platón sitúa la realidad en el mundo de las ideas; frente a él, el empirismo de Hume sostiene que la realidad procede de los sentidos y el conocimiento se adquiere por la experiencia.",
+    "id": 3
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Ciencia y metaciencia",
+    "q": "¿En qué siglos deja la Psicología de formar parte de la Filosofía para convertirse en ciencia?",
+    "opts": [
+      "En los siglos XIII y XIV.",
+      "A finales del siglo XX.",
+      "En los siglos XV y XVI.",
+      "En los siglos XVIII y XIX."
+    ],
+    "ans": 3,
+    "exp": "En los siglos XVIII y XIX la Psicología se separa de la Filosofía al emplear los instrumentos y técnicas de las Ciencias Naturales (observaciones sistemáticas y experimentos controlados).",
+    "id": 4
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Ciencia y metaciencia",
+    "q": "¿Qué se entiende por «metaciencia» según Munafò et al. (2017)?",
+    "opts": [
+      "El estudio científico de la propia ciencia.",
+      "Un método estadístico alternativo al análisis de varianza.",
+      "La publicación obligatoria en revistas de acceso cerrado.",
+      "La rama filosófica dedicada al mito de la caverna."
+    ],
+    "ans": 0,
+    "exp": "Munafò et al. (2017) definen la metaciencia como el estudio científico de la propia ciencia, floreciente por la evidencia sobre amenazas a la acumulación de conocimiento.",
+    "id": 5
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Ciencia y metaciencia",
+    "q": "El p-hacking (data fishing o «pesca de datos») consiste en:",
+    "opts": [
+      "Prerregistrar el diseño y el plan de análisis antes de recoger los datos.",
+      "Comprobar automáticamente un gran número de hipótesis sobre un único conjunto de datos buscando combinaciones con correlación.",
+      "Compartir las bases de datos con comités independientes para su auditoría.",
+      "Publicar resultados negativos y replicaciones directas en repositorios abiertos."
+    ],
+    "ans": 1,
+    "exp": "El p-hacking es la búsqueda exhaustiva sobre un único conjunto de datos de combinaciones de variables que muestren correlación, elevando los falsos descubrimientos.",
+    "id": 6
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Ciencia y metaciencia",
+    "q": "¿A qué práctica alude el término HARKing recogido dentro de los «pecados» de Chambers (2017; 2019)?",
+    "opts": [
+      "Repetir el experimento en otro laboratorio independiente.",
+      "Elaborar las hipótesis después de conocer los resultados.",
+      "Ocultar los datos en repositorios públicos de libre acceso.",
+      "Aumentar la potencia estadística antes de iniciar el estudio."
+    ],
+    "ans": 1,
+    "exp": "Chambers señala dentro del sesgo de publicación la práctica de elaborar las hipótesis después de los resultados (HARKing), favoreciendo resultados positivos y confirmatorios.",
+    "id": 7
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Ciencia y metaciencia",
+    "q": "¿Qué significa el «conteo de alubias» señalado por Chambers (2017; 2019)?",
+    "opts": [
+      "Ocultar los resultados que contradicen la hipótesis nula.",
+      "Valorar la investigación por el número de citas o el factor de impacto.",
+      "Realizar auditorías aleatorias sobre los datos brutos de un estudio.",
+      "Utilizar muestras demasiado pequeñas en estudios experimentales."
+    ],
+    "ans": 1,
+    "exp": "El séptimo «pecado» de Chambers es el conteo de alubias, referido a centrarse en métricas cuantitativas como el número de citas o el factor de impacto.",
+    "id": 8
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Ciencia y metaciencia",
+    "q": "¿Cuál de las siguientes NO es una propuesta de mejora del método en Munafò et al. (2017) o Chambers (2017; 2019)?",
+    "opts": [
+      "Limitar el acceso a los datos para proteger la autoría exclusiva del equipo.",
+      "Promover la replicación, los repositorios de datos y el acceso abierto.",
+      "Prerregistrar el diseño, los resultados esperados y el plan de análisis.",
+      "Mejorar el entrenamiento metodológico y el apoyo independiente por comités expertos."
+    ],
+    "ans": 0,
+    "exp": "Tanto Munafò et al. como Chambers abogan precisamente por lo contrario al acaparamiento: proponen compartir datos en repositorios y garantizar acceso abierto.",
+    "id": 9
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Conceptos básicos",
+    "q": "En metodología, un «modelo» se define como:",
+    "opts": [
+      "Una variable que no es directamente observable ni accesible.",
+      "La representación de una parcela de la realidad que sirve para simular su funcionamiento.",
+      "La normativa general reglada que sigue toda la ciencia.",
+      "Un dispositivo auxiliar para ejecutar una etapa concreta del método."
+    ],
+    "ans": 1,
+    "exp": "Las diapositivas definen el modelo como la representación de una parcela de la realidad para simular su funcionamiento (p. ej., la memoria y el ordenador).",
+    "id": 10
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Conceptos básicos",
+    "q": "La inteligencia o la creatividad son ejemplos de:",
+    "opts": [
+      "Constructos, pues denominan variables no directamente observables.",
+      "Esquemas metodológicos experimentales.",
+      "Técnicas auxiliares de recogida de datos.",
+      "Variables directamente medibles sin necesidad de indicadores."
+    ],
+    "ans": 0,
+    "exp": "Un constructo denomina una variable que no es directamente observable y a la que se accede de forma indirecta.",
+    "id": 11
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Conceptos básicos",
+    "q": "¿Qué diferencia al método científico del diseño de investigación?",
+    "opts": [
+      "No existe diferencia: ambos términos son sinónimos exactos.",
+      "El método solo aplica en laboratorio y el diseño solo en encuestas.",
+      "El diseño es la teoría global y el método es únicamente el análisis estadístico.",
+      "El método es el plan general reglado; el diseño es la estrategia concreta para llevar a cabo una acción."
+    ],
+    "ans": 3,
+    "exp": "El método científico especifica la normativa general a seguir, mientras que el diseño recoge las decisiones concretas de procedimiento para ejecutar el estudio.",
+    "id": 12
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Conceptos básicos",
+    "q": "¿Qué es una «técnica» en investigación?",
+    "opts": [
+      "Un concepto no observable al que se accede indirectamente.",
+      "La representación abstracta de una parcela de la realidad.",
+      "Los modos específicos o procedimientos auxiliares que posibilitan la aplicación de los métodos.",
+      "Una hipótesis tentativa que ya ha sido confirmada por replicación."
+    ],
+    "ans": 2,
+    "exp": "La técnica constituye los modos específicos o procedimientos para realizar etapas particulares como dispositivos auxiliares del método.",
+    "id": 13
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Conceptos básicos",
+    "q": "La contrastación de hipótesis por «falsación» busca:",
+    "opts": [
+      "Datos que refuten la hipótesis planteada.",
+      "Modificar la hipótesis después de ver los resultados significativos.",
+      "Datos que apoyen y confirmen incondicionalmente la hipótesis.",
+      "Eliminar la variable dependiente del diseño experimental."
+    ],
+    "ans": 0,
+    "exp": "Frente a la confirmación (buscar datos que apoyen la hipótesis), la falsación consiste en buscar datos que la refuten.",
+    "id": 14
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Método científico",
+    "q": "¿Cuál de los siguientes NO es uno de los tres supuestos del método científico?",
+    "opts": [
+      "Comprobabilidad.",
+      "Orden.",
+      "Subjetividad.",
+      "Determinismo."
+    ],
+    "ans": 2,
+    "exp": "Los tres supuestos del método científico en las diapositivas son orden, determinismo y comprobabilidad.",
+    "id": 15
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Método científico",
+    "q": "El supuesto de «determinismo» implica que:",
+    "opts": [
+      "Todos los constructos son observables de manera directa.",
+      "Las explicaciones complejas siempre deben preferirse a las simples.",
+      "Los fenómenos ocurren al azar y no admiten explicaciones causales.",
+      "Existen acontecimientos anteriores a cada hecho observado que determinan su naturaleza."
+    ],
+    "ans": 3,
+    "exp": "El determinismo sostiene que existen acontecimientos previos que determinan la naturaleza de lo observado, permitiendo establecer cadenas de causas.",
+    "id": 16
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Método científico",
+    "q": "El supuesto de «comprobabilidad» conlleva directamente:",
+    "opts": [
+      "La publicación obligatoria de todos los artículos en abierto.",
+      "La imposibilidad de replicar experimentos en Psicología.",
+      "La ausencia total de prejuicios del investigador.",
+      "Que cada eslabón de la cadena causal puede ser medido y probado (resolubilidad)."
+    ],
+    "ans": 3,
+    "exp": "La comprobabilidad afirma que cada eslabón de la cadena de causas puede medirse y probarse, implicando la resolubilidad de los problemas.",
+    "id": 17
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Método científico",
+    "q": "El requisito de «parsimonia» exige preferir:",
+    "opts": [
+      "Explicaciones simples frente a explicaciones complejas.",
+      "Explicaciones complejas que incluyan el mayor número posible de constructos.",
+      "Confirmar teorías sin publicar los resultados.",
+      "Estudios cualitativos frente a cualquier medición cuantitativa."
+    ],
+    "ans": 0,
+    "exp": "Los cinco requisitos son objetividad, empiricismo, repetibilidad, parsimonia (explicaciones simples vs. complejas) y diseminación.",
+    "id": 18
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Método científico",
+    "q": "¿Cuáles son los tres objetivos del método científico en orden progresivo?",
+    "opts": [
+      "Falsación, diseminación y prerregistro.",
+      "Inducción, deducción y codificación.",
+      "Descripción, explicación y predicción.",
+      "Manipulación, aleatorización y publicación."
+    ],
+    "ans": 2,
+    "exp": "Los tres objetivos del método científico son descripción, explicación (cadena causal) y predicción.",
+    "id": 19
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Método científico",
+    "q": "¿En qué consiste el esquema hipotético-deductivo?",
+    "opts": [
+      "Integra los esquemas inductivo y deductivo (teoría → datos y datos → teoría).",
+      "Deduce consecuencias teóricas sin contrastarlas jamás con datos.",
+      "Sustituye el nivel técnico-metodológico por el estadístico.",
+      "Parte exclusivamente de los datos sin recurrir nunca a teorías."
+    ],
+    "ans": 0,
+    "exp": "El esquema hipotético-deductivo contiene tanto la deducción (teoría → datos) como la inducción (datos → teoría).",
+    "id": 20
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Método científico",
+    "q": "¿A qué nivel del proceso de investigación pertenecen la manipulación de VI, la medición de VD y el control de VE?",
+    "opts": [
+      "Nivel de diseminación editorial.",
+      "Nivel técnico-metodológico.",
+      "Nivel teórico-conceptual.",
+      "Nivel estadístico-analítico."
+    ],
+    "ans": 1,
+    "exp": "El nivel teórico-conceptual delimita el problema/hipótesis/discusión; el técnico-metodológico decide VI, VD y VE; y el estadístico-analítico ejecuta el análisis.",
+    "id": 21
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Método científico",
+    "q": "¿Cuál es el orden correcto de las seis fases de una investigación científica?",
+    "opts": [
+      "Hipótesis → problema → análisis → diseño → informe → discusión.",
+      "Diseño → informe → hipótesis → problema → análisis → discusión.",
+      "Problema → análisis → hipótesis → diseño → discusión → informe.",
+      "Problema → hipótesis → diseño/recogida → análisis → discusión/conclusiones → informe."
+    ],
+    "ans": 3,
+    "exp": "Las 6 fases siguen esa secuencia lógica: identificación del problema, hipótesis, procedimiento/diseño, análisis, discusión/conclusiones e informe.",
+    "id": 22
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Causalidad y esquemas",
+    "q": "¿A qué condición de causalidad se refiere que el predictor aparezca antes que el criterio y en un intervalo óptimo?",
+    "opts": [
+      "Conocimiento del individuo.",
+      "Contigüidad espacio-temporal y prioridad.",
+      "Relevancia causal.",
+      "Contingencia y covariación."
+    ],
+    "ans": 1,
+    "exp": "La contigüidad espacio-temporal y prioridad exige orden temporal (predictor antes que criterio) e intervalo de tiempo óptimo entre ambos.",
+    "id": 23
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Causalidad y esquemas",
+    "q": "¿Qué distingue a una encuesta de estatus frente a una encuesta de investigación en el esquema selectivo?",
+    "opts": [
+      "No se diferencian en finalidad, sino en el uso de ordenadores.",
+      "La de estatus manipula la VI y la de investigación no.",
+      "La de estatus describe características de una población; la de investigación analiza relaciones subyacentes.",
+      "La de estatus solo emplea observación natural y la de investigación estudio de casos."
+    ],
+    "ans": 2,
+    "exp": "Dentro del esquema selectivo, las encuestas de estatus describen características poblacionales y las encuestas de investigación exploran relaciones subyacentes.",
+    "id": 24
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Causalidad y esquemas",
+    "q": "¿Qué diferencia esencial separa el esquema experimental del cuasiexperimental?",
+    "opts": [
+      "El experimental nunca puede estudiar relaciones causales.",
+      "El cuasiexperimental carece de variable dependiente.",
+      "El cuasiexperimental se limita exclusivamente a estudios de caso único.",
+      "La ausencia de aleatorización en el cuasiexperimental, que exige prudencia al inferir causalidad."
+    ],
+    "ans": 3,
+    "exp": "El esquema experimental asigna aleatoriamente las unidades a los grupos; el cuasiexperimental carece de aleatorización y requiere cautela causal.",
+    "id": 25
+  }
+];
+    const EXAM_DURATION = 45 * 60;
+    const BLOCKS = ['Todos', ...Array.from(new Set(QUESTIONS.map(q => q.block)))];
+    let currentBlock = 'Todos';
+    let reviewMistakesMode = false;
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let answers = {};
+    let timerRemaining = EXAM_DURATION;
+    let timerInterval = null;
+    let timerStarted = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnFinish = document.getElementById('btn-finish');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+    const elBtnTimer = document.getElementById('btn-timer');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      elBtnTimer.className = 'pill';
+      if (timerRemaining <= 0) {
+        elBtnTimer.classList.add('timer-done');
+        elBtnTimer.textContent = '⏱ 00:00 · Tiempo';
+        return;
+      }
+      if (timerInterval !== null) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)}`;
+        return;
+      }
+      if (timerStarted) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)} · Pausa`;
+      } else {
+        elBtnTimer.textContent = `⏱ ${formatTime(EXAM_DURATION)} · Iniciar`;
+      }
+    }
+
+    function pauseTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        updateTimerUI();
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRemaining = EXAM_DURATION;
+      timerStarted = false;
+      updateTimerUI();
+    }
+
+    elBtnTimer.onclick = () => {
+      if (timerRemaining <= 0) return;
+      if (timerInterval !== null) {
+        pauseTimer();
+      } else {
+        timerStarted = true;
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            if (timerRemaining === 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+            }
+            updateTimerUI();
+          }
+        }, 1000);
+        updateTimerUI();
+      }
+    };
+
+    function calcScore(list) {
+      const answered = list.filter(q => answers[q.id] !== undefined);
+      const correct = answered.filter(q => answers[q.id] === q.ans).length;
+      const wrong = answered.length - correct;
+      const unanswered = list.length - answered.length;
+      const net = correct - wrong / 3;
+      const grade = list.length ? Math.max(0, (net / list.length) * 10) : 0;
+      return { answered, correct, wrong, unanswered, net, grade };
+    }
+
+    function getMistakes() {
+      return QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.ans);
+    }
+
+    function updateStats() {
+      const targetList = reviewMistakesMode ? deck : (currentBlock === 'Todos' ? QUESTIONS : QUESTIONS.filter(q => q.block === currentBlock));
+      const { answered, correct, grade } = calcScore(targetList);
+      elScore.textContent = `Aciertos: ${correct}/${answered.length} · Nota: ${grade.toFixed(2)}/10`;
+
+      const mistakes = getMistakes();
+      if (mistakes.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar fallos (${mistakes.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      BLOCKS.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const chosen = answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const letters = ['a', 'b', 'c', 'd'];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      const label = q.tema && q.block !== q.tema ? `${q.tema} · ${q.block}` : q.block;
+      meta.innerHTML = `<span>Bloque: <strong>${label}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+        let cls = 'opt-btn';
+        if (isAnswered) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        btn.className = cls;
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'opt-letter';
+        letterSpan.textContent = `${letters[i]})`;
+        const textSpan = document.createElement('span');
+        textSpan.textContent = optText;
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+        btn.onclick = () => {
+          answers[q.id] = i;
+          render();
+        };
+        optsWrap.appendChild(btn);
+      });
+      card.appendChild(optsWrap);
+
+      if (isAnswered) {
+        const ok = chosen === q.ans;
+        const fb = document.createElement('div');
+        fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+        const strong = document.createElement('strong');
+        strong.textContent = ok ? 'Correcta.' : `Incorrecta (era la ${letters[q.ans]}).`;
+        fb.appendChild(strong);
+        fb.appendChild(document.createTextNode(' ' + q.exp));
+        card.appendChild(fb);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      pauseTimer();
+      const { answered, correct, wrong, unanswered, net, grade } = calcScore(deck);
+      const mistakesInDeck = answered.filter(q => answers[q.id] !== q.ans);
+      const elapsedSec = EXAM_DURATION - timerRemaining;
+      const elapsedLine = timerStarted
+        ? `<p style="font-size:0.88rem;color:#1b4965;margin-bottom:0.85rem;"><strong>Tiempo empleado:</strong> ${formatTime(elapsedSec)} de 45:00</p>`
+        : '';
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+            <strong style="font-size:1.08rem;">Resultado (${reviewMistakesMode ? 'Repaso de fallos' : currentBlock})</strong>
+            <span class="score-pill" style="font-size:1.05rem;font-weight:600;">Nota: ${grade.toFixed(2)} / 10</span>
+          </div>
+          <p style="font-size:0.93rem;color:#444;margin-bottom:0.45rem;">
+            <strong>Aciertos:</strong> ${correct} (+1) &nbsp;|&nbsp;
+            <strong>Fallos:</strong> ${wrong} (-1/3) &nbsp;|&nbsp;
+            <strong>Sin responder:</strong> ${unanswered} (0)
+          </p>
+          <p style="font-size:0.88rem;color:#666;margin-bottom:${timerStarted ? '0.45rem' : '1rem'};">
+            Puntuación neta: ${net.toFixed(2)} de ${deck.length} preguntas (${correct} − ${wrong}/3). Nota proporcional sobre 10.
+          </p>
+          ${elapsedLine}
+          <div class="pill-group">
+            ${mistakesInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${mistakesInDeck.length} fallo(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = mistakesInDeck;
+          mistakesInDeck.forEach(q => delete answers[q.id]);
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnFinish.onclick = () => { renderSummary(); };
+    elBtnMistakes.onclick = () => {
+      const m = getMistakes();
+      if (!m.length) return;
+      reviewMistakesMode = true;
+      deck = [...m];
+      m.forEach(q => delete answers[q.id]);
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      answers = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      resetTimer();
+      render();
+    };
+
+    updateTimerUI();
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preguntas cortas Tema 4 — Diseños cuasiexperimentales | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../src/style.css?v=2" />
+  <style>
+    .quiz-shell { max-width: 820px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .quiz-header { margin-bottom: 1.25rem; }
+    .quiz-header h1 { font-size: 1.75rem; margin: 0.4rem 0 0.25rem; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(0,0,0,0.08); margin-bottom: 0.85rem; }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .pill { padding: 0.35rem 0.75rem; border-radius: 999px; border: 1px solid rgba(0,0,0,0.14); background: #fff; color: #444; font-size: 0.85rem; cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+    .pill:hover { border-color: #1b4965; color: #1b4965; }
+    .pill.active { background: #1b4965; border-color: #1b4965; color: #fff; font-weight: 500; }
+    .score-pill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; padding: 0.3rem 0.65rem; border-radius: 6px; background: #f0f6fa; color: #1b4965; border: 1px solid #cfe0ec; }
+    .progress-track { width: 100%; height: 6px; background: #e9eef2; border-radius: 999px; overflow: hidden; margin-bottom: 1rem; }
+    .progress-fill { height: 100%; background: #1b4965; transition: width 0.2s ease; }
+    .q-card { background: #fff; border: 1px solid rgba(0,0,0,0.09); border-radius: 12px; padding: 1.25rem; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    .q-meta { display: flex; justify-content: space-between; font-size: 0.82rem; color: #666; margin-bottom: 0.6rem; }
+    .q-text { font-size: 1.08rem; font-weight: 600; line-height: 1.45; margin-bottom: 0.85rem; color: #1a1a1a; }
+    .dev-input { width: 100%; min-height: 110px; padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #fcfbfa; font-family: inherit; font-size: 0.95rem; line-height: 1.45; resize: vertical; }
+    .dev-input:focus { outline: none; border-color: #1b4965; box-shadow: 0 0 0 3px rgba(27,73,101,0.12); }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    .model-box { margin-top: 0.9rem; padding: 0.9rem 1rem; border-radius: 8px; background: #f0f6fa; border: 1px solid #cfe0ec; font-size: 0.92rem; line-height: 1.5; color: #162636; }
+    .model-box ul { margin: 0.45rem 0 0 1.2rem; }
+    .model-box li { margin-bottom: 0.25rem; }
+    .eval-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    .btn-ok { background: #edf7ef; color: #155724; border: 1px solid #1e7e34; padding: 0.45rem 0.9rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.88rem; font-weight: 500; }
+    .btn-ko { background: #fdf0f1; color: #721c24; border: 1px solid #c82333; padding: 0.45rem 0.9rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.88rem; font-weight: 500; }
+    .btn-ok.selected { background: #1e7e34; color: #fff; }
+    .btn-ko.selected { background: #c82333; color: #fff; }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 1rem; }
+    .btn-primary { background: #1b4965; color: #fff; border: 1px solid #1b4965; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.9rem; }
+    .btn-primary:disabled { opacity: 0.45; cursor: default; }
+    .btn-warn { background: #fff8e7; color: #8a5a00; border: 1px solid #d99b26; padding: 0.5rem 0.85rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a preguntas cortas
+    </a>
+
+    <header class="quiz-header">
+      <h1>Preguntas cortas Tema 4 — Diseños cuasiexperimentales</h1>
+      <p class="subtitle">15 preguntas breves (2–4 líneas): pre-post, post-test, STI, discontinuidad en la regresión y validez</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Dominadas: 0/0</span>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 15</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar pendientes (0)</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "id": 1,
+    "tema": "Tema 4",
+    "block": "Fundamentos",
+    "q": "¿Qué caracteriza a los diseños cuasiexperimentales respecto a los experimentales y por qué se emplean en investigación aplicada?",
+    "model": "Se asemejan a los experimentales pero tienen un control insuficiente (generalmente no permiten asignación aleatoria ni invertir el orden de las condiciones), lo que dificulta establecer relaciones causales estrictas. Se emplean en investigación aplicada cuando se prioriza la validez externa y la generalización a la vida cotidiana.",
+    "keys": [
+      "Control insuficiente (sin asignación aleatoria).",
+      "Prioriza validez externa en contextos aplicados."
+    ]
+  },
+  {
+    "id": 2,
+    "tema": "Tema 4",
+    "block": "Notación y pre-post",
+    "q": "Explica el significado de los símbolos y líneas en los esquemas cuasiexperimentales (O, X, C, línea discontinua, ausencia de línea, línea ondulada).",
+    "model": "O representa observación/medida de la VD, X la aplicación del tratamiento (VI) y C la condición control. La línea discontinua separa grupos distintos no aleatorizados; la ausencia de línea indica que se trata de los mismos sujetos; y la línea ondulada señala cohortes contiguas del mismo centro.",
+    "keys": [
+      "O=medida, X=tratamiento, C=control.",
+      "Discontinua=grupos distintos; sin línea=mismos sujetos; ondulada=cohortes contiguas."
+    ]
+  },
+  {
+    "id": 3,
+    "tema": "Tema 4",
+    "block": "Pre-post test",
+    "q": "Describe el esquema del diseño pre-post test simple (O1 X O2) y su principal limitación.",
+    "model": "Se mide la VD una primera vez (O1), se aplica la intervención (X) y se vuelve a medir (O2) en un único grupo. Aunque una diferencia entre O2 y O1 sugiere eficacia, al carecer de grupo de comparación no permite descartar amenazas como historia, maduración o efectos de la medida previa.",
+    "keys": [
+      "Un solo grupo: O1 X O2.",
+      "Sin control externo: no descarta historia, maduración ni pretest."
+    ]
+  },
+  {
+    "id": 4,
+    "tema": "Tema 4",
+    "block": "Pre-post test",
+    "q": "¿En qué consiste el diseño pre-post con grupo control no equivalente (cuasi control en un segundo grupo)?",
+    "model": "Añade tras una línea discontinua un segundo grupo no asignado al azar pero lo más parecido posible al tratado (O1 C O2 frente a O1 X O2), medido en los mismos momentos. La intervención es eficaz si la mejoría del grupo tratado supera significativamente a la del grupo cuasi control.",
+    "keys": [
+      "O1 X O2 / línea discontinua / O1 C O2.",
+      "Sin aleatorización; comparar cambios entre ambos grupos."
+    ]
+  },
+  {
+    "id": 5,
+    "tema": "Tema 4",
+    "block": "Pre-post test",
+    "q": "Describe el esquema de los cuatro grupos de Solomon tal como aparece en el tema y su ventaja.",
+    "model": "Combina dos grupos con medida pre-test (O1 X O2 y O1 C O2) con dos grupos adicionales sin medida pre-test (X O3 y C O4), separados por líneas discontinuas. La repetición de mediciones proporciona una mayor verificación del efecto de la VI.",
+    "keys": [
+      "Dos grupos con pretest + dos sin pretest (XO3, CO4).",
+      "Mayor verificación del efecto de la VI."
+    ]
+  },
+  {
+    "id": 6,
+    "tema": "Tema 4",
+    "block": "Pre-post test",
+    "q": "¿Cómo funciona el diseño pre-post con cuasi control en una segunda variable dependiente y qué requisito deben cumplir Y y Z?",
+    "model": "Se aplica a los mismos sujetos (sin línea discontinua), midiendo dos conductas antes y después (O1.Y X O2.Y y O1.Z C O2.Z), pero interviniendo solo sobre Y. Requiere que Y y Z sean igualmente sensibles al mismo tratamiento (p. ej., economía de fichas); X es eficaz si cambia Y sin alterarse Z.",
+    "keys": [
+      "Mismos sujetos; dos VD igualmente sensibles (Y tratada, Z control).",
+      "Eficaz si varía Y y no varía Z."
+    ]
+  },
+  {
+    "id": 7,
+    "tema": "Tema 4",
+    "block": "Pre-post test",
+    "q": "Explica el diseño pre-post con cuasi control en una cohorte anterior y cómo se evalúa el efecto de X.",
+    "model": "Compara una cohorte previa sin tratamiento (O1 C O2) con una cohorte contigua y del mismo centro que recibe el tratamiento (O3 X O4), separadas por una línea ondulada. Para evaluar la influencia de X se compara la diferencia (O4 − O3) respecto a (O2 − O1).",
+    "keys": [
+      "Línea ondulada: cohortes contiguas mismo centro.",
+      "Comparar (O4 − O3) frente a (O2 − O1)."
+    ]
+  },
+  {
+    "id": 8,
+    "tema": "Tema 4",
+    "block": "Post test",
+    "q": "Diferencia el diseño post test simple simultáneo del de cohortes, e indica su problema común.",
+    "model": "El simultáneo compara a la vez un grupo control y otro tratado en el mismo momento (C O1 / discontinua / X O1), mientras el de cohortes compara cohortes sucesivas en el mismo centro (C O1 / ondulada / X O2). En ambos falta medida pre-test y azar, por lo que no se sabe si las diferencias se deben al tratamiento o a que los grupos ya eran distintos.",
+    "keys": [
+      "Simultáneo (distintos centros a la vez) vs. cohortes (sucesivas mismo centro).",
+      "Problema: sin pretest ni azar."
+    ]
+  },
+  {
+    "id": 9,
+    "tema": "Tema 4",
+    "block": "Post test",
+    "q": "¿Qué variantes amplían los diseños post test simples para mejorar la inferencia?",
+    "model": "Se utilizan los diseños con grupos duplicados (añadiendo un segundo grupo control y un segundo grupo tratado, tanto en versión simultánea como de cohortes) y los diseños con dos tratamientos alternativos (XI O1 y XII O1).",
+    "keys": [
+      "Grupos duplicados (simultáneo o cohortes).",
+      "Con dos tratamientos (XI O1 vs. XII O1)."
+    ]
+  },
+  {
+    "id": 10,
+    "tema": "Tema 4",
+    "block": "Diseños especiales",
+    "q": "Define el diseño de series temporales interrumpidas (STI) simple y sus dos variantes de cuasi control.",
+    "model": "La STI simple toma múltiples observaciones antes y después del tratamiento en los mismos sujetos (O1 O2 O3 X O4 O5 O6). Puede reforzarse con cuasi control en un segundo grupo (añadiendo O1 O2 O3 C O4 O5 O6 tras línea discontinua) o con cuasi control en una segunda variable (Y tratada frente a Z no tratada).",
+    "keys": [
+      "Múltiples observaciones pre y post (O1 O2 O3 X O4 O5 O6).",
+      "Variantes: cuasi control en 2º grupo o en 2ª variable."
+    ]
+  },
+  {
+    "id": 11,
+    "tema": "Tema 4",
+    "block": "Diseños especiales",
+    "q": "¿Por qué el ejemplo de las leyes de velocidad en Connecticut (1955) muestra la superioridad de la STI frente al pre-post simple?",
+    "model": "Mostrando solo 1955 y 1956 (pre-post simple), parecía que las medidas redujeron los accidentes, aunque era vulnerable a historia o tendencias previas. Al analizar la serie 1951–1959 se comprueba que el descenso 1955–1956 es equivalente a otras bajadas sin intervención (1951–1952, 1953–1954 y 1957–1958).",
+    "keys": [
+      "Pre-post (1955–1956): vulnerable a historia y tendencia previa.",
+      "STI (1951–1959): descensos similares ocurrieron sin nuevas medidas."
+    ]
+  },
+  {
+    "id": 12,
+    "tema": "Tema 4",
+    "block": "Diseños especiales",
+    "q": "Explica el diseño de discontinuidad en la regresión y por qué tiene mejor validez interna que otros cuasiexperimentos.",
+    "model": "Aunque no haya asignación aleatoria, se conoce exactamente la variable cuantitativa pre-tratamiento y el punto de corte que asigna a los grupos (p. ej., <5 en Métodos recibe apoyo, ≥5 no). Si el tratamiento es eficaz, provoca una ruptura o discontinuidad en la tendencia lineal. Su uso típico es la educación compensatoria (Trochim, 1984).",
+    "keys": [
+      "Asignación conocida mediante variable cuantitativa y punto de corte.",
+      "Eficaz si produce discontinuidad en la tendencia lineal."
+    ]
+  },
+  {
+    "id": 13,
+    "tema": "Tema 4",
+    "block": "Análisis y validez",
+    "q": "¿Qué función cumplen la prueba t, ANOVA/ANCOVA y la regresión lineal en los diseños cuasiexperimentales?",
+    "model": "Se usan para analizar los efectos del tratamiento ajustando las diferencias previas: pruebas t sobre puntuaciones de diferencias (post − pre), ANOVA para más de dos medias —con ANCOVA para controlar el influjo del pretest— y regresión lineal en la discontinuidad en la regresión para detectar cambios en la tendencia.",
+    "keys": [
+      "Prueba t (diferencias post−pre) y ANOVA/ANCOVA (ajuste pretest).",
+      "Regresión lineal (discontinuidad en la regresión)."
+    ]
+  },
+  {
+    "id": 14,
+    "tema": "Tema 4",
+    "block": "Análisis y validez",
+    "q": "Enumera las siete amenazas a la validez interna destacadas en el esquema cuasiexperimental.",
+    "model": "Selección no aleatoria de la muestra, historia, maduración, reactivo de la prueba o adaptación a las pruebas, efectos de la instrumentación, regresión a la media y pérdidas no aleatorias de participantes (sesgos de atrición). En este esquema deben descartarse explícitamente una a una.",
+    "keys": [
+      "Selección, historia, maduración, reactivo de la prueba.",
+      "Instrumentación, regresión a la media y atrición."
+    ]
+  },
+  {
+    "id": 15,
+    "tema": "Tema 4",
+    "block": "Análisis y validez",
+    "q": "¿Qué dos inconvenientes principales amenazan la validez externa en el esquema cuasiexperimental?",
+    "model": "Emplear un procedimiento que no garantice la representatividad de la muestra y seleccionar sujetos voluntarios, lo que introduce un sesgo muestral que limita la generalización de los resultados.",
+    "keys": [
+      "Falta de representatividad de la muestra.",
+      "Sesgo por elección de sujetos voluntarios."
+    ]
+  }
+];
+
+    let currentBlock = 'Todos';
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let drafts = {};
+    let revealed = {};
+    let statusMap = {};
+    let reviewMistakesMode = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+    const blocks = ['Todos', ...Array.from(new Set(QUESTIONS.map(q => q.block)))];
+
+    function getPending() {
+      return QUESTIONS.filter(q => statusMap[q.id] === 'ko');
+    }
+
+    function updateStats() {
+      const evaluated = Object.keys(statusMap);
+      const okCount = evaluated.filter(id => statusMap[id] === 'ok').length;
+      elScore.textContent = `Dominadas: ${okCount}/${evaluated.length}`;
+
+      const pending = getPending();
+      if (pending.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar pendientes (${pending.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      blocks.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const isRev = !!revealed[q.id];
+      const st = statusMap[q.id];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      const label = q.tema && q.block !== q.tema ? `${q.tema} · ${q.block}` : q.block;
+      meta.innerHTML = `<span>Bloque: <strong>${label}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const ta = document.createElement('textarea');
+      ta.className = 'dev-input';
+      ta.placeholder = 'Escribe aquí tu respuesta (2–4 líneas) antes de comprobar...';
+      ta.value = drafts[q.id] || '';
+      ta.oninput = (e) => { drafts[q.id] = e.target.value; };
+      card.appendChild(ta);
+
+      const actRow = document.createElement('div');
+      actRow.className = 'actions-row';
+      const btnRev = document.createElement('button');
+      btnRev.type = 'button';
+      btnRev.className = 'btn-primary';
+      btnRev.textContent = isRev ? 'Ocultar respuesta modelo' : 'Ver respuesta modelo';
+      btnRev.onclick = () => {
+        revealed[q.id] = !revealed[q.id];
+        render();
+      };
+      actRow.appendChild(btnRev);
+      card.appendChild(actRow);
+
+      if (isRev) {
+        const box = document.createElement('div');
+        box.className = 'model-box';
+        const keysHtml = q.keys.map(k => `<li>${k}</li>`).join('');
+        box.innerHTML = `<strong>Respuesta modelo (2–4 líneas):</strong><p style="margin-top:0.35rem;">${q.model}</p><strong style="display:block;margin-top:0.6rem;">Puntos clave de examen:</strong><ul>${keysHtml}</ul>`;
+        card.appendChild(box);
+
+        const evalRow = document.createElement('div');
+        evalRow.className = 'eval-row';
+        const btnOk = document.createElement('button');
+        btnOk.type = 'button';
+        btnOk.className = `btn-ok ${st === 'ok' ? 'selected' : ''}`;
+        btnOk.textContent = 'La sabía ✓';
+        btnOk.onclick = () => { statusMap[q.id] = 'ok'; render(); };
+
+        const btnKo = document.createElement('button');
+        btnKo.type = 'button';
+        btnKo.className = `btn-ko ${st === 'ko' ? 'selected' : ''}`;
+        btnKo.textContent = 'A repasar ✗';
+        btnKo.onclick = () => { statusMap[q.id] = 'ko'; render(); };
+
+        evalRow.appendChild(btnOk);
+        evalRow.appendChild(btnKo);
+        card.appendChild(evalRow);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      const evaluated = deck.filter(q => statusMap[q.id] !== undefined);
+      const okInDeck = evaluated.filter(q => statusMap[q.id] === 'ok').length;
+      const pendingInDeck = evaluated.filter(q => statusMap[q.id] === 'ko');
+      const pct = evaluated.length ? Math.round((okInDeck / evaluated.length) * 100) : 0;
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+            <strong>Resultado (${reviewMistakesMode ? 'Repaso' : currentBlock})</strong>
+            <span class="score-pill">${okInDeck} / ${evaluated.length} (${pct}%)</span>
+          </div>
+          <p style="font-size:0.9rem;color:#555;margin-bottom:0.9rem;">Autoevaluadas: ${evaluated.length} de ${deck.length}. Marcadas para repasar: ${pendingInDeck.length}.</p>
+          <div class="pill-group">
+            ${pendingInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${pendingInDeck.length} pendiente(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = pendingInDeck;
+          pendingInDeck.forEach(q => { delete statusMap[q.id]; revealed[q.id] = false; });
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnMistakes.onclick = () => {
+      const p = getPending();
+      if (!p.length) return;
+      reviewMistakesMode = true;
+      deck = [...p];
+      p.forEach(q => { delete statusMap[q.id]; revealed[q.id] = false; });
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      drafts = {};
+      revealed = {};
+      statusMap = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      render();
+    };
+
+    render();
+  </script>
+</body>
+</html>
