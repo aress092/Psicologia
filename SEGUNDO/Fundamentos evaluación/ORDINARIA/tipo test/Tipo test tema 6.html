@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipo test Tema 6 — Los autoinformes — Fundamentos de Evaluación | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../src/style.css?v=2" />
+  <style>
+    .quiz-shell {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .quiz-header {
+      margin-bottom: 1.25rem;
+    }
+    .quiz-header h1 {
+      font-size: 1.75rem;
+      margin: 0.4rem 0 0.25rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 0.85rem;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: #fff;
+      color: #444;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .pill:hover {
+      border-color: #1b4965;
+      color: #1b4965;
+    }
+    .pill.active {
+      background: #1b4965;
+      border-color: #1b4965;
+      color: #fff;
+      font-weight: 500;
+    }
+    .score-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      background: #f0f6fa;
+      color: #1b4965;
+      border: 1px solid #cfe0ec;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e9eef2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #1b4965;
+      transition: width 0.2s ease;
+    }
+    .q-card {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #666;
+      margin-bottom: 0.6rem;
+    }
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.13);
+      background: #fcfbfa;
+      color: #222;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      font-family: inherit;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: #1b4965;
+      background: #f4f9fc;
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-btn.correct {
+      border-color: #1e7e34;
+      background: #edf7ef;
+      color: #155724;
+      font-weight: 500;
+    }
+    .opt-btn.wrong {
+      border-color: #c82333;
+      background: #fdf0f1;
+      color: #721c24;
+    }
+    .opt-btn.dimmed {
+      opacity: 0.6;
+    }
+    .opt-letter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .feedback {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      border: 1px solid;
+    }
+    .feedback.ok {
+      background: #edf7ef;
+      border-color: #b7dfb9;
+      color: #155724;
+    }
+    .feedback.ko {
+      background: #fdf0f1;
+      border-color: #f1b8be;
+      color: #721c24;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #1b4965;
+      color: #fff;
+      border: 1px solid #1b4965;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .btn-warn {
+      background: #fff8e7;
+      color: #8a5a00;
+      border: 1px solid #d99b26;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .pill.timer-running {
+      background: #f0f6fa;
+      border-color: #1b4965;
+      color: #1b4965;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-warn {
+      background: #fff8e7;
+      border-color: #d99b26;
+      color: #8a5a00;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-done {
+      background: #fdf0f1;
+      border-color: #c82333;
+      color: #721c24;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a tipo test
+    </a>
+
+    <header class="quiz-header">
+      <h1>Tipo test Tema 6 — Los autoinformes</h1>
+      <p class="subtitle">50 preguntas tipo examen · 45 min (4 alternativas · acierto +1 · fallo resta 1/3 proporcional)</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Aciertos: 0/0 · Nota: 0.00/10</span>
+        <button id="btn-timer" type="button" class="pill" title="Iniciar o pausar temporizador de 45 minutos">⏱ 45:00 · Iniciar</button>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 50</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar fallos (0)</button>
+        <button id="btn-finish" type="button" class="pill">Finalizar</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "tema": "Tema 6",
+    "block": "Definición y características",
+    "q": "Según la definición fundamental expuesta en el Tema 6, ¿qué es un autoinforme?",
+    "opts": [
+      "Un mensaje verbal o escrito que un sujeto emite sobre sí mismo fruto de la auto-observación o introspección.",
+      "Un registro observacional elaborado por un evaluador externo sobre la conducta manifiesta del sujeto.",
+      "Una prueba psicofisiológica objetiva diseñada para cuantificar respuestas autonómicas ante estímulos.",
+      "Un informe técnico redactado por el psicólogo que integra resultados de múltiples fuentes clínicas."
+    ],
+    "ans": 0,
+    "exp": "El autoinforme es cualquier mensaje verbal o escrito que un sujeto emite sobre sí mismo como producto de la auto-observación o introspección sobre su propia conducta.",
+    "id": 1
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Definición y características",
+    "q": "¿Qué idea resume la célebre máxima «Si quieres saber lo que le ocurre a una persona, pregúntaselo, a lo mejor te lo dice»?",
+    "opts": [
+      "Que es el método más directo para acceder a la experiencia interna, aunque está sujeto a subjetividad y posibles distorsiones.",
+      "Que el autoinforme solo debe aplicarse en niños pequeños porque todavía carecen de defensas verbales.",
+      "Que las respuestas verbales son siempre más objetivas que cualquier técnica fisiológica o de observación.",
+      "Que únicamente las entrevistas no estructuradas permiten obtener información fiable sobre la conducta."
+    ],
+    "ans": 0,
+    "exp": "Preguntar directamente da acceso privilegiado a la experiencia subjetiva, pero la apostilla «a lo mejor te lo dice» subraya el riesgo de subjetividad, olvido o distorsión.",
+    "id": 2
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Definición y características",
+    "q": "Según las diapositivas oficiales de 2026, ¿cuál es el principal reto actual ante el gran auge de los autoinformes?",
+    "opts": [
+      "Sustituir por completo el formato escrito por registros verbales grabados en el domicilio del evaluado.",
+      "Reducir el número de preguntas abiertas para eliminar totalmente la participación del evaluador.",
+      "Construir instrumentos que posean buenas garantías psicométricas pese a la facilidad de uso de la técnica.",
+      "Limitar su aplicación exclusivamente a contextos forenses donde exista control judicial de las respuestas."
+    ],
+    "ans": 2,
+    "exp": "Los autoinformes tienen un gran auge por su facilidad de uso; el reto clave señalado en 2026 es construir instrumentos con buenas garantías psicométricas.",
+    "id": 3
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Definición y características",
+    "q": "¿Por qué los expertos consideran al autoinforme un método preferible a otros en términos de costes-beneficios?",
+    "opts": [
+      "Porque es económico, rápido, proporciona datos cuantificables y permite un rastreo general de distintas áreas.",
+      "Porque impide por completo que el evaluado manipule sus respuestas o recurra a la negación.",
+      "Porque requiere un único instrumento universal válido para cualquier cultura sin necesidad de baremos.",
+      "Porque elimina la necesidad de emplear criterios psicométricos de fiabilidad y validez empírica."
+    ],
+    "ans": 0,
+    "exp": "Entre sus ventajas de coste-beneficio destacan su bajo coste, rapidez, datos cuantificables y su utilidad para hacer un rastreo general antes de usar técnicas más precisas.",
+    "id": 4
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Definición y características",
+    "q": "En el ámbito de los autoinformes, ¿qué permite hacer su función de «rastreo general»?",
+    "opts": [
+      "Confirmar un diagnóstico psicopatológico definitivo sin necesidad de entrevista clínica posterior.",
+      "Sustituir la formulación de hipótesis clínicas por una clasificación puramente actuarial de la muestra.",
+      "Descartar automáticamente la presencia de simulación o deseabilidad social en las respuestas previas.",
+      "Explorar distintas áreas de funcionamiento del sujeto para programar después una evaluación con técnicas más precisas."
+    ],
+    "ans": 3,
+    "exp": "El rastreo general permite detectar áreas relevantes de funcionamiento y orientar la evaluación posterior hacia instrumentos más específicos y precisos.",
+    "id": 5
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Definición y características",
+    "q": "¿Qué tipo de información permite recoger el método de autoinforme según las fuentes del Tema 6?",
+    "opts": [
+      "Información variada sobre conducta motora, fisiológica, cognitiva, expectativas, creencias y emociones.",
+      "Únicamente conductas motoras observables en situaciones de laboratorio altamente controladas.",
+      "Exclusivamente rasgos estables de personalidad heredados y medidos en escala normativa.",
+      "Solo sucesos ocurridos en la infancia temprana que se contrasten con informes escolares."
+    ],
+    "ans": 0,
+    "exp": "Los autoinformes permiten recabar datos pasados, actuales o futuros sobre los tres sistemas de respuesta (motor, fisiológico y cognitivo), además de expectativas, creencias y emociones.",
+    "id": 6
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Definición y características",
+    "q": "Respecto al nivel de inferencia con el que el psicólogo interpreta los datos de un autoinforme, es cierto que:",
+    "opts": [
+      "Siempre deben interpretarse al nivel más alto de inferencia como signos de conflictos inconscientes.",
+      "El nivel de inferencia depende exclusivamente de si las respuestas se recogieron en papel o en ordenador.",
+      "Solo admiten una interpretación literal de primer nivel para no invalidar la fiabilidad del instrumento.",
+      "La información puede interpretarse a distintos niveles según el modelo teórico de partida o el objetivo evaluativo."
+    ],
+    "ans": 3,
+    "exp": "Los apuntes base indican que la información autoinformada se puede interpretar a distintos niveles de inferencia según el modelo teórico del psicólogo o el objetivo de la evaluación.",
+    "id": 7
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Definición y características",
+    "q": "¿Cuál es la ventaja específica relacionada con los intermediarios cuando una persona informa sobre sí misma?",
+    "opts": [
+      "Que el sujeto aplica automáticamente correcciones normativas respecto a su grupo de referencia.",
+      "Que no hay nadie mejor que el propio sujeto para informar sobre sí mismo, evitando interpretaciones de terceros.",
+      "Que los familiares pueden completar el cuestionario en paralelo bajo el mismo grado de validez.",
+      "Que la información privada se convierte en observable directamente mediante la lectura del cuestionario."
+    ],
+    "ans": 1,
+    "exp": "Al ser el propio sujeto quien aporta el mensaje, no se interpone de entrada la interpretación de un observador externo o tercero.",
+    "id": 8
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Definición y características",
+    "q": "¿Cómo puede contrarrestarse la subjetividad inherente a los datos obtenidos mediante autoinformes?",
+    "opts": [
+      "Eliminando todas las preguntas sobre cogniciones y emociones privadas del protocolo de evaluación.",
+      "Contrastando dichos datos con diversos instrumentos objetivos de diferentes garantías de calidad.",
+      "Aplicando exactamente el mismo autoinforme cinco veces seguidas durante la misma sesión clínica.",
+      "Pidiendo al evaluado que responda pensando en cómo lo percibe una persona desconocida."
+    ],
+    "ans": 1,
+    "exp": "Dado que los autoinformes están impregnados de subjetividad, conviene contrastarlos con instrumentos objetivos y otros procedimientos de evaluación.",
+    "id": 9
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Definición y características",
+    "q": "¿Qué matiz crítico debe tenerse presente frente a la afirmación de los apuntes base de que en el autoinforme «no hay reactividad»?",
+    "opts": [
+      "Que la reactividad solo ocurre cuando el evaluador es una persona desconocida para el evaluado.",
+      "Que la reactividad desaparece por completo siempre que se utilicen escalas tipo Likert de cuatro puntos.",
+      "Que, aunque suele generar menos reactividad que la observación externa, técnicas como el autorregistro sí pueden modificar la conducta.",
+      "Que la reactividad únicamente aparece en los autoinformes que evalúan recuerdos del pasado lejano."
+    ],
+    "ans": 2,
+    "exp": "La auto-observación suele ser mejor aceptada que ser observado por terceros, pero no elimina por completo la reactividad (especialmente en el autorregistro o ante temas sensibles).",
+    "id": 10
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Clasificación",
+    "q": "Según la clasificación de Fernández-Ballesteros (2004), cuando la información recogida se interpreta como signo de una disposición interna y estable presente en todos los sujetos, el autoinforme evalúa:",
+    "opts": [
+      "Estados.",
+      "Rasgos.",
+      "Repertorios cognitivos.",
+      "Repertorios conductuales."
+    ],
+    "ans": 1,
+    "exp": "En los autoinformes de rasgos, la información se interpreta como signo de un rasgo interno, estable y presente en todos los sujetos en mayor o menor medida (ej., 16PF, EPI, BFQ).",
+    "id": 11
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Clasificación",
+    "q": "Un autoinforme pide: «Si veo una serpiente: ¿qué hago?, ¿qué pienso?, ¿qué sensaciones corporales tengo?». Según la variable evaluada, ¿de qué tipo es?",
+    "opts": [
+      "Estado emocional transitorio.",
+      "Rasgo intrapsíquico.",
+      "Repertorio conductual.",
+      "Repertorio futurista."
+    ],
+    "ans": 2,
+    "exp": "Es el ejemplo oficial de repertorio conductual: recoge conducta motora, cognitiva y fisiológica interpretada como muestra de conducta asociada a trastornos o síntomas.",
+    "id": 12
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Clasificación",
+    "q": "Un instrumento que pregunta «Tengo que hacer un examen: ¿qué me digo a mí mismo sobre cómo lo voy a realizar? ¿qué pensamientos me vienen a la cabeza?» evalúa:",
+    "opts": [
+      "Repertorios conductuales motores.",
+      "Estados fisiológicos de ansiedad.",
+      "Rasgos factoriales de personalidad.",
+      "Repertorios cognitivos."
+    ],
+    "ans": 3,
+    "exp": "Este es el ejemplo oficial de repertorios cognitivos, orientados a analizar expectativas, autoinstrucciones, percepción de sí mismo y determinantes cognitivos del comportamiento.",
+    "id": 13
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Clasificación",
+    "q": "En el ejemplo oficial del STAI (diapositiva 4), ¿cuál es la consigna y escala de respuesta de la subescala A-E (Ansiedad Estado)?",
+    "opts": [
+      "«Cómo se siente en general» con 20 ítems respondidos de 0 (Casi nunca) a 3 (Casi siempre).",
+      "«Cómo prevé sentirse ante un examen» con 10 ítems ordenados por preferencia de forma ipsativa.",
+      "«Cómo se sintió durante el último mes» con 40 ítems respondidos mediante formato Verdadero/Falso.",
+      "«Cómo se siente ahora mismo, en este momento» con 20 ítems respondidos de 0 (Nada) a 3 (Mucho)."
+    ],
+    "ans": 3,
+    "exp": "En el STAI, A-E (ítems 1–20) evalúa cómo se siente el sujeto «AHORA MISMO, en este momento», en una escala Likert 0–3: 0 Nada, 1 Algo, 2 Bastante, 3 Mucho.",
+    "id": 14
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Clasificación",
+    "q": "En la subescala A-R (Ansiedad Rasgo) del STAI presentada en las diapositivas de 2026, ¿qué ítems y opciones de respuesta corresponden?",
+    "opts": [
+      "Ítems 21–40 con opciones: Casi nunca, A veces, A menudo y Casi siempre.",
+      "Ítems 1–20 con opciones: Nada, Algo, Bastante y Mucho.",
+      "Ítems 21–40 con opciones dicotómicas: Sí y No.",
+      "Ítems 1–40 con opciones: Totalmente en desacuerdo a Totalmente de acuerdo."
+    ],
+    "ans": 0,
+    "exp": "La parte A-R del STAI incluye los ítems 21–40, pregunta cómo se siente la persona «EN GENERAL» y usa Likert 0–3: 0 Casi nunca, 1 A veces, 2 A menudo, 3 Casi siempre.",
+    "id": 15
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Clasificación",
+    "q": "Además del STAI, ¿qué otro instrumento se cita en el Tema 6 como ejemplo de autoinforme que diferencia entre estado y rasgo?",
+    "opts": [
+      "El MMPI (personalidad multifásica).",
+      "El SIMS (simulación de síntomas).",
+      "El IDER (depresión estado-rasgo).",
+      "La Escala de Autoestima de Rosenberg."
+    ],
+    "ans": 2,
+    "exp": "Tanto las diapositivas de 2026 como los apuntes base citan el STAI (ansiedad estado/rasgo) y el IDER (depresión estado/rasgo).",
+    "id": 16
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Clasificación",
+    "q": "La pregunta «El mes pasado, ¿cuántos ataques de pánico tuvo?» corresponde, según el criterio temporal, a un autoinforme:",
+    "opts": [
+      "Concurrente.",
+      "Retrospectivo.",
+      "Futuro.",
+      "Idiográfico puro."
+    ],
+    "ans": 1,
+    "exp": "Indaga sobre hechos ocurridos en el pasado; los autoinformes retrospectivos son más fiables cuanto más próximos y específicos sean los hechos consultados.",
+    "id": 17
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Clasificación",
+    "q": "La instrucción «Mientras realiza la tarea levante la mano cada vez que piense que no es capaz de solucionar el problema» ilustra un autoinforme:",
+    "opts": [
+      "Retrospectivo de largo plazo.",
+      "Semiestructurado de rasgo.",
+      "Futuro o prospectivo.",
+      "Concurrente."
+    ],
+    "ans": 3,
+    "exp": "Recoge información en el mismo momento en que ocurre la experiencia o conducta evaluada; por eso se clasifica como autoinforme concurrente.",
+    "id": 18
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Clasificación",
+    "q": "¿Qué relación se observa entre exactitud del autoinforme y tiempo transcurrido desde el suceso?",
+    "opts": [
+      "Cuanto más tiempo pasa, mayor exactitud porque disminuye el impacto emocional inmediato.",
+      "El tiempo transcurrido no afecta a la exactitud si el formato de respuesta es dicotómico.",
+      "Cuanto menos tiempo pasa desde que ocurre el hecho hasta que se informa, mayor es la exactitud.",
+      "La máxima exactitud se obtiene únicamente en autoinformes referidos a expectativas futuras."
+    ],
+    "ans": 2,
+    "exp": "Los autoinformes son más exactos cuanto menos tiempo transcurre entre el acontecimiento y su notificación, ya que se reducen los olvidos y distorsiones de memoria.",
+    "id": 19
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Clasificación",
+    "q": "Según el grado de estructuración de las preguntas, ¿qué caracteriza a los autoinformes estructurados frente a los no estructurados?",
+    "opts": [
+      "Ofrecen mayor libertad de expresión y una mayor amplitud exploratoria de información.",
+      "Determinan los temas generales pero adaptan el fraseo de cada pregunta a las respuestas del sujeto.",
+      "Tienen preguntas claramente definidas que aportan mayor garantía (fiabilidad), aunque menor información.",
+      "Se aplican exclusivamente en el contexto natural del sujeto mediante grabación de audio."
+    ],
+    "ans": 2,
+    "exp": "Según la diapositiva 6, las preguntas estructuradas están claramente definidas y aportan mayor garantía/fiabilidad a costa de una menor amplitud de información.",
+    "id": 20
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Clasificación",
+    "q": "Un autoinforme que fija de antemano bloques temáticos como «vida familiar» o «consumo de drogas», pero sin un formato cerrado de preguntas, es:",
+    "opts": [
+      "Estructurado.",
+      "No estructurado.",
+      "Ipsativo.",
+      "Semiestructurado."
+    ],
+    "ans": 3,
+    "exp": "En los autoinformes semiestructurados los temas están predefinidos pero el formato de pregunta no es cerrado, adaptándose al sujeto.",
+    "id": 21
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Clasificación",
+    "q": "Cuando se solicita al evaluado que ordene una lista de profesiones (p. ej., Entrevistador, Diseñador de joyas, Dentista, Perito forestal) de la que más le interesa a la que menos, el formato de respuesta es:",
+    "opts": [
+      "Abierto narrativo.",
+      "Cerrado dicotómico.",
+      "Cerrado ipsativo u ordinal.",
+      "Cerrado escalar o de intervalo."
+    ],
+    "ans": 2,
+    "exp": "Las respuestas ipsativas u ordinales obligan al sujeto a ordenar por preferencia una serie de elementos según en qué medida le son aplicables.",
+    "id": 22
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Clasificación",
+    "q": "¿Por qué resulta aconsejable aplicar la mayoría de autoinformes en una situación artificial (laboratorio o consulta)?",
+    "opts": [
+      "Porque en la consulta el sujeto no puede incurrir en errores de tendencia central ni severidad.",
+      "Porque garantiza la administración estándar de la prueba y mayor control sobre la situación.",
+      "Porque evita tener que validar el cuestionario con muestras normativas españolas.",
+      "Porque en situación natural es imposible registrar conductas de tipo cognitivo."
+    ],
+    "ans": 1,
+    "exp": "La situación artificial o clínica es la más habitual porque asegura la estandarización en la administración de la prueba.",
+    "id": 23
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Clasificación",
+    "q": "En el método de construcción empírica de autoinformes (por ejemplo, el MMPI), ¿qué criterio guía la selección de los ítems?",
+    "opts": [
+      "La representatividad teórica respecto a un modelo cognitivo previo de la conducta.",
+      "Su peso factorial elevado dentro de una dimensión obtenida por análisis factorial.",
+      "Que hayan demostrado empíricamente ser discriminativos entre grupos o criterios específicos.",
+      "Que permitan al sujeto responder de forma abierta con libertad narrativa completa."
+    ],
+    "ans": 2,
+    "exp": "El método empírico prioriza la validez de criterio: los ítems se seleccionan porque discriminan empíricamente entre grupos o características determinadas (ej., MMPI).",
+    "id": 24
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Clasificación",
+    "q": "¿Cuál de las siguientes agrupaciones reúne exclusivamente ejemplos de construcción factorial según las fuentes del Tema 6?",
+    "opts": [
+      "EPQ, 16-PF, BFQ y EPI.",
+      "MMPI, BDI y SIMS.",
+      "Test de constructos personales de Kelly, BDI y Woodworth.",
+      "STAI, IDER y Escala de Marlowe y Crowne."
+    ],
+    "ans": 0,
+    "exp": "Las diapositivas de 2026 citan EPQ, 16-PF y BFQ como ejemplos factoriales, y los apuntes base incluyen también el EPI de Eysenck.",
+    "id": 25
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Clasificación",
+    "q": "Según el criterio «tratamiento de los resultados» (diapositiva 7 y apuntes base), ¿en qué se diferencia un análisis normativo de uno idiográfico?",
+    "opts": [
+      "El normativo solo sirve para conductas motoras y el idiográfico se reserva para rasgos estables de personalidad.",
+      "El normativo se emplea en entrevistas abiertas y el idiográfico únicamente en cuestionarios impresos dicotómicos.",
+      "El normativo transforma las respuestas para compararlas con un grupo normativo; el idiográfico analiza al sujeto individualmente respecto a criterios.",
+      "El normativo prescinde de baremos actualizados y el idiográfico exige siempre muestras representativas españolas."
+    ],
+    "ans": 2,
+    "exp": "En el tratamiento normativo las puntuaciones directas solo cobran significado al compararlas con un grupo normativo; en el idiográfico el análisis es individual y directo (ej., frecuencia conductual o entrevista clínica).",
+    "id": 26
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tipos de autoinformes",
+    "q": "¿Cuáles son los cinco tipos principales de autoinforme recogidos en la diapositiva 8 siguiendo a Fernández-Ballesteros (2004)?",
+    "opts": [
+      "Test proyectivos, entrevista, escalas Likert, autorregistro y diarios de sueños.",
+      "Autoinforme oral, cuestionario digital, checklist conductual, historia médica y genograma.",
+      "Cuestionarios, registros fisiológicos, escalas de calificación de terceros, entrevista y biografía.",
+      "Entrevista, autorregistro, cuestionarios/inventarios/escalas, pensamiento en voz alta y autobiografía."
+    ],
+    "ans": 3,
+    "exp": "Fernández-Ballesteros (2004) y la diapositiva 8 enumeran esos cinco tipos: entrevista, autorregistro, cuestionarios/inventarios/escalas, pensamiento en voz alta y autobiografía.",
+    "id": 27
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tipos de autoinformes",
+    "q": "En la comparativa de autores de los apuntes base, ¿qué autor incluye únicamente «cuestionarios, inventarios y escalas» y «pensamiento en voz alta»?",
+    "opts": [
+      "Garaigordobil (1998).",
+      "Ibáñez (2010).",
+      "Pérez-Pareja (1997).",
+      "Fernández-Ballesteros (2004)."
+    ],
+    "ans": 2,
+    "exp": "En la tabla de la p. 55 de los apuntes base, Pérez-Pareja (1997) es el más restrictivo e incluye solo cuestionarios, inventarios y escalas, junto con pensamiento en voz alta.",
+    "id": 28
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tipos de autoinformes",
+    "q": "Aunque en la práctica se usan como sinónimos, ¿qué diferencia formal existe entre cuestionarios, escalas e inventarios?",
+    "opts": [
+      "Los cuestionarios son siempre abiertos; las escalas son ipsativas; los inventarios son proyectivos.",
+      "Los cuestionarios suelen usar preguntas con respuesta dicotómica; las escalas usan formatos escalares/intervalo; los inventarios combinan ambas posibilidades.",
+      "Los cuestionarios miden estados; las escalas miden únicamente rasgos; los inventarios miden solo historia vital.",
+      "Los cuestionarios son individuales; las escalas son colectivas; los inventarios solo se aplican en laboratorio."
+    ],
+    "ans": 1,
+    "exp": "Formalmente, cuestionarios = interrogativa + dicotómica; escalas = escalares/intervalo; inventarios = ambas modalidades. Todos son autoinformes estructurados impresos.",
+    "id": 29
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tipos de autoinformes",
+    "q": "¿Qué distinción propone Ibáñez (2010) dentro de los cuestionarios e inventarios?",
+    "opts": [
+      "Entre los de aplicación infantil y los de aplicación geriátrica.",
+      "Entre los construidos en consulta clínica y los creados en laboratorios de neuropsicología.",
+      "Entre verbales grabados y no verbales pictográficos.",
+      "Entre psicométricos (puntuación diferencial en variable intrapsíquica) y cognitivo-conductuales (idiográficos y con variables ambientales)."
+    ],
+    "ans": 3,
+    "exp": "Ibáñez diferencia los cuestionarios/inventarios psicométricos (variables intrapsíquicas, enfoque diferencial) de los cognitivo-conductuales (conductas, idiográficos y atentos al ambiente).",
+    "id": 30
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tipos de autoinformes",
+    "q": "¿Cuál de las siguientes afirmaciones define correctamente la técnica de «pensamiento en voz alta»?",
+    "opts": [
+      "Procedimiento estructurado que recoge conductas motoras pasadas en el entorno doméstico.",
+      "Procedimiento normativo con 75 ítems dicotómicos para detectar simulación de síntomas.",
+      "Procedimiento semiestructurado que pide al sujeto narrar por escrito su historia vital completa.",
+      "Procedimiento no estructurado que recoge conductas preferentemente cognitivas de forma concurrente, generalmente en laboratorio."
+    ],
+    "ans": 3,
+    "exp": "Según la diapositiva 9, el pensamiento en voz alta es no estructurado, recoge conductas preferentemente cognitivas concurrentemente y suele registrarse en laboratorio.",
+    "id": 31
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tipos de autoinformes",
+    "q": "En el pensamiento en voz alta, ¿en qué consiste la modalidad de «muestras de pensamiento»?",
+    "opts": [
+      "El sujeto verbaliza sin interrupción todo lo que piensa desde el inicio hasta el final de la tarea.",
+      "El examinador muestrea el tiempo de la sesión y en intervalos seleccionados pide al sujeto verbalizar lo que piensa.",
+      "El sujeto pulsa un botón cada vez que detecta una sensación corporal concreta previamente acordada.",
+      "El evaluador entrega una lista cerrada de pensamientos para que el sujeto señale los más frecuentes."
+    ],
+    "ans": 1,
+    "exp": "En las muestras de pensamiento el examinador selecciona intervalos temporales y solicita la verbalización en esos momentos; el monólogo continuo es verbalización ininterrumpida.",
+    "id": 32
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tipos de autoinformes",
+    "q": "¿Qué modalidad de pensamiento en voz alta ocurre cuando el sujeto debe indicar cuándo aparece una determinada actividad interna de interés para el examinador?",
+    "opts": [
+      "Registro de eventos.",
+      "Monólogo continuo.",
+      "Línea de vida.",
+      "Entrevista semiestructurada."
+    ],
+    "ans": 0,
+    "exp": "El registro de eventos consiste en que el propio sujeto señala cuándo se produce una actividad interna concreta previamente definida por el examinador.",
+    "id": 33
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tipos de autoinformes",
+    "q": "Según los apuntes base, ¿por qué conviene emplear el pensamiento en voz alta de forma complementaria a otros procedimientos?",
+    "opts": [
+      "Porque exige necesariamente la presencia de dos psicólogos tomando notas simultáneamente.",
+      "Porque es un procedimiento impulsado desde el modelo cognitivo que aún no se ha desarrollado suficientemente.",
+      "Porque solo resulta aplicable en sujetos con diagnóstico previo de trastorno del lenguaje.",
+      "Porque sustituye la validez de contenido por una evaluación puramente proyectiva del discurso."
+    ],
+    "ans": 1,
+    "exp": "Los apuntes base señalan que, al no haberse desarrollado todavía suficientemente, conviene utilizar el pensamiento en voz alta como complemento de otras técnicas.",
+    "id": 34
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tipos de autoinformes",
+    "q": "¿Cuál es la descripción correcta de la «autobiografía» como técnica de autoinforme?",
+    "opts": [
+      "Técnica de laboratorio en la que se graba el flujo de pensamiento ante estímulos visuales breves.",
+      "Técnica cuantitativa y normativa diseñada para comparar el cociente intelectual con baremos nacionales.",
+      "Técnica dicotómica estructurada que evalúa exclusivamente síntomas psicopatológicos actuales.",
+      "Técnica cualitativa, idiográfica y subjetiva donde el sujeto narra los contenidos relevantes de su historia vital."
+    ],
+    "ans": 3,
+    "exp": "La autobiografía es una técnica cualitativa, idiográfica y subjetiva. La presentación oficial de 2026 especifica además que la línea de vida es un tipo de autobiografía.",
+    "id": 35
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tipos de autoinformes",
+    "q": "¿En qué situaciones resulta especialmente útil recurrir a la autobiografía en el proceso de evaluación psicológica?",
+    "opts": [
+      "Solo cuando se desea obtener una puntuación tipificada en percentiles respecto a la población adulta.",
+      "Únicamente al finalizar el tratamiento para calcular la fiabilidad test-retest de los cuestionarios.",
+      "Cuando se sospecha que el evaluado simula síntomas neurocognitivos en un proceso judicial penal.",
+      "En la fase inicial como técnica de amplio espectro o cuando los datos de otras técnicas son incompletos o contradictorios."
+    ],
+    "ans": 3,
+    "exp": "La autobiografía sirve tanto en la fase inicial (para explorar áreas que podrían pasarse por alto) como cuando otras técnicas arrojan datos incompletos o contradictorios.",
+    "id": 36
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Distorsión y calidad",
+    "q": "¿Qué señala la cita de Baumeister (2007) —escrita «Baumister» en la diapositiva 10— al introducir las fuentes de distorsión?",
+    "opts": [
+      "Que las personas no siempre hicieron lo que dicen, no harán lo que dicen que harán y muchas veces desconocen la verdadera razón de su conducta.",
+      "Que las personas rara vez recuerdan sucesos de la infancia, pero siempre explican con exactitud su conducta actual.",
+      "Que las distorsiones en autoinformes desaparecen cuando se garantiza el anonimato mediante código numérico.",
+      "Que la introspección solo falla en pacientes con trastornos psicóticos graves o deterioro cognitivo."
+    ],
+    "ans": 0,
+    "exp": "Esa cita subraya las tres limitaciones básicas: discrepancia entre recuerdo y conducta pasada, entre intención y conducta futura, y desconocimiento de las causas reales del propio comportamiento.",
+    "id": 37
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Distorsión y calidad",
+    "q": "¿Qué rasgo distingue esencialmente a la simulación respecto a la deseabilidad social?",
+    "opts": [
+      "La simulación implica un deseo deliberado de falsear la respuesta (por beneficios o evitar perjuicios); la deseabilidad social suele ser involuntaria.",
+      "La simulación es involuntaria y propia de escalas Likert; la deseabilidad social es siempre voluntaria y dicotómica.",
+      "La simulación únicamente aparece en tests de inteligencia; la deseabilidad social solo aparece en entrevistas clínicas.",
+      "La simulación consiste en responder la opción central; la deseabilidad social consiste en responder siempre «sí»."
+    ],
+    "ans": 0,
+    "exp": "La simulación es voluntaria/deliberada (frecuente ante indemnizaciones, ámbito penal o laboral), mientras que la deseabilidad social suele operar de modo involuntario.",
+    "id": 38
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Distorsión y calidad",
+    "q": "¿Qué tipo de contenido suelen incluir los ítems de las escalas de sinceridad (como L, F, K del MMPI o distorsión motivacional del 16PF)?",
+    "opts": [
+      "Pequeñas faltas morales o sociales universales cuya confesión resulta molesta e induce a mentir.",
+      "Problemas aritméticos complejos diseñados para medir simultáneamente la atención sostenida.",
+      "Preguntas sobre síntomas neurológicos raros sin relación alguna con la conducta cotidiana.",
+      "Ítems abiertos sobre sueños recurrentes que se puntúan mediante acuerdo entre jueces."
+    ],
+    "ans": 0,
+    "exp": "Las escalas de sinceridad preguntan por pequeñas faltas sociales o morales casi universales; negarlas sistemáticamente dispara la puntuación y puede invalidar la prueba.",
+    "id": 39
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Distorsión y calidad",
+    "q": "Según la ficha oficial de la diapositiva 10, ¿cuál de estas características corresponde al SIMS (Inventario Estructurado de Simulación de Síntomas)?",
+    "opts": [
+      "120 ítems en escala Likert 0–4, aplicación únicamente individual y duración de 45 minutos.",
+      "75 ítems de verdadero-falso, screening de síntomas psicopatológicos y neurocognitivos en adultos, unos 15 minutos.",
+      "40 ítems divididos en estado y rasgo, diseñado por Spielberger para evaluar ansiedad situacional.",
+      "10 ítems equilibrados (5 positivos y 5 negativos) para controlar la tendencia de aquiescencia."
+    ],
+    "ans": 1,
+    "exp": "El SIMS (Widows y Smith; adapt. González y Santamaría, TEA Ediciones) tiene 75 ítems V/F, dura ~15 min, se aplica a adultos de forma individual o colectiva y explora simulación psicopatológica y neurocognitiva.",
+    "id": 40
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Distorsión y calidad",
+    "q": "¿Quiénes son los autores originales y los adaptadores españoles del SIMS según la diapositiva 10?",
+    "opts": [
+      "Originales: M. R. Widows y G. P. Smith; adaptadores: H. González y P. Santamaría (TEA Ediciones).",
+      "Originales: Marlowe y Crowne; adaptadores: Fernández-Ballesteros y Garaigordobil.",
+      "Originales: R. B. Cattell y H. J. Eysenck; adaptadores: Ibáñez y Pérez-Pareja.",
+      "Originales: A. T. Beck y G. A. Kelly; adaptadores: Millon y Rosenberg."
+    ],
+    "ans": 0,
+    "exp": "La ficha de TEA Ediciones reproducida en la diapositiva 10 identifica como autores a M. R. Widows y G. P. Smith y como adaptadores a H. González y P. Santamaría.",
+    "id": 41
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Distorsión y calidad",
+    "q": "¿En qué áreas o temáticas resulta especialmente frecuente la distorsión por deseabilidad social?",
+    "opts": [
+      "En pruebas de agudeza visual y memoria de dígitos inmediatos.",
+      "En el registro cronometrado del número de cigarrillos fumados durante una sesión experimental.",
+      "Exclusivamente en tareas de pensamiento en voz alta sobre resolución de laberintos.",
+      "Al evaluar consumo de alcohol/drogas o ajuste de pareja, donde puede actuar como negación o adaptación social."
+    ],
+    "ans": 3,
+    "exp": "Los apuntes base destacan el consumo de alcohol/drogas y el ajuste de pareja como áreas muy propensas a deseabilidad social, pudiendo reflejar negación o adaptación social.",
+    "id": 42
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Distorsión y calidad",
+    "q": "¿Qué estrategias e instrumentos se mencionan en el Tema 6 para controlar la deseabilidad social?",
+    "opts": [
+      "El SIMS exclusivamente junto con el cálculo del coeficiente alfa de Cronbach.",
+      "Únicamente el uso de respuestas abiertas sin límite de extensión temporal.",
+      "Elección forzada, escala de Deseabilidad (Y) del MCMI, EPI y escala de deseabilidad social de Marlowe y Crowne.",
+      "La alternancia aleatoria de ítems de memoria retrospectiva con ítems sobre futuro."
+    ],
+    "ans": 2,
+    "exp": "La diapositiva 11 y los apuntes base mencionan los cuestionarios de elección forzada, la escala Y del MCMI, la referencia al EPI y la escala de Marlowe y Crowne.",
+    "id": 43
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Distorsión y calidad",
+    "q": "¿Qué es la tendencia de respuesta denominada «asentimiento o aquiescencia» y en qué formato suele darse?",
+    "opts": [
+      "Tendencia a elegir los extremos en escalas de cinco o más alternativas de respuesta.",
+      "Tendencia a responder «sí» o «verdadero» con independencia de la pregunta, propia del formato dicotómico.",
+      "Tendencia involuntaria a elegir siempre la opción central en cuestionarios tipo Likert.",
+      "Tendencia voluntaria a exagerar síntomas físicos para obtener una baja laboral prolongada."
+    ],
+    "ans": 1,
+    "exp": "La aquiescencia ocurre en formatos dicotómicos (Sí/No, V/F) y consiste en responder afirmativamente sin atender al contenido del ítem.",
+    "id": 44
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Distorsión y calidad",
+    "q": "¿Cómo controla la Escala de Autoestima de Rosenberg la aquiescencia o asentimiento?",
+    "opts": [
+      "Utilizando exclusivamente respuestas ipsativas de ordenación de frases por preferencia.",
+      "Añadiendo una escala adicional de sinceridad de 20 ítems sobre pequeñas faltas morales.",
+      "Combinando 10 ítems equilibrados: 5 formulados de manera positiva y 5 de manera negativa.",
+      "Pidiendo al evaluado que responda primero de forma oral y después en formato impreso."
+    ],
+    "ans": 2,
+    "exp": "Para controlar la aquiescencia se modifica el contenido/sentido de los ítems equilibrando afirmativos y negativos; Rosenberg emplea 5 ítems positivos y 5 negativos.",
+    "id": 45
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Distorsión y calidad",
+    "q": "Dentro de los errores escalares (formatos de 3 o más alternativas), ¿en qué se diferencian la tendencia central y la severidad?",
+    "opts": [
+      "La tendencia central es responder involuntariamente en la alternativa intermedia; la severidad es responder en los extremos.",
+      "La tendencia central lleva a responder siempre «sí»; la severidad lleva a responder siempre «no».",
+      "La tendencia central ocurre en adultos; la severidad solo se observa en población adolescente.",
+      "La tendencia central se controla con el SIMS; la severidad se controla con la escala de Rosenberg."
+    ],
+    "ans": 0,
+    "exp": "Ambos son errores escalares involuntarios en escalas de 3 o más opciones: tendencia central = opción intermedia; severidad = valores extremos.",
+    "id": 46
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Distorsión y calidad",
+    "q": "¿Cómo suelen abordarse los errores escalares (tendencia central y severidad) según los apuntes base?",
+    "opts": [
+      "Sustituyendo todos los ítems por preguntas abiertas autobiográficas antes de corregir la prueba.",
+      "Mediante procedimientos estadísticos que analizan y controlan estos errores, aunque no siempre están presentes.",
+      "Multiplicando por dos la puntuación directa de los ítems formulados en sentido negativo.",
+      "Eliminando la prueba del proceso de evaluación cada vez que aparece una respuesta intermedia."
+    ],
+    "ans": 1,
+    "exp": "Los apuntes base advierten que existen procedimientos estadísticos para analizar y controlar los errores escalares, pero no siempre están incorporados.",
+    "id": 47
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Distorsión y calidad",
+    "q": "De acuerdo con la diapositiva 12 («Para mejorar la calidad de los autoinformes»), ¿cuál de estas medidas NO figura entre las recomendaciones?",
+    "opts": [
+      "Que los sujetos estén motivados y tengan experiencia sobre el evento consultado.",
+      "Aumentar al máximo el nivel de inferencia sobre el evento informado y su interpretación.",
+      "Preguntar por eventos recientes o actuales mediante preguntas específicas.",
+      "Asegurar que la información solicitada sea accesible y se complemente con otras técnicas cuando sea posible."
+    ],
+    "ans": 1,
+    "exp": "La diapositiva 12 pide justamente lo contrario: menor nivel de inferencia sobre el evento informado y sobre su interpretación, junto con motivación, eventos recientes/actuales, experiencia y preguntas específicas.",
+    "id": 48
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Distorsión y calidad",
+    "q": "¿Qué condiciones de aplicación adicionales reducen las fuentes de error según los apuntes base?",
+    "opts": [
+      "Alianza terapéutica positiva, instrucciones claras, instrumentos no demasiado largos y cumplimentar el informe delante del psicólogo.",
+      "Que el paciente complete el autoinforme a solas en casa sin conocer el objetivo para evitar sesgos.",
+      "Utilizar un lenguaje técnico muy especializado independientemente del nivel cultural del evaluado.",
+      "Usar el autoinforme como única herramienta diagnóstica para no contaminarlo con otras técnicas."
+    ],
+    "ans": 0,
+    "exp": "Los apuntes base destacan la alianza positiva, informar del objetivo, instrumentos adecuados y no excesivamente largos, redacción comprensible y cumplimentación delante del psicólogo.",
+    "id": 49
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Distorsión y calidad",
+    "q": "¿Qué requisitos psicométricos y de adaptación deben cumplir los autoinformes normativos para usarse con garantías?",
+    "opts": [
+      "Únicamente ser breves y resultar agradables visualmente para el sujeto evaluado.",
+      "Fiabilidad y validez, comprensibilidad, adaptación o validación con muestras españolas y baremos adecuados y actualizados.",
+      "Haber sido traducidos literalmente del inglés aunque no dispongan de baremos españoles.",
+      "Incluir siempre preguntas de elección forzada y estar avalados por al menos dos teorías factoriales."
+    ],
+    "ans": 1,
+    "exp": "Para usarse con garantías deben reunir fiabilidad y validez mínimas, comprensibilidad y, si son normativos, validación/adaptación con muestras españolas y baremos adecuados y actualizados.",
+    "id": 50
+  }
+];
+    const BLOCKS = ["Todos", "Definición y características", "Clasificación", "Tipos de autoinformes", "Distorsión y calidad"];
+    const EXAM_DURATION = 2700;
+
+    let currentBlock = 'Todos';
+    let reviewMistakesMode = false;
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let answers = {};
+    let timerRemaining = EXAM_DURATION;
+    let timerInterval = null;
+    let timerStarted = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnFinish = document.getElementById('btn-finish');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+    const elBtnTimer = document.getElementById('btn-timer');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      elBtnTimer.className = 'pill';
+      if (timerRemaining <= 0) {
+        elBtnTimer.classList.add('timer-done');
+        elBtnTimer.textContent = '⏱ 00:00 · Tiempo';
+        return;
+      }
+      if (timerInterval !== null) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)}`;
+        return;
+      }
+      if (timerStarted) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)} · Pausa`;
+      } else {
+        elBtnTimer.textContent = `⏱ ${formatTime(EXAM_DURATION)} · Iniciar`;
+      }
+    }
+
+    function pauseTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        updateTimerUI();
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRemaining = EXAM_DURATION;
+      timerStarted = false;
+      updateTimerUI();
+    }
+
+    elBtnTimer.onclick = () => {
+      if (timerRemaining <= 0) return;
+      if (timerInterval !== null) {
+        pauseTimer();
+      } else {
+        timerStarted = true;
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            if (timerRemaining === 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+            }
+            updateTimerUI();
+          }
+        }, 1000);
+        updateTimerUI();
+      }
+    };
+
+    function calcScore(list) {
+      const answered = list.filter(q => answers[q.id] !== undefined);
+      const correct = answered.filter(q => answers[q.id] === q.ans).length;
+      const wrong = answered.length - correct;
+      const unanswered = list.length - answered.length;
+      const net = correct - wrong / 3;
+      const grade = list.length ? Math.max(0, (net / list.length) * 10) : 0;
+      return { answered, correct, wrong, unanswered, net, grade };
+    }
+
+    function getMistakes() {
+      return QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.ans);
+    }
+
+    function updateStats() {
+      const targetList = reviewMistakesMode ? deck : (currentBlock === 'Todos' ? QUESTIONS : QUESTIONS.filter(q => q.block === currentBlock));
+      const { answered, correct, grade } = calcScore(targetList);
+      elScore.textContent = `Aciertos: ${correct}/${answered.length} · Nota: ${grade.toFixed(2)}/10`;
+
+      const mistakes = getMistakes();
+      if (mistakes.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar fallos (${mistakes.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      BLOCKS.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const chosen = answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const letters = ['a', 'b', 'c', 'd'];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      const label = q.tema && q.block !== q.tema ? `${q.tema} · ${q.block}` : q.block;
+      meta.innerHTML = `<span>Bloque: <strong>${label}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+        let cls = 'opt-btn';
+        if (isAnswered) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        btn.className = cls;
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'opt-letter';
+        letterSpan.textContent = `${letters[i]})`;
+        const textSpan = document.createElement('span');
+        textSpan.textContent = optText;
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+        btn.onclick = () => {
+          answers[q.id] = i;
+          render();
+        };
+        optsWrap.appendChild(btn);
+      });
+      card.appendChild(optsWrap);
+
+      if (isAnswered) {
+        const ok = chosen === q.ans;
+        const fb = document.createElement('div');
+        fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+        const strong = document.createElement('strong');
+        strong.textContent = ok ? 'Correcta.' : `Incorrecta (era la ${letters[q.ans]}).`;
+        fb.appendChild(strong);
+        fb.appendChild(document.createTextNode(' ' + q.exp));
+        card.appendChild(fb);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      pauseTimer();
+      const { answered, correct, wrong, unanswered, net, grade } = calcScore(deck);
+      const mistakesInDeck = answered.filter(q => answers[q.id] !== q.ans);
+      const elapsedSec = EXAM_DURATION - timerRemaining;
+      const elapsedLine = timerStarted
+        ? `<p style="font-size:0.88rem;color:#1b4965;margin-bottom:0.85rem;"><strong>Tiempo empleado:</strong> ${formatTime(elapsedSec)} de 45:00</p>`
+        : '';
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+            <strong style="font-size:1.08rem;">Resultado (${reviewMistakesMode ? 'Repaso de fallos' : currentBlock})</strong>
+            <span class="score-pill" style="font-size:1.05rem;font-weight:600;">Nota: ${grade.toFixed(2)} / 10</span>
+          </div>
+          <p style="font-size:0.93rem;color:#444;margin-bottom:0.45rem;">
+            <strong>Aciertos:</strong> ${correct} (+1) &nbsp;|&nbsp;
+            <strong>Fallos:</strong> ${wrong} (-1/3) &nbsp;|&nbsp;
+            <strong>Sin responder:</strong> ${unanswered} (0)
+          </p>
+          <p style="font-size:0.88rem;color:#666;margin-bottom:${timerStarted ? '0.45rem' : '1rem'};">
+            Puntuación neta: ${net.toFixed(2)} de ${deck.length} preguntas (${correct} − ${wrong}/3). Nota proporcional sobre 10.
+          </p>
+          ${elapsedLine}
+          <div class="pill-group">
+            ${mistakesInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${mistakesInDeck.length} fallo(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = mistakesInDeck;
+          mistakesInDeck.forEach(q => delete answers[q.id]);
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnFinish.onclick = () => { renderSummary(); };
+    elBtnMistakes.onclick = () => {
+      const m = getMistakes();
+      if (!m.length) return;
+      reviewMistakesMode = true;
+      deck = [...m];
+      m.forEach(q => delete answers[q.id]);
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      answers = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      resetTimer();
+      render();
+    };
+
+    updateTimerUI();
+    render();
+  </script>
+</body>
+</html>

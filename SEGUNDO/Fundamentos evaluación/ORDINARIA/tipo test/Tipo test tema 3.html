@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipo test Tema 3 — El proceso de evaluación — Fundamentos de Evaluación | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../src/style.css?v=2" />
+  <style>
+    .quiz-shell {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .quiz-header {
+      margin-bottom: 1.25rem;
+    }
+    .quiz-header h1 {
+      font-size: 1.75rem;
+      margin: 0.4rem 0 0.25rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 0.85rem;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: #fff;
+      color: #444;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .pill:hover {
+      border-color: #1b4965;
+      color: #1b4965;
+    }
+    .pill.active {
+      background: #1b4965;
+      border-color: #1b4965;
+      color: #fff;
+      font-weight: 500;
+    }
+    .score-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      background: #f0f6fa;
+      color: #1b4965;
+      border: 1px solid #cfe0ec;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e9eef2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #1b4965;
+      transition: width 0.2s ease;
+    }
+    .q-card {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #666;
+      margin-bottom: 0.6rem;
+    }
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.13);
+      background: #fcfbfa;
+      color: #222;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      font-family: inherit;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: #1b4965;
+      background: #f4f9fc;
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-btn.correct {
+      border-color: #1e7e34;
+      background: #edf7ef;
+      color: #155724;
+      font-weight: 500;
+    }
+    .opt-btn.wrong {
+      border-color: #c82333;
+      background: #fdf0f1;
+      color: #721c24;
+    }
+    .opt-btn.dimmed {
+      opacity: 0.6;
+    }
+    .opt-letter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .feedback {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      border: 1px solid;
+    }
+    .feedback.ok {
+      background: #edf7ef;
+      border-color: #b7dfb9;
+      color: #155724;
+    }
+    .feedback.ko {
+      background: #fdf0f1;
+      border-color: #f1b8be;
+      color: #721c24;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #1b4965;
+      color: #fff;
+      border: 1px solid #1b4965;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .btn-warn {
+      background: #fff8e7;
+      color: #8a5a00;
+      border: 1px solid #d99b26;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .pill.timer-running {
+      background: #f0f6fa;
+      border-color: #1b4965;
+      color: #1b4965;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-warn {
+      background: #fff8e7;
+      border-color: #d99b26;
+      color: #8a5a00;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-done {
+      background: #fdf0f1;
+      border-color: #c82333;
+      color: #721c24;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a tipo test
+    </a>
+
+    <header class="quiz-header">
+      <h1>Tipo test Tema 3 — El proceso de evaluación psicológica</h1>
+      <p class="subtitle">50 preguntas tipo examen · 45 min (4 alternativas · acierto +1 · fallo resta 1/3 proporcional)</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Aciertos: 0/0 · Nota: 0.00/10</span>
+        <button id="btn-timer" type="button" class="pill" title="Iniciar o pausar temporizador de 45 minutos">⏱ 45:00 · Iniciar</button>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 50</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar fallos (0)</button>
+        <button id="btn-finish" type="button" class="pill">Finalizar</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "tema": "Tema 3",
+    "block": "Introducción y enfoques",
+    "q": "¿Qué autor definió el proceso de evaluación como «sucesión de pasos destinados a recabar y valorar la información necesaria para poder llegar a tomar decisiones relacionadas con un sujeto o grupo que se estudia»?",
+    "opts": [
+      "Moreno-Rosset y Ramírez-Uclés (2019).",
+      "Fernández-Ballesteros et al. (2003).",
+      "Pelechano (1988).",
+      "Godoy y Silva (1992)."
+    ],
+    "ans": 3,
+    "exp": "Las diapositivas de 2026 atribuyen a Godoy y Silva (1992) la definición centrada en recabar y valorar información para tomar decisiones; Fernández-Ballesteros et al. (2003) lo definen como una serie de tareas ordenadas según una secuencia.",
+    "id": 1
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Introducción y enfoques",
+    "q": "Según las características generales expuestas en las diapositivas de 2026, el proceso de evaluación psicológica se caracteriza por ser una evaluación:",
+    "opts": [
+      "Basada en la aplicación sistemática de tests psicométricos.",
+      "Implícita e intuitiva para adaptarse de forma flexible al paciente.",
+      "Independiente del modelo teórico del que parta el evaluador.",
+      "Basada en las metas a alcanzar para responder a la demanda."
+    ],
+    "ans": 3,
+    "exp": "El proceso actual es una evaluación basada en las metas a alcanzar (no en la mera aplicación de tests), guiada por el método científico, determinada por el modelo teórico del psicólogo y suficientemente explícita para poder replicarse.",
+    "id": 2
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Introducción y enfoques",
+    "q": "¿Cuáles son las tres características principales del proceso de evaluación psicológica señaladas por Fernández-Ballesteros (2004)?",
+    "opts": [
+      "Objetividad psicométrica, estandarización de baremos y redacción formal.",
+      "Toma de decisiones, solución de problemas y generación y comprobación de hipótesis.",
+      "Entrevista inicial, administración de cuestionarios y entrevista de devolución.",
+      "Descripción conductual, manipulación experimental y seguimiento longitudinal."
+    ],
+    "ans": 1,
+    "exp": "Fernández-Ballesteros (2004) destaca tres rasgos nucleares: implica toma de decisiones, implica solución de problemas y requiere la generación y comprobación de hipótesis.",
+    "id": 3
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Introducción y enfoques",
+    "q": "¿Qué autor concibe el proceso de evaluación como un proceso abierto de solución de problemas articulado en tres fases: delimitación del problema, recopilación de información e integración sistemática de la información?",
+    "opts": [
+      "Pelechano (1988).",
+      "Shapiro.",
+      "McReynolds (1971).",
+      "Silva (1988)."
+    ],
+    "ans": 0,
+    "exp": "Pelechano (1988) propone ese esquema abierto de tres fases para atender la heterogeneidad de las demandas. McReynolds (1971) vincula el proceso a la toma de decisiones y Shapiro enfatiza la formulación y comprobación de hipótesis.",
+    "id": 4
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Introducción y enfoques",
+    "q": "¿Qué aportación fundamental introdujo el trabajo de Silva (1988) respecto a las dos tradiciones históricas de la evaluación psicológica?",
+    "opts": [
+      "Sustituyó el método hipotético-deductivo por el método exclusivamente observacional.",
+      "Demostró que la evaluación tradicional debía sustituir definitivamente a la conductual.",
+      "Eliminó la comprobación experimental durante el tratamiento para acortar el proceso.",
+      "Inició la unificación de las demandas tradicionales (indicación) y conductuales (intervención) en un solo proceso."
+    ],
+    "ans": 3,
+    "exp": "Silva (1988) integró ambos enfoques en un único proceso: aunque se alarga, garantiza la comprobación correlacional de hipótesis antes del tratamiento (indicación) y experimental durante el tratamiento (intervención).",
+    "id": 5
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Introducción y enfoques",
+    "q": "Cuando hasta los años 80 coexistían la evaluación tradicional y la evaluación conductual, ¿qué rasgo diferenciaba a la evaluación tradicional?",
+    "opts": [
+      "Perseguía el diagnóstico, orientación o selección sin comprobación experimental de hipótesis.",
+      "Se dirigía exclusivamente a la modificación de conducta mediante manipulación de variables.",
+      "Realizaba comprobación experimental únicamente tras finalizar la terapia.",
+      "Prescindía de técnicas psicométricas en la recogida inicial de información."
+    ],
+    "ans": 0,
+    "exp": "La evaluación tradicional se centraba en orientación, selección o diagnóstico mediante técnicas psicométricas sin comprobación experimental de hipótesis, frente a la conductual orientada al cambio con comprobación experimental.",
+    "id": 6
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Introducción y enfoques",
+    "q": "El objetivo de evaluación que consiste en estudiar a una persona para ayudarla a tomar una decisión personal o profesional, o establecer un plan de acción futuro, se denomina:",
+    "opts": [
+      "Clasificación y diagnóstico.",
+      "Orientación o consejo psicológico.",
+      "Selección.",
+      "Intervención o cambio de conducta."
+    ],
+    "ans": 1,
+    "exp": "La orientación o consejo psicológico busca apoyar decisiones personales o profesionales y planes de acción futuros basándose en covariaciones entre características personales y situaciones futuras.",
+    "id": 7
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Introducción y enfoques",
+    "q": "¿Qué combinación de método y enfoque corresponde a los objetivos de clasificación/diagnóstico, orientación y selección?",
+    "opts": [
+      "Método experimental y enfoque interventivo-valorativo.",
+      "Método correlacional y observacional y enfoque descriptivo-predictivo.",
+      "Método exclusivamente introspectivo y enfoque comprensivo.",
+      "Método cuasiexperimental y enfoque descriptivo-predictivo."
+    ],
+    "ans": 1,
+    "exp": "Diagnóstico, orientación y selección se abordan mediante métodos correlacionales y observacionales dentro del enfoque descriptivo-predictivo, sin manipulación experimental de variables.",
+    "id": 8
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Introducción y enfoques",
+    "q": "Si una empresa solicita elegir a las personas más aptas para desempeñar un puesto concreto, ¿qué tipo de objetivo y enfoque se activan?",
+    "opts": [
+      "Orientación; enfoque interventivo-valorativo.",
+      "Selección; enfoque descriptivo-predictivo.",
+      "Tratamiento; enfoque interventivo-valorativo.",
+      "Clasificación nosológica; enfoque experimental."
+    ],
+    "ans": 1,
+    "exp": "La selección persigue elegir a las personas más aptas para una actividad (en empresa o investigación) y pertenece al enfoque descriptivo-predictivo, basado en metodología correlacional y observacional.",
+    "id": 9
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Introducción y enfoques",
+    "q": "Respecto a la relación entre el enfoque descriptivo-predictivo y el enfoque interventivo-valorativo, los apuntes señalan que:",
+    "opts": [
+      "Son incompatibles porque parten de supuestos filosóficos opuestos.",
+      "El interventivo-valorativo ha sustituido por completo al descriptivo-predictivo.",
+      "Solo el descriptivo-predictivo utiliza el método hipotético-deductivo.",
+      "No deben verse como enfoques diferentes aislados, sino como complementarios."
+    ],
+    "ans": 3,
+    "exp": "Ambos enfoques forman parte de un proceso unificado y complementario guiado por el método hipotético-deductivo; el interventivo-valorativo continúa cuando la meta exige intervenir para producir un cambio conductual.",
+    "id": 10
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Fases y supuestos (GAP / Moreno-Rosset)",
+    "q": "¿Cuántas tareas secuenciales recogen las Guías del Proceso de Evaluación (GAP) elaboradas por la Asociación Europea de Evaluación Psicológica (EAPA)?",
+    "opts": [
+      "48 tareas.",
+      "96 tareas.",
+      "64 tareas.",
+      "112 tareas."
+    ],
+    "ans": 1,
+    "exp": "Las GAP (publicadas originalmente en 2001 por la EAPA y traducidas al español en 2003 en Papeles del Psicólogo) organizan secuencialmente 96 tareas que el evaluador debe ejecutar durante el proceso.",
+    "id": 11
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Fases y supuestos (GAP / Moreno-Rosset)",
+    "q": "¿Qué significa que el esquema general de las GAP y de Moreno-Rosset (2019) plantee un sistema «a priori» de comprobación de hipótesis?",
+    "opts": [
+      "Que las hipótesis se formulan antes de recoger ningún dato del cliente.",
+      "Que la eficacia del tratamiento se confirma antes de aplicar la intervención.",
+      "Que el diagnóstico se emite basándose únicamente en la entrevista inicial sin pruebas.",
+      "Que las hipótesis se contrastan con técnicas de evaluación antes de tomar una decisión o intervenir."
+    ],
+    "ans": 3,
+    "exp": "Un sistema a priori implica contrastar las hipótesis mediante pruebas de evaluación antes de tomar la decisión final o iniciar el tratamiento, permitiendo al psicólogo autocontrol y rectificación.",
+    "id": 12
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Fases y supuestos (GAP / Moreno-Rosset)",
+    "q": "Según las diapositivas oficiales de 2026 (Moreno-Rosset, 2019), cuando el objetivo es diagnóstico, orientación o selección, ¿en cuántas fases se completa el proceso evaluativo?",
+    "opts": [
+      "En 2 fases (recogida e informe).",
+      "En 3 fases (terminando en la fase 3 con la comprobación, formulación del caso e informe).",
+      "En 5 fases obligatorias.",
+      "En 7 fases obligatorias."
+    ],
+    "ans": 1,
+    "exp": "En el esquema de Moreno-Rosset (2019) presentado en 2026, el enfoque descriptivo-predictivo concluye en 3 fases; si el objetivo es tratamiento se añaden 2 fases más (planificación y aplicación/valoración).",
+    "id": 13
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Fases y supuestos (GAP / Moreno-Rosset)",
+    "q": "¿En qué momento finaliza la Fase 1 (especificación de la demanda y de los objetivos / primera recogida de información)?",
+    "opts": [
+      "Cuando el cliente firma el informe escrito final.",
+      "Cuando se dispone de información suficiente para elaborar hipótesis explicativas.",
+      "Cuando se han aplicado todos los tests psicométricos de segundo nivel.",
+      "Cuando finaliza la entrevista de devolución oral."
+    ],
+    "ans": 1,
+    "exp": "Tanto las diapositivas de 2026 como los apuntes base indican expresamente que la Fase 1 termina cuando ya se cuenta con suficientes datos para formular hipótesis explicativas.",
+    "id": 14
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Fases y supuestos (GAP / Moreno-Rosset)",
+    "q": "¿Cuál de las siguientes actuaciones NO pertenece a la Fase 1 según Moreno-Rosset (2019)?",
+    "opts": [
+      "Valorar el mantenimiento de los cambios terapéuticos mediante seguimiento.",
+      "Establecer condiciones históricas y actuales potencialmente relevantes.",
+      "Fijar los objetivos para atender a la demanda.",
+      "Especificar el motivo de consulta y concretar qué se solicita."
+    ],
+    "ans": 0,
+    "exp": "El seguimiento para comprobar el mantenimiento de los cambios pertenece al final del enfoque interventivo-valorativo (Fase 5 en Moreno-Rosset / Fase 7.3 en apuntes base), no a la Fase 1.",
+    "id": 15
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Fases y supuestos (GAP / Moreno-Rosset)",
+    "q": "En la hipótesis «Ana sufre taquicardia cada vez que se monta en un ascensor si va sola, pero no si va acompañada», ¿qué tipo de supuesto se está formulando?",
+    "opts": [
+      "Supuesto de cuantificación.",
+      "Supuesto de semejanza.",
+      "Supuesto de asociación predictiva.",
+      "Supuesto de asociación funcional."
+    ],
+    "ans": 0,
+    "exp": "Los apuntes base ponen exactamente ese ejemplo en el supuesto de cuantificación, ya que determina si un fenómeno ocurre y en qué medida o condiciones según parámetros establecidos.",
+    "id": 16
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Fases y supuestos (GAP / Moreno-Rosset)",
+    "q": "¿Qué supuesto se formula cuando se plantea «Ana tiene un trastorno obsesivo compulsivo»?",
+    "opts": [
+      "Cuantificación.",
+      "Asociación predictiva.",
+      "Semejanza.",
+      "Asociación funcional."
+    ],
+    "ans": 2,
+    "exp": "El supuesto de semejanza comprueba si el sujeto comparte características con personas previamente clasificadas en una categoría diagnóstica o entidad nosológica (como el TOC o la depresión mayor).",
+    "id": 17
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Fases y supuestos (GAP / Moreno-Rosset)",
+    "q": "La hipótesis «Juan tiene un buen nivel de razonamiento abstracto, por lo que es un buen candidato al puesto de ingeniero» ilustra un supuesto de:",
+    "opts": [
+      "Cuantificación.",
+      "Semejanza.",
+      "Asociación funcional.",
+      "Asociación predictiva."
+    ],
+    "ans": 3,
+    "exp": "El supuesto de asociación predictiva relaciona variables o constructos con conductas o eventos externos basándose en asociaciones contrastadas empíricamente para emitir predicciones (como en selección).",
+    "id": 18
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Fases y supuestos (GAP / Moreno-Rosset)",
+    "q": "¿Qué supuesto establece relaciones explicativas basadas en contrastaciones experimentales, como «la atención de los padres mantiene las conductas hiperactivas del hijo»?",
+    "opts": [
+      "Supuesto de cuantificación.",
+      "Supuesto de semejanza.",
+      "Supuesto de asociación funcional.",
+      "Supuesto de asociación predictiva."
+    ],
+    "ans": 2,
+    "exp": "El supuesto de asociación funcional (o explicativa) propone relaciones de causalidad o mantenimiento entre variables contrastables experimentalmente.",
+    "id": 19
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Fases y supuestos (GAP / Moreno-Rosset)",
+    "q": "En la Fase 2, ¿en qué consiste la «deducción de enunciados verificables»?",
+    "opts": [
+      "En redactar el resumen ejecutivo del informe personal sin tecnicismos.",
+      "En operacionalizar las hipótesis en conclusiones contrastables mediante instrumentos pertinentes.",
+      "En comunicar verbalmente el diagnóstico antes de pasar las pruebas psicométricas.",
+      "En eliminar las hipótesis alternativas que no coincidan con la intuición inicial."
+    ],
+    "ans": 1,
+    "exp": "Deducir enunciados verificables significa operacionalizar las hipótesis (p. ej., puntuación igual o superior a Y en el cuestionario X, o cumplir criterios DSM-5) para poder contrastarlas con técnicas concretas.",
+    "id": 20
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Fases y supuestos (GAP / Moreno-Rosset)",
+    "q": "En la Fase 3 (comprobación de hipótesis), ¿qué debe hacer el evaluador si los resultados de las pruebas NO confirman las hipótesis planteadas?",
+    "opts": [
+      "Mantener la hipótesis inicial y pasar directamente al informe final.",
+      "Descartar al cliente por falta de colaboración en las pruebas.",
+      "Volver a revisar los datos de la Fase 1 y el inicio de la Fase 2 para buscar hipótesis alternativas.",
+      "Aplicar inmediatamente un tratamiento estandarizado sin nueva formulación."
+    ],
+    "ans": 2,
+    "exp": "Si una hipótesis no se confirma, la evaluación a priori permite rectificar: se revisan los datos iniciales (Fase 1) y la formulación (inicio de la Fase 2) para generar hipótesis alternativas.",
+    "id": 21
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Fases y supuestos (GAP / Moreno-Rosset)",
+    "q": "¿Cuál es la función principal de la «formulación clínica del caso» incluida en la Fase 3 según las diapositivas de 2026?",
+    "opts": [
+      "Sustituir la necesidad de realizar entrevista de devolución.",
+      "Presentar las puntuaciones brutas de los tests sin interpretación alguna.",
+      "Organizar la información confirmada y explicar al paciente sus problemas e interrelaciones, a menudo gráficamente.",
+      "Solicitar el consentimiento informado previo a la primera entrevista."
+    ],
+    "ans": 2,
+    "exp": "Una vez confirmadas las hipótesis, la formulación clínica integra y organiza los datos para explicar al paciente sus problemas e interrelaciones, apoyándose habitualmente en una representación gráfica (análisis funcional).",
+    "id": 22
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Fases y supuestos (GAP / Moreno-Rosset)",
+    "q": "En el enfoque interventivo-valorativo (Fase 4 en Moreno-Rosset / Fase 5 en apuntes base), ¿cómo se contrastan las hipótesis de la «teoría sobre el caso»?",
+    "opts": [
+      "A posteriori, mediante la aplicación del tratamiento.",
+      "De forma correlacional y a priori, sin intervenir.",
+      "Mediante el consenso exclusivo de dos entrevistadores sin medir variables dependientes.",
+      "Únicamente a través del informe educativo previo."
+    ],
+    "ans": 0,
+    "exp": "En la planificación del tratamiento se elabora una teoría sobre qué causa o mantiene el problema con hipótesis predictivas o funcionales que se contrastarán a posteriori aplicando la intervención.",
+    "id": 23
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Fases y supuestos (GAP / Moreno-Rosset)",
+    "q": "En la valoración de resultados tras finalizar un tratamiento psicológico, ¿cuáles son los tres aspectos que deben comprobarse según los apuntes base?",
+    "opts": [
+      "Que el informe esté firmado, archivado y entregado al juzgado.",
+      "Que el paciente esté satisfecho, el coste haya sido bajo y no hayan participado familiares.",
+      "Que cambien las VI en el sentido esperado, cambien las conductas objetivo (VD) y no aparezca ningún otro problema.",
+      "Que se confirme la semejanza diagnóstica, se mantenga la puntuación inicial y se repitan los tests proyectivos."
+    ],
+    "ans": 2,
+    "exp": "La valoración comprueba tres aspectos: cambio esperado en las variables independientes (VI), cambio esperado en las conductas objetivo (VD) y ausencia de aparición de nuevos problemas.",
+    "id": 24
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Fases y supuestos (GAP / Moreno-Rosset)",
+    "q": "¿Por qué resulta necesaria una etapa de «seguimiento» tras finalizar el tratamiento psicológico?",
+    "opts": [
+      "Porque sin ella no se puede cobrar el certificado inicial.",
+      "Porque un problema habitual de las intervenciones es que los cambios no se mantengan con el tiempo.",
+      "Porque el informe de la Fase 4 no tiene validez legal hasta dos años después.",
+      "Porque permite reemplazar las hipótesis funcionales por supuestos de semejanza."
+    ],
+    "ans": 1,
+    "exp": "El seguimiento implica contactar periódicamente con el cliente y reevaluarlo tras acabar el tratamiento para verificar si los logros conseguidos se mantienen a largo plazo.",
+    "id": 25
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Fases y supuestos (GAP / Moreno-Rosset)",
+    "q": "En el esquema clásico de 7 fases recogido en los apuntes base (Fernández-Ballesteros, 2004), ¿a qué fase corresponde la elaboración del informe psicológico tras la contrastación inicial?",
+    "opts": [
+      "Fase 2.",
+      "Fase 3.",
+      "Fase 4.",
+      "Fase 6."
+    ],
+    "ans": 2,
+    "exp": "En los apuntes base el informe inicial ocupa la Fase 4 independiente (tras Fase 3: contrastación); en cambio, en Moreno-Rosset (2019) / diapositivas 2026 queda integrado dentro de la Fase 3.",
+    "id": 26
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Técnicas y calidad / sesgos",
+    "q": "Según el esquema de «embudo» de las técnicas de evaluación a lo largo del proceso, a medida que avanzamos hacia la toma de decisiones:",
+    "opts": [
+      "Aumenta la cantidad bruta de información y disminuyen el coste y el rigor.",
+      "Las técnicas mantienen constante su especificidad pero se abaratan progresivamente.",
+      "Disminuye la cantidad bruta de información y aumentan la especificidad, el rigor y el coste.",
+      "Se pasa de técnicas de tercer nivel (fisiológicas) a técnicas de amplio espectro."
+    ],
+    "ans": 2,
+    "exp": "En el embudo evaluativo, los instrumentos van perdiendo amplitud/cantidad bruta de información y ganando especificidad, exactitud y rigor metodológico, haciéndose más costosos.",
+    "id": 27
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Técnicas y calidad / sesgos",
+    "q": "¿Cuáles son los dos parámetros fundamentales utilizados para situar jerárquicamente las técnicas en el diagrama de «embudo»?",
+    "opts": [
+      "La edad del evaluado y el número de sesiones disponibles.",
+      "La deseabilidad social y el modelo teórico.",
+      "La longitud del informe y la validez de contenido.",
+      "El coste y el nivel de especificidad."
+    ],
+    "ans": 3,
+    "exp": "Los apuntes base señalan explícitamente que el coste y el nivel de especificidad son los parámetros fundamentales que ordenan jerárquicamente las técnicas en el embudo.",
+    "id": 28
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Técnicas y calidad / sesgos",
+    "q": "¿Cuál de las siguientes técnicas corresponde al primer nivel (técnicas de amplio espectro) del embudo evaluativo?",
+    "opts": [
+      "Registros fisiológicos.",
+      "Entrevista y observación asistemática.",
+      "Tests psicométricos específicos.",
+      "Observación sistemática por expertos entrenados."
+    ],
+    "ans": 1,
+    "exp": "El primer nivel incluye técnicas de amplio espectro como entrevista, observación asistemática e historia clínica; el segundo nivel abarca autorregistros, cuestionarios y tests psicométricos; el tercero incluye observación sistemática por expertos y registros fisiológicos.",
+    "id": 29
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Técnicas y calidad / sesgos",
+    "q": "Dentro del esquema de embudo de las técnicas, los autorregistros, cuestionarios y tests psicométricos se sitúan en el:",
+    "opts": [
+      "Primer nivel.",
+      "Nivel previo a la demanda.",
+      "Tercer nivel.",
+      "Segundo nivel."
+    ],
+    "ans": 3,
+    "exp": "Las diapositivas de 2026 clasifican autorregistros, cuestionarios y tests psicométricos como técnicas de segundo nivel, entre el amplio espectro (nivel 1) y la observación sistemática/registros fisiológicos (nivel 3).",
+    "id": 30
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Técnicas y calidad / sesgos",
+    "q": "¿Cuál de las siguientes variables pertenece al grupo de «variables del evaluado» que pueden afectar a la calidad del proceso evaluativo?",
+    "opts": [
+      "Condicionamiento verbal y comunicación no verbal del clínico.",
+      "Grado de especialización y nivel de entrenamiento.",
+      "Medio físico y contexto donde se realiza la exploración.",
+      "Deseabilidad social y experiencias previas de evaluación."
+    ],
+    "ans": 3,
+    "exp": "La deseabilidad social, experiencias previas, motivación, lenguaje y características físicas/psicológicas son variables del evaluado; condicionamiento verbal y especialización pertenecen al evaluador; el medio físico pertenece a la situación.",
+    "id": 31
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Técnicas y calidad / sesgos",
+    "q": "¿Qué grupo de variables incluye «expectativas», «presencia o ausencia» y «grado de especialización»?",
+    "opts": [
+      "Variables contaminadoras del tratamiento exclusivamente.",
+      "Variables del evaluado.",
+      "Variables de la situación.",
+      "Variables del evaluador."
+    ],
+    "ans": 3,
+    "exp": "Expectativas, condicionamiento verbal/no verbal, presencia o ausencia, especialización/entrenamiento y características físicas/psicológicas son variables del evaluador.",
+    "id": 32
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Técnicas y calidad / sesgos",
+    "q": "Según Kozielecki (1972), ¿qué error cometen los evaluadores respecto a la información positiva y negativa en el juicio diagnóstico?",
+    "opts": [
+      "Hacen mejor uso de la información positiva (presencia de algo) que de la negativa (ausencia de algo).",
+      "Ignoran la información positiva y sobreestiman sistemáticamente la ausencia de síntomas.",
+      "Utilizan por igual la información confirmatoria y la contradictoria.",
+      "Eliminan los efectos de primacía otorgando todo el peso al dato intermedio."
+    ],
+    "ans": 0,
+    "exp": "Kozielecki (1972) señaló que se tiende a hacer mejor uso de la información positiva (presencia) que de la negativa (ausencia), además de priorizar la información que confirma la hipótesis frente a la que la contradice.",
+    "id": 33
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Técnicas y calidad / sesgos",
+    "q": "¿En qué consiste el «efecto de primacía y recencia» descrito por Kozielecki (1972)?",
+    "opts": [
+      "En sobreestimar el valor diagnóstico de la primera información y de la última.",
+      "En inferir rasgos estables a partir de una conducta aislada reciente.",
+      "En confundir la covariación real con la correlación ilusoria.",
+      "En usar más pruebas proyectivas en las primeras fases que en las últimas."
+    ],
+    "ans": 0,
+    "exp": "Los efectos de primacía y recencia llevan a conceder excesivo peso diagnóstico a la información recibida al principio y al final del proceso.",
+    "id": 34
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Técnicas y calidad / sesgos",
+    "q": "¿Qué relación encontró Arkes (1981) entre la «seguridad excesiva» en el diagnóstico y la calidad real del mismo?",
+    "opts": [
+      "Una correlación positiva muy elevada.",
+      "Una correlación nula en evaluadores expertos.",
+      "Una correlación negativa: a mayor seguridad excesiva, menor calidad diagnóstica.",
+      "Una relación en U invertida exclusivamente en evaluación forense."
+    ],
+    "ans": 2,
+    "exp": "Arkes (1981) destaca que la seguridad excesiva en el diagnóstico correlaciona negativamente con la calidad real de dicho diagnóstico.",
+    "id": 35
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Técnicas y calidad / sesgos",
+    "q": "¿Cuál de las siguientes recomendaciones pertenece a las tres sugerencias de Arkes (1981) para reducir los sesgos diagnósticos?",
+    "opts": [
+      "Considerar las probabilidades de cada tipo de diagnóstico y reducir la confianza en la memoria.",
+      "Evitar plantear hipótesis alternativas una vez formulada la primera impresión.",
+      "Confiar principalmente en la memoria clínica para no perder fluidez.",
+      "Prescindir de las herramientas estandarizadas como las GAP."
+    ],
+    "ans": 0,
+    "exp": "Arkes (1981) propone tres medidas concretas: considerar hipótesis alternativas, tener en cuenta las probabilidades de cada diagnóstico y reducir la confianza en la memoria.",
+    "id": 36
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Técnicas y calidad / sesgos",
+    "q": "¿Qué sesgo atribucional en la práctica clínica documentan Worchel, Cooper, Goethals y Olson (2003)?",
+    "opts": [
+      "La tendencia a deformar retrospectivamente los resultados cuantitativos de los tests.",
+      "La sobreestimación de la deseabilidad social en menores.",
+      "La incapacidad para distinguir la entrevista inicial del informe pericial.",
+      "La tendencia a inferir de manera automática rasgos a partir de comportamientos puntuales."
+    ],
+    "ans": 3,
+    "exp": "Worchel et al. (2003) hallaron que los clínicos suelen inferir automáticamente rasgos estables de personalidad a partir de la observación de conductas puntuales.",
+    "id": 37
+  },
+  {
+    "tema": "Tema 3",
+    "block": "El informe psicológico",
+    "q": "¿Cuál es el objetivo general de todo informe psicológico según las diapositivas de 2026?",
+    "opts": [
+      "Justificar legalmente la tarifa aplicada por el profesional.",
+      "Dar respuesta a los interrogantes planteados por el solicitante del mismo.",
+      "Sustituir los registros internos de las sesiones clínicas.",
+      "Establecer una etiqueta diagnóstica DSM en todos los contextos."
+    ],
+    "ans": 1,
+    "exp": "El informe psicológico culmina el proceso evaluativo comunicando de forma oral y/o escrita los resultados para dar respuesta a los interrogantes planteados por el solicitante.",
+    "id": 38
+  },
+  {
+    "tema": "Tema 3",
+    "block": "El informe psicológico",
+    "q": "¿Cuáles son los tres requisitos fundamentales que debe reunir un informe psicológico según los apuntes base?",
+    "opts": [
+      "Ser un documento científico, servir de vehículo de comunicación y ser útil.",
+      "Ser breve, confidencial y carecer de datos numéricos.",
+      "Ser público, estandarizado y redactado únicamente en tiempo pasado.",
+      "Ser oral, incluir etiquetas diagnósticas y tener vigencia limitada."
+    ],
+    "ans": 0,
+    "exp": "Los tres requisitos básicos del informe son: ser un documento científico, servir de vehículo de comunicación y resultar útil.",
+    "id": 39
+  },
+  {
+    "tema": "Tema 3",
+    "block": "El informe psicológico",
+    "q": "Entre las 10 claves para elaborar informes psicológicos clínicos, ¿qué norma legal se aplica específicamente al «consentimiento informado»?",
+    "opts": [
+      "Solo es exigible cuando el informe se solicita para un juicio penal.",
+      "Puede omitirse si el informe está dirigido a otro psicólogo colegiado.",
+      "Los clientes deben consentir la elaboración del informe y aceptar la información que se incluya en él.",
+      "Solo se solicita tras haber entregado el informe definitivo a la familia."
+    ],
+    "ans": 2,
+    "exp": "La normativa sanitaria exige consentimiento previo para toda actuación clínica, lo que incluye explícitamente la elaboración del informe y la aceptación de la información contenida en él.",
+    "id": 40
+  },
+  {
+    "tema": "Tema 3",
+    "block": "El informe psicológico",
+    "q": "¿Qué caracteriza específicamente al «certificado» psicológico frente a otros informes escritos?",
+    "opts": [
+      "Responde a una demanda específica, es breve/conciso, tiene vigencia temporal limitada y posee valor legal.",
+      "Es extenso, no tiene limitación temporal y prohíbe incluir cualquier diagnóstico.",
+      "Está destinado exclusivamente al intercambio científico detallado entre psicólogos.",
+      "No requiere firma ni número de colegiado al ser un documento resumido."
+    ],
+    "ans": 0,
+    "exp": "El certificado es un documento breve y conciso para una demanda concreta (p. ej., curso de tratamiento, diagnóstico o aptitud), tiene limitación temporal y, por su valor legal, conserva todas las formalidades.",
+    "id": 41
+  },
+  {
+    "tema": "Tema 3",
+    "block": "El informe psicológico",
+    "q": "¿Qué rasgos definen al «informe personal» dirigido al propio paciente o a su familia?",
+    "opts": [
+      "Lenguaje técnico complejo, datos brutos obligatorios y etiquetas diagnósticas detalladas.",
+      "Vigencia legal limitada a una semana y ausencia de recomendaciones.",
+      "Lenguaje no técnico, descriptivo y claro, evitando etiquetas diagnósticas e informando generalmente de las técnicas.",
+      "Formato estrictamente judicial basado en la guía pericial del COP."
+    ],
+    "ans": 2,
+    "exp": "El informe personal usa un lenguaje claro, descriptivo y no técnico, evita etiquetas diagnósticas, ofrece información general sobre las técnicas y conviene acompañarlo de devolución verbal.",
+    "id": 42
+  },
+  {
+    "tema": "Tema 3",
+    "block": "El informe psicológico",
+    "q": "¿Cuál de las siguientes afirmaciones sobre el «informe psicológico clínico o técnico» es CORRECTA?",
+    "opts": [
+      "Tiene una vigencia temporal limitada al mes en que se redacta.",
+      "No debe incluir nunca datos brutos ni el año de los baremos empleados.",
+      "Prescinde de precisión metodológica para resultar más ameno al público general.",
+      "Forma parte del registro histórico del psicólogo, es estrictamente confidencial y no tiene limitación temporal."
+    ],
+    "ans": 3,
+    "exp": "El informe clínico/técnico no tiene limitación temporal, es confidencial, forma parte del registro histórico, exige precisión científico-metodológica y debe ser contrastable (técnicas, año de baremos, datos brutos y diagnósticos justificados).",
+    "id": 43
+  },
+  {
+    "tema": "Tema 3",
+    "block": "El informe psicológico",
+    "q": "¿En qué tipo de informe escrito se suele incluir información como historia escolar, valoración psicopedagógica y adaptaciones curriculares?",
+    "opts": [
+      "Informe educativo.",
+      "Informe pericial forense.",
+      "Certificado de aptitud psicológica.",
+      "Informe personal de alta clínica."
+    ],
+    "ans": 0,
+    "exp": "Las diapositivas de 2026 señalan que los informes educativos incorporan historia escolar, valoración psicopedagógica y adaptaciones curriculares.",
+    "id": 44
+  },
+  {
+    "tema": "Tema 3",
+    "block": "El informe psicológico",
+    "q": "¿Cuál es el nombre que recibe la comunicación oral de los resultados al finalizar el proceso de evaluación?",
+    "opts": [
+      "Entrevista biográfica.",
+      "Certificación verbal de aptitud.",
+      "Entrevista de devolución.",
+      "Anamnesis clínica."
+    ],
+    "ans": 2,
+    "exp": "La comunicación oral de los resultados del proceso evaluativo se realiza mediante la entrevista de devolución.",
+    "id": 45
+  },
+  {
+    "tema": "Tema 3",
+    "block": "El informe psicológico",
+    "q": "Según el esquema del informe clínico propuesto por Pérez, Ausín y Muñoz (2006) en las diapositivas de 2026, ¿qué apartado figura inmediatamente después de «Resultados cuantitativos»?",
+    "opts": [
+      "Integración de resultados.",
+      "Conducta durante la exploración.",
+      "Datos biográficos.",
+      "Motivo de consulta y objetivos."
+    ],
+    "ans": 0,
+    "exp": "La secuencia de Pérez, Ausín y Muñoz (2006) es: evaluador, evaluado/solicitante, motivo y objetivos, datos biográficos, conducta durante la exploración, tests/técnicas, resultados cuantitativos, integración de resultados, conclusiones y recomendaciones.",
+    "id": 46
+  },
+  {
+    "tema": "Tema 3",
+    "block": "El informe psicológico",
+    "q": "Según las pautas de estilo para redactar un informe (tabla 7 / diapositivas 2026), ¿qué tiempo verbal debe utilizarse para describir los rasgos, comentar los resultados de las pruebas y exponer circunstancias actuales?",
+    "opts": [
+      "Tiempo pasado.",
+      "Futuro simple en todos los apartados.",
+      "Tiempo presente.",
+      "Condicional compuesto para suavizar afirmaciones."
+    ],
+    "ans": 2,
+    "exp": "Debe emplearse el pasado para la historia y la conducta durante la evaluación, y el presente para describir rasgos, comentar resultados de las pruebas y circunstancias actuales.",
+    "id": 47
+  },
+  {
+    "tema": "Tema 3",
+    "block": "El informe psicológico",
+    "q": "Según las pautas de redacción del informe psicológico, ¿para qué contenidos debe usarse el tiempo pasado?",
+    "opts": [
+      "Para describir los resultados actuales de los cuestionarios psicométricos.",
+      "Para la historia del evaluado y para la conducta durante la evaluación.",
+      "Para las recomendaciones futuras que debe seguir el cliente.",
+      "Para definir el concepto teórico de cada rasgo evaluado."
+    ],
+    "ans": 1,
+    "exp": "La regla de tiempos verbales establece el uso del pasado específicamente para la historia y la conducta observada durante la evaluación.",
+    "id": 48
+  },
+  {
+    "tema": "Tema 3",
+    "block": "El informe psicológico",
+    "q": "En las pautas de estilo del informe, evitar términos ambiguos como «a veces», «en ocasiones», «generalmente» o «bastante» se recomienda para prevenir el:",
+    "opts": [
+      "Efecto de primacía.",
+      "Efecto Barnum.",
+      "Sesgo de correlación ilusoria.",
+      "Efecto de deseabilidad social."
+    ],
+    "ans": 1,
+    "exp": "Las diapositivas de 2026 advierten explícitamente que términos vagos como «a veces» o «bastante» confunden y no informan, remitiendo al efecto Barnum (descripciones tan vagas que encajan en casi cualquiera).",
+    "id": 49
+  },
+  {
+    "tema": "Tema 3",
+    "block": "El informe psicológico",
+    "q": "¿Cuál de las siguientes recomendaciones NO figura entre las pautas de estilo de redacción del informe psicológico?",
+    "opts": [
+      "Mezclar hechos objetivos e interpretaciones sin diferenciarlos para ganar fluidez.",
+      "Aclarar siglas y evitar abreviaturas.",
+      "Eliminar frases subordinadas y utilizar oraciones sencillas y directas.",
+      "Evitar términos negativos o estigmatizantes y firmar el documento."
+    ],
+    "ans": 0,
+    "exp": "Una pauta esencial exige dejar muy claro cuándo el psicólogo está exponiendo hechos basados en datos concretos y cuándo está realizando una interpretación.",
+    "id": 50
+  }
+];
+    const BLOCKS = ["Todos", "Introducción y enfoques", "Fases y supuestos (GAP / Moreno-Rosset)", "Técnicas y calidad / sesgos", "El informe psicológico"];
+    const EXAM_DURATION = 2700;
+
+    let currentBlock = 'Todos';
+    let reviewMistakesMode = false;
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let answers = {};
+    let timerRemaining = EXAM_DURATION;
+    let timerInterval = null;
+    let timerStarted = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnFinish = document.getElementById('btn-finish');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+    const elBtnTimer = document.getElementById('btn-timer');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      elBtnTimer.className = 'pill';
+      if (timerRemaining <= 0) {
+        elBtnTimer.classList.add('timer-done');
+        elBtnTimer.textContent = '⏱ 00:00 · Tiempo';
+        return;
+      }
+      if (timerInterval !== null) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)}`;
+        return;
+      }
+      if (timerStarted) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)} · Pausa`;
+      } else {
+        elBtnTimer.textContent = `⏱ ${formatTime(EXAM_DURATION)} · Iniciar`;
+      }
+    }
+
+    function pauseTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        updateTimerUI();
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRemaining = EXAM_DURATION;
+      timerStarted = false;
+      updateTimerUI();
+    }
+
+    elBtnTimer.onclick = () => {
+      if (timerRemaining <= 0) return;
+      if (timerInterval !== null) {
+        pauseTimer();
+      } else {
+        timerStarted = true;
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            if (timerRemaining === 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+            }
+            updateTimerUI();
+          }
+        }, 1000);
+        updateTimerUI();
+      }
+    };
+
+    function calcScore(list) {
+      const answered = list.filter(q => answers[q.id] !== undefined);
+      const correct = answered.filter(q => answers[q.id] === q.ans).length;
+      const wrong = answered.length - correct;
+      const unanswered = list.length - answered.length;
+      const net = correct - wrong / 3;
+      const grade = list.length ? Math.max(0, (net / list.length) * 10) : 0;
+      return { answered, correct, wrong, unanswered, net, grade };
+    }
+
+    function getMistakes() {
+      return QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.ans);
+    }
+
+    function updateStats() {
+      const targetList = reviewMistakesMode ? deck : (currentBlock === 'Todos' ? QUESTIONS : QUESTIONS.filter(q => q.block === currentBlock));
+      const { answered, correct, grade } = calcScore(targetList);
+      elScore.textContent = `Aciertos: ${correct}/${answered.length} · Nota: ${grade.toFixed(2)}/10`;
+
+      const mistakes = getMistakes();
+      if (mistakes.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar fallos (${mistakes.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      BLOCKS.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const chosen = answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const letters = ['a', 'b', 'c', 'd'];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      const label = q.tema && q.block !== q.tema ? `${q.tema} · ${q.block}` : q.block;
+      meta.innerHTML = `<span>Bloque: <strong>${label}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+        let cls = 'opt-btn';
+        if (isAnswered) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        btn.className = cls;
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'opt-letter';
+        letterSpan.textContent = `${letters[i]})`;
+        const textSpan = document.createElement('span');
+        textSpan.textContent = optText;
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+        btn.onclick = () => {
+          answers[q.id] = i;
+          render();
+        };
+        optsWrap.appendChild(btn);
+      });
+      card.appendChild(optsWrap);
+
+      if (isAnswered) {
+        const ok = chosen === q.ans;
+        const fb = document.createElement('div');
+        fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+        const strong = document.createElement('strong');
+        strong.textContent = ok ? 'Correcta.' : `Incorrecta (era la ${letters[q.ans]}).`;
+        fb.appendChild(strong);
+        fb.appendChild(document.createTextNode(' ' + q.exp));
+        card.appendChild(fb);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      pauseTimer();
+      const { answered, correct, wrong, unanswered, net, grade } = calcScore(deck);
+      const mistakesInDeck = answered.filter(q => answers[q.id] !== q.ans);
+      const elapsedSec = EXAM_DURATION - timerRemaining;
+      const elapsedLine = timerStarted
+        ? `<p style="font-size:0.88rem;color:#1b4965;margin-bottom:0.85rem;"><strong>Tiempo empleado:</strong> ${formatTime(elapsedSec)} de 45:00</p>`
+        : '';
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+            <strong style="font-size:1.08rem;">Resultado (${reviewMistakesMode ? 'Repaso de fallos' : currentBlock})</strong>
+            <span class="score-pill" style="font-size:1.05rem;font-weight:600;">Nota: ${grade.toFixed(2)} / 10</span>
+          </div>
+          <p style="font-size:0.93rem;color:#444;margin-bottom:0.45rem;">
+            <strong>Aciertos:</strong> ${correct} (+1) &nbsp;|&nbsp;
+            <strong>Fallos:</strong> ${wrong} (-1/3) &nbsp;|&nbsp;
+            <strong>Sin responder:</strong> ${unanswered} (0)
+          </p>
+          <p style="font-size:0.88rem;color:#666;margin-bottom:${timerStarted ? '0.45rem' : '1rem'};">
+            Puntuación neta: ${net.toFixed(2)} de ${deck.length} preguntas (${correct} − ${wrong}/3). Nota proporcional sobre 10.
+          </p>
+          ${elapsedLine}
+          <div class="pill-group">
+            ${mistakesInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${mistakesInDeck.length} fallo(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = mistakesInDeck;
+          mistakesInDeck.forEach(q => delete answers[q.id]);
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnFinish.onclick = () => { renderSummary(); };
+    elBtnMistakes.onclick = () => {
+      const m = getMistakes();
+      if (!m.length) return;
+      reviewMistakesMode = true;
+      deck = [...m];
+      m.forEach(q => delete answers[q.id]);
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      answers = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      resetTimer();
+      render();
+    };
+
+    updateTimerUI();
+    render();
+  </script>
+</body>
+</html>

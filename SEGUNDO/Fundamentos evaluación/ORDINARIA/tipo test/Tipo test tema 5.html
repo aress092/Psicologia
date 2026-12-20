@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipo test Tema 5 — La observación y autoobservación — Fundamentos de Evaluación | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../src/style.css?v=2" />
+  <style>
+    .quiz-shell {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .quiz-header {
+      margin-bottom: 1.25rem;
+    }
+    .quiz-header h1 {
+      font-size: 1.75rem;
+      margin: 0.4rem 0 0.25rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 0.85rem;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: #fff;
+      color: #444;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .pill:hover {
+      border-color: #1b4965;
+      color: #1b4965;
+    }
+    .pill.active {
+      background: #1b4965;
+      border-color: #1b4965;
+      color: #fff;
+      font-weight: 500;
+    }
+    .score-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      background: #f0f6fa;
+      color: #1b4965;
+      border: 1px solid #cfe0ec;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e9eef2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #1b4965;
+      transition: width 0.2s ease;
+    }
+    .q-card {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #666;
+      margin-bottom: 0.6rem;
+    }
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.13);
+      background: #fcfbfa;
+      color: #222;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      font-family: inherit;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: #1b4965;
+      background: #f4f9fc;
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-btn.correct {
+      border-color: #1e7e34;
+      background: #edf7ef;
+      color: #155724;
+      font-weight: 500;
+    }
+    .opt-btn.wrong {
+      border-color: #c82333;
+      background: #fdf0f1;
+      color: #721c24;
+    }
+    .opt-btn.dimmed {
+      opacity: 0.6;
+    }
+    .opt-letter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .feedback {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      border: 1px solid;
+    }
+    .feedback.ok {
+      background: #edf7ef;
+      border-color: #b7dfb9;
+      color: #155724;
+    }
+    .feedback.ko {
+      background: #fdf0f1;
+      border-color: #f1b8be;
+      color: #721c24;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #1b4965;
+      color: #fff;
+      border: 1px solid #1b4965;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .btn-warn {
+      background: #fff8e7;
+      color: #8a5a00;
+      border: 1px solid #d99b26;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .pill.timer-running {
+      background: #f0f6fa;
+      border-color: #1b4965;
+      color: #1b4965;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-warn {
+      background: #fff8e7;
+      border-color: #d99b26;
+      color: #8a5a00;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-done {
+      background: #fdf0f1;
+      border-color: #c82333;
+      color: #721c24;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a tipo test
+    </a>
+
+    <header class="quiz-header">
+      <h1>Tipo test Tema 5 — La observación y la autoobservación</h1>
+      <p class="subtitle">50 preguntas tipo examen · 45 min (4 alternativas · acierto +1 · fallo resta 1/3 proporcional)</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Aciertos: 0/0 · Nota: 0.00/10</span>
+        <button id="btn-timer" type="button" class="pill" title="Iniciar o pausar temporizador de 45 minutos">⏱ 45:00 · Iniciar</button>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 50</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar fallos (0)</button>
+        <button id="btn-finish" type="button" class="pill">Finalizar</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "tema": "Tema 5",
+    "block": "Concepto, sistematización y fases",
+    "q": "Según la definición de Fernández-Ballesteros (2004), ¿cuál de los siguientes elementos es esencial en la observación como técnica científica de evaluación?",
+    "opts": [
+      "La interpretación intuitiva de conductas espontáneas realizada por cualquier allegado sin registro",
+      "La percepción deliberada de comportamientos por un observador entrenado mediante protocolos preparados",
+      "La recogida exclusiva de conductas encubiertas mediante cuestionarios estandarizados de autoinforme",
+      "La observación accidental en entornos de laboratorio sin planificación previa ni criterios psicométricos"
+    ],
+    "ans": 1,
+    "exp": "Fernández-Ballesteros (2004) define la observación como la percepción deliberada de comportamientos emitidos por uno o varios sujetos, realizada por un observador entrenado mediante protocolos preparados al efecto, que permitan una anotación sistemática en una situación natural o análoga.",
+    "id": 1
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Concepto, sistematización y fases",
+    "q": "¿Qué relación existe entre la evaluación psicológica en general y la metodología observacional?",
+    "opts": [
+      "Los métodos observacionales sustituyen por completo a los criterios de fiabilidad y validez psicométrica",
+      "Todo método de recogida de datos en psicología es observacional, aunque no todos implican evaluación",
+      "La observación solo se considera una técnica científica cuando se lleva a cabo en un laboratorio artificial",
+      "Toda técnica de evaluación implica observación, aunque no todo método de recogida de datos es observacional"
+    ],
+    "ans": 3,
+    "exp": "Cualquier técnica evaluativa implica algún grado de observación, pero no todos los métodos de recogida de datos son propiamente observacionales (solo aquellos planificados, controlados y registrados sistemáticamente).",
+    "id": 2
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Concepto, sistematización y fases",
+    "q": "En el contexto de la metodología observacional, ¿qué significa «sistematizar»?",
+    "opts": [
+      "Ajustar la observación a reglas preestablecidas sobre qué, cómo y dónde observar y registrar",
+      "Realizar únicamente registros audiovisuales ocultos para impedir la reactividad del evaluado",
+      "Limitar la observación al continuo de conducta sin seleccionar ninguna unidad de medida concreta",
+      "Sustituir al observador humano por un autoinforme retrospectivo aplicado al finalizar la sesión"
+    ],
+    "ans": 0,
+    "exp": "Sistematizar significa ajustar a reglas preestablecidas: determinar las situaciones relevantes, las dimensiones conductuales, la forma de observar y la manera de recoger los datos, en función del problema y el marco teórico.",
+    "id": 3
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Concepto, sistematización y fases",
+    "q": "¿Cuál es un problema característico de la observación no sistematizada?",
+    "opts": [
+      "Exige construir previamente un sistema de categorías exhaustivo y mutuamente excluyente",
+      "Puede verse afectada por la subjetividad del observador al registrar sin conocimiento previo",
+      "Solo puede aplicarse en sesiones clínicas altamente estructuradas con medidas de latencia",
+      "Impide utilizar registros narrativos porque requiere siempre un cuantificador automatizado"
+    ],
+    "ans": 1,
+    "exp": "En la observación no sistematizada no hay conocimiento previo de lo que se va a observar, se registra todo (habitualmente mediante registros narrativos) y su principal problema es la subjetividad del observador.",
+    "id": 4
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Concepto, sistematización y fases",
+    "q": "¿Cuál de los siguientes ejemplos ilustra mejor una observación sistematizada según la presentación oficial de 2026?",
+    "opts": [
+      "Registrar la conducta agresiva de unos niños hacia un compañero en el colegio de forma planificada",
+      "Grabar un documental exploratorio sobre la vida cotidiana de animales salvajes en la naturaleza",
+      "Anotar de manera libre y sin criterio previo todo lo que sucede durante un paseo por la ciudad",
+      "Escuchar el relato espontáneo de un paciente sobre un sueño antes de formular hipótesis evaluativas"
+    ],
+    "ans": 0,
+    "exp": "La presentación de 2026 pone como ejemplo de no sistematizada los programas sobre la vida de los animales en la naturaleza, y como ejemplos de sistematizada la conducta agresiva en el colegio o el consumo de alcohol de un adolescente durante el fin de semana.",
+    "id": 5
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Concepto, sistematización y fases",
+    "q": "En las fases de la metodología observacional recogidas en la presentación de 2026 (tabla 1 del libro), ¿qué fase precede inmediatamente al «análisis de datos e interpretación de resultados»?",
+    "opts": [
+      "El establecimiento de conclusiones dentro del proceso global de evaluación",
+      "Las garantías científicas de la observación y fiabilidad inter-observadores",
+      "La selección del procedimiento de observación y de los participantes",
+      "El planteamiento de la observación y selección de unidades de medida"
+    ],
+    "ans": 1,
+    "exp": "Las 6 fases de 2026 son: 1) Planteamiento, 2) Selección del procedimiento, 3) Registro de las observaciones, 4) Garantías científicas de la observación, 5) Análisis de datos e interpretación de resultados y 6) Establecimiento de conclusiones.",
+    "id": 6
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Concepto, sistematización y fases",
+    "q": "Cuando el psicólogo decide en qué contexto observar y quiénes serán los participantes evaluados, ¿en qué fase de la metodología observacional de 2026 se encuentra?",
+    "opts": [
+      "Selección del procedimiento de observación",
+      "Garantías científicas de la observación",
+      "Análisis de datos e interpretación de resultados",
+      "Establecimiento de conclusiones finales"
+    ],
+    "ans": 0,
+    "exp": "La segunda fase (Selección del procedimiento de observación) abarca las decisiones sobre participantes y contexto de observación.",
+    "id": 7
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Unidades de observación y medida",
+    "q": "Cuando el evaluador decide observar todo lo que ocurre en un contexto natural de forma descriptiva, continua, en tiempo real y sin planificación previa, ¿qué unidad de observación utiliza?",
+    "opts": [
+      "Interacciones diádicas",
+      "Productos de conducta",
+      "Conductas manifiestas aisladas",
+      "Continuo de comportamiento"
+    ],
+    "ans": 3,
+    "exp": "El continuo de comportamiento consiste en observar todo el flujo de conducta registrando todos los eventos en un contexto natural en tiempo real, sin planificación previa (típico de los registros narrativos).",
+    "id": 8
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Unidades de observación y medida",
+    "q": "Observar en el patio cómo la conducta desobediente de un niño se relaciona con la respuesta verbal de su madre corresponde principalmente a la unidad de observación de:",
+    "opts": [
+      "Productos de conducta de huella",
+      "Interacciones entre personas",
+      "Continuo narrativo inespecífico",
+      "Medidas de archivo institucional"
+    ],
+    "ans": 1,
+    "exp": "Cuando interesa analizar la secuencia o relación entre conductas de dos personas (o persona-ambiente), la unidad de observación es la interacción. Las diapositivas de 2026 citan precisamente el ejemplo de niño desobediente y madre.",
+    "id": 9
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Unidades de observación y medida",
+    "q": "¿Qué requisito imprescindible deben cumplir las «conductas manifiestas» como unidad de observación según la presentación de 2026?",
+    "opts": [
+      "Ser evaluadas únicamente a partir de sus rastros materiales tras finalizar la sesión",
+      "Ser inferidas a partir de la personalidad global del sujeto sin especificar criterios",
+      "Estar bien definidas de antemano mediante una definición operacional precisa",
+      "Producirse exclusivamente en interacción simultánea con dos o más grupos distintos"
+    ],
+    "ans": 2,
+    "exp": "En las conductas manifiestas se observan conductas previamente especificadas en tiempo real, por lo que deben estar claramente delimitadas de antemano mediante una definición operacional.",
+    "id": 10
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Unidades de observación y medida",
+    "q": "Un psicólogo evalúa los destrozos en el mobiliario escolar tras un episodio violento. ¿Qué tipo de producto de conducta está observando?",
+    "opts": [
+      "Una medida de erosión",
+      "Una medida de archivo escolar",
+      "Una medida de huella física",
+      "Una interacción manifiesta"
+    ],
+    "ans": 0,
+    "exp": "Las medidas de erosión evalúan la destrucción o el daño que la conducta de un sujeto produce en el ambiente (destrozos en mobiliario, lesiones o golpes en maltrato).",
+    "id": 11
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Unidades de observación y medida",
+    "q": "¿Cuál de los siguientes ejemplos corresponde a una medida de «huella» dentro de los productos de conducta?",
+    "opts": [
+      "Las botellas vacías acumuladas en una habitación tras el consumo de alcohol",
+      "El expediente académico guardado en la secretaría del centro educativo",
+      "El informe psicológico redactado tras aplicar varias pruebas estandarizadas",
+      "La rotura deliberada de un cristal durante una discusión entre adolescentes"
+    ],
+    "ans": 0,
+    "exp": "Las medidas de huella son objetos o rastros que quedan en el ambiente tras emitirse la conducta (botellas vacías, ropa tirada, juguetes sin recoger, colillas). El expediente e informe son de archivo y el cristal roto es erosión.",
+    "id": 12
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Unidades de observación y medida",
+    "q": "Si en un caso infantil únicamente nos interesa constatar si el niño controla esfínteres o no, o si ya gatea o no, ¿qué unidad de medida estamos empleando?",
+    "opts": [
+      "Frecuencia absoluta",
+      "Ocurrencia",
+      "Intervalo inter-respuesta",
+      "Latencia de respuesta"
+    ],
+    "ans": 1,
+    "exp": "La ocurrencia evalúa exclusivamente si la conducta se produce o no en una situación dada (presencia/ausencia), como controlar esfínteres o gatear.",
+    "id": 13
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Unidades de observación y medida",
+    "q": "Un paciente comprueba primero 3 veces seguidas si apagó las luces y después comprueba 4 veces que cerró la hornilla antes de salir de casa. ¿Qué unidad de medida describe este registro?",
+    "opts": [
+      "Latencia de respuesta",
+      "Orden",
+      "Duración total",
+      "Adecuación cualitativa"
+    ],
+    "ans": 1,
+    "exp": "El orden recoge la secuencia en la que aparecen las conductas o eventos (relaciones E-R o R-E). Este ejemplo figura textualmente en la presentación oficial de 2026.",
+    "id": 14
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Unidades de observación y medida",
+    "q": "¿Cuál es la diferencia correcta entre «latencia de respuesta» e «intervalo inter-respuesta»?",
+    "opts": [
+      "La latencia mide el número de respuestas por hora y el intervalo mide su intensidad media",
+      "La latencia mide el tiempo total de la conducta y el intervalo mide solo si ocurre o no",
+      "La latencia se usa solo en productos de archivo y el intervalo solo en escalas de apreciación",
+      "La latencia va entre estímulo y respuesta, y el intervalo entre dos emisiones conductuales"
+    ],
+    "ans": 3,
+    "exp": "La latencia es el intervalo entre la presentación de un estímulo y la aparición de la respuesta (ej., suena el despertador -> me levanto), mientras que el intervalo inter-respuesta es el tiempo entre categorías o emisiones conductuales (ej., se lava las manos y vuelve a lavárselas).",
+    "id": 15
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Técnicas de registro",
+    "q": "¿Qué principio relaciona el grado de estructuración de una técnica de registro con sus propiedades científicas?",
+    "opts": [
+      "A menor estructuración, mayor objetividad y facilidad de contraste interjueces",
+      "A mayor estructuración, mayor facilidad para replicar y contrastar los resultados",
+      "La estructuración es independiente del marco teórico y de la fase de evaluación",
+      "Las técnicas más estructuradas se reservan siempre para fases exploratorias iniciales"
+    ],
+    "ans": 1,
+    "exp": "A mayor estructuración de la técnica de registro, más fácil resulta la replicabilidad y el contraste de resultados. Su elección depende del enfoque teórico y de la fase de evaluación.",
+    "id": 16
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Técnicas de registro",
+    "q": "¿Cuál es el orden correcto de las técnicas de registro de MENOR a MAYOR grado de estructuración según la presentación de 2026?",
+    "opts": [
+      "Escalas, narrativos, sistemas de categorías, catálogos, automáticos y productos de conducta",
+      "Narrativos, catálogos, escalas, productos de conducta, sistemas de categorías y automáticos",
+      "Narrativos, escalas de apreciación, catálogo de conductas, sistemas de categorías, productos y automáticos",
+      "Productos de conducta, narrativos, escalas, sistemas de categorías, catálogos y automáticos"
+    ],
+    "ans": 2,
+    "exp": "La secuencia de menor a mayor estructuración en la presentación oficial de 2026 es: 1) Registros narrativos, 2) Escalas de apreciación, 3) Catálogo de conductas, 4) Sistemas de categorías, 5) Registro de productos de conducta y 6) Procedimientos automáticos de registro.",
+    "id": 17
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Técnicas de registro",
+    "q": "Según los apuntes base, ¿qué datos básicos debe contener SIEMPRE un registro narrativo?",
+    "opts": [
+      "Índice kappa de Cohen, baremo normativo y puntuación directa en escala Likert de 0 a 3",
+      "Categorías exhaustivas y excluyentes, tasa por minuto y representación gráfica en línea base",
+      "Número y fecha de las anotaciones, caracterización de participantes y breve resumen del objetivo",
+      "Consentimiento grabado en vídeo, mapa de zonas del aula y duración de latencia promedio"
+    ],
+    "ans": 2,
+    "exp": "Todo registro narrativo debe incluir siempre: número y fecha de las anotaciones de observación, caracterización de los participantes y un breve resumen del objetivo.",
+    "id": 18
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Técnicas de registro",
+    "q": "¿Cuál es la principal dificultad metodológica de los registros narrativos?",
+    "opts": [
+      "Obligan a conocer de memoria un código estandarizado antes de iniciar la observación",
+      "Exigen dispositivos electrónicos de puntuación como ELAN o HOISAN para poder usarse",
+      "Solo sirven para registrar huellas materiales y no permiten observar la conducta en vivo",
+      "Distintos observadores pueden emplear descripciones verbales diferentes ante el mismo hecho"
+    ],
+    "ans": 3,
+    "exp": "La calidad del registro narrativo puede verse afectada porque diferentes observadores realizan descripciones verbales distintas, lo que posteriormente puede derivar en categorías conductuales dispares.",
+    "id": 19
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Técnicas de registro",
+    "q": "Conforme a la presentación oficial de 2026, ¿cuándo se utilizan las escalas de apreciación?",
+    "opts": [
+      "Cuando se desea conocer la opinión de un juez sobre conductas de un sujeto al que conoce bien",
+      "Cuando se necesita registrar segundo a segundo la latencia entre un estímulo y una respuesta",
+      "Cuando un observador externo desconoce por completo la historia habitual del sujeto evaluado",
+      "Cuando se sustituye la valoración humana por un espejo unidireccional y software automático"
+    ],
+    "ans": 0,
+    "exp": "La presentación de 2026 (prioritaria frente a la errata de los apuntes base) establece claramente que las escalas de apreciación se emplean cuando se pretende conocer la opinión de un juez respecto a conductas de un sujeto al que conoce bien.",
+    "id": 20
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Técnicas de registro",
+    "q": "¿Cuál de los siguientes instrumentos es un ejemplo de escala de apreciación citada en la presentación de 2026?",
+    "opts": [
+      "El software libre HOISAN para análisis secuencial",
+      "La matriz de interacción del experimento del bocadillo",
+      "La aplicación móvil M-PATH para autorregistros diarios",
+      "El Inventario de Eyberg de conducta en niños para padres"
+    ],
+    "ans": 3,
+    "exp": "En las diapositivas de 2026 se citan como ejemplos de escalas de apreciación el Inventario de Eyberg de conducta en niños para padres, el Mental Status Exam y los criterios de déficit de atención de Swanson et al. (2014).",
+    "id": 21
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Técnicas de registro",
+    "q": "¿Qué dos tipos de «catálogo de conductas» se incluyen tanto en la presentación de 2026 como en los apuntes base?",
+    "opts": [
+      "Registros narrativos y diarios clínicos retrospectivos",
+      "Escalas Likert de 0 a 3 y sistemas de categorías de Lang",
+      "Contadores mecánicos de respuesta y cronómetros digitales",
+      "Matrices de interacción y mapas de conducta"
+    ],
+    "ans": 3,
+    "exp": "Dentro del catálogo de conductas (listado de conductas específicas seleccionadas previamente) se distinguen dos tipos: la matriz de interacción y los mapas de conducta.",
+    "id": 22
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Técnicas de registro",
+    "q": "Un investigador divide el patio de recreo en cinco zonas espaciales para registrar en qué área concreta se producen las conductas de juego o aislamiento. ¿Qué técnica está utilizando?",
+    "opts": [
+      "Registro de productos de archivo",
+      "Escala de apreciación diferida",
+      "Mapa de conducta",
+      "Autorregistro de actividades diarias"
+    ],
+    "ans": 2,
+    "exp": "Los mapas de conducta establecen la relación entre una coordenada espacial y una conducta (relación E-R), dividiendo el contexto en zonas que actúan como antecedentes de la conducta.",
+    "id": 23
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Técnicas de registro",
+    "q": "¿Qué tres propiedades debe cumplir obligatoriamente todo sistema de categorías?",
+    "opts": [
+      "Brevedad, portabilidad y bajo coste económico",
+      "Reactividad, subjetividad y apertura narrativa",
+      "Exhaustividad, exclusividad y dimensionabilidad",
+      "Introspección, generalización y validez facial"
+    ],
+    "ans": 2,
+    "exp": "Un sistema de categorías debe poseer exhaustividad (todo comportamiento posible tiene categoría), exclusividad (cada conducta encaja en una sola categoría) y dimensionabilidad (homogeneidad previa de clasificación).",
+    "id": 24
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Técnicas de registro",
+    "q": "¿Qué afirma la propiedad de «exclusividad» en un sistema de categorías?",
+    "opts": [
+      "Cada comportamiento observado debe encasillarse únicamente en una sola categoría",
+      "El sistema solo puede ser utilizado para un único paciente de manera idiográfica",
+      "Las categorías deben cubrir todos los comportamientos posibles en la situación",
+      "Solo los psicólogos clínicos pueden aplicar la codificación sin entrenamiento previo"
+    ],
+    "ans": 0,
+    "exp": "La exclusividad (mutua exclusión) implica que cada unidad conductual se clasifica en una única categoría sin solapamiento. Cubrir todos los comportamientos posibles corresponde a la exhaustividad.",
+    "id": 25
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Técnicas de registro",
+    "q": "¿Cuál es la principal ventaja científica atribuida en las diapositivas de 2026 a los procedimientos automáticos de registro (como ELAN o HOISAN)?",
+    "opts": [
+      "Eliminan la necesidad de definir previamente las conductas que se pretenden registrar",
+      "No requieren consentimiento ni autorización de las personas observadas a distancia",
+      "Ofrecen la máxima garantía de rigor científico y estructuración del registro",
+      "Sustituyen automáticamente la interpretación clínica y el establecimiento de conclusiones"
+    ],
+    "ans": 2,
+    "exp": "Los procedimientos automáticos permiten registrar conductas previamente establecidas con la máxima garantía de rigor científico. En las diapositivas de 2026 se citan ELAN y HOISAN (y en los apuntes base, GSEQ5).",
+    "id": 26
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Muestreo y análisis de datos",
+    "q": "¿Cuál es el criterio rector o idea más importante en las decisiones de muestreo observacional según la presentación de 2026?",
+    "opts": [
+      "La representatividad",
+      "La exhaustividad absoluta",
+      "La brevedad del registro",
+      "La espontaneidad subjetiva"
+    ],
+    "ans": 0,
+    "exp": "La diapositiva sobre muestreo subraya expresamente: «LO IMPORTANTE ES LA REPRESENTATIVIDAD» de la muestra de tiempos, situaciones y sujetos observados.",
+    "id": 27
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Muestreo y análisis de datos",
+    "q": "En el muestreo de tiempo por «intervalo total», ¿cuándo se anota la ocurrencia de la conducta objetivo?",
+    "opts": [
+      "Únicamente si la conducta se mantiene presente durante todo el intervalo fijado",
+      "Solo si la conducta se produce exactamente en el punto final de cada sesión",
+      "Siempre que la conducta aparezca al menos una vez en cualquier instante del intervalo",
+      "Cuando el observador infiere que la conducta habría ocurrido fuera de la sesión"
+    ],
+    "ans": 0,
+    "exp": "En el intervalo total solo se registra la conducta si ocupa todo el intervalo observado; en el intervalo parcial basta con que aparezca una vez o parte del intervalo.",
+    "id": 28
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Muestreo y análisis de datos",
+    "q": "¿Qué diferencia al muestreo de tiempo «instantáneo» del muestreo de tiempo por «intervalos»?",
+    "opts": [
+      "El instantáneo utiliza registro continuo y el de intervalos no admite definiciones operacionales",
+      "El instantáneo solo se aplica a varios sujetos a la vez y el de intervalos a un único sujeto",
+      "El instantáneo es exclusivo de situaciones artificiales y el de intervalos de entornos naturales",
+      "El instantáneo comprueba la conducta en puntos temporales exactos y el de intervalos usa periodos"
+    ],
+    "ans": 3,
+    "exp": "En el muestreo instantáneo se fijan puntos concretos en un continuo temporal para verificar si la conducta está presente; en el de intervalos se establecen periodos de observación cada cierto tiempo (observación continua, registro discontinuo).",
+    "id": 29
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Muestreo y análisis de datos",
+    "q": "¿Cuál es la finalidad principal del muestreo de eventos descrito en los apuntes base?",
+    "opts": [
+      "Obtener un baremo poblacional normativo aplicando categorías estandarizadas",
+      "Registrar de forma continua todas las ocurrencias delimitadas para un análisis idiográfico",
+      "Comprobar únicamente al azar si la conducta aparece en un punto de cada hora",
+      "Eliminar el sesgo de fatiga del observador cuando evalúa a grandes grupos simultáneamente"
+    ],
+    "ans": 1,
+    "exp": "El muestreo de eventos permite un registro continuo de conductas previamente delimitadas anotando todas sus ocurrencias en sesiones establecidas, con el objetivo de realizar un análisis idiográfico.",
+    "id": 30
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Muestreo y análisis de datos",
+    "q": "¿Qué objetivo persigue principalmente el muestreo de situaciones (p. ej., observar en colegio y casa en lugar de solo en el colegio)?",
+    "opts": [
+      "Reducir al mínimo el número de categorías del instrumento de observación",
+      "Evitar por completo la definición operacional de la conducta seleccionada",
+      "Aumentar la reactividad del observado para acelerar la fase de tratamiento",
+      "Generalizar los resultados de la conducta observada a distintos contextos"
+    ],
+    "ans": 3,
+    "exp": "Al elegir el contexto (natural o artificial) y si se observa en una o varias situaciones, el muestreo de situaciones persigue poder generalizar la conducta a distintos contextos.",
+    "id": 31
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Muestreo y análisis de datos",
+    "q": "Cuando el evaluador necesita observar simultáneamente a varios niños durante una clase, ¿qué tipo de muestreo de sujetos emplea y qué riesgo conlleva?",
+    "opts": [
+      "Muestreo multifocal; es más complejo y puede ser fuente de error",
+      "Muestreo de eventos; impide realizar análisis de tipo cualitativo",
+      "Muestreo focal; conlleva imposibilidad de estudiar conductas motoras",
+      "Muestreo de archivo; reduce automáticamente la validez de contenido"
+    ],
+    "ans": 0,
+    "exp": "El muestreo focal se centra en un único sujeto (o por rotación), mientras que el multifocal observa a más de un sujeto simultáneamente, lo cual es más complejo y aumenta el riesgo de error.",
+    "id": 32
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Muestreo y análisis de datos",
+    "q": "En el análisis de datos observacionales, ¿qué refleja una relación funcional?",
+    "opts": [
+      "La simple descripción verbal sin estructurar del aspecto físico de los participantes",
+      "El porcentaje de acuerdo simple alcanzado entre dos observadores independientes",
+      "La ocurrencia, tasa o duración de una conducta en función de antecedentes o consecuentes",
+      "El grado en que una escala de apreciación se correlaciona con un test proyectivo"
+    ],
+    "ans": 2,
+    "exp": "El análisis de datos puede aportar información cualitativa, cuantitativa o de relación funcional, entendida esta última como la variación de ocurrencia, tasa o duración en función de variables o conductas antecedentes o consecuentes.",
+    "id": 33
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Fuentes de error y garantías psicométricas",
+    "q": "¿Qué es la reactividad como fuente de error procedente del sujeto observado?",
+    "opts": [
+      "La modificación de la conducta habitual del sujeto por el hecho de sentirse observado",
+      "El fallo mecánico del cronómetro o software empleado durante la sesión de registro",
+      "La tendencia del evaluador a confirmar sus hipótesis previas durante la codificación",
+      "La pérdida de atención del observador tras prolongar excesivamente la sesión"
+    ],
+    "ans": 0,
+    "exp": "La reactividad consiste en que el sujeto observado altera (aumenta o disminuye) su conducta habitual por saber o sentirse observado.",
+    "id": 34
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Fuentes de error y garantías psicométricas",
+    "q": "¿Qué dos soluciones principales señala la presentación oficial de 2026 para reducir la reactividad procedente del sujeto observado?",
+    "opts": [
+      "Usar registros narrativos extensos y aplicar escalas de apreciación en diferido",
+      "Sustituir las situaciones naturales por preguntas abiertas sobre recuerdos pasados",
+      "Aumentar la fatiga del observador y duplicar el número de categorías conductuales",
+      "Utilizar observadores allegados al sujeto y establecer periodos de habituación"
+    ],
+    "ans": 3,
+    "exp": "Para controlar la reactividad del sujeto observado, las diapositivas de 2026 destacan dos soluciones: emplear observadores allegados al sujeto e introducir periodos de habituación.",
+    "id": 35
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Fuentes de error y garantías psicométricas",
+    "q": "Según la presentación oficial de 2026, ¿qué perfil de observador genera MÁXIMA reactividad y MAYOR objetividad?",
+    "opts": [
+      "Observador no participante presente",
+      "Observador participante pasivo",
+      "Observador no participante no presente",
+      "Observador participante activo"
+    ],
+    "ans": 0,
+    "exp": "El observador no participante presente está físicamente en la situación sin participar (ej., psicólogo en un aula o Supernanny), lo que provoca máxima reactividad y mayor objetividad.",
+    "id": 36
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Fuentes de error y garantías psicométricas",
+    "q": "Un psicólogo observa a un grupo de niños mediante cámaras y micrófonos ocultos tras un espejo unidireccional (con autorización). ¿Qué combinación de reactividad y objetividad caracteriza a este caso?",
+    "opts": [
+      "Máxima reactividad y nula fiabilidad interjueces",
+      "Máxima reactividad y mayor subjetividad",
+      "Mínima reactividad y mayor subjetividad",
+      "Mínima reactividad y mayor objetividad"
+    ],
+    "ans": 3,
+    "exp": "Es un observador no participante no presente (utiliza un sistema automatizado de registro a distancia): produce mínima reactividad y mayor objetividad.",
+    "id": 37
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Fuentes de error y garantías psicométricas",
+    "q": "Un profesor habitual del grupo inicia un debate en clase mientras registra la participación de los alumnos. ¿De qué tipo de observación se trata?",
+    "opts": [
+      "Observación no participante no presente",
+      "Observación participante pasiva",
+      "Observación participante activa",
+      "Observación no sistematizada de archivo"
+    ],
+    "ans": 2,
+    "exp": "El observador es miembro del grupo y maximiza su participación (ejemplo textual de los apuntes base), por lo que se trata de un observador participante activo.",
+    "id": 38
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Fuentes de error y garantías psicométricas",
+    "q": "Si un observador deja de anotar una conducta que sí ha ocurrido durante la sesión, ¿qué tipo de error procedente del sistema o procedimiento está cometiendo?",
+    "opts": [
+      "Error de omisión",
+      "Sesgo confirmatorio",
+      "Error de comisión",
+      "Efecto de habituación"
+    ],
+    "ans": 0,
+    "exp": "Los fallos de omisión ocurren cuando no se registra una conducta que sí sucedió; los de comisión consisten en registrar una conducta que no ocurrió.",
+    "id": 39
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Fuentes de error y garantías psicométricas",
+    "q": "¿Cuál es la modalidad de fiabilidad MÁS importante en la metodología observacional?",
+    "opts": [
+      "La fiabilidad por formas paralelas de cuestionarios",
+      "La estabilidad test-retest a los cinco años",
+      "La fiabilidad interjueces (interobservadores)",
+      "La consistencia interna de las hojas narrativas"
+    ],
+    "ans": 2,
+    "exp": "Tanto las diapositivas de 2026 como los apuntes base señalan expresamente que la fiabilidad más importante en observación es la fiabilidad interjueces (acuerdo entre observadores).",
+    "id": 40
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Fuentes de error y garantías psicométricas",
+    "q": "¿Qué ventaja presenta el índice kappa de Cohen frente al porcentaje de acuerdo simple al cuantificar la fiabilidad interobservadores?",
+    "opts": [
+      "Sustituye la necesidad de definir operacionalmente las conductas antes de observar",
+      "Garantiza automáticamente la validez ecológica de los registros en laboratorio",
+      "Corrige el grado de acuerdo observado descontando el acuerdo esperado por azar",
+      "Permite transformar un registro narrativo no sistematizado en una escala Likert"
+    ],
+    "ans": 2,
+    "exp": "El porcentaje de acuerdo simple no controla los acuerdos debidos al azar, mientras que el índice kappa de Cohen (Po - Pe) / (1 - Pe) sí corrige el acuerdo esperado por azar.",
+    "id": 41
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Autoobservación y autorregistro",
+    "q": "¿En qué corriente o práctica histórica del siglo XIX tiene su origen la autoobservación?",
+    "opts": [
+      "En la psicofísica experimental de las sensaciones auditivas",
+      "En el condicionamiento operante de laboratorio",
+      "En la introspección",
+      "En el análisis factorial de los rasgos de personalidad"
+    ],
+    "ans": 2,
+    "exp": "La presentación de 2026 y los apuntes base sitúan el origen de la autoobservación en el siglo XIX de la mano de la introspección.",
+    "id": 42
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Autoobservación y autorregistro",
+    "q": "¿Cuáles son los dos procesos que implica necesariamente la autoobservación?",
+    "opts": [
+      "Elaborar un baremo normativo y calcular la fiabilidad test-retest semanal",
+      "Evitar toda toma de conciencia y delegar el registro en un familiar cercano",
+      "Grabar la conducta mediante vídeo oculto y transcribirla de forma diferida",
+      "Determinar y observar la aparición de la conducta objeto, y registrarla"
+    ],
+    "ans": 3,
+    "exp": "La autoobservación implica un doble proceso: atender/determinar la aparición de la conducta objeto (cognitiva, motora o fisiológica) y registrarla mediante un procedimiento establecido (autorregistro).",
+    "id": 43
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Autoobservación y autorregistro",
+    "q": "¿Qué doble función cumple el autorregistro en psicología clínica?",
+    "opts": [
+      "Función nomotética y función psicométrica",
+      "Función evaluadora y función terapéutica",
+      "Función predictiva y función clasificatoria",
+      "Función de selección de personal y función pericial"
+    ],
+    "ans": 1,
+    "exp": "El autorregistro cumple simultáneamente una función evaluadora (obtener datos y línea base) y una función terapéutica (el propio registro y feedback promueven cambios).",
+    "id": 44
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Autoobservación y autorregistro",
+    "q": "¿En cuál de las siguientes situaciones resulta especialmente útil recurrir a la autoobservación?",
+    "opts": [
+      "Cuando se busca generalizar los datos obtenidos a toda la población mediante baremos",
+      "Cuando el paciente carece de motivación y no se desea alterar en absoluto la situación",
+      "Cuando se desean registrar conductas internas o inaccesibles para un observador externo",
+      "Cuando se dispone de un equipo permanente de observadores tras un espejo unidireccional"
+    ],
+    "ans": 2,
+    "exp": "La autoobservación permite acceder a datos inaccesibles para el evaluador (pensamientos, respuestas a estímulos internos, conductas muy frecuentes o variables entre ambientes) y tiene un carácter idiográfico, no generalizable.",
+    "id": 45
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Autoobservación y autorregistro",
+    "q": "Respecto al diseño del protocolo (hoja) de autorregistro, ¿cuál de los siguientes requisitos es CORRECTO?",
+    "opts": [
+      "Debe rellenarse una vez al mes para evitar la sobrecarga y facilitar la reflexión",
+      "Debe ser discreta y casi invisible para que el paciente se olvide de que la lleva",
+      "Debe exigir largas redacciones narrativas complejas aunque resulte costosa de imprimir",
+      "Debe permitir registrar la conducta tan pronto como ocurra y ser suficientemente llamativa"
+    ],
+    "ans": 3,
+    "exp": "El protocolo debe permitir registrar la conducta tan pronto como ocurra, ser fácil de usar, simple, no caro y suficientemente llamativo para que el sujeto recuerde cumplimentarlo.",
+    "id": 46
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Autoobservación y autorregistro",
+    "q": "Según los apuntes base, ¿por qué tres razones resulta útil representar gráficamente los datos de un autorregistro?",
+    "opts": [
+      "Aumenta la deseabilidad social, sustituye el entrenamiento y reduce el coste del papel",
+      "Resume la ejecución con precisión, muestra la tendencia de la conducta y aporta feedback",
+      "Elimina totalmente la reactividad, garantiza baremación y evita la definición operacional",
+      "Sustituye la validez de constructo, permite diagnóstico nomotético y reemplaza la entrevista"
+    ],
+    "ans": 1,
+    "exp": "El gráfico de conducta es útil por tres razones: resume con precisión la ejecución del sujeto, permite observar la tendencia de la conducta y proporciona feedback (aumentando el potencial terapéutico).",
+    "id": 47
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Autoobservación y autorregistro",
+    "q": "¿Cómo se valora el fenómeno de la reactividad en la autoobservación según la presentación de 2026?",
+    "opts": [
+      "Es positiva tanto para establecer la línea base como para el tratamiento",
+      "Es positiva para el tratamiento y negativa para la evaluación",
+      "Es negativa para el tratamiento clínico, pero positiva para la evaluación inicial",
+      "Resulta completamente irrelevante desde el punto de vista metodológico y clínico"
+    ],
+    "ans": 1,
+    "exp": "La reactividad en el autorregistro tiene una doble cara: es negativa para la evaluación (constituye un sesgo en la línea base), pero positiva para el tratamiento (puede modificar la conducta en la dirección deseada).",
+    "id": 48
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Autoobservación y autorregistro",
+    "q": "Según los apuntes base, ¿cuál de los siguientes factores DISMINUYE la reactividad en un autorregistro?",
+    "opts": [
+      "Anotar también los antecedentes de la conducta objetivo",
+      "Registrar varias conductas concurrentes a la vez",
+      "Utilizar un programa de registro continuo y una hoja muy llamativa",
+      "Registrar conductas socialmente mal vistas o con alta motivación de cambio"
+    ],
+    "ans": 1,
+    "exp": "Cuantas más conductas se registren de forma concurrente (a la vez), menor es la reactividad sobre cada una. En cambio, la alta motivación, los antecedentes, el registro continuo, la valencia negativa y las hojas llamativas aumentan la reactividad.",
+    "id": 49
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Autoobservación y autorregistro",
+    "q": "¿Qué autorregistro de los presentados en las diapositivas de 2026 está diseñado para evaluar depresión en adultos mediante fecha, hora, situación, emociones (0-10) y pensamientos automáticos?",
+    "opts": [
+      "Ficha de autorregistro de juego (Echeburúa y Báez, 1994)",
+      "Ficha de autorregistro de emociones y pensamientos (Vázquez, 2003)",
+      "Ficha de autorregistro para cefalea (Fernández-Ballesteros, 1992)",
+      "Autorregistro de actividades diarias (Vázquez, Hernangómez, Hervás y Nieto, 2005)"
+    ],
+    "ans": 1,
+    "exp": "La ficha de autorregistro de emociones y pensamientos de Vázquez (2003) se emplea en evaluación de depresión en adultos y recoge fecha, hora, situación, emociones (escala de 0 a 10) y pensamientos automáticos.",
+    "id": 50
+  }
+];
+    const BLOCKS = ["Todos", "Concepto, sistematización y fases", "Unidades de observación y medida", "Técnicas de registro", "Muestreo y análisis de datos", "Fuentes de error y garantías psicométricas", "Autoobservación y autorregistro"];
+    const EXAM_DURATION = 2700;
+
+    let currentBlock = 'Todos';
+    let reviewMistakesMode = false;
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let answers = {};
+    let timerRemaining = EXAM_DURATION;
+    let timerInterval = null;
+    let timerStarted = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnFinish = document.getElementById('btn-finish');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+    const elBtnTimer = document.getElementById('btn-timer');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      elBtnTimer.className = 'pill';
+      if (timerRemaining <= 0) {
+        elBtnTimer.classList.add('timer-done');
+        elBtnTimer.textContent = '⏱ 00:00 · Tiempo';
+        return;
+      }
+      if (timerInterval !== null) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)}`;
+        return;
+      }
+      if (timerStarted) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)} · Pausa`;
+      } else {
+        elBtnTimer.textContent = `⏱ ${formatTime(EXAM_DURATION)} · Iniciar`;
+      }
+    }
+
+    function pauseTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        updateTimerUI();
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRemaining = EXAM_DURATION;
+      timerStarted = false;
+      updateTimerUI();
+    }
+
+    elBtnTimer.onclick = () => {
+      if (timerRemaining <= 0) return;
+      if (timerInterval !== null) {
+        pauseTimer();
+      } else {
+        timerStarted = true;
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            if (timerRemaining === 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+            }
+            updateTimerUI();
+          }
+        }, 1000);
+        updateTimerUI();
+      }
+    };
+
+    function calcScore(list) {
+      const answered = list.filter(q => answers[q.id] !== undefined);
+      const correct = answered.filter(q => answers[q.id] === q.ans).length;
+      const wrong = answered.length - correct;
+      const unanswered = list.length - answered.length;
+      const net = correct - wrong / 3;
+      const grade = list.length ? Math.max(0, (net / list.length) * 10) : 0;
+      return { answered, correct, wrong, unanswered, net, grade };
+    }
+
+    function getMistakes() {
+      return QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.ans);
+    }
+
+    function updateStats() {
+      const targetList = reviewMistakesMode ? deck : (currentBlock === 'Todos' ? QUESTIONS : QUESTIONS.filter(q => q.block === currentBlock));
+      const { answered, correct, grade } = calcScore(targetList);
+      elScore.textContent = `Aciertos: ${correct}/${answered.length} · Nota: ${grade.toFixed(2)}/10`;
+
+      const mistakes = getMistakes();
+      if (mistakes.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar fallos (${mistakes.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      BLOCKS.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const chosen = answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const letters = ['a', 'b', 'c', 'd'];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      const label = q.tema && q.block !== q.tema ? `${q.tema} · ${q.block}` : q.block;
+      meta.innerHTML = `<span>Bloque: <strong>${label}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+        let cls = 'opt-btn';
+        if (isAnswered) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        btn.className = cls;
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'opt-letter';
+        letterSpan.textContent = `${letters[i]})`;
+        const textSpan = document.createElement('span');
+        textSpan.textContent = optText;
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+        btn.onclick = () => {
+          answers[q.id] = i;
+          render();
+        };
+        optsWrap.appendChild(btn);
+      });
+      card.appendChild(optsWrap);
+
+      if (isAnswered) {
+        const ok = chosen === q.ans;
+        const fb = document.createElement('div');
+        fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+        const strong = document.createElement('strong');
+        strong.textContent = ok ? 'Correcta.' : `Incorrecta (era la ${letters[q.ans]}).`;
+        fb.appendChild(strong);
+        fb.appendChild(document.createTextNode(' ' + q.exp));
+        card.appendChild(fb);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      pauseTimer();
+      const { answered, correct, wrong, unanswered, net, grade } = calcScore(deck);
+      const mistakesInDeck = answered.filter(q => answers[q.id] !== q.ans);
+      const elapsedSec = EXAM_DURATION - timerRemaining;
+      const elapsedLine = timerStarted
+        ? `<p style="font-size:0.88rem;color:#1b4965;margin-bottom:0.85rem;"><strong>Tiempo empleado:</strong> ${formatTime(elapsedSec)} de 45:00</p>`
+        : '';
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+            <strong style="font-size:1.08rem;">Resultado (${reviewMistakesMode ? 'Repaso de fallos' : currentBlock})</strong>
+            <span class="score-pill" style="font-size:1.05rem;font-weight:600;">Nota: ${grade.toFixed(2)} / 10</span>
+          </div>
+          <p style="font-size:0.93rem;color:#444;margin-bottom:0.45rem;">
+            <strong>Aciertos:</strong> ${correct} (+1) &nbsp;|&nbsp;
+            <strong>Fallos:</strong> ${wrong} (-1/3) &nbsp;|&nbsp;
+            <strong>Sin responder:</strong> ${unanswered} (0)
+          </p>
+          <p style="font-size:0.88rem;color:#666;margin-bottom:${timerStarted ? '0.45rem' : '1rem'};">
+            Puntuación neta: ${net.toFixed(2)} de ${deck.length} preguntas (${correct} − ${wrong}/3). Nota proporcional sobre 10.
+          </p>
+          ${elapsedLine}
+          <div class="pill-group">
+            ${mistakesInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${mistakesInDeck.length} fallo(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = mistakesInDeck;
+          mistakesInDeck.forEach(q => delete answers[q.id]);
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnFinish.onclick = () => { renderSummary(); };
+    elBtnMistakes.onclick = () => {
+      const m = getMistakes();
+      if (!m.length) return;
+      reviewMistakesMode = true;
+      deck = [...m];
+      m.forEach(q => delete answers[q.id]);
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      answers = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      resetTimer();
+      render();
+    };
+
+    updateTimerUI();
+    render();
+  </script>
+</body>
+</html>

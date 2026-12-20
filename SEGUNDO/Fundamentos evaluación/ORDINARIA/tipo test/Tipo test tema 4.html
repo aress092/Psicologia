@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipo test Tema 4 — Garantías científicas y éticas — Fundamentos de Evaluación | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../src/style.css?v=2" />
+  <style>
+    .quiz-shell {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .quiz-header {
+      margin-bottom: 1.25rem;
+    }
+    .quiz-header h1 {
+      font-size: 1.75rem;
+      margin: 0.4rem 0 0.25rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 0.85rem;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: #fff;
+      color: #444;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .pill:hover {
+      border-color: #1b4965;
+      color: #1b4965;
+    }
+    .pill.active {
+      background: #1b4965;
+      border-color: #1b4965;
+      color: #fff;
+      font-weight: 500;
+    }
+    .score-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      background: #f0f6fa;
+      color: #1b4965;
+      border: 1px solid #cfe0ec;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e9eef2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #1b4965;
+      transition: width 0.2s ease;
+    }
+    .q-card {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #666;
+      margin-bottom: 0.6rem;
+    }
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.13);
+      background: #fcfbfa;
+      color: #222;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      font-family: inherit;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: #1b4965;
+      background: #f4f9fc;
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-btn.correct {
+      border-color: #1e7e34;
+      background: #edf7ef;
+      color: #155724;
+      font-weight: 500;
+    }
+    .opt-btn.wrong {
+      border-color: #c82333;
+      background: #fdf0f1;
+      color: #721c24;
+    }
+    .opt-btn.dimmed {
+      opacity: 0.6;
+    }
+    .opt-letter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .feedback {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      border: 1px solid;
+    }
+    .feedback.ok {
+      background: #edf7ef;
+      border-color: #b7dfb9;
+      color: #155724;
+    }
+    .feedback.ko {
+      background: #fdf0f1;
+      border-color: #f1b8be;
+      color: #721c24;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #1b4965;
+      color: #fff;
+      border: 1px solid #1b4965;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .btn-warn {
+      background: #fff8e7;
+      color: #8a5a00;
+      border: 1px solid #d99b26;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .pill.timer-running {
+      background: #f0f6fa;
+      border-color: #1b4965;
+      color: #1b4965;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-warn {
+      background: #fff8e7;
+      border-color: #d99b26;
+      color: #8a5a00;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-done {
+      background: #fdf0f1;
+      border-color: #c82333;
+      color: #721c24;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a tipo test
+    </a>
+
+    <header class="quiz-header">
+      <h1>Tipo test Tema 4 — Garantías científicas y éticas</h1>
+      <p class="subtitle">50 preguntas tipo examen · 45 min (4 alternativas · acierto +1 · fallo resta 1/3 proporcional)</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Aciertos: 0/0 · Nota: 0.00/10</span>
+        <button id="btn-timer" type="button" class="pill" title="Iniciar o pausar temporizador de 45 minutos">⏱ 45:00 · Iniciar</button>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 50</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar fallos (0)</button>
+        <button id="btn-finish" type="button" class="pill">Finalizar</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "tema": "Tema 4",
+    "block": "Tests y puntuaciones",
+    "q": "Según la definición recogida en las diapositivas y apuntes base, un instrumento o técnica de evaluación psicológica es:",
+    "opts": [
+      "Solo los tests de aplicación individual reservados a profesionales con cualificación de Nivel C",
+      "Únicamente aquella prueba tipificada que proporciona puntuaciones normativas en escala T o CI",
+      "Cualquier cuestionario informatizado con corrección automática y baremos españoles recientes",
+      "Todo aquello que el evaluador puede utilizar como legítima fuente de datos acerca de un sujeto"
+    ],
+    "ans": 3,
+    "exp": "Las diapositivas de 2026 y García-Montalvo (1997) definen el instrumento o técnica de evaluación como todo aquello que el evaluador puede utilizar como legítima fuente de datos acerca de un sujeto.",
+    "id": 1
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tests y puntuaciones",
+    "q": "¿Cuál de los siguientes pares reúne los dos requisitos clave que permiten distinguir un test psicológico de otras técnicas de evaluación?",
+    "opts": [
+      "Aplicación individual obligatoria y uso de baremos normalizados de inteligencia general",
+      "Corrección informatizada automática y publicación en formato papel por una editorial",
+      "Procedimientos estándar de aplicación y valoración, junto con puntuaciones normativas comparativas",
+      "Validación exclusiva mediante análisis factorial y fiabilidad estimada por dos mitades"
+    ],
+    "ans": 2,
+    "exp": "Un test exige procedimientos de administración, puntuación, corrección y valoración estándar, además de trabajar con puntuaciones normativas que posibilitan la comparación entre personas.",
+    "id": 2
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tests y puntuaciones",
+    "q": "Respecto a la relación entre proceso de evaluación psicológica y aplicación de tests, es correcto afirmar que:",
+    "opts": [
+      "Un proceso de evaluación solo es científico si incluye al menos un test psicométrico",
+      "Un proceso de evaluación puede realizarse sin aplicar ningún test psicológico si bastan otros procedimientos",
+      "Los tests son sinónimo exacto de técnicas de evaluación y siempre incluyen baterías completas",
+      "Las entrevistas clínicas y registros observacionales no constituyen fuentes legítimas de datos"
+    ],
+    "ans": 1,
+    "exp": "La evaluación psicológica es más que aplicar tests: en ocasiones puede responderse a los objetivos planteados empleando únicamente otros procedimientos legítimos de recogida de datos.",
+    "id": 3
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tests y puntuaciones",
+    "q": "La Batería Neuropsicológica de Halstead-Reitan constituye un ejemplo clásico de:",
+    "opts": [
+      "Técnica proyectiva no tipificada orientada al diagnóstico diferencial de trastornos de ansiedad",
+      "Conjunto de tests o instrumentos empleados de manera integrada para evaluar un mismo fin",
+      "Escala de autoinforme unidimensional diseñada para estimar el cociente intelectual de desviación",
+      "Puntuación referida a un criterio basada únicamente en la observación clínica no estructurada"
+    ],
+    "ans": 1,
+    "exp": "Una batería es un conjunto de tests o instrumentos utilizados para un mismo fin; Halstead-Reitan evalúa diversas habilidades para determinar el grado de daño cerebral.",
+    "id": 4
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tests y puntuaciones",
+    "q": "En evaluación psicológica, afirmar sin más que «Juan obtiene 10 puntos en un test de inteligencia» refleja una puntuación:",
+    "opts": [
+      "Percentil, que indica inmediatamente que Juan supera al diez por ciento de su grupo normativo",
+      "Directa, cuyo valor interpretativo aislado resulta muy escaso sin compararla con un criterio o norma",
+      "Típica derivada, centrada en una media de cincuenta puntos y una desviación típica de diez",
+      "Referida a criterio, porque diez puntos delimitan siempre el umbral universal de normalidad"
+    ],
+    "ans": 1,
+    "exp": "La puntuación directa es el resultado bruto inmediato de corregir una prueba y apenas aporta significado si no se compara con un criterio prefijado o con un grupo normativo.",
+    "id": 5
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tests y puntuaciones",
+    "q": "¿Cuál de los siguientes instrumentos se cita en el tema como ejemplo típico de puntuación referida a un criterio?",
+    "opts": [
+      "El Cociente Intelectual de desviación obtenido en pruebas colectivas de inteligencia general",
+      "El Inventario de Depresión de Beck (BDI), con puntos de corte en su rango de 0 a 63 puntos",
+      "La escala de puntuaciones T empleada en cuestionarios estandarizados de personalidad adulta",
+      "El rango percentil obtenido por un aspirante en un proceso masivo de selección empresarial"
+    ],
+    "ans": 1,
+    "exp": "El BDI (junto con exámenes y el MMSE en las diapositivas de 2026) ejemplifica la puntuación referida a criterio: <10 indica estado de ánimo normal y >40 depresión extrema.",
+    "id": 6
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tests y puntuaciones",
+    "q": "Una limitación fundamental de las puntuaciones percentiles es que:",
+    "opts": [
+      "Resultan muy complejas de calcular y apenas pueden comprenderse fuera del ámbito estadístico",
+      "No informan sobre la cuantía de las diferencias ni permiten operar aritméticamente entre ellas",
+      "Exigen ajustar obligatoriamente la distribución original de puntuaciones a la curva normal",
+      "Suelen tomar valores negativos y decimales que dificultan su interpretación clínica cotidiana"
+    ],
+    "ans": 1,
+    "exp": "Los percentiles ordenan sujetos indicando qué porcentaje se supera, pero no reflejan el grado real de la variable ni distancias iguales entre puntuaciones, por lo que no se pueden sumar ni restar.",
+    "id": 7
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tests y puntuaciones",
+    "q": "Las puntuaciones percentiles resultan especialmente útiles en procesos cuyo objetivo principal es:",
+    "opts": [
+      "La comparación cuantitativa exacta de las ganancias obtenidas en dos tests con distinta forma",
+      "La selección y ordenación de sujetos, como pruebas de rendimiento educativo o selección de personal",
+      "El análisis psicométrico de la consistencia interna de cuestionarios de personalidad clínica",
+      "La evaluación conductual topográfica mediante el índice de exactitud propuesto por Cone"
+    ],
+    "ans": 1,
+    "exp": "Los apuntes base señalan que las puntuaciones percentiles son fáciles de calcular e interpretar y resultan muy útiles para objetivos selectivos (ámbito educativo o empresarial).",
+    "id": 8
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tests y puntuaciones",
+    "q": "Las puntuaciones típicas derivadas T, empleadas con frecuencia en tests de personalidad, se caracterizan por tener:",
+    "opts": [
+      "Media de 50 y desviación típica de 10, obtenidas mediante transformación lineal de la puntuación z",
+      "Media de 0 y desviación típica de 1, incluyendo habitualmente valores negativos y decimales",
+      "Media de 100 y desviación típica de 15, ajustando siempre los datos a la distribución normal",
+      "Un rango ordinal cerrado de 0 a 63 puntos interpretado frente a puntos de corte clínicos fijos"
+    ],
+    "ans": 0,
+    "exp": "Las puntuaciones T son transformaciones lineales derivadas de las típicas z con media prefijada en 50 y desviación típica en 10, evitando números negativos y decimales.",
+    "id": 9
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tests y puntuaciones",
+    "q": "¿Qué característica distingue específicamente a las puntuaciones típicas normalizadas, como el CI de desviación (media 100, DT 15)?",
+    "opts": [
+      "Se calculan sin conocer la media ni la desviación típica del grupo normativo de referencia",
+      "Ajustan la distribución original de las puntuaciones directas del test a la curva normal",
+      "Solo pueden utilizarse para valorar objetivos terapéuticos individuales sin comparar personas",
+      "Impiden comparar el rendimiento de una misma persona en pruebas con distribuciones diferentes"
+    ],
+    "ans": 1,
+    "exp": "A diferencia de las típicas lineales, las puntuaciones típicas normalizadas ajustan la distribución original a la curva normal, permitiendo comparar tests con distribuciones distintas.",
+    "id": 10
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Fiabilidad",
+    "q": "¿Quién introdujo inicialmente el concepto de fiabilidad en psicología a través de artículos en American Journal of Psychology?",
+    "opts": [
+      "Samuel Messick, vinculándolo al estudio de los efectos adversos no anticipados de los tests",
+      "Kevin L. Moreland, al establecer las doce competencias mínimas exigibles al aplicador de pruebas",
+      "John D. Cone, en contraposición directa a los modelos conductuales de observación sistemática",
+      "Charles Spearman, como correlación entre una forma experimental y otra hipotéticamente equivalente"
+    ],
+    "ans": 3,
+    "exp": "Los apuntes base señalan que Spearman introdujo el concepto de fiabilidad en psicología como coeficiente de correlación entre una forma experimental y una hipotéticamente equivalente.",
+    "id": 11
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Fiabilidad",
+    "q": "De acuerdo con la definición psicométrica general, la fiabilidad de una técnica de evaluación hace referencia a:",
+    "opts": [
+      "La comprobación de que el instrumento mide exactamente el constructo teórico que dice evaluar",
+      "La valoración de la aceptabilidad social de las metas y resultados de una intervención clínica",
+      "La capacidad de los ítems para representar de forma exhaustiva todos los contenidos de una materia",
+      "El grado en que las puntuaciones son precisas, consistentes, repetibles y libres de errores de medida"
+    ],
+    "ans": 3,
+    "exp": "La fiabilidad refleja la precisión de la medida: consistencia, estabilidad, repetibilidad y ausencia relativa de errores de medida.",
+    "id": 12
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Fiabilidad",
+    "q": "¿Qué dos teorías psicométricas modernas reformularon y ampliaron los conceptos clásicos de fiabilidad y validez surgidos en la TCT?",
+    "opts": [
+      "La Teoría de la Equidad Psicométrica y el Modelo Conductual de Precisión",
+      "La Teoría de Respuesta al Ítem y la Teoría de la Generalizabilidad",
+      "La Teoría de los Rasgos Latentes y el Análisis de Validez Consecuencial",
+      "La Teoría de la Inferencia Clínica y el Metacódigo Deontológico Europeo"
+    ],
+    "ans": 1,
+    "exp": "Inicialmente formulados en la Teoría Clásica de los Tests (TCT), fiabilidad y validez se reformularon desde la Teoría de Respuesta al Ítem (TRI) y la Teoría de la Generalizabilidad.",
+    "id": 13
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Fiabilidad",
+    "q": "En el estudio de la fiabilidad como estabilidad temporal, ¿cuál es el principal inconveniente del procedimiento test-retest?",
+    "opts": [
+      "Puede resultar contaminado por el efecto de la memoria entre la primera y la segunda aplicación",
+      "Exige calcular la covarianza entre todos los ítems dicotómicos de una única administración",
+      "Solo puede emplearse cuando dos evaluadores distintos puntúan simultáneamente al mismo sujeto",
+      "Impide evaluar variables o rasgos psicológicos que permanecen relativamente estables en el tiempo"
+    ],
+    "ans": 0,
+    "exp": "Al aplicar el mismo test en dos ocasiones separadas en el tiempo, los resultados del test-retest pueden verse afectados por el efecto de la memoria de los evaluados.",
+    "id": 14
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Fiabilidad",
+    "q": "¿Qué procedimiento se desarrolló para evitar tanto el efecto de la memoria del test-retest como la dificultad de crear formas paralelas?",
+    "opts": [
+      "La correlación inter-jueces entre observadores independientes en contextos clínicos",
+      "El muestreo incidental basado en la elección deliberada de participantes representativos",
+      "La validez predictiva longitudinal contrastada con el rendimiento académico en la ESO",
+      "El procedimiento de las dos mitades, que únicamente requiere una sola administración del test"
+    ],
+    "ans": 3,
+    "exp": "Las formas paralelas son muy difíciles de construir; por ello se desarrolló el método de dos mitades, que estima la fiabilidad en una sola aplicación del test.",
+    "id": 15
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Fiabilidad",
+    "q": "El coeficiente alfa de Cronbach y los coeficientes de Kuder-Richardson aportan evidencias de fiabilidad relacionadas con:",
+    "opts": [
+      "La homogeneidad o consistencia interna de los ítems que forman parte del mismo instrumento",
+      "La objetividad del registro cuando cambian los evaluadores que corrigen una prueba abierta",
+      "La equivalencia intercultural entre la versión original y la traducción adaptada de un test",
+      "La estabilidad longitudinal de un rasgo evaluado con dos años de separación temporal"
+    ],
+    "ans": 0,
+    "exp": "El alfa de Cronbach y los coeficientes KR estiman la consistencia interna a partir de la covarianza entre todos los ítems para comprobar si evalúan el mismo constructo.",
+    "id": 16
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Fiabilidad",
+    "q": "Cuando un equipo clínico desea garantizar que la puntuación asignada a un paciente no depende de qué profesional aplique o corrija la prueba, debe calcular:",
+    "opts": [
+      "La correlación test-retest en un intervalo de tiempo suficientemente prolongado",
+      "El índice de utilidad expresado en términos de coste-beneficio para la intervención",
+      "La validez consecuencial mediante el análisis del impacto adverso por sexo o etnia",
+      "El coeficiente de fiabilidad inter-jueces o inter-evaluadores (objetividad del registro)"
+    ],
+    "ans": 3,
+    "exp": "Las evidencias relacionadas con la objetividad del registro se estiman mediante coeficientes inter-jueces o inter-evaluadores que miden el grado de acuerdo entre dos o más evaluadores.",
+    "id": 17
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Fiabilidad",
+    "q": "Sobre la relación lógica entre exactitud (perspectiva conductual) y fiabilidad, los apuntes base establecen que:",
+    "opts": [
+      "Un instrumento fiable tiene que ser necesariamente exacto, pero uno exacto puede ser poco fiable",
+      "Exactitud y fiabilidad son términos estrictamente equivalentes introducidos por la TCT clásica",
+      "Un instrumento exacto tiene que ser fiable, pero un instrumento fiable no tiene por qué ser exacto",
+      "La exactitud solo se aplica a pruebas proyectivas que miden constructos teóricos inobservables"
+    ],
+    "ans": 2,
+    "exp": "Según Cone (1978), la exactitud refleja fielmente las características topográficas objetivas de la conducta; por ello todo instrumento exacto es fiable, pero no a la inversa.",
+    "id": 18
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Validez y calidad",
+    "q": "Según los Standards for Educational and Psychological Testing, la validez se considera:",
+    "opts": [
+      "Un requisito secundario frente a la comodidad de aplicación y el bajo coste económico del test",
+      "Una propiedad fija e inmutable del instrumento independiente del uso que se haga de sus datos",
+      "La consideración más importante en la elaboración y evaluación de los tests psicológicos",
+      "Una estimación exclusivamente estadística obtenida al correlacionar las dos mitades de la prueba"
+    ],
+    "ans": 2,
+    "exp": "Los Estándares señalan la validez como la consideración más importante en la elaboración y evaluación de los tests, centrada en que las inferencias realizadas sean apropiadas, significativas y útiles.",
+    "id": 19
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Validez y calidad",
+    "q": "En la evolución histórica del concepto de validez descrita en el tema, ¿qué hito se asocia específicamente a la edición de 1974 de los Estándares?",
+    "opts": [
+      "Se reduce la validez únicamente a la correlación entre un test y un criterio externo único",
+      "Se proponen por primera vez cuatro tipos separados: contenido, predictiva, concurrente y constructo",
+      "Se consolida el énfasis en las inferencias del evaluador, destacando que la validez se infiere, no se mide",
+      "Se elimina la validez de constructo para sustituirla exclusivamente por la validez social subjetiva"
+    ],
+    "ans": 2,
+    "exp": "Desde 1974 los Estándares ponen el foco en las inferencias realizadas a partir de las puntuaciones, recalcando que la validez se infiere, no se mide.",
+    "id": 20
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Validez y calidad",
+    "q": "Según el planteamiento unitario de los Estándares de 1999 (APA), ¿qué es exactamente lo que debe validarse?",
+    "opts": [
+      "El formato tipográfico y editorial de las plantillas de corrección y hojas de respuesta",
+      "Las interpretaciones de las puntuaciones del test para usos propuestos, no el test mismo",
+      "La titulación académica del autor que originalmente diseñó la prueba en su país de origen",
+      "Exclusivamente la estabilidad temporal de las puntuaciones directas sin transformar"
+    ],
+    "ans": 1,
+    "exp": "La APA (1999) recalca que deben evaluarse las interpretaciones de las puntuaciones requeridas para los usos propuestos, no el test considerado de forma aislada.",
+    "id": 21
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Validez y calidad",
+    "q": "En las evidencias centradas en la estructura interna y en los procesos de respuesta (validez de constructo), se evalúa principalmente:",
+    "opts": [
+      "La rapidez con la que un examinador novato corrige una prueba de rendimiento académico",
+      "La aceptación subjetiva que muestran las familias respecto al precio de la intervención psicológica",
+      "El grado en que una puntuación obtenida hoy predice exactamente el salario laboral en diez años",
+      "El ajuste entre la respuesta real del sujeto y el constructo hipotético inobservable que se mide"
+    ],
+    "ans": 3,
+    "exp": "La validez de constructo comprueba que el instrumento mide el constructo hipotético teórico, analizando procesos de respuesta y relaciones internas entre los ítems.",
+    "id": 22
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Validez y calidad",
+    "q": "¿Qué ejemplo concreto utilizan las diapositivas de 2026 para ilustrar la validez de constructo?",
+    "opts": [
+      "Comprobar que los ítems del BDI cubren todos los síntomas clásicos de la depresión clínica",
+      "Comprobar que al responder al TECA las respuestas indican realmente el nivel de empatía del sujeto",
+      "Emplear las escalas de suicidio y drogas del PAI para planificar mejor un tratamiento",
+      "Correlacionar la puntuación directa en el MMSE con el punto de corte diagnóstico preestablecido"
+    ],
+    "ans": 1,
+    "exp": "La diapositiva 6 de 2026 pone como ejemplo de validez de constructo confirmar que las respuestas al TECA indican realmente el nivel de empatía del evaluado.",
+    "id": 23
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Validez y calidad",
+    "q": "La validez de constructo resulta especialmente relevante en pruebas elaboradas desde teorías sin aceptación universal, como el ejemplo citado en los apuntes base:",
+    "opts": [
+      "El Test de Apercepción Temática (TAT) de Murray",
+      "El Inventario de Depresión de Beck (BDI) en evaluación cognitivo-conductual",
+      "La batería estándar de evaluación psicofísica de conductores profesionales",
+      "El examen tipo test sobre conocimientos específicos de un temario cerrado"
+    ],
+    "ans": 0,
+    "exp": "Los apuntes base destacan que la validez de constructo es esencial en instrumentos construidos desde teorías sin aceptación universal, citando el TAT de Murray.",
+    "id": 24
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Validez y calidad",
+    "q": "La validez de contenido se define como el grado en que los ítems de un instrumento:",
+    "opts": [
+      "Constituyen una muestra representativa del universo de conductas o constructo que se pretende medir",
+      "Predicen con elevada precisión una conducta criterio observada varios años después",
+      "Aseguran resultados idénticos cuando el mismo test es corregido por dos jueces independientes",
+      "Evitan cualquier posible consecuencia educativa o laboral negativa para el centro evaluado"
+    ],
+    "ans": 0,
+    "exp": "La validez de contenido analiza relevancia, representatividad y calidad técnica de los ítems respecto al constructo mediante comparación con un perfil especificado y juicio de expertos.",
+    "id": 25
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Validez y calidad",
+    "q": "¿Qué dos pruebas se citan expresamente en la diapositiva 7 de 2026 como ejemplos ligados a la validez de contenido?",
+    "opts": [
+      "BDI (Inventario de Depresión de Beck) y STAI",
+      "WISC-V y RAVEN 2",
+      "TAT de Murray y batería Halstead-Reitan",
+      "MCMI-IV y ABAS-II"
+    ],
+    "ans": 0,
+    "exp": "La presentación de 2026 ilustra la validez de contenido con el BDI (Inventario de Depresión de Beck) y el STAI.",
+    "id": 26
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Validez y calidad",
+    "q": "Cuando la medida criterio ya está disponible al mismo tiempo que se administra el test en estudio, el tipo de validez de criterio que se analiza es:",
+    "opts": [
+      "Validez predictiva",
+      "Validez concurrente",
+      "Validez consecuencial",
+      "Validez de contenido"
+    ],
+    "ans": 1,
+    "exp": "La validez concurrente se determina cuando el criterio está disponible simultáneamente a la aplicación del test; la predictiva exige esperar a un momento posterior.",
+    "id": 27
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Validez y calidad",
+    "q": "Utilizar la puntuación de CI obtenida en primaria para estimar el buen rendimiento académico futuro en la ESO es un ejemplo (según las diapositivas de 2026) de:",
+    "opts": [
+      "Exactitud topográfica",
+      "Validez social",
+      "Fiabilidad inter-jueces",
+      "Validez predictiva"
+    ],
+    "ans": 3,
+    "exp": "La diapositiva 8 de 2026 ilustra la validez predictiva con la inferencia de un buen rendimiento académico futuro en la ESO a partir del CI.",
+    "id": 28
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Validez y calidad",
+    "q": "Según las aclaraciones recogidas en las diapositivas de 2026 (p. 10), la validez discriminante o divergente prueba que:",
+    "opts": [
+      "Los constructos que se espera que estén relacionados efectivamente muestran una alta correlación",
+      "Los ítems de una escala mantienen elevada consistencia interna en una única administración",
+      "Los constructos que no deberían tener ninguna relación efectivamente no la presentan",
+      "El test resulta igualmente aceptable para el paciente, su familia y la comunidad escolar"
+    ],
+    "ans": 2,
+    "exp": "La validez convergente prueba relación entre constructos teóricamente ligados; la discriminante o divergente prueba ausencia de relación entre constructos que no deberían relacionarse.",
+    "id": 29
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Validez y calidad",
+    "q": "De acuerdo con el criterio literal expuesto en las diapositivas oficiales de 2026 (p. 10), la «validez cruzada» se equipara a:",
+    "opts": [
+      "Validez de contenido",
+      "Validez consecuencial",
+      "Validez concurrente",
+      "Validez social"
+    ],
+    "ans": 2,
+    "exp": "Las diapositivas de 2026 indican textualmente que «validez cruzada es igual que validez concurrente» (criterio prioritario de examen en esta asignatura).",
+    "id": 30
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Validez y calidad",
+    "q": "¿Qué analiza específicamente la validez consecuencial propuesta en los Estándares actuales y por autores como Messick (1998)?",
+    "opts": [
+      "Los efectos colaterales no anticipados (positivos o negativos) del uso legítimo de un test",
+      "La correlación entre la puntuación directa de un sujeto y las normas de un país extranjero",
+      "La rapidez del software informático para corregir masivamente pruebas colectivas en internet",
+      "La concordancia entre los ítems redactados por distintos psicólogos de la misma escuela"
+    ],
+    "ans": 0,
+    "exp": "La validez consecuencial examina los efectos colaterales no anticipados del uso legítimo de los tests, como el impacto adverso (discriminación por sexo o raza) o la evaluación educativa de alto riesgo.",
+    "id": 31
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Validez y calidad",
+    "q": "Los dos elementos clave que las diapositivas de 2026 resumen para recordar el concepto de validez social son:",
+    "opts": [
+      "Estabilidad y homogeneidad",
+      "Sensibilidad y especificidad",
+      "Aceptabilidad e importancia",
+      "Privacidad y confidencialidad"
+    ],
+    "ans": 2,
+    "exp": "La validez social valora la aceptabilidad social de la técnica y la importancia de las metas, procedimientos y resultados conseguidos (repercusión social para el paciente y su entorno).",
+    "id": 32
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tests COP y cualificación",
+    "q": "Según las diapositivas de 2026, ¿qué característica de calidad se ilustra con el PAI (problemas con drogas, alcohol, ideación suicida y rechazo al tratamiento) y la relación coste-beneficio?",
+    "opts": [
+      "Fiabilidad de formas paralelas",
+      "Validez de contenido",
+      "Exactitud conductual",
+      "Utilidad"
+    ],
+    "ans": 3,
+    "exp": "La utilidad valora los beneficios de un test en la toma de decisiones clínicas (detectar variables relevantes para el tratamiento, mejorar resultados, relación coste-beneficio y facilidad de uso); es más propia del proceso que de la técnica aislada.",
+    "id": 33
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tests COP y cualificación",
+    "q": "¿Cuál de los siguientes bloques NO forma parte de los cuatro apartados de información que aporta la evaluación de tests editados en España del COP?",
+    "opts": [
+      "Ficha general del test",
+      "Comentario general a modo de resumen global",
+      "Protocolo literal completo de las preguntas y claves de respuesta",
+      "Valoración de validez y fiabilidad"
+    ],
+    "ans": 2,
+    "exp": "La evaluación del COP aporta ficha general, comentario general, análisis detallado y valoración de fiabilidad y validez; jamás publica las claves o ítems protegidos del test.",
+    "id": 34
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tests COP y cualificación",
+    "q": "¿Qué tests de inteligencia y de personalidad/conducta adaptativa se proponen como actividad de consulta en las diapositivas de 2026?",
+    "opts": [
+      "WISC-V y RAVEN 2 (inteligencia); MCMI-IV y ABAS-II (personalidad/conducta)",
+      "WAIS-IV y BDI (inteligencia); STAI y TAT (personalidad/conducta)",
+      "MMSE y TECA (inteligencia); PAI y Halstead-Reitan (personalidad/conducta)",
+      "RAVEN 2 y BDI (inteligencia); WISC-V y MMSE (personalidad/conducta)"
+    ],
+    "ans": 0,
+    "exp": "La diapositiva 10 de 2026 enumera WISC-V (2016) y RAVEN 2 (2020) en inteligencia, y MCMI-IV (2019) y ABAS-II (2015) en el bloque de actividad.",
+    "id": 35
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tests COP y cualificación",
+    "q": "De acuerdo con la clasificación de cualificación requerida para el uso de los tests (diapositivas 2026), los tests de aplicación individual de inteligencia y personalidad corresponden al:",
+    "opts": [
+      "Nivel A, reservado a cualquier profesional con experiencia práctica en el ámbito escolar",
+      "Nivel C, reservado a titulados superiores en Psicología, Psiquiatría o Psicopedagogía",
+      "Nivel B, orientado a pruebas colectivas de aptitudes que solo exigen estadística básica",
+      "Nivel de cualificación Ninguna, accesible sin formación específica acreditada"
+    ],
+    "ans": 1,
+    "exp": "El Nivel C abarca tests individuales de inteligencia, personalidad y otros instrumentos complejos, reservados a titulados superiores en Psicología, Psiquiatría o Psicopedagogía.",
+    "id": 36
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tests COP y cualificación",
+    "q": "Tal como se define textualmente en las diapositivas de 2026 (p. 10), el «muestreo incidental» consiste en un procedimiento donde:",
+    "opts": [
+      "El investigador determina deliberadamente qué casos típicos formarán parte de la muestra según criterio teórico",
+      "Cada individuo de la población recibe exactamente la misma probabilidad aleatoria de ser elegido",
+      "Se administran dos formas paralelas de la misma prueba a dos muestras distintas del mismo centro",
+      "Se comparan puntuaciones obtenidas en dos países para clasificar a los grupos como ganadores o perdedores"
+    ],
+    "ans": 0,
+    "exp": "La diapositiva 10 de 2026 define el muestreo incidental como aquel en que el investigador elige deliberadamente casos típicamente representativos basándose en el conocimiento teórico (prioridad de examen; en metodología clásica suele llamarse intencional o por juicio).",
+    "id": 37
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Ética y directrices ITC",
+    "q": "¿En qué año se nombró la primera comisión encargada de establecer normas éticas en psicología y en qué año apareció el primer Código Deontológico de la APA?",
+    "opts": [
+      "1938 (primera comisión) y 1953 (primer Código APA)",
+      "1953 (primera comisión) y 1987 (primer Código APA)",
+      "1966 (primera comisión) y 1992 (primer Código APA)",
+      "1974 (primera comisión) y 2010 (primer Código APA)"
+    ],
+    "ans": 0,
+    "exp": "En 1938 se nombró la primera comisión para establecer normas éticas (directrices y guías), y en 1953 apareció el primer Código Deontológico en Estados Unidos (APA).",
+    "id": 38
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Ética y directrices ITC",
+    "q": "¿Cuál de los siguientes NO figura entre los seis principios generales del Código Deontológico de la APA (1953-1992)?",
+    "opts": [
+      "Rentabilidad económica y publicidad comparativa de los servicios psicológicos",
+      "Responsabilidad profesional y científica y responsabilidad social",
+      "Respeto por los derechos y dignidad de las personas y procurar su bienestar",
+      "Competencia e integridad"
+    ],
+    "ans": 0,
+    "exp": "Los seis principios generales de la APA son: competencia, integridad, responsabilidad profesional y científica, respeto por los derechos y dignidad, procurar el bienestar y responsabilidad social.",
+    "id": 39
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Ética y directrices ITC",
+    "q": "Si al elaborar un informe psicológico existen dudas respecto a la fiabilidad o validez de los resultados obtenidos en los tests, el profesional debe:",
+    "opts": [
+      "Omitirlas para no restar credibilidad técnica al dictamen entregado al cliente",
+      "Sustituir las puntuaciones dudosas por promedios estimados de forma intuitiva",
+      "Dejarlas claramente expresadas en el informe psicológico",
+      "Entregar las plantillas originales para que el propio paciente interprete el error"
+    ],
+    "ans": 2,
+    "exp": "Tanto las diapositivas de 2026 (p. 12) como el principio 5 de la Tabla 1 obligan a indicar claramente en el informe cualquier reserva o duda sobre la fiabilidad, validez o precisión de los resultados.",
+    "id": 40
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Ética y directrices ITC",
+    "q": "¿Cuándo se aprobó el primer Código Deontológico del Psicólogo en España y cuántos artículos componen la versión modificada en 2010?",
+    "opts": [
+      "Aprobado en 1987 y compuesto por 61 artículos",
+      "Aprobado en 1974 y compuesto por 135 artículos",
+      "Aprobado en 1992 y compuesto por 22 artículos",
+      "Aprobado en 1999 y compuesto por 12 artículos"
+    ],
+    "ans": 0,
+    "exp": "El primer Código Deontológico español se aprobó en 1987 para todas las modalidades y escuelas; la modificación de 2010 consta de 61 artículos estructurados en Título preliminar, VIII títulos y Anexos.",
+    "id": 41
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Ética y directrices ITC",
+    "q": "Según las diapositivas oficiales de 2026, ¿a qué norma legal se adaptó la modificación de 2010 del Código Deontológico elaborada por el Consejo General del COP?",
+    "opts": [
+      "A la normativa estatal de financiación de centros educativos",
+      "A la Ley de Enjuiciamiento Civil sobre peritajes de parte",
+      "Al Reglamento Europeo de Inteligencia Artificial Aplicada",
+      "A la Ley Ómnibus, relacionada con la libre competencia"
+    ],
+    "ans": 3,
+    "exp": "Las diapositivas de 2026 (p. 12) destacan la adaptación a la Ley Ómnibus (libre competencia); los apuntes base mencionan también las exigencias del Metacódigo de la EFPA.",
+    "id": 42
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Ética y directrices ITC",
+    "q": "De acuerdo con el principio ético sobre «Servicios de calificación e interpretación», cuando un psicólogo utiliza un programa automatizado para corregir un test:",
+    "opts": [
+      "La responsabilidad profesional se transfiere íntegramente a la empresa editorial del software",
+      "El evaluado pierde automáticamente su derecho a recibir una explicación comprensible",
+      "El psicólogo mantiene siempre la responsabilidad de la aplicación, interpretación y uso adecuados",
+      "Solo es necesario revisar manualmente los resultados si el cliente manifiesta disconformidad"
+    ],
+    "ans": 2,
+    "exp": "El principio 8 (Tabla 1) establece claramente que el psicólogo conserva siempre la responsabilidad de la adecuada aplicación, interpretación y uso, aunque recurra a servicios automatizados.",
+    "id": 43
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Ética y directrices ITC",
+    "q": "Respecto al principio de «Explicación de los resultados de evaluación» (Tabla 1), el psicólogo está obligado a proporcionar una devolución comprensible:",
+    "opts": [
+      "Salvo que se informe claramente con antelación de que la evaluación excluye dicha explicación",
+      "Únicamente cuando el cliente haya abonado un suplemento adicional por la sesión de informe",
+      "Solo si la corrección del test fue realizada manualmente y nunca si intervinieron ayudantes",
+      "Entregando una copia íntegra de las plantillas y claves de corrección confidenciales"
+    ],
+    "ans": 0,
+    "exp": "A menos que se advierta claramente de antemano que la evaluación excluye explicación de resultados, debe garantizarse una explicación comprensible para el evaluado o persona autorizada.",
+    "id": 44
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Ética y directrices ITC",
+    "q": "Según el principio ético sobre «Tests obsoletos y resultados desfasados», un psicólogo no debe:",
+    "opts": [
+      "Aplicar nunca un test editado fuera de España aunque cuente con adaptación cultural validada",
+      "Combinar entrevistas estructuradas con pruebas psicométricas en una misma batería evaluativa",
+      "Emplear cuestionarios de autoinforme cuando se evalúa a personas pertenecientes a minorías",
+      "Basar sus evaluaciones o recomendaciones en datos o tests desfasados para los objetivos actuales"
+    ],
+    "ans": 3,
+    "exp": "El principio 7 prohíbe basar evaluaciones, decisiones de intervención o recomendaciones en datos, resultados o tests obsoletos e inapropiados para los objetivos actuales.",
+    "id": 45
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Ética y directrices ITC",
+    "q": "¿Cuántos artículos, apartados y apéndices integran las Directrices Internacionales para el Uso de los Tests elaboradas por la ITC (Tabla 2)?",
+    "opts": [
+      "61 artículos en ocho títulos y un anexo nacional",
+      "12 artículos centrados en la corrección de pruebas",
+      "22 artículos agrupados en cuatro fuentes de error",
+      "135 artículos en dos apartados y tres apéndices"
+    ],
+    "ans": 3,
+    "exp": "Las directrices ITC para el uso de los tests constan de 135 artículos en dos apartados («uso ético» y «utilización adecuada») y tres apéndices (políticas, contratos y personas con discapacidad).",
+    "id": 46
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Ética y directrices ITC",
+    "q": "¿Cuál de las siguientes opciones corresponde a uno de los tres apéndices de las Directrices Internacionales de la ITC para el uso de los tests?",
+    "opts": [
+      "Guía de tarifas mínimas orientativas para la evaluación clínica privada",
+      "Fórmulas matemáticas avanzadas para calcular la fiabilidad en la TRI",
+      "Listado oficial de los tests prohibidos en centros universitarios europeos",
+      "Aplicación de los tests a personas con alguna discapacidad"
+    ],
+    "ans": 3,
+    "exp": "Los tres apéndices abordan: políticas sobre el uso de los tests, desarrollo de contratos entre las partes implicadas y aplicación de los tests a personas con alguna discapacidad.",
+    "id": 47
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Ética y directrices ITC",
+    "q": "Entre las 12 competencias mínimas en la aplicación de tests señaladas por Moreland et al. (1995), ¿cuál de las siguientes prácticas se prohíbe expresamente?",
+    "opts": [
+      "Establecer una buena relación (rapport) con los examinados antes de comenzar la prueba",
+      "Aplicar los tests en condiciones ambientales que permitan un rendimiento óptimo",
+      "Hacer fotocopias del material psicotécnico o utilizar hojas de respuesta caseras",
+      "Asegurarse de que todos los examinados comprenden y siguen las instrucciones"
+    ],
+    "ans": 2,
+    "exp": "Moreland et al. (1995) prohíben fotocopiar material psicotécnico, usar hojas caseras que no ajusten a la plantilla, entrenar en ítems, etiquetar despectivamente o responder más allá del manual.",
+    "id": 48
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Ética y directrices ITC",
+    "q": "Las Directrices de la ITC para la traducción y adaptación de los tests proponen 22 recomendaciones para reducir sesgos derivados de cuatro fuentes de error, que son:",
+    "opts": [
+      "Fiabilidad, validez, exactitud y utilidad clínica",
+      "Selección de personal, orientación educativa, diagnóstico clínico y peritaje judicial",
+      "Contexto, construcción y adaptación, aplicación e interpretación de las puntuaciones",
+      "Privacidad, anonimato, coste económico y consentimiento informado escrito"
+    ],
+    "ans": 2,
+    "exp": "Las cuatro fuentes de error en la adaptación intercultural son: contexto, construcción y adaptación del test, aplicación e interpretación de las puntuaciones (evitando rankings «ganadores-perdedores»).",
+    "id": 49
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Ética y directrices ITC",
+    "q": "¿Cuáles son los cuatro objetivos principales que persiguen las Directrices Internacionales de la ITC para la evaluación informatizada y los tests aplicados por internet (Tabla 4)?",
+    "opts": [
+      "Reducir el tiempo de aplicación, eliminar al evaluador, abaratar costes y suprimir los baremos",
+      "Cuestiones tecnológicas, garantías de calidad, niveles de control adecuados y privacidad y seguridad",
+      "Competencia, integridad, responsabilidad profesional y bienestar psicológico del usuario",
+      "Estabilidad temporal, homogeneidad de ítems, objetividad del registro y validez social"
+    ],
+    "ans": 1,
+    "exp": "Las directrices ITC para evaluación informatizada e internet persiguen cuatro objetivos: cuidar cuestiones tecnológicas, garantías de calidad, niveles de control adecuados y privacidad y seguridad de los datos.",
+    "id": 50
+  }
+];
+    const BLOCKS = ["Todos", "Tests y puntuaciones", "Fiabilidad", "Validez y calidad", "Tests COP y cualificación", "Ética y directrices ITC"];
+    const EXAM_DURATION = 2700;
+
+    let currentBlock = 'Todos';
+    let reviewMistakesMode = false;
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let answers = {};
+    let timerRemaining = EXAM_DURATION;
+    let timerInterval = null;
+    let timerStarted = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnFinish = document.getElementById('btn-finish');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+    const elBtnTimer = document.getElementById('btn-timer');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      elBtnTimer.className = 'pill';
+      if (timerRemaining <= 0) {
+        elBtnTimer.classList.add('timer-done');
+        elBtnTimer.textContent = '⏱ 00:00 · Tiempo';
+        return;
+      }
+      if (timerInterval !== null) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)}`;
+        return;
+      }
+      if (timerStarted) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)} · Pausa`;
+      } else {
+        elBtnTimer.textContent = `⏱ ${formatTime(EXAM_DURATION)} · Iniciar`;
+      }
+    }
+
+    function pauseTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        updateTimerUI();
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRemaining = EXAM_DURATION;
+      timerStarted = false;
+      updateTimerUI();
+    }
+
+    elBtnTimer.onclick = () => {
+      if (timerRemaining <= 0) return;
+      if (timerInterval !== null) {
+        pauseTimer();
+      } else {
+        timerStarted = true;
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            if (timerRemaining === 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+            }
+            updateTimerUI();
+          }
+        }, 1000);
+        updateTimerUI();
+      }
+    };
+
+    function calcScore(list) {
+      const answered = list.filter(q => answers[q.id] !== undefined);
+      const correct = answered.filter(q => answers[q.id] === q.ans).length;
+      const wrong = answered.length - correct;
+      const unanswered = list.length - answered.length;
+      const net = correct - wrong / 3;
+      const grade = list.length ? Math.max(0, (net / list.length) * 10) : 0;
+      return { answered, correct, wrong, unanswered, net, grade };
+    }
+
+    function getMistakes() {
+      return QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.ans);
+    }
+
+    function updateStats() {
+      const targetList = reviewMistakesMode ? deck : (currentBlock === 'Todos' ? QUESTIONS : QUESTIONS.filter(q => q.block === currentBlock));
+      const { answered, correct, grade } = calcScore(targetList);
+      elScore.textContent = `Aciertos: ${correct}/${answered.length} · Nota: ${grade.toFixed(2)}/10`;
+
+      const mistakes = getMistakes();
+      if (mistakes.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar fallos (${mistakes.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      BLOCKS.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const chosen = answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const letters = ['a', 'b', 'c', 'd'];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      const label = q.tema && q.block !== q.tema ? `${q.tema} · ${q.block}` : q.block;
+      meta.innerHTML = `<span>Bloque: <strong>${label}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+        let cls = 'opt-btn';
+        if (isAnswered) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        btn.className = cls;
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'opt-letter';
+        letterSpan.textContent = `${letters[i]})`;
+        const textSpan = document.createElement('span');
+        textSpan.textContent = optText;
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+        btn.onclick = () => {
+          answers[q.id] = i;
+          render();
+        };
+        optsWrap.appendChild(btn);
+      });
+      card.appendChild(optsWrap);
+
+      if (isAnswered) {
+        const ok = chosen === q.ans;
+        const fb = document.createElement('div');
+        fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+        const strong = document.createElement('strong');
+        strong.textContent = ok ? 'Correcta.' : `Incorrecta (era la ${letters[q.ans]}).`;
+        fb.appendChild(strong);
+        fb.appendChild(document.createTextNode(' ' + q.exp));
+        card.appendChild(fb);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      pauseTimer();
+      const { answered, correct, wrong, unanswered, net, grade } = calcScore(deck);
+      const mistakesInDeck = answered.filter(q => answers[q.id] !== q.ans);
+      const elapsedSec = EXAM_DURATION - timerRemaining;
+      const elapsedLine = timerStarted
+        ? `<p style="font-size:0.88rem;color:#1b4965;margin-bottom:0.85rem;"><strong>Tiempo empleado:</strong> ${formatTime(elapsedSec)} de 45:00</p>`
+        : '';
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+            <strong style="font-size:1.08rem;">Resultado (${reviewMistakesMode ? 'Repaso de fallos' : currentBlock})</strong>
+            <span class="score-pill" style="font-size:1.05rem;font-weight:600;">Nota: ${grade.toFixed(2)} / 10</span>
+          </div>
+          <p style="font-size:0.93rem;color:#444;margin-bottom:0.45rem;">
+            <strong>Aciertos:</strong> ${correct} (+1) &nbsp;|&nbsp;
+            <strong>Fallos:</strong> ${wrong} (-1/3) &nbsp;|&nbsp;
+            <strong>Sin responder:</strong> ${unanswered} (0)
+          </p>
+          <p style="font-size:0.88rem;color:#666;margin-bottom:${timerStarted ? '0.45rem' : '1rem'};">
+            Puntuación neta: ${net.toFixed(2)} de ${deck.length} preguntas (${correct} − ${wrong}/3). Nota proporcional sobre 10.
+          </p>
+          ${elapsedLine}
+          <div class="pill-group">
+            ${mistakesInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${mistakesInDeck.length} fallo(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = mistakesInDeck;
+          mistakesInDeck.forEach(q => delete answers[q.id]);
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnFinish.onclick = () => { renderSummary(); };
+    elBtnMistakes.onclick = () => {
+      const m = getMistakes();
+      if (!m.length) return;
+      reviewMistakesMode = true;
+      deck = [...m];
+      m.forEach(q => delete answers[q.id]);
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      answers = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      resetTimer();
+      render();
+    };
+
+    updateTimerUI();
+    render();
+  </script>
+</body>
+</html>

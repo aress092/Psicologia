@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipo test completo 2 — Fundamentos de Evaluación (Ordinaria) | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../src/style.css?v=2" />
+  <style>
+    .quiz-shell {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .quiz-header {
+      margin-bottom: 1.25rem;
+    }
+    .quiz-header h1 {
+      font-size: 1.75rem;
+      margin: 0.4rem 0 0.25rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 0.85rem;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: #fff;
+      color: #444;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .pill:hover {
+      border-color: #1b4965;
+      color: #1b4965;
+    }
+    .pill.active {
+      background: #1b4965;
+      border-color: #1b4965;
+      color: #fff;
+      font-weight: 500;
+    }
+    .score-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      background: #f0f6fa;
+      color: #1b4965;
+      border: 1px solid #cfe0ec;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e9eef2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #1b4965;
+      transition: width 0.2s ease;
+    }
+    .q-card {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #666;
+      margin-bottom: 0.6rem;
+    }
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.13);
+      background: #fcfbfa;
+      color: #222;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      font-family: inherit;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: #1b4965;
+      background: #f4f9fc;
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-btn.correct {
+      border-color: #1e7e34;
+      background: #edf7ef;
+      color: #155724;
+      font-weight: 500;
+    }
+    .opt-btn.wrong {
+      border-color: #c82333;
+      background: #fdf0f1;
+      color: #721c24;
+    }
+    .opt-btn.dimmed {
+      opacity: 0.6;
+    }
+    .opt-letter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .feedback {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      border: 1px solid;
+    }
+    .feedback.ok {
+      background: #edf7ef;
+      border-color: #b7dfb9;
+      color: #155724;
+    }
+    .feedback.ko {
+      background: #fdf0f1;
+      border-color: #f1b8be;
+      color: #721c24;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #1b4965;
+      color: #fff;
+      border: 1px solid #1b4965;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .btn-warn {
+      background: #fff8e7;
+      color: #8a5a00;
+      border: 1px solid #d99b26;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .pill.timer-running {
+      background: #f0f6fa;
+      border-color: #1b4965;
+      color: #1b4965;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-warn {
+      background: #fff8e7;
+      border-color: #d99b26;
+      color: #8a5a00;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-done {
+      background: #fdf0f1;
+      border-color: #c82333;
+      color: #721c24;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a tipo test
+    </a>
+
+    <header class="quiz-header">
+      <h1>Tipo test completo 2 — Fundamentos de Evaluación (Ordinaria)</h1>
+      <p class="subtitle">50 preguntas únicas de Temas 1 al 7 · Simulacro 45 min (4 alternativas · acierto +1 · fallo resta 1/3 proporcional)</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Aciertos: 0/0 · Nota: 0.00/10</span>
+        <button id="btn-timer" type="button" class="pill" title="Iniciar o pausar temporizador de 45 minutos">⏱ 45:00 · Iniciar</button>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 50</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar fallos (0)</button>
+        <button id="btn-finish" type="button" class="pill">Finalizar</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "Según la primera definición oficial de Evaluación Psicológica acordada en la reunión de profesores de 1981 (UAM), ¿qué cuatro variantes de la conducta atiende el proceso evaluativo?",
+    "opts": [
+      "Sanguínea, melancólica, colérica y flemática.",
+      "Motoras, fisiológicas, cognitivas y afectivas.",
+      "Nomotéticas, idiográficas, proyectivas y subjetivas.",
+      "Hereditarias, craneales, astrológicas y situacionales."
+    ],
+    "ans": 1,
+    "exp": "La definición de 1981 (impulsada por Rocío Fernández-Ballesteros en la UAM) abarca el doble eje sincrónico y diacrónico, el sujeto biológico/sociocultural, sus ambientes y sus conductas motoras, fisiológicas, cognitivas y afectivas.",
+    "id": 1
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "¿Qué normativa estadounidense de 1997 provocó un renacido interés por el análisis funcional de la conducta en contextos educativos?",
+    "opts": [
+      "La ley APA de evaluación de rasgos.",
+      "El protocolo de la Veterans Administration sobre selección militar.",
+      "Las directrices de la IDEA (Individuals with Disabilities Education Act).",
+      "La reforma judicial antitest del estado de Nueva York."
+    ],
+    "ans": 2,
+    "exp": "En 1997, las directrices de la IDEA impulsaron el uso del análisis funcional de la conducta en niños con problemas de comportamiento excesivo o no deseado, generando numerosas guías prácticas.",
+    "id": 2
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "¿Qué dos instituciones creadas en Barcelona (1908 y 1914) evidencian el impulso catalán hacia la orientación y selección profesional?",
+    "opts": [
+      "El Instituto Luis Vives y el Instituto José de Calasanz.",
+      "La Escuela de Psicología (1955) y la Sociedad Española de Psicología (1952).",
+      "El Museo Social (1908) y el Secretariado de Aprendizaje (1914).",
+      "El Instituto de Reeducación de Inválidos y el Instituto de Carabanchel."
+    ],
+    "ans": 2,
+    "exp": "El Museo Social (1908) y el Secretariado de Aprendizaje (1914) de Barcelona muestran el temprano impulso catalán en orientación profesional, frente al primer laboratorio psicotécnico madrileño de 1925.",
+    "id": 3
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "En su discurso de 1957 en la APA, ¿qué contraste establece Lee J. Cronbach entre las dos disciplinas científicas de la psicología?",
+    "opts": [
+      "La experimental rechaza la cuantificación; la correlacional exige manipular variables en laboratorio.",
+      "La experimental enfatiza la manipulación y el control; la correlacional es descriptiva y estudia diferencias de aptitudes.",
+      "La experimental nació con Galton en 1869; la correlacional nació con Skinner en 1953.",
+      "La experimental usa técnicas proyectivas; la correlacional emplea únicamente observación naturalista."
+    ],
+    "ans": 1,
+    "exp": "Cronbach (1957) propuso fusionar la psicología experimental (manipulación y control) y la correlacional (acercamiento descriptivo a las diferencias de aptitudes) en una psicología aplicada integradora.",
+    "id": 4
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "Durante el periodo de desarrollo, ¿qué autor es recordado en el tema por aplicar pruebas de inteligencia a inmigrantes?",
+    "opts": [
+      "Alfred Binet.",
+      "Henry Goddard.",
+      "Charles Darwin.",
+      "Louis Thurstone."
+    ],
+    "ans": 1,
+    "exp": "En las diapositivas oficiales (diap. 12) y los apuntes base se destaca el papel de Goddard aplicando pruebas de inteligencia a inmigrantes que llegaban a EE. UU.",
+    "id": 5
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "¿Cuál de las siguientes pruebas de evaluación intelectual se desarrolló en los años diez y veinte como alternativa para personas con déficits sensoriales?",
+    "opts": [
+      "Personal Data Sheet de Woodworth y cuestionario MMPI.",
+      "Escala Binet-Simon (30 ítems) y Army Alpha Test.",
+      "Laberintos de Porteus (1914) y Bloques de cubos de Kohs (1920).",
+      "Escala McCarthy de aptitudes y test referido a criterios de Glaser."
+    ],
+    "ans": 2,
+    "exp": "Para evaluar inteligencia en personas con déficits sensoriales surgieron pruebas alternativas como los Laberintos de Porteus (1914) y los Bloques de cubos de Kohs (1920).",
+    "id": 6
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "Durante la revuelta antitest en EE. UU., ¿qué decisión adoptó el Congreso estadounidense en 1965?",
+    "opts": [
+      "Prohibió la aplicación de tests de personalidad en la selección de empleados públicos.",
+      "Ordenó quemar los protocolos antiguos almacenados en California.",
+      "Abolió definitivamente todas las escalas colectivas de inteligencia en el ejército.",
+      "Prohibió por orden judicial pasar tests escolares en el estado de Nueva York."
+    ],
+    "ans": 0,
+    "exp": "En 1965 el Congreso de EE. UU. prohibió los tests de personalidad para seleccionar empleados públicos; en 1964 una orden judicial prohibió los tests en escuelas de Nueva York, y en 1959 se quemaron protocolos en California.",
+    "id": 7
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "Respecto al estudio de la personalidad, ¿cómo ha evolucionado el modelo de rasgos en sus formulaciones más modernas?",
+    "opts": [
+      "Hacia una clasificación basada únicamente en lesiones cerebrales y metabólicas",
+      "Hacia un modelo monofactorial basado exclusivamente en un único rasgo inconsciente",
+      "Hacia el abandono completo de los rasgos en favor del análisis funcional radical",
+      "Hacia modelos multifactoriales y jerárquicos, como el modelo de los Cinco Grandes"
+    ],
+    "ans": 3,
+    "exp": "En personalidad, el modelo de rasgos asume posturas multifactoriales y modernamente jerárquicas, donde rasgos de segundo orden agrupan rasgos más específicos (como el modelo de los Cinco Grandes).",
+    "id": 8
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "En el modelo cognitivo-conductual, ¿qué crítica metodológica específica suele señalarse?",
+    "opts": [
+      "El uso exclusivo de técnicas proyectivas no estructuradas de interpretación psicoanalítica",
+      "La exclusión total de las variables internas del sujeto y el rechazo al uso de autoinformes",
+      "La imprecisión de «lo cognitivo» y mantener el rigor al evaluar eventos encubiertos",
+      "La incapacidad para distinguir entre emociones de rabia y respuestas motoras externas"
+    ],
+    "ans": 2,
+    "exp": "Los apuntes base indican dos críticas principales al modelo cognitivo-conductual: que el concepto de «lo cognitivo» no está bien definido y que es difícil mantener el rigor conductual al evaluar conductas encubiertas.",
+    "id": 9
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "¿Cuál es la relación que el psicoanálisis fomenta entre evaluador y evaluado, señalada como una de sus aportaciones a la evaluación psicológica?",
+    "opts": [
+      "Una observación de laboratorio completamente oculta tras un espejo unidireccional",
+      "Una relación asimétrica puramente psicométrica basada en la aplicación fría de baremos",
+      "Una relación terapéutica bidireccional basada en transferencia y contratransferencia",
+      "Una relación centrada en el diagnóstico orgánico sin atender a la historia biográfica"
+    ],
+    "ans": 2,
+    "exp": "Los apuntes base destacan que el psicoanálisis resalta el papel de la relación terapéutica como proceso bidireccional (transferencia y contratransferencia) y el interés por lo cualitativo y el pasado.",
+    "id": 10
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "¿Cuál es la tercera y última fase del Análisis Funcional de Conducta (AFC) descrita en los apuntes base?",
+    "opts": [
+      "La contrastación experimental de las hipótesis mediante manipulación de las variables determinantes",
+      "La administración de baterías neuropsicológicas para descartar lesiones cerebrales focales",
+      "La valoración de la eficacia social de una política sanitaria a escala poblacional",
+      "La exploración simbólica de la historia infantil mediante transferencia terapéutica"
+    ],
+    "ans": 0,
+    "exp": "Las tres fases del AFC son: (1) recopilación inicial de información, (2) formulación de hipótesis funcionales y (3) contrastación experimental manipulando las variables determinantes.",
+    "id": 11
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "Según el ejemplo de Pablo en los apuntes base (Sundberg, Tyler y Taplin, 1973), la afirmación «Pablo llora porque tiene depresión y esto se debe a un trauma infantil no resuelto» corresponde al nivel:",
+    "opts": [
+      "Nivel IV (símbolo), al integrar el constructo en una teoría explicativa compleja sobre su origen",
+      "Nivel II (asociación), al vincular únicamente llanto con tristeza sin atribuir patología",
+      "Nivel I (muestra), al describir directamente un hecho observable sin interpretarlo",
+      "Nivel III (signo), al quedarse solo en el diagnóstico descriptivo sin teoría etiológica"
+    ],
+    "ans": 0,
+    "exp": "En el ejemplo de los apuntes base: I = «llora con frecuencia»; II = «llora porque está triste»; III = «llora, no duerme y no come porque tiene depresión»; IV = añadir la teoría causal compleja de un trauma infantil no resuelto.",
+    "id": 12
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "En la dimensión cuantitativo-cualitativo de Coan (1968), ¿cómo suelen situarse los modelos conductuales y cognitivos según los apuntes base?",
+    "opts": [
+      "Exclusivamente en el extremo cualitativo sin admitir medida numérica alguna",
+      "En una postura mixta (combinan elementos cuantitativos y cualitativos)",
+      "Idénticos al extremo cuantitativo puro junto con las teorías monofactoriales",
+      "Fuera de las cinco dimensiones por carecer de constructos teóricos definidos"
+    ],
+    "ans": 1,
+    "exp": "Los apuntes base ubican al modelo de rasgos en el polo cuantitativo, al psicoanalítico (y descriptivamente al médico) en el cualitativo, y a los modelos conductuales y cognitivos en una postura mixta.",
+    "id": 13
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "En el esquema de la Evaluación Conductual de la diapositiva 19 (2026), ¿qué técnica específica se vincula a la evaluación de la conducta fisiológica?",
+    "opts": [
+      "Las técnicas psicofisiológicas",
+      "Los autoinformes escritos de creencias",
+      "La observación directa de la conducta motora",
+      "La clasificación Q de autoconcepto"
+    ],
+    "ans": 0,
+    "exp": "En la diapositiva 19 se relaciona cada sistema del triple sistema de respuesta con sus técnicas: conducta fisiológica → técnicas psicofisiológicas; conducta motora → observación; conducta cognitiva → autoinformes y auto-observación.",
+    "id": 14
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "En la fase de planificación del programa de intervención (Fase 4 en Moreno-Rosset / Fase 5 en apuntes base), ¿qué tres pasos guían la selección de técnicas de intervención y variables?",
+    "opts": [
+      "Entrevista inicial, administración psicométrica y certificado legal.",
+      "Revisión de baremos, cálculo de percentiles y eliminación de hipótesis previas.",
+      "Redacción del informe personal, entrevista de devolución y archivo histórico.",
+      "Selección de técnicas de intervención, evaluación/control de variables contaminadoras y selección del diseño de valoración."
+    ],
+    "ans": 3,
+    "exp": "Los apuntes base especifican esos tres pasos: seleccionar técnicas de intervención, evaluar y controlar variables potencialmente contaminadoras y seleccionar el diseño de valoración.",
+    "id": 15
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "¿Qué ocurre en la fase de aplicación del tratamiento (Fase 6 en apuntes base) respecto a las tareas de evaluación e intervención?",
+    "opts": [
+      "Se separan estrictamente prohibiendo evaluar hasta un año después.",
+      "Se entremezclan, realizándose una evaluación continua para conocer cambios y evolución.",
+      "Se sustituyen los registros continuos por entrevistas telefónicas únicas.",
+      "Se limita la evaluación a repetir la historia clínica biográfica."
+    ],
+    "ans": 1,
+    "exp": "Durante el tratamiento, evaluación y terapia se entremezclan mediante evaluación continua para monitorizar la evolución y los cambios del cliente.",
+    "id": 16
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "En la subfase 1.1 del enfoque descriptivo-predictivo, ¿qué aspecto ético debe solicitar el evaluador al cliente tras informarle de los procedimientos a administrar?",
+    "opts": [
+      "La renuncia a acceder a su historia clínica.",
+      "El consentimiento informado, aclarando colaboración y confidencialidad.",
+      "La firma de un certificado legal de aptitud.",
+      "La aceptación de una etiqueta diagnóstica previa."
+    ],
+    "ans": 1,
+    "exp": "En la primera recogida de información debe informarse al cliente de las pruebas, obtener su consentimiento informado y señalar la necesidad de colaboración y la confidencialidad.",
+    "id": 17
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "En el caso práctico de Jesús (Moreno-Rosset y Ramírez-Uclés, 2019), ¿qué cuestionario se pidió cumplimentar al tutor tras la entrevista telefónica en la Fase 1?",
+    "opts": [
+      "El SENA (Sistema de Evaluación de Niños y Adolescentes).",
+      "El MMPI-2-RF.",
+      "El WAIS-IV.",
+      "El BDI-II."
+    ],
+    "ans": 0,
+    "exp": "Según la diapositiva 8 de 2026, en el caso de Jesús se realizó una entrevista telefónica con el tutor y se le pidió rellenar el cuestionario SENA.",
+    "id": 18
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "Para garantizar la contrastabilidad de un informe técnico o profesional dirigido a otro colega, los apuntes base recomiendan incluir:",
+    "opts": [
+      "Únicamente conclusiones generales sin citar pruebas.",
+      "Información de las técnicas empleadas, año de los baremos con que se interpretaron y datos brutos obtenidos.",
+      "Términos ambiguos que eviten comprometer al evaluador.",
+      "Solo la opinión personal del paciente sin cuantificación."
+    ],
+    "ans": 1,
+    "exp": "El informe técnico debe ser contrastable y precisar las técnicas utilizadas, el año de los baremos de interpretación y los datos brutos obtenidos.",
+    "id": 19
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "Según Kozielecki (1972), ¿cómo suele evolucionar el tamaño del sistema de hipótesis de trabajo a lo largo del proceso de evaluación?",
+    "opts": [
+      "Se mantiene invariable desde el primer minuto hasta el informe.",
+      "Solo se formulan hipótesis en la entrevista de devolución.",
+      "En las primeras fases se reduce a una sola hipótesis y al final se amplía.",
+      "En las primeras fases se tiende a extender y en las siguientes se reduce."
+    ],
+    "ans": 3,
+    "exp": "Kozielecki (1972) observó la tendencia a ampliar el sistema de hipótesis de trabajo inicialmente y reducirlo progresivamente en las fases posteriores.",
+    "id": 20
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "¿Qué autor vinculó estrechamente el proceso de evaluación psicológica con estrategias destinadas a la toma de decisiones para resolver problemas prácticos?",
+    "opts": [
+      "Arkes (1981).",
+      "Kozielecki (1972).",
+      "McReynolds (1971).",
+      "Worchel et al. (2003)."
+    ],
+    "ans": 2,
+    "exp": "Los apuntes base señalan que la característica de toma de decisiones en evaluación se relaciona con las estrategias propuestas por McReynolds (1971).",
+    "id": 21
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "¿Qué rasgo distingue a la toma de decisiones en el esquema de las GAP respecto al papel del cliente?",
+    "opts": [
+      "Las decisiones se toman únicamente tras concluir el seguimiento anual.",
+      "El cliente queda excluido de toda decisión técnica.",
+      "Solo la institución solicitante puede participar en las decisiones.",
+      "Plantea una perspectiva interactiva en la que los clientes tienen responsabilidad en la toma de decisión."
+    ],
+    "ans": 3,
+    "exp": "Las GAP establecen un proceso reglado con toma de decisiones interactiva, reconociendo la responsabilidad compartida de los clientes.",
+    "id": 22
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "Además de la adaptación a la Ley Ómnibus destacada en las diapositivas de 2026, ¿qué documento europeo citan los apuntes base en relación con la modificación de 2010 del Código Deontológico español?",
+    "opts": [
+      "El Metacódigo de la Federación Europea de Asociaciones de Psicólogos",
+      "El Tratado de Lisboa sobre libre circulación de pruebas proyectivas",
+      "La Carta Mundial de Estándares de Evaluación Educativa de Alto Riesgo",
+      "El Protocolo de Estocolmo para la Traducción Automática de Cuestionarios"
+    ],
+    "ans": 0,
+    "exp": "Los apuntes base (p. 43) indican que la reforma de 2010 atendió las exigencias del Metacódigo de la Federación Europea de Asociaciones de Psicólogos (mientras que las diapositivas de 2026 destacan la Ley Ómnibus).",
+    "id": 23
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "Si una persona alcanza una puntuación típica normalizada de +2 desviaciones típicas sobre la media, ¿cuál será su CI de desviación (media 100, DT 15)?",
+    "opts": [
+      "115",
+      "120",
+      "130",
+      "145"
+    ],
+    "ans": 2,
+    "exp": "Con media 100 y desviación típica 15 (CI = 100 + 15z), una puntuación situada 2 desviaciones típicas por encima de la media equivale a 100 + 30 = 130.",
+    "id": 24
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "Junto con la Batería Neuropsicológica de Halstead-Reitan, ¿qué otro ejemplo de batería de evaluación citan los apuntes base?",
+    "opts": [
+      "La batería para la evaluación de conductores, orientada a valorar habilidades básicas para conducir",
+      "El Inventario de Depresión de Beck (BDI), empleado para clasificar el estado de ánimo entre 0 y 63",
+      "El Cuestionario de Ansiedad Estado-Rasgo (STAI), dirigido al diagnóstico de fobias específicas",
+      "El Test de Empatía Cognitiva y Afectiva (TECA), diseñado para evaluar empatía en población adulta"
+    ],
+    "ans": 0,
+    "exp": "Los apuntes base ponen dos ejemplos de batería: la Batería Neuropsicológica de Halstead-Reitan (daño cerebral) y la batería para la evaluación de conductores.",
+    "id": 25
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "La fiabilidad mediante formas paralelas se propuso en psicometría fundamentalmente para:",
+    "opts": [
+      "Eliminar la necesidad de contar con un grupo normativo al interpretar puntuaciones percentiles",
+      "Evitar errores derivados del efecto de la memoria que pueden aparecer en aplicaciones sucesivas test-retest",
+      "Sustituir el juicio clínico cuando el instrumento mide conductas altamente variables por segundo",
+      "Garantizar que dos examinadores distintos mantengan la misma empatía durante la entrevista"
+    ],
+    "ans": 1,
+    "exp": "Las formas paralelas constituyen una variante del test-retest diseñada para evitar el efecto de la memoria entre aplicaciones sucesivas, aunque resultan muy dificultosas de elaborar.",
+    "id": 26
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "¿En qué aproximación evaluativa se señala en los apuntes base que es especialmente importante comprobar la validez de contenido?",
+    "opts": [
+      "En las técnicas proyectivas basadas en teorías psicodinámicas sin aceptación universal",
+      "En los instrumentos de aproximación conductual o cognitivo-conductual que recogen muestras de conducta",
+      "En las pruebas diseñadas únicamente para comparar países mediante clasificaciones globales",
+      "En las escalas cuya única finalidad es la consistencia entre observadores de distintos turnos"
+    ],
+    "ans": 1,
+    "exp": "La validez de contenido es esencial en instrumentos que recogen muestras representativas de comportamiento o infieren constructos a partir de ellas, como los de orientación conductual o cognitivo-conductual.",
+    "id": 27
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "En la clasificación de cualificación para el uso de los tests (diapositivas 2026), los tests colectivos de aptitudes e inteligencia que exigen conocer la teoría de los tests y métodos estadísticos corresponden al:",
+    "opts": [
+      "Nivel C",
+      "Nivel A",
+      "Nivel B",
+      "Nivel de cualificación Ninguna"
+    ],
+    "ans": 2,
+    "exp": "El Nivel B engloba tests colectivos de aptitudes e inteligencia que requieren conocimiento de teoría de los tests y estadística garantizado por titulación académica (Nivel A = rendimiento y conocimientos).",
+    "id": 28
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "En la práctica evaluativa, ¿en qué tipo de objetivo resulta especialmente fundamental el uso de puntuaciones referidas a un criterio?",
+    "opts": [
+      "En la ordenación relativa de miles de aspirantes dentro de una oposición competitiva masiva",
+      "En el establecimiento y seguimiento de objetivos individualizados del tratamiento",
+      "En la transformación no lineal de distribuciones asimétricas hacia la campana normal",
+      "En el cálculo de coeficientes alfa de Cronbach sobre pruebas de respuesta dicotómica"
+    ],
+    "ans": 1,
+    "exp": "Las puntuaciones referidas a un criterio suelen ser directas o porcentajes, admiten una interpretación individualizada y se utilizan fundamentalmente en relación con los objetivos del tratamiento.",
+    "id": 29
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "¿Cuál de los siguientes ejemplos corresponde a una medida de «archivo» dentro de los productos de conducta?",
+    "opts": [
+      "Los daños ocasionados en una puerta durante un episodio de ira",
+      "Los juguetes tirados por el suelo de la habitación de un niño pequeño",
+      "El historial médico o expediente académico elaborado sobre un sujeto",
+      "Las colillas recogidas en el patio de un instituto tras el recreo"
+    ],
+    "ans": 2,
+    "exp": "Las medidas de archivo son documentos o informes que quedan tras la conducta (expediente académico, informe psicológico, historial médico o diario). Colillas y juguetes son huellas; los daños son erosión.",
+    "id": 30
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "¿Qué aplicación móvil se menciona explícitamente en la presentación oficial de 2026 como recurso de interés para realizar autorregistros?",
+    "opts": [
+      "GSEQ5",
+      "ADOS-2",
+      "HOISAN",
+      "M-PATH"
+    ],
+    "ans": 3,
+    "exp": "Al final de la presentación de 2026 (p. 16) se cita expresamente la aplicación M-PATH como recurso de interés para los autorregistros digitales. HOISAN y GSEQ5 son software de registro observacional y ADOS-2 es una escala diagnóstica de TEA.",
+    "id": 31
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "En los apuntes base, ¿a qué hacen referencia las «dimensiones cualitativas» como unidad de medida?",
+    "opts": [
+      "A la presencia dicotómica de la conducta y al orden temporal de sus antecedentes",
+      "A la exhaustividad de las categorías y la exclusividad mutua del código",
+      "A la intensidad (impacto de la conducta) y la adecuación (ajuste a la situación)",
+      "Al intervalo entre dos respuestas y al tiempo entre estímulo y reacción"
+    ],
+    "ans": 2,
+    "exp": "Los apuntes base añaden como dimensiones cualitativas la intensidad (impacto o fuerza de la conducta) y la adecuación (oportunidad o ajuste de la conducta a la situación).",
+    "id": 32
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "En el ejemplo oficial de registro narrativo donde un psicólogo describe en el aula cómo Miguel mira en todas direcciones, golpea la mesa y se acerca a Félix, ¿qué característica define el formato?",
+    "opts": [
+      "La descripción verbal en tiempo real del continuo de conducta sin estructuración previa",
+      "El registro exclusivo de huellas materiales tras marcharse los alumnos de la clase",
+      "La codificación numérica en una escala de 0 a 3 realizada de forma diferida",
+      "La división del aula en coordenadas espaciales para construir un mapa de conducta"
+    ],
+    "ans": 0,
+    "exp": "El registro narrativo de Miguel en el aula ilustra la recogida verbal en tiempo real de todo el continuo de conducta sin categorías ni estructuración previa.",
+    "id": 33
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "Dentro del muestreo focal de sujetos, ¿qué variante mencionan los apuntes base cuando interesa ir observando por turnos a varios miembros de un grupo?",
+    "opts": [
+      "Intervalo instantáneo",
+      "Rotación de sujetos",
+      "Habituación diferencial",
+      "Registro de erosión"
+    ],
+    "ans": 1,
+    "exp": "El muestreo focal se centra en un único sujeto, pero admite como variante la rotación de sujetos dentro de un grupo para observarlos uno a uno de forma secuencial.",
+    "id": 34
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "Si se elabora un sistema de categorías siguiendo el triple sistema de respuestas de Lang (1968), ¿qué tres grandes categorías se definen?",
+    "opts": [
+      "Conductas fisiológicas, motoras y verbales",
+      "Conductas internas, externas y de archivo institucional",
+      "Conductas focales, multifocales y espontáneas",
+      "Conductas antecedentes, concurrentes y consecuentes"
+    ],
+    "ans": 0,
+    "exp": "Los apuntes base ejemplifican un sistema de categorías con el triple sistema de respuestas de Lang (1968): conductas fisiológicas, motoras y verbales, definidas operacionalmente.",
+    "id": 35
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "¿Qué error comete un observador cuando anota en su protocolo una conducta que en realidad NO ocurrió durante la sesión?",
+    "opts": [
+      "Error de omisión",
+      "Error de comisión",
+      "Efecto de habituación",
+      "Fallo de archivo"
+    ],
+    "ans": 1,
+    "exp": "Registrar una conducta que no ocurrió constituye un fallo de comisión, mientras que no anotar una conducta que sí ocurrió es un fallo de omisión.",
+    "id": 36
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "La pregunta «Si no cambia su conducta, ¿cómo cree que será su vida dentro de un año?» ejemplifica, según el criterio temporal, un autoinforme:",
+    "opts": [
+      "Retrospectivo próximo.",
+      "Concurrente en situación natural.",
+      "Idiográfico de rasgo.",
+      "Futuro."
+    ],
+    "ans": 3,
+    "exp": "Los autoinformes futuros indagan sobre hechos que están por ocurrir o expectativas sobre la vida personal a medio-largo plazo.",
+    "id": 37
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "De los siguientes ítems extraídos del ejemplo oficial del STAI (diapositiva 4), ¿cuál corresponde a la subescala A-E (Ansiedad Estado)?",
+    "opts": [
+      "«Me siento bien».",
+      "«Me canso rápidamente».",
+      "«Soy una persona estable».",
+      "«Me siento angustiado»."
+    ],
+    "ans": 3,
+    "exp": "«Me siento angustiado» (junto con «Me siento calmado», «Me siento seguro», «Estoy tenso» y «Me siento alterado») pertenece a la parte A-E (Ansiedad Estado).",
+    "id": 38
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "En el método de construcción racional de autoinformes (apuntes base), ¿qué tipo de validez se busca prioritariamente y qué ejemplo histórico clásico se cita junto al BDI?",
+    "opts": [
+      "Validez factorial; el cuestionario 16PF de Cattell.",
+      "Validez de criterio; el Inventario Multifásico de Personalidad de Minnesota (MMPI).",
+      "Validez de contenido; la Hoja de datos personales de Woodworth.",
+      "Validez predictiva; la Escala de Deseabilidad Social de Marlowe y Crowne."
+    ],
+    "ans": 2,
+    "exp": "El método racional busca validez de contenido con ítems representativos del constructo; los apuntes base citan el BDI de Beck y la Hoja de datos personales de Woodworth.",
+    "id": 39
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "Respecto al criterio de «respuesta dicotómica vs. escalar» en las tendencias de respuesta, ¿qué par sesgo–formato es correcto?",
+    "opts": [
+      "Aquiescencia — escalas de 5 puntos; severidad — formato Sí/No.",
+      "Simulación — exclusivamente formato ipsativo; aquiescencia — exclusivamente autobiografía.",
+      "Tendencia central — formato dicotómico; deseabilidad social — únicamente formato abierto.",
+      "Aquiescencia — formato dicotómico; tendencia central y severidad — formato de 3 o más alternativas."
+    ],
+    "ans": 3,
+    "exp": "La aquiescencia/asentimiento es propia de formatos dicotómicos (Sí/No, V/F), mientras que los errores escalares (tendencia central y severidad) ocurren en formatos de 3 o más alternativas.",
+    "id": 40
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "¿Cómo se controla la aquiescencia o asentimiento en la construcción de cuestionarios dicotómicos según las fuentes del Tema 6?",
+    "opts": [
+      "Sustituyendo las opciones Sí/No por una escala visual analógica de 0 a 100.",
+      "Eliminando la mitad de los ítems impares antes de proceder a la corrección manual.",
+      "Modificando el contenido de los ítems para comprobar la coherencia y equilibrando ítems positivos y negativos.",
+      "Permitiendo que el sujeto deje en blanco todas las preguntas con las que dude."
+    ],
+    "ans": 2,
+    "exp": "La diapositiva 11 indica modificar el contenido de los ítems para controlarlo y los apuntes base añaden equilibrar los ítems en sentido afirmativo y negativo (ej., Rosenberg: 5+5).",
+    "id": 41
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "En la clasificación de respuestas abiertas vs. cerradas, ¿en qué categoría se encuadra la pregunta «¿Cuántos años hace que terminó la carrera?» según los apuntes base?",
+    "opts": [
+      "Respuesta abierta.",
+      "Respuesta cerrada ipsativa u ordinal.",
+      "Respuesta cerrada escalar o de intervalo.",
+      "Respuesta cerrada dicotómica."
+    ],
+    "ans": 0,
+    "exp": "Al no ofrecer opciones prefijadas de respuesta, los apuntes base (p. 54) citan expresamente «¿cuántos años hace que terminó la carrera?» como ejemplo de respuesta abierta.",
+    "id": 42
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "Según la diapositiva 9 de 2026, ¿qué técnica específica se menciona explícitamente como un tipo de autobiografía?",
+    "opts": [
+      "La línea de vida.",
+      "La hoja de cálculo conductual.",
+      "La entrevista estructurada diagnóstica.",
+      "El registro psicofisiológico ambulatorio."
+    ],
+    "ans": 0,
+    "exp": "La diapositiva 9 indica literalmente entre paréntesis: «La línea de vida es un tipo de autobiografía».",
+    "id": 43
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Tema 7",
+    "q": "¿En qué se diferencia una entrevista diagnóstica realizada a demanda de una institución frente a la realizada a demanda del propio sujeto en gabinete?",
+    "opts": [
+      "La institucional nunca incluye datos sociodemográficos y la de gabinete prohíbe usar preguntas abiertas.",
+      "La institucional suele seguir un formato estándar acorde con sus objetivos y recursos; la de gabinete suele seguir el formato de entrevista clínica.",
+      "La de gabinete se realiza siempre de forma grupal y la institucional individualmente.",
+      "No existe ninguna diferencia de contenido ni de estructura entre ambas."
+    ],
+    "ans": 1,
+    "exp": "Los apuntes base (p. 62) indican que la entrevista institucional suele estructurarse con un formato estándar según objetivos y recursos de la institución, mientras que en gabinete a demanda del sujeto se sigue un formato de entrevista clínica.",
+    "id": 44
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Tema 7",
+    "q": "¿Qué significa que la entrevista constituya el «punto de partida de la relación psicológica»?",
+    "opts": [
+      "Que sustituye el consentimiento informado escrito durante todo el tratamiento.",
+      "Que solo se aplica una vez en la vida del paciente y nunca vuelve a utilizarse.",
+      "Que debe limitarse a preguntas cerradas de filiación sociodemográfica.",
+      "Que representa el primer contacto evaluador-evaluado sobre el que se construye la interacción profesional posterior."
+    ],
+    "ans": 3,
+    "exp": "Tanto para el evaluador como para el evaluado, la entrevista inaugura la relación psicológica y sienta las bases de colaboración y confianza para el continuo evaluación-intervención.",
+    "id": 45
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Tema 7",
+    "q": "En el esquema de la presentación oficial, ¿entre qué dos pasos del proceso evaluativo se sitúa la «formulación de hipótesis y deducción de enunciados verificables (s.4)»?",
+    "opts": [
+      "Antes de recibir la demanda del cliente (s.2).",
+      "Entre la comunicación de resultados (s.6) y el seguimiento final.",
+      "Después de aplicar la entrevista de devolución oral.",
+      "Entre la primera recogida de información (s.3) y la contrastación de hipótesis (s.5)."
+    ],
+    "ans": 3,
+    "exp": "En el esquema de la diapositiva 3, tras la primera recogida de información mediante entrevista (s.3) se formulan hipótesis y deducen enunciados verificables (s.4), y posteriormente se contrastan mediante tests y entrevista (s.5).",
+    "id": 46
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Tema 7",
+    "q": "¿Qué tres enfoques o modalidades incluye la presentación oficial en la clasificación según el marco teórico?",
+    "opts": [
+      "Estructurada, semiestructurada y libre.",
+      "Conductual, sistémica estructural y neuropsicológica.",
+      "Cognitiva, gestáltica y psicométrica.",
+      "Conductual, centrada en el cliente (humanista, Rogers) y psicoanalítica."
+    ],
+    "ans": 3,
+    "exp": "La diapositiva 6 recoge tres tipos según marco teórico: (1) entrevista conductual, (2) entrevista centrada en el cliente (perspectiva humanista, Rogers) y (3) entrevista psicoanalítica.",
+    "id": 47
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Tema 7",
+    "q": "¿Qué diferencia existe entre la «técnica del eco» y la «técnica de reflejo» en el manejo de verbalizaciones?",
+    "opts": [
+      "En el eco se revela información personal del psicólogo; en el reflejo se da la palabra con «continúe».",
+      "No hay ninguna diferencia; ambos términos designan preguntas de confrontación.",
+      "El eco solo se emplea con niños y el reflejo únicamente en entrevistas estructuradas.",
+      "El eco repite una frase similar a la dicha por el entrevistado para que la elabore; el reflejo resume, interpreta o acentúa lo expresado devolviéndole la información."
+    ],
+    "ans": 3,
+    "exp": "La técnica del eco repite una frase similar a la del entrevistado («Así que usted tiene problemas en su trabajo»), mientras que la técnica de reflejo resume, interpreta o acentúa lo que dice devolviéndole la información (diapos. 34-35).",
+    "id": 48
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Tema 7",
+    "q": "Según los apuntes base, ¿qué tres áreas de factores afectan al recuerdo infantil que conviene tener presentes en la entrevista con niños?",
+    "opts": [
+      "Escaso conocimiento/familiaridad con la experiencia, falta de relevancia personal o interés, y presencia de situaciones estresantes o problemas emocionales.",
+      "La presencia de hermanos mayores, el rendimiento en matemáticas y la memoria procedimental.",
+      "La hora del día, el género del terapeuta y el tamaño de la mesa.",
+      "El nivel socioeconómico, la lateralidad y la agudeza visual."
+    ],
+    "ans": 0,
+    "exp": "Los apuntes base (p. 60) señalan la falta de conocimiento/familiaridad sobre la experiencia, la escasa relevancia personal o interés y las situaciones estresantes o problemas emocionales como factores que afectan a la memoria infantil.",
+    "id": 49
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Tema 7",
+    "q": "Dentro de las actitudes del entrevistador, ¿qué implica específicamente la «competencia» según los apuntes base?",
+    "opts": [
+      "Evitar siempre derivar el caso para demostrar seguridad ante el paciente.",
+      "Hacer saber la propia experiencia, formación y capacidad para ayudar, así como reconocer las propias limitaciones y derivar cuando sea necesario.",
+      "Mantener una actitud distante y poco cálida para conservar el prestigio.",
+      "Memorizar literalmente los manuales diagnósticos sin tomar notas."
+    ],
+    "ans": 1,
+    "exp": "La competencia implica transmitir experiencia, formación y capacidad de ayuda, pero también reconocer las propias limitaciones y derivar al paciente si el profesional no se siente suficientemente capacitado (ap. base, p. 66).",
+    "id": 50
+  }
+];
+    const BLOCKS = ["Todos", "Tema 1", "Tema 2", "Tema 3", "Tema 4", "Tema 5", "Tema 6", "Tema 7"];
+    const EXAM_DURATION = 2700;
+
+    let currentBlock = 'Todos';
+    let reviewMistakesMode = false;
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let answers = {};
+    let timerRemaining = EXAM_DURATION;
+    let timerInterval = null;
+    let timerStarted = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnFinish = document.getElementById('btn-finish');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+    const elBtnTimer = document.getElementById('btn-timer');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      elBtnTimer.className = 'pill';
+      if (timerRemaining <= 0) {
+        elBtnTimer.classList.add('timer-done');
+        elBtnTimer.textContent = '⏱ 00:00 · Tiempo';
+        return;
+      }
+      if (timerInterval !== null) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)}`;
+        return;
+      }
+      if (timerStarted) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)} · Pausa`;
+      } else {
+        elBtnTimer.textContent = `⏱ ${formatTime(EXAM_DURATION)} · Iniciar`;
+      }
+    }
+
+    function pauseTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        updateTimerUI();
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRemaining = EXAM_DURATION;
+      timerStarted = false;
+      updateTimerUI();
+    }
+
+    elBtnTimer.onclick = () => {
+      if (timerRemaining <= 0) return;
+      if (timerInterval !== null) {
+        pauseTimer();
+      } else {
+        timerStarted = true;
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            if (timerRemaining === 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+            }
+            updateTimerUI();
+          }
+        }, 1000);
+        updateTimerUI();
+      }
+    };
+
+    function calcScore(list) {
+      const answered = list.filter(q => answers[q.id] !== undefined);
+      const correct = answered.filter(q => answers[q.id] === q.ans).length;
+      const wrong = answered.length - correct;
+      const unanswered = list.length - answered.length;
+      const net = correct - wrong / 3;
+      const grade = list.length ? Math.max(0, (net / list.length) * 10) : 0;
+      return { answered, correct, wrong, unanswered, net, grade };
+    }
+
+    function getMistakes() {
+      return QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.ans);
+    }
+
+    function updateStats() {
+      const targetList = reviewMistakesMode ? deck : (currentBlock === 'Todos' ? QUESTIONS : QUESTIONS.filter(q => q.block === currentBlock));
+      const { answered, correct, grade } = calcScore(targetList);
+      elScore.textContent = `Aciertos: ${correct}/${answered.length} · Nota: ${grade.toFixed(2)}/10`;
+
+      const mistakes = getMistakes();
+      if (mistakes.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar fallos (${mistakes.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      BLOCKS.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const chosen = answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const letters = ['a', 'b', 'c', 'd'];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      const label = q.tema && q.block !== q.tema ? `${q.tema} · ${q.block}` : q.block;
+      meta.innerHTML = `<span>Bloque: <strong>${label}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+        let cls = 'opt-btn';
+        if (isAnswered) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        btn.className = cls;
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'opt-letter';
+        letterSpan.textContent = `${letters[i]})`;
+        const textSpan = document.createElement('span');
+        textSpan.textContent = optText;
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+        btn.onclick = () => {
+          answers[q.id] = i;
+          render();
+        };
+        optsWrap.appendChild(btn);
+      });
+      card.appendChild(optsWrap);
+
+      if (isAnswered) {
+        const ok = chosen === q.ans;
+        const fb = document.createElement('div');
+        fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+        const strong = document.createElement('strong');
+        strong.textContent = ok ? 'Correcta.' : `Incorrecta (era la ${letters[q.ans]}).`;
+        fb.appendChild(strong);
+        fb.appendChild(document.createTextNode(' ' + q.exp));
+        card.appendChild(fb);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      pauseTimer();
+      const { answered, correct, wrong, unanswered, net, grade } = calcScore(deck);
+      const mistakesInDeck = answered.filter(q => answers[q.id] !== q.ans);
+      const elapsedSec = EXAM_DURATION - timerRemaining;
+      const elapsedLine = timerStarted
+        ? `<p style="font-size:0.88rem;color:#1b4965;margin-bottom:0.85rem;"><strong>Tiempo empleado:</strong> ${formatTime(elapsedSec)} de 45:00</p>`
+        : '';
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+            <strong style="font-size:1.08rem;">Resultado (${reviewMistakesMode ? 'Repaso de fallos' : currentBlock})</strong>
+            <span class="score-pill" style="font-size:1.05rem;font-weight:600;">Nota: ${grade.toFixed(2)} / 10</span>
+          </div>
+          <p style="font-size:0.93rem;color:#444;margin-bottom:0.45rem;">
+            <strong>Aciertos:</strong> ${correct} (+1) &nbsp;|&nbsp;
+            <strong>Fallos:</strong> ${wrong} (-1/3) &nbsp;|&nbsp;
+            <strong>Sin responder:</strong> ${unanswered} (0)
+          </p>
+          <p style="font-size:0.88rem;color:#666;margin-bottom:${timerStarted ? '0.45rem' : '1rem'};">
+            Puntuación neta: ${net.toFixed(2)} de ${deck.length} preguntas (${correct} − ${wrong}/3). Nota proporcional sobre 10.
+          </p>
+          ${elapsedLine}
+          <div class="pill-group">
+            ${mistakesInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${mistakesInDeck.length} fallo(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = mistakesInDeck;
+          mistakesInDeck.forEach(q => delete answers[q.id]);
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnFinish.onclick = () => { renderSummary(); };
+    elBtnMistakes.onclick = () => {
+      const m = getMistakes();
+      if (!m.length) return;
+      reviewMistakesMode = true;
+      deck = [...m];
+      m.forEach(q => delete answers[q.id]);
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      answers = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      resetTimer();
+      render();
+    };
+
+    updateTimerUI();
+    render();
+  </script>
+</body>
+</html>

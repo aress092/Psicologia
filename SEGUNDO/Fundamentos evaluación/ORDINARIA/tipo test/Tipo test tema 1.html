@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipo test Tema 1 — Desarrollo histórico — Fundamentos de Evaluación | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../src/style.css?v=2" />
+  <style>
+    .quiz-shell {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .quiz-header {
+      margin-bottom: 1.25rem;
+    }
+    .quiz-header h1 {
+      font-size: 1.75rem;
+      margin: 0.4rem 0 0.25rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 0.85rem;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: #fff;
+      color: #444;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .pill:hover {
+      border-color: #1b4965;
+      color: #1b4965;
+    }
+    .pill.active {
+      background: #1b4965;
+      border-color: #1b4965;
+      color: #fff;
+      font-weight: 500;
+    }
+    .score-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      background: #f0f6fa;
+      color: #1b4965;
+      border: 1px solid #cfe0ec;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e9eef2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #1b4965;
+      transition: width 0.2s ease;
+    }
+    .q-card {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #666;
+      margin-bottom: 0.6rem;
+    }
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.13);
+      background: #fcfbfa;
+      color: #222;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      font-family: inherit;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: #1b4965;
+      background: #f4f9fc;
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-btn.correct {
+      border-color: #1e7e34;
+      background: #edf7ef;
+      color: #155724;
+      font-weight: 500;
+    }
+    .opt-btn.wrong {
+      border-color: #c82333;
+      background: #fdf0f1;
+      color: #721c24;
+    }
+    .opt-btn.dimmed {
+      opacity: 0.6;
+    }
+    .opt-letter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .feedback {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      border: 1px solid;
+    }
+    .feedback.ok {
+      background: #edf7ef;
+      border-color: #b7dfb9;
+      color: #155724;
+    }
+    .feedback.ko {
+      background: #fdf0f1;
+      border-color: #f1b8be;
+      color: #721c24;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #1b4965;
+      color: #fff;
+      border: 1px solid #1b4965;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .btn-warn {
+      background: #fff8e7;
+      color: #8a5a00;
+      border: 1px solid #d99b26;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .pill.timer-running {
+      background: #f0f6fa;
+      border-color: #1b4965;
+      color: #1b4965;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-warn {
+      background: #fff8e7;
+      border-color: #d99b26;
+      color: #8a5a00;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-done {
+      background: #fdf0f1;
+      border-color: #c82333;
+      color: #721c24;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a tipo test
+    </a>
+
+    <header class="quiz-header">
+      <h1>Tipo test Tema 1 — Desarrollo histórico de la evaluación psicológica</h1>
+      <p class="subtitle">50 preguntas tipo examen · 45 min (4 alternativas · acierto +1 · fallo resta 1/3 proporcional)</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Aciertos: 0/0 · Nota: 0.00/10</span>
+        <button id="btn-timer" type="button" class="pill" title="Iniciar o pausar temporizador de 45 minutos">⏱ 45:00 · Iniciar</button>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 50</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar fallos (0)</button>
+        <button id="btn-finish" type="button" class="pill">Finalizar</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "tema": "Tema 1",
+    "block": "Antecedentes precientíficos",
+    "q": "En el origen remoto de la evaluación psicológica, ¿con qué disciplina se vincula directamente el motivo nomotético de observación de la conducta?",
+    "opts": [
+      "Con la psicología comunitaria, al valorar la eficacia de programas sociales.",
+      "Con la selección profesional, al discriminar candidatos según sus aptitudes.",
+      "Con la pedagogía experimental, al diseñar planes de enseñanza programada.",
+      "Con la psicopatología, al buscar regularidades para explicar la conducta anormal."
+    ],
+    "ans": 3,
+    "exp": "El motivo nomotético busca leyes generales para predecir comportamientos y se relaciona con la psicopatología (explicar el comportamiento anormal), mientras que el motivo selectivo se relaciona con la selección profesional.",
+    "id": 1
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Antecedentes precientíficos",
+    "q": "¿Qué obra es considerada en el tema como el texto de evaluación psicológica más importante de la Antigüedad?",
+    "opts": [
+      "Caracteres, de Teofrasto.",
+      "Examen de ingenios, de Huarte de San Juan.",
+      "Fisiognomía, de Aristóteles.",
+      "Tetrabiblos, de Ptolomeo."
+    ],
+    "ans": 3,
+    "exp": "El Tetrabiblos (libro de los signos zodiacales) de Ptolomeo es señalado como la obra más importante de evaluación de la Antigüedad; emplea la influencia de los astros para describir, explicar y predecir el comportamiento.",
+    "id": 2
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Antecedentes precientíficos",
+    "q": "En el relato bíblico del Antiguo Testamento, la prueba encargada por Dios a Gedeón para elegir guerreros ilustra principalmente un antecedente:",
+    "opts": [
+      "Selectivo mediante un test situacional rudimentario.",
+      "Nomotético basado en rasgos astrológicos.",
+      "Humoral orientado al diagnóstico clínico.",
+      "Frenológico basado en la morfología craneal."
+    ],
+    "ans": 0,
+    "exp": "El episodio de Gedeón es un ejemplo clásico de motivo selectivo (diferenciar unos individuos de otros según sus capacidades) aplicado mediante un test situacional.",
+    "id": 3
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Antecedentes precientíficos",
+    "q": "¿Qué procedimiento evaluativo utilizaba la Antigua China alrededor del 2200 a.C. con fines selectivos?",
+    "opts": [
+      "Entrevistas y cuestionarios para seleccionar funcionarios.",
+      "Inspección craneal y mediciones antropométricas.",
+      "Cartas astrales y horóscopos individuales.",
+      "Escalas de manchas de tinta aplicadas en grupo."
+    ],
+    "ans": 0,
+    "exp": "En la Antigua China (2200 a.C.) se empleaban entrevistas y cuestionarios rudimentarios para elegir y evaluar a los funcionarios del gobierno.",
+    "id": 4
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Antecedentes precientíficos",
+    "q": "En la etapa precientífica, ¿cuál de los siguientes autores pertenece al paradigma sobrenatural y no al paradigma natural?",
+    "opts": [
+      "Hipócrates con sus teorías humorales.",
+      "Ptolomeo con su astrología en el Tetrabiblos.",
+      "Teofrasto con su obra Caracteres.",
+      "Franz Joseph Gall con la frenología."
+    ],
+    "ans": 1,
+    "exp": "El paradigma sobrenatural abarca la astrología y las explicaciones demonológicas hasta la Edad Media; en cambio, las teorías humorales, Caracteres, la fisiognomía, la frenología y el empirismo inglés forman parte del paradigma natural.",
+    "id": 5
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Antecedentes precientíficos",
+    "q": "Según las teorías humorales recogidas en la presentación oficial (Empédocles, Hipócrates y Galeno), ¿qué temperamento corresponde a la bilis negra?",
+    "opts": [
+      "Sanguíneo, caracterizado por ser enérgico y asertivo.",
+      "Colérico, caracterizado por ser irritable y malhumorado.",
+      "Melancólico, caracterizado por ser taciturno y triste.",
+      "Flemático, caracterizado por ser frágil e indeciso."
+    ],
+    "ans": 2,
+    "exp": "En la tabla de teorías humorales (Empédocles 450 a.C., Hipócrates 400 a.C., Galeno s. II d.C.), la bilis negra se asocia al temperamento melancólico (taciturno y triste).",
+    "id": 6
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Antecedentes precientíficos",
+    "q": "¿Qué principio clave de Hipócrates (400 a.C.) se destaca en el tema por anticipar la lógica moderna de la evaluación clínica?",
+    "opts": [
+      "La introspección es el único método válido de medida.",
+      "La herencia determina de forma inmutable los rasgos morales.",
+      "La conducta depende únicamente del contexto situacional.",
+      "El diagnóstico constituye la base de un tratamiento eficaz."
+    ],
+    "ans": 3,
+    "exp": "Tanto las diapositivas oficiales como los apuntes base subrayan expresamente la idea de Hipócrates de que el diagnóstico es la base de un tratamiento eficaz.",
+    "id": 7
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Antecedentes precientíficos",
+    "q": "En la clasificación biotipológica de Kretschmer, ¿qué trastorno psiquiátrico se asocia al tipo pícnico (grueso) de temperamento cicloide?",
+    "opts": [
+      "Esquizofrenia.",
+      "Trastorno no definido.",
+      "Epilepsia.",
+      "Psicosis maníaco-depresiva."
+    ],
+    "ans": 3,
+    "exp": "Según la tabla de Kretschmer en las diapositivas de 2026: pícnico (grueso) — cicloide — psicosis maníaco-depresiva; leptosomático — esquizoide — esquizofrenia; atlético — isotónico — epilepsia; displásico — no definido.",
+    "id": 8
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Antecedentes precientíficos",
+    "q": "Según Kretschmer, un individuo de complexión delgada con temperamento esquizoide (muy introvertido) presenta mayor afinidad con:",
+    "opts": [
+      "La psicosis maníaco-depresiva.",
+      "La epilepsia.",
+      "La esquizofrenia.",
+      "La neurosis obsesiva."
+    ],
+    "ans": 2,
+    "exp": "El biotipo leptosomático (delgado) se vincula en Kretschmer con el temperamento esquizoide y la esquizofrenia.",
+    "id": 9
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Antecedentes precientíficos",
+    "q": "¿Qué corriente del siglo XVIII (Gall, 1758-1828) se considera precursora directa de la evaluación neuropsicológica actual?",
+    "opts": [
+      "La fisiognomía aristotélica.",
+      "La frenología.",
+      "La teoría de los humores de Galeno.",
+      "El empirismo inglés de Wright."
+    ],
+    "ans": 1,
+    "exp": "La frenología de Franz Joseph Gall (1758-1828) pretendía identificar las facultades dominantes mediante el análisis del cráneo y se considera precursora e impulsora de la neuropsicología actual.",
+    "id": 10
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Desarrollo y expansión (1869-1957)",
+    "q": "Según la periodización de Calero adoptada en el tema, ¿qué dos acontecimientos delimitan el periodo de desarrollo (1869-1935)?",
+    "opts": [
+      "El laboratorio de Wundt y la abolición de los tests en la URSS.",
+      "La escala Binet-Simon y el discurso presidencial de Cronbach en la APA.",
+      "La publicación de El genio hereditario de Galton y la fundación de la Psychometric Society por Thurstone.",
+      "La fundación de la APA por Stanley Hall y la publicación de Assessment of Men."
+    ],
+    "ans": 2,
+    "exp": "El periodo de desarrollo va de 1869 (Hereditary Genius, Galton) a 1935 (fundación de la Psychometric Society en la Universidad de Chicago por Thurstone y colaboradores).",
+    "id": 11
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Desarrollo y expansión (1869-1957)",
+    "q": "¿Por qué la evaluación psicológica nació ligada a la psicología diferencial y no al enfoque inicial de la psicología experimental de Wundt?",
+    "opts": [
+      "Porque Wundt se negó a estudiar fenómenos sensoriales y tiempos de reacción.",
+      "Porque los primeros psicólogos experimentales buscaban leyes generales y veían las diferencias individuales como error.",
+      "Porque la psicología diferencial rechazaba el uso de estadísticas y mediciones breves.",
+      "Porque la psicología experimental carecía de control sobre las condiciones de observación."
+    ],
+    "ans": 1,
+    "exp": "Los primeros psicólogos experimentales (Wundt, 1879) buscaban leyes generales y consideraban las diferencias individuales una fuente de error, aunque aportaron el interés por los fenómenos sensoriales y el control riguroso.",
+    "id": 12
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Desarrollo y expansión (1869-1957)",
+    "q": "¿Cuál de las siguientes aportaciones corresponde específicamente a Sir Francis Galton?",
+    "opts": [
+      "Crear el laboratorio de antropometría en Londres (1884) e impulsar la psicología diferencial.",
+      "Acuñar el término «test mental» en un artículo publicado en la revista Mind.",
+      "Elaborar una escala de 30 ítems para calcular la edad mental infantil.",
+      "Establecer el cociente intelectual como cociente entre edad mental y cronológica por cien."
+    ],
+    "ans": 0,
+    "exp": "Galton es el padre de la psicología diferencial, influido por Darwin; en 1884 fundó el laboratorio de antropometría de Londres donde evaluó medidas psicofísicas a 9.337 sujetos.",
+    "id": 13
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Desarrollo y expansión (1869-1957)",
+    "q": "¿Qué limitación principal mostró la batería psicofísica de James McKeen Cattell?",
+    "opts": [
+      "Carecía de rigor experimental y dependía exclusivamente de la introspección.",
+      "Mostró mala validez porque intentaba medir funciones intelectuales superiores desde medidas simples.",
+      "Solo podía aplicarse a niños entre 3 y 12 años con dificultades escolares.",
+      "Requería ordenadores complejos que aún no existían a finales del siglo XIX."
+    ],
+    "ans": 1,
+    "exp": "Cattell, discípulo de Wundt, rechazó la introspección y acuñó «test mental» en Mind, pero su batería de medidas sensoriales/psicofísicas mostró baja validez para inferir funciones intelectuales superiores.",
+    "id": 14
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Desarrollo y expansión (1869-1957)",
+    "q": "¿En qué se diferenció esencialmente la aproximación de Alfred Binet respecto a las de Galton y Cattell?",
+    "opts": [
+      "Binet abandonó cualquier intento de estandarización y se limitó a juicios subjetivos.",
+      "Binet sustituyó el interés educativo por el estudio exclusivamente militar de reclutas.",
+      "Binet defendió que la inteligencia debía estimarse a partir de la agudeza visual y muscular.",
+      "Binet se centró en evaluar procesos cognitivos superiores mediante resolución de problemas."
+    ],
+    "ans": 3,
+    "exp": "Frente a las medidas psicofísicas de Galton y Cattell, Binet evaluó procesos superiores mediante una escala normativa y estandarizada (Binet-Simon, 30 ítems, 3-12 años) que introducía la edad mental.",
+    "id": 15
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Desarrollo y expansión (1869-1957)",
+    "q": "¿Quién estableció el concepto de Cociente Intelectual (C.I. = E.M. / E.C. × 100) en 1916 y realizó un estudio longitudinal de niños superdotados?",
+    "opts": [
+      "Lewis M. Terman.",
+      "Robert Yerkes.",
+      "Henry Goddard.",
+      "Stanley Hall."
+    ],
+    "ans": 0,
+    "exp": "En 1916, Lewis M. Terman (secuencia Binet-Stern-Terman) formalizó el concepto de C.I. (EM/EC × 100) y llevó a cabo el célebre estudio longitudinal de superdotados.",
+    "id": 16
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Desarrollo y expansión (1869-1957)",
+    "q": "Según las diapositivas oficiales de 2026, ¿a cuántas personas se evaluó con los Army Alpha y Beta Tests durante la Primera Guerra Mundial bajo la dirección de Robert Yerkes?",
+    "opts": [
+      "500.000 personas.",
+      "2 millones de personas.",
+      "1 millón de personas.",
+      "9 millones de personas."
+    ],
+    "ans": 1,
+    "exp": "La diapositiva oficial 12 indica 2 millones de personas evaluadas con los Alfa y Beta Army Tests (los apuntes base citan 1,5 millones; prevalece la cifra de 2026). Los 9 millones corresponden al AGCT de la Segunda Guerra Mundial.",
+    "id": 17
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Desarrollo y expansión (1869-1957)",
+    "q": "¿Qué característica distinguía al Army Beta Test del Army Alpha Test en la Primera Guerra Mundial?",
+    "opts": [
+      "El Beta medía exclusivamente el factor G mediante fichas de dominó británicas.",
+      "El Beta evaluaba exclusivamente rasgos neuróticos y síntomas clínicos de combate.",
+      "El Beta se aplicaba de forma individual a oficiales con titulación universitaria.",
+      "El Beta era una escala no verbal para analfabetos o reclutas sin dominio del inglés."
+    ],
+    "ans": 3,
+    "exp": "El Army Alpha era el test colectivo de aplicación general, mientras que el Army Beta era la escala no verbal destinada a reclutas analfabetos o que no dominaban el inglés.",
+    "id": 18
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Desarrollo y expansión (1869-1957)",
+    "q": "¿Qué instrumento, fechado en el temario en 1914, es considerado el primer test (autoinforme) de personalidad?",
+    "opts": [
+      "El Personal Data Sheet de Woodworth.",
+      "El MMPI (Inventario Multifásico de Personalidad de Minnesota).",
+      "El Psicodiagnóstico de Rorschach.",
+      "El 16 PF de Cattell."
+    ],
+    "ans": 0,
+    "exp": "El Personal Data Sheet de Robert S. Woodworth (fechado en 1914 en diapositivas y apuntes base) buscaba detectar neurosis grave en reclutas y se considera el primer test de personalidad.",
+    "id": 19
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Desarrollo y expansión (1869-1957)",
+    "q": "¿Qué acontecimiento marca el final del periodo de expansión (1935-1957) e inicia el periodo de reflexión?",
+    "opts": [
+      "La publicación de Assessment of Men por la Oficina de Servicios Estratégicos.",
+      "El discurso de Cronbach en la APA sobre las dos disciplinas científicas de la psicología.",
+      "La quema masiva de protocolos de tests en California.",
+      "La prohibición de los tests de personalidad por el Congreso de EE. UU."
+    ],
+    "ans": 1,
+    "exp": "El discurso de Lee J. Cronbach en la APA (1957) sobre la psicología experimental y la correlacional marca el cierre del periodo de expansión y el inicio del periodo de reflexión (1957-1980).",
+    "id": 20
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Desarrollo y expansión (1869-1957)",
+    "q": "¿Cuál fue la principal aportación conceptual del libro Assessment of Men (1948), elaborado por la Oficina de Servicios Estratégicos?",
+    "opts": [
+      "Introducir el término «evaluación» frente al término tradicional de «diagnóstico».",
+      "Proponer por primera vez el concepto de edad mental en población escolar.",
+      "Rechazar el empleo de baterías de aptitudes en la selección de personal.",
+      "Establecer el análisis funcional de la conducta operante en entornos clínicos."
+    ],
+    "ans": 0,
+    "exp": "Assessment of Men (1948), publicado por la OSS británica/aliada, introduce por primera vez el término «evaluación» (assessment) frente al de «diagnóstico», definiéndola como «el arte científico de llegar a conclusiones suficientes con datos insuficientes».",
+    "id": 21
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Desarrollo y expansión (1869-1957)",
+    "q": "Durante la Segunda Guerra Mundial, ¿qué batería de aptitudes aplicó EE. UU. a 9 millones de personas?",
+    "opts": [
+      "Army Alpha Test.",
+      "Test de Matrices Progresivas de Raven.",
+      "Primary Mental Abilities (PMA).",
+      "Army General Classification Test (AGCT)."
+    ],
+    "ans": 3,
+    "exp": "En la IIGM se pasó de medir solo inteligencia general a evaluar aptitudes específicas; EE. UU. aplicó la batería AGCT a 9 millones de personas, mientras el ejército británico evaluó el factor G (Raven, matrices, dominós).",
+    "id": 22
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Desarrollo y expansión (1869-1957)",
+    "q": "¿A qué hace referencia la llamada «época del recetario» (cook book) de mediados de los años 50?",
+    "opts": [
+      "Al diseño riguroso de manuales de psicometría para garantizar la fiabilidad.",
+      "Al uso exclusivo de entrevistas clínicas no estructuradas en hospitales.",
+      "A la aplicación indiscriminada de tests buscando diagnósticos rápidos y sencillos.",
+      "A la sustitución total de las pruebas escritas por registros informatizados."
+    ],
+    "ans": 2,
+    "exp": "La época del recetario (cook book) alude al abuso, uso indiscriminado y mala interpretación de los tests para lograr diagnósticos rápidos, lo que desencadenó el descontento social y el movimiento antitest.",
+    "id": 23
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Desarrollo y expansión (1869-1957)",
+    "q": "En el contexto de la «revuelta antitest», ¿qué ocurrió en la URSS en 1936?",
+    "opts": [
+      "Se prohibieron los tests de personalidad únicamente en el ejército.",
+      "Se quemaron miles de protocolos escolares en una protesta estudiantil.",
+      "Se dictó una orden judicial prohibiendo los tests en los tribunales.",
+      "Se abolieron los tests mentales por considerarlos pseudocientíficos y antimarxistas."
+    ],
+    "ans": 3,
+    "exp": "Los cuatro hitos de la revuelta antitest son: URSS (1936, abolición por pseudocientíficos y antimarxistas), California (1959, quema de protocolos), Nueva York (1964, prohibición escolar judicial) y Congreso de EE. UU. (1965, prohibición de tests de personalidad en empleo público).",
+    "id": 24
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Reflexión y constitución (1957-hoy)",
+    "q": "¿Qué dos grandes marcos teóricos impulsan la búsqueda de alternativas durante el periodo de reflexión (1957-1980)?",
+    "opts": [
+      "El psicoanálisis clásico y la fisiognomía constitucional.",
+      "La frenología localizada y la eugenesia darwinista.",
+      "La modificación de conducta y el procesamiento de la información.",
+      "El estructuralismo introspectivo y la psicología escolástica."
+    ],
+    "ans": 2,
+    "exp": "En el periodo de reflexión surgen y se consolidan la modificación de conducta y el procesamiento de la información, ampliando el rol del psicólogo más allá de la simple aplicación de pruebas.",
+    "id": 25
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Reflexión y constitución (1957-hoy)",
+    "q": "¿Qué nuevo objetivo de la evaluación psicológica surgió en los años 50 y 60 impulsado por los programas de Educación Compensatoria en EE. UU.?",
+    "opts": [
+      "La clasificación eugenésica de los inmigrantes en aduanas.",
+      "La medición exclusiva de la agudeza visual y la fuerza muscular.",
+      "La evaluación proyectiva del inconsciente colectivo infantil.",
+      "La valoración de los resultados de los programas educativos aplicados."
+    ],
+    "ans": 3,
+    "exp": "Los programas de Educación Compensatoria introdujeron un nuevo objetivo evaluativo —la valoración de resultados de programas educativos— junto con pruebas como la escala McCarthy (1972) y los tests referidos a criterios de Glaser (1963).",
+    "id": 26
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Reflexión y constitución (1957-hoy)",
+    "q": "¿Qué autor propuso los tests basados en criterios (1963) en el marco de los cambios educativos del periodo de reflexión?",
+    "opts": [
+      "Thurstone.",
+      "Glaser.",
+      "McCarthy.",
+      "Yerkes."
+    ],
+    "ans": 1,
+    "exp": "Glaser (1963) introdujo los tests basados en criterios, vinculados a la enseñanza individualizada y la evaluación de programas educativos.",
+    "id": 27
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Reflexión y constitución (1957-hoy)",
+    "q": "¿Por qué entraron en declive las técnicas proyectivas durante el periodo de reflexión (1957-1980)?",
+    "opts": [
+      "Por el escepticismo sobre su fiabilidad y validez y el desarrollo de alternativas.",
+      "Porque una sentencia federal de EE. UU. las prohibió en todas las clínicas privadas.",
+      "Porque resultaron demasiado costosas de programar en ordenadores personales.",
+      "Porque solo permitían obtener puntuaciones basadas en criterios escolares."
+    ],
+    "ans": 0,
+    "exp": "Las técnicas proyectivas perdieron peso por el cuestionamiento de su fiabilidad y validez y por la aparición de procedimientos evaluativos alternativos más rigurosos.",
+    "id": 28
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Reflexión y constitución (1957-hoy)",
+    "q": "¿Qué tesis defiende el situacionismo surgido desde posiciones conductistas frente a la evaluación tradicional de rasgos?",
+    "opts": [
+      "Que los rasgos de personalidad permanecen inalterables en cualquier contexto.",
+      "Que la evaluación debe limitarse a la interpretación de sueños e historias temáticas.",
+      "Que solo el análisis craneal puede predecir el comportamiento transituacional.",
+      "Que la conducta, inteligencia o personalidad se modifican según la situación particular."
+    ],
+    "ans": 3,
+    "exp": "El situacionismo puso en tela de juicio la estabilidad transituacional de los rasgos, defendiendo que las conductas y constructos varían según la situación particular.",
+    "id": 29
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Reflexión y constitución (1957-hoy)",
+    "q": "¿Qué obra de B. F. Skinner (1953) se señala como base para la consolidación del análisis funcional de la conducta?",
+    "opts": [
+      "Complex Human Behavior.",
+      "Behavioral Analysis.",
+      "Science and Human Behavior.",
+      "The Clinical Study of Social Behavior."
+    ],
+    "ans": 2,
+    "exp": "En las diapositivas oficiales (diap. 17) y apuntes base, Science and Human Behavior (Skinner, 1953) sienta las bases del Análisis Funcional de la Conducta (AFC).",
+    "id": 30
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Reflexión y constitución (1957-hoy)",
+    "q": "¿Qué autores introdujeron formalmente la expresión «análisis funcional de la conducta» en los años sesenta?",
+    "opts": [
+      "Staats y Staats (1963), junto con Glaser (1963).",
+      "Kanfer y Saslow (1965), junto con Peterson (1968).",
+      "Cronbach (1957), junto con Thurstone (1935).",
+      "Murray (1938), junto con Rorschach (1921)."
+    ],
+    "ans": 1,
+    "exp": "El término «análisis funcional de la conducta» se introduce con los trabajos de Kanfer y Saslow (Behavioral Analysis, 1965) y Peterson (The Clinical Study of Social Behavior, 1968).",
+    "id": 31
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Reflexión y constitución (1957-hoy)",
+    "q": "¿Qué técnica evaluativa se convirtió en el procedimiento básico durante la consolidación de la evaluación conductual en los años 70?",
+    "opts": [
+      "La observación sistemática.",
+      "La asociación libre de palabras.",
+      "La prueba de manchas de tinta.",
+      "El test de dibujos proyectivos."
+    ],
+    "ans": 0,
+    "exp": "En los años 70 la evaluación conductual se consolida con libros, revistas especializadas (Behavioral Assessment, Journal of Behavioral Assessment) y la observación sistemática como técnica evaluativa básica.",
+    "id": 32
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Reflexión y constitución (1957-hoy)",
+    "q": "En el periodo de constitución (desde 1980), ¿qué tres pilares integra la Evaluación Psicológica como disciplina independiente?",
+    "opts": [
+      "Psicometría, psicopatología y modificación de conducta.",
+      "Astrología, fisiognomía y frenología.",
+      "Filosofía escolástica, neurología y antropometría.",
+      "Psicoanálisis, Gestalt y fenomenología pura."
+    ],
+    "ans": 0,
+    "exp": "Tanto las diapositivas oficiales (diap. 17) como los apuntes base definen la E.P. desde los años 80 como una disciplina independiente e integradora de la psicometría, la psicopatología y la modificación de conducta.",
+    "id": 33
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Reflexión y constitución (1957-hoy)",
+    "q": "¿Cuál de las siguientes NO se cita entre las causas de la «desilusión conductual» de los años ochenta?",
+    "opts": [
+      "La prohibición legal del análisis funcional en las escuelas estadounidenses.",
+      "La escasez de tecnología desarrollada y de estudios sobre validez y utilidad.",
+      "El auge del modelo cognitivo.",
+      "El alto coste del modelo y el nivel de formación exigido."
+    ],
+    "ans": 0,
+    "exp": "Al contrario: las directrices legales IDEA de 1997 impulsaron el análisis funcional en escuelas de EE. UU. Las causas de la desilusión de los 80 fueron el coste, la formación requerida, la poca tecnología, la falta de estudios de validez/utilidad y el modelo cognitivo.",
+    "id": 34
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Reflexión y constitución (1957-hoy)",
+    "q": "¿Qué obra de 1989 contribuyó al resurgimiento de la evaluación conductual al enfatizar la validez y utilidad terapéutica de sus instrumentos?",
+    "opts": [
+      "Evaluación conductual y criterios psicométricos, de Silva.",
+      "Evaluación Conductual, de Fernández-Ballesteros y Carrobles.",
+      "Assessment of Men, de la Oficina de Servicios Estratégicos.",
+      "Las dos disciplinas científicas de la psicología, de Cronbach."
+    ],
+    "ans": 0,
+    "exp": "La publicación de Evaluación conductual y criterios psicométricos (Silva, 1989) recuperó el interés por la validez y utilidad del análisis funcional como fase previa a la intervención.",
+    "id": 35
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Reflexión y constitución (1957-hoy)",
+    "q": "Respecto al papel de los tests tradicionales desde los años 90 hasta la actualidad, ¿qué postura caracteriza a la disciplina?",
+    "opts": [
+      "Su eliminación total y sustitución por entrevistas autobiográficas.",
+      "Un uso no culpabilizador que asume sus limitaciones sin renunciar a su vigencia.",
+      "Su restricción exclusiva a laboratorios universitarios de psicología básica.",
+      "El retorno a la época del recetario sin considerar la tarea del diagnóstico."
+    ],
+    "ans": 1,
+    "exp": "Desde los años 90 se produce un uso no culpabilizador de los tests (los tradicionales siguen vigentes), se generaliza la informatización, se recupera la importancia del diagnóstico y reaparecen los modelos dimensionales.",
+    "id": 36
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Evaluación en España",
+    "q": "¿Qué obra publicó Juan Huarte de San Juan en Baeza en 1575, por la que es reconocido mundialmente como padre de la orientación vocacional?",
+    "opts": [
+      "Sistema completo de frenología.",
+      "Examen de ingenios para las ciencias.",
+      "Diagnóstico de niños anormales.",
+      "Tratado sobre la ayuda a los pobres."
+    ],
+    "ans": 1,
+    "exp": "La obra correcta es Examen de ingenios para las ciencias (Baeza, 1575) —los apuntes base contienen la errata «ingenieros»—; fue incluida en el Índice en 1581 y reeditada en 1591.",
+    "id": 37
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Evaluación en España",
+    "q": "En el Examen de ingenios para las ciencias, ¿qué tres potencias o facultades específicas de la mente propone Juan Huarte de San Juan?",
+    "opts": [
+      "Percepción, emoción y voluntad.",
+      "Sensación, intuición y temperamento sanguíneo.",
+      "Inteligencia general, factor G y fluidez verbal.",
+      "Entendimiento, imaginativa y memoria."
+    ],
+    "ans": 3,
+    "exp": "Huarte de San Juan rechaza una inteligencia general única y defiende habilidades específicas materializadas en tres facultades: entendimiento, imaginativa y memoria, elaborando un perfil profesiográfico.",
+    "id": 38
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Evaluación en España",
+    "q": "¿Quién introdujo la frenología de Gall en España mediante la obra Sistema completo de frenología (Barcelona, 1844)?",
+    "opts": [
+      "Luis Vives.",
+      "Luis Simarro.",
+      "Mariano Cubí y Soler.",
+      "Emilio Mira i López."
+    ],
+    "ans": 2,
+    "exp": "Mariano Cubí y Soler introdujo la frenología en España con Sistema completo de frenología (Barcelona, 1844), interesado en la utilidad diagnóstica de la localización cerebral.",
+    "id": 39
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Evaluación en España",
+    "q": "¿Qué institución fundada en 1876 por Giner de los Ríos canalizó la introducción de los primeros tests en España?",
+    "opts": [
+      "El Consejo Superior de Investigaciones Científicas.",
+      "La Escuela de Psicología y Psicotecnia de Madrid.",
+      "La Institución Libre de Enseñanza.",
+      "El Instituto Médico-Pedagógico de Carabanchel."
+    ],
+    "ans": 2,
+    "exp": "La Institución Libre de Enseñanza (1876, krausistas encabezados por Francisco Giner de los Ríos) impulsó la aplicación de los primeros tests y contó con la figura de Luis Simarro.",
+    "id": 40
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Evaluación en España",
+    "q": "En el primer cuarto del siglo XX en España, ¿cómo se repartían temáticamente los dos principales focos o laboratorios de psicología?",
+    "opts": [
+      "Madrid: selección militar; Barcelona: psicogerontología clínica.",
+      "Madrid: psicoanálisis puro; Barcelona: evaluación conductual operante.",
+      "Madrid: educativa y clínica; Barcelona: orientación y selección profesional.",
+      "Madrid: frenología médica; Barcelona: psicología filosófica escolástica."
+    ],
+    "ans": 2,
+    "exp": "Según la diapositiva 19, Madrid se centró en la psicología educativa y clínica (p. ej., José Germain) y Barcelona en la orientación y selección profesional (p. ej., Emilio Mira i López).",
+    "id": 41
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Evaluación en España",
+    "q": "¿Por qué España no experimentó durante los años de la Primera Guerra Mundial el mismo despliegue masivo del testing que EE. UU.?",
+    "opts": [
+      "Porque España había prohibido legalmente los tests de inteligencia en 1914.",
+      "Porque España no intervino en la Primera Guerra Mundial.",
+      "Porque las universidades españolas ya utilizaban exclusivamente tests informatizados.",
+      "Porque aún no se conocía en Europa la escala de Binet-Simon."
+    ],
+    "ans": 1,
+    "exp": "Al mantenerse neutral en la I Guerra Mundial, España no vivió el empuje militar masivo del testing, aunque sí estuvo conectada con la psicología europea y adaptó la escala de Binet.",
+    "id": 42
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Evaluación en España",
+    "q": "¿Qué psicólogo español creó el Psicodiagnóstico Miokinético (P.M.K.), primer test diagnóstico español con repercusión internacional?",
+    "opts": [
+      "Emilio Mira i López.",
+      "Gonzalo Rodríguez Lafora.",
+      "José Germain.",
+      "Mariano Yela."
+    ],
+    "ans": 0,
+    "exp": "Emilio Mira i López, considerado el primer psicólogo español, introdujo el psicoanálisis (1926) y elaboró el P.M.K., que evalúa actitudes y personalidad mediante movimientos expresivos trazados en papel.",
+    "id": 43
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Evaluación en España",
+    "q": "¿Cuál de las siguientes contribuciones corresponde a Gonzalo Rodríguez Lafora?",
+    "opts": [
+      "Fundar el primer laboratorio psicotécnico del Museo Social de Barcelona.",
+      "Dirigir el Departamento de Psicología Experimental del CSIC durante la posguerra.",
+      "Fundar la revista Archivos de Neurobiología y el Instituto Médico-Pedagógico de Carabanchel.",
+      "Introducir el análisis factorial en la Universidad Complutense tras formarse con Thurstone."
+    ],
+    "ans": 2,
+    "exp": "Gonzalo Rodríguez Lafora (discípulo de Cajal y Simarro) se centró en la evaluación y tratamiento infantil, fundó Archivos de Neurobiología y creó el Instituto Médico-Pedagógico de Carabanchel.",
+    "id": 44
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Evaluación en España",
+    "q": "¿A qué figura española se le atribuye haber actuado como nexo de unión entre la preguerra y la posguerra, motivo por el que Yela afirmó que «a él se debe que exista una psicología en España»?",
+    "opts": [
+      "Luis Simarro.",
+      "José Luis Pinillos.",
+      "Miguel Siguán.",
+      "José Germain."
+    ],
+    "ans": 3,
+    "exp": "José Germain adaptó tests (Binet/Terman, superdotados), dirigió el Dpto. de Psicología Experimental del CSIC, impulsó la Revista de Psicología General y Aplicada (1946) y conectó la etapa prebélica con la posguerra.",
+    "id": 45
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Evaluación en España",
+    "q": "Según las diapositivas oficiales de 2026 sobre la posguerra española, ¿en qué ciudad estaba previsto celebrar el XI Congreso Internacional de Psicología de 1936, suspendido por la Guerra Civil?",
+    "opts": [
+      "Valencia.",
+      "Barcelona.",
+      "Granada.",
+      "Salamanca."
+    ],
+    "ans": 1,
+    "exp": "La diapositiva oficial 21 señala explícitamente Barcelona (los apuntes base indican Madrid; ante la discrepancia en el material de 2026, recuerda que la presentación oficial dice Barcelona).",
+    "id": 46
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Evaluación en España",
+    "q": "¿En qué año sitúan las diapositivas oficiales de 2026 la creación de la Escuela de Psicología y Psicotecnia de la Universidad de Madrid?",
+    "opts": [
+      "1946.",
+      "1968.",
+      "1955.",
+      "1978."
+    ],
+    "ans": 2,
+    "exp": "Las diapositivas oficiales (diap. 21) fechan en 1955 la Escuela de Psicología y Psicotecnia de la Universidad de Madrid (300 diplomados por año); los apuntes base mencionan 1953 en posguerra y 1955 en constitución.",
+    "id": 47
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Evaluación en España",
+    "q": "¿Qué disciplina o especialidad desarrolló Mariano Yela tras formarse con Thurstone?",
+    "opts": [
+      "La terapia psicoeducativa en niños con discapacidad en Carabanchel.",
+      "El psicodiagnóstico miokinético y la orientación profesional en Barcelona.",
+      "La psicología matemática y el análisis factorial (estudio de la inteligencia).",
+      "La evaluación conductual de la depresión infantil y juvenil."
+    ],
+    "ans": 2,
+    "exp": "Mariano Yela ocupó la Cátedra de Psicología en la UCM y destacó en psicología matemática y análisis factorial (formado con Thurstone), mientras que Pinillos se formó con Eysenck en el Maudsley Hospital.",
+    "id": 48
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Evaluación en España",
+    "q": "¿Qué dos acontecimientos oficiales en España se sitúan en 1987 según las diapositivas de 2026?",
+    "opts": [
+      "La fundación de la Sociedad Europea de Evaluación Psicológica y el Código Deontológico.",
+      "La reunión de profesores de psicodiagnóstico y la creación del COP.",
+      "El primer Congreso de Evaluación Psicológica y la fundación de la SEP.",
+      "La creación de las Facultades de Psicología y la revista RPGA."
+    ],
+    "ans": 0,
+    "exp": "Según la diapositiva 22: 1981 (reunión de profesores), 1984 (primer Congreso de E.P.), y 1987 (fundación de la Sociedad Europea de Evaluación Psicológica y Código Deontológico).",
+    "id": 49
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Evaluación en España",
+    "q": "Según Bregman (2015), citado en el cierre de las diapositivas oficiales de 2026, ¿en qué consiste la mayor parte de la investigación actual en evaluación psicológica en España?",
+    "opts": [
+      "En la creación de nuevas técnicas proyectivas de dibujo y manchas.",
+      "En la adaptación y validación de pruebas psicométricas para conductas, adaptación, ansiedad, estrés y depresión.",
+      "En el estudio histórico de la frenología y las tipologías constitucionales.",
+      "En la sustitución de los baremos psicométricos por entrevistas clínicas no estructuradas."
+    ],
+    "ans": 1,
+    "exp": "La diapositiva 23 cita expresamente a Bregman (2015): la mayoría de la investigación actual se dirige a adaptar y validar pruebas psicométricas para evaluar conductas, adaptación, ansiedad, estrés y depresión.",
+    "id": 50
+  }
+];
+    const BLOCKS = ["Todos", "Antecedentes precientíficos", "Desarrollo y expansión (1869-1957)", "Reflexión y constitución (1957-hoy)", "Evaluación en España"];
+    const EXAM_DURATION = 2700;
+
+    let currentBlock = 'Todos';
+    let reviewMistakesMode = false;
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let answers = {};
+    let timerRemaining = EXAM_DURATION;
+    let timerInterval = null;
+    let timerStarted = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnFinish = document.getElementById('btn-finish');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+    const elBtnTimer = document.getElementById('btn-timer');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      elBtnTimer.className = 'pill';
+      if (timerRemaining <= 0) {
+        elBtnTimer.classList.add('timer-done');
+        elBtnTimer.textContent = '⏱ 00:00 · Tiempo';
+        return;
+      }
+      if (timerInterval !== null) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)}`;
+        return;
+      }
+      if (timerStarted) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)} · Pausa`;
+      } else {
+        elBtnTimer.textContent = `⏱ ${formatTime(EXAM_DURATION)} · Iniciar`;
+      }
+    }
+
+    function pauseTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        updateTimerUI();
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRemaining = EXAM_DURATION;
+      timerStarted = false;
+      updateTimerUI();
+    }
+
+    elBtnTimer.onclick = () => {
+      if (timerRemaining <= 0) return;
+      if (timerInterval !== null) {
+        pauseTimer();
+      } else {
+        timerStarted = true;
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            if (timerRemaining === 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+            }
+            updateTimerUI();
+          }
+        }, 1000);
+        updateTimerUI();
+      }
+    };
+
+    function calcScore(list) {
+      const answered = list.filter(q => answers[q.id] !== undefined);
+      const correct = answered.filter(q => answers[q.id] === q.ans).length;
+      const wrong = answered.length - correct;
+      const unanswered = list.length - answered.length;
+      const net = correct - wrong / 3;
+      const grade = list.length ? Math.max(0, (net / list.length) * 10) : 0;
+      return { answered, correct, wrong, unanswered, net, grade };
+    }
+
+    function getMistakes() {
+      return QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.ans);
+    }
+
+    function updateStats() {
+      const targetList = reviewMistakesMode ? deck : (currentBlock === 'Todos' ? QUESTIONS : QUESTIONS.filter(q => q.block === currentBlock));
+      const { answered, correct, grade } = calcScore(targetList);
+      elScore.textContent = `Aciertos: ${correct}/${answered.length} · Nota: ${grade.toFixed(2)}/10`;
+
+      const mistakes = getMistakes();
+      if (mistakes.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar fallos (${mistakes.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      BLOCKS.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const chosen = answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const letters = ['a', 'b', 'c', 'd'];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      const label = q.tema && q.block !== q.tema ? `${q.tema} · ${q.block}` : q.block;
+      meta.innerHTML = `<span>Bloque: <strong>${label}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+        let cls = 'opt-btn';
+        if (isAnswered) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        btn.className = cls;
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'opt-letter';
+        letterSpan.textContent = `${letters[i]})`;
+        const textSpan = document.createElement('span');
+        textSpan.textContent = optText;
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+        btn.onclick = () => {
+          answers[q.id] = i;
+          render();
+        };
+        optsWrap.appendChild(btn);
+      });
+      card.appendChild(optsWrap);
+
+      if (isAnswered) {
+        const ok = chosen === q.ans;
+        const fb = document.createElement('div');
+        fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+        const strong = document.createElement('strong');
+        strong.textContent = ok ? 'Correcta.' : `Incorrecta (era la ${letters[q.ans]}).`;
+        fb.appendChild(strong);
+        fb.appendChild(document.createTextNode(' ' + q.exp));
+        card.appendChild(fb);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      pauseTimer();
+      const { answered, correct, wrong, unanswered, net, grade } = calcScore(deck);
+      const mistakesInDeck = answered.filter(q => answers[q.id] !== q.ans);
+      const elapsedSec = EXAM_DURATION - timerRemaining;
+      const elapsedLine = timerStarted
+        ? `<p style="font-size:0.88rem;color:#1b4965;margin-bottom:0.85rem;"><strong>Tiempo empleado:</strong> ${formatTime(elapsedSec)} de 45:00</p>`
+        : '';
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+            <strong style="font-size:1.08rem;">Resultado (${reviewMistakesMode ? 'Repaso de fallos' : currentBlock})</strong>
+            <span class="score-pill" style="font-size:1.05rem;font-weight:600;">Nota: ${grade.toFixed(2)} / 10</span>
+          </div>
+          <p style="font-size:0.93rem;color:#444;margin-bottom:0.45rem;">
+            <strong>Aciertos:</strong> ${correct} (+1) &nbsp;|&nbsp;
+            <strong>Fallos:</strong> ${wrong} (-1/3) &nbsp;|&nbsp;
+            <strong>Sin responder:</strong> ${unanswered} (0)
+          </p>
+          <p style="font-size:0.88rem;color:#666;margin-bottom:${timerStarted ? '0.45rem' : '1rem'};">
+            Puntuación neta: ${net.toFixed(2)} de ${deck.length} preguntas (${correct} − ${wrong}/3). Nota proporcional sobre 10.
+          </p>
+          ${elapsedLine}
+          <div class="pill-group">
+            ${mistakesInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${mistakesInDeck.length} fallo(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = mistakesInDeck;
+          mistakesInDeck.forEach(q => delete answers[q.id]);
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnFinish.onclick = () => { renderSummary(); };
+    elBtnMistakes.onclick = () => {
+      const m = getMistakes();
+      if (!m.length) return;
+      reviewMistakesMode = true;
+      deck = [...m];
+      m.forEach(q => delete answers[q.id]);
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      answers = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      resetTimer();
+      render();
+    };
+
+    updateTimerUI();
+    render();
+  </script>
+</body>
+</html>

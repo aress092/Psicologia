@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipo test Tema 7 — La entrevista psicológica — Fundamentos de Evaluación | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../src/style.css?v=2" />
+  <style>
+    .quiz-shell {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .quiz-header {
+      margin-bottom: 1.25rem;
+    }
+    .quiz-header h1 {
+      font-size: 1.75rem;
+      margin: 0.4rem 0 0.25rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 0.85rem;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: #fff;
+      color: #444;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .pill:hover {
+      border-color: #1b4965;
+      color: #1b4965;
+    }
+    .pill.active {
+      background: #1b4965;
+      border-color: #1b4965;
+      color: #fff;
+      font-weight: 500;
+    }
+    .score-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      background: #f0f6fa;
+      color: #1b4965;
+      border: 1px solid #cfe0ec;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e9eef2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #1b4965;
+      transition: width 0.2s ease;
+    }
+    .q-card {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #666;
+      margin-bottom: 0.6rem;
+    }
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.13);
+      background: #fcfbfa;
+      color: #222;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      font-family: inherit;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: #1b4965;
+      background: #f4f9fc;
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-btn.correct {
+      border-color: #1e7e34;
+      background: #edf7ef;
+      color: #155724;
+      font-weight: 500;
+    }
+    .opt-btn.wrong {
+      border-color: #c82333;
+      background: #fdf0f1;
+      color: #721c24;
+    }
+    .opt-btn.dimmed {
+      opacity: 0.6;
+    }
+    .opt-letter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .feedback {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      border: 1px solid;
+    }
+    .feedback.ok {
+      background: #edf7ef;
+      border-color: #b7dfb9;
+      color: #155724;
+    }
+    .feedback.ko {
+      background: #fdf0f1;
+      border-color: #f1b8be;
+      color: #721c24;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #1b4965;
+      color: #fff;
+      border: 1px solid #1b4965;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .btn-warn {
+      background: #fff8e7;
+      color: #8a5a00;
+      border: 1px solid #d99b26;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .pill.timer-running {
+      background: #f0f6fa;
+      border-color: #1b4965;
+      color: #1b4965;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-warn {
+      background: #fff8e7;
+      border-color: #d99b26;
+      color: #8a5a00;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-done {
+      background: #fdf0f1;
+      border-color: #c82333;
+      color: #721c24;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a tipo test
+    </a>
+
+    <header class="quiz-header">
+      <h1>Tipo test Tema 7 — La entrevista psicológica</h1>
+      <p class="subtitle">50 preguntas tipo examen · 45 min (4 alternativas · acierto +1 · fallo resta 1/3 proporcional)</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Aciertos: 0/0 · Nota: 0.00/10</span>
+        <button id="btn-timer" type="button" class="pill" title="Iniciar o pausar temporizador de 45 minutos">⏱ 45:00 · Iniciar</button>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 50</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar fallos (0)</button>
+        <button id="btn-finish" type="button" class="pill">Finalizar</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "tema": "Tema 7",
+    "block": "Concepto y proceso",
+    "q": "Según el esquema del proceso evaluativo de la presentación oficial, ¿en qué momentos concretos se sitúa la entrevista?",
+    "opts": [
+      "Exclusivamente en la primera recogida de información (s.3) y en el seguimiento posterior a la intervención terapéutica.",
+      "Únicamente en la recepción inicial de la demanda (s.2) y en la formulación de hipótesis diagnósticas (s.4).",
+      "En la primera recogida de información (s.3), en la contrastación de hipótesis (s.5) y en la comunicación de resultados como entrevista de devolución (s.6).",
+      "Solo en la contrastación mediante tests (s.5), ya que la comunicación de resultados se realiza siempre por escrito."
+    ],
+    "ans": 2,
+    "exp": "La diapositiva 3 sitúa la entrevista en tres momentos: primera recogida de información (s.3), contrastación junto con tests y otras técnicas (s.5), y comunicación de resultados/informe mediante la entrevista de devolución (s.6).",
+    "id": 1
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Concepto y proceso",
+    "q": "¿Cuál es la diferencia básica entre la entrevista psicológica y cualquier otro tipo de conversación cotidiana?",
+    "opts": [
+      "Que la entrevista se realiza siempre por escrito y sigue una escala tipo Likert estandarizada.",
+      "Que es una conversación con unos objetivos determinados y prefijados que conoce el entrevistador.",
+      "Que en la entrevista ambos participantes mantienen roles simétricos e idéntico control de la sesión.",
+      "Que la entrevista solo utiliza el canal verbal, evitando interferencias del lenguaje no verbal."
+    ],
+    "ans": 1,
+    "exp": "La diferencia esencial es que la entrevista es una conversación con una finalidad u objetivo previamente definido y conocido por el entrevistador, en función del cual guía y estructura la interacción.",
+    "id": 2
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Concepto y proceso",
+    "q": "La entrevista psicológica se clasifica metodológicamente como un:",
+    "opts": [
+      "Registro psicofisiológico indirecto de tipo proyectivo.",
+      "Test objetivo de ejecución máxima y respuesta forzada.",
+      "Autoinforme oral e instrumento interactivo del continuo evaluación-intervención.",
+      "Método de observación sistemática controlada en ambiente natural."
+    ],
+    "ans": 2,
+    "exp": "La entrevista es un autoinforme oral y una de las técnicas fundamentales de evaluación; adopta un formato interactivo y actúa como matriz del continuo evaluación-intervención.",
+    "id": 3
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Concepto y proceso",
+    "q": "Respecto a la relación interpersonal que se establece en la entrevista psicológica, ¿qué afirmación es correcta?",
+    "opts": [
+      "Es una relación simétrica porque cliente y profesional negocian en igualdad el diagnóstico final.",
+      "Es una interacción indirecta que prescinde del encuentro cara a cara para reducir la reactividad.",
+      "Es una comunicación unidireccional en la que solo el entrevistador emite información estructurada.",
+      "Es una relación asimétrica con asignación explícita de roles en la que el profesional controla la situación."
+    ],
+    "ans": 3,
+    "exp": "La entrevista implica una diferencia explícita de roles (experto que ofrece ayuda y cliente que la solicita), con control de la situación por parte del entrevistador, lo que configura una relación interpersonal asimétrica y bidireccional.",
+    "id": 4
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Concepto y proceso",
+    "q": "¿Cuáles son los dos canales por los que fluye la comunicación bidireccional en la entrevista cara a cara?",
+    "opts": [
+      "El canal oral y el canal escrito mediante cuestionarios autoadministrados.",
+      "El canal directo del paciente y el canal indirecto de la institución.",
+      "El canal consciente y el canal inconsciente exclusivamente.",
+      "El canal verbal y el canal no verbal."
+    ],
+    "ans": 3,
+    "exp": "Al implicar una relación directa cara a cara, la comunicación bidireccional en la entrevista se produce simultáneamente a través de los canales verbal y no verbal.",
+    "id": 5
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Concepto y proceso",
+    "q": "¿Cuál de las siguientes NO figura entre las ventajas destacadas de la entrevista psicológica?",
+    "opts": [
+      "Permite evaluar a personas con trastornos mentales o escasa escolarización.",
+      "Facilita la observación directa del comportamiento verbal y no verbal.",
+      "Permite recoger grandes cantidades de información subjetiva, biográfica y sociodemográfica.",
+      "Garantiza por sí misma una objetividad psicométrica absoluta libre de errores."
+    ],
+    "ans": 3,
+    "exp": "La flexibilidad que aporta grandes ventajas a la entrevista es, al mismo tiempo, una fuente potencial de error que debe controlarse; por tanto, no garantiza objetividad absoluta de forma automática.",
+    "id": 6
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Concepto y proceso",
+    "q": "¿Qué funciones principales cumple la entrevista psicológica según los apuntes base?",
+    "opts": [
+      "Aplicar fármacos, emitir sentencias periciales y certificar el alta clínica.",
+      "Recoger datos, informar, motivar y comprobar hipótesis.",
+      "Sustituir por completo a los tests psicométricos en todas las fases del proceso.",
+      "Realizar únicamente un registro audiovisual para su posterior análisis estadístico."
+    ],
+    "ans": 1,
+    "exp": "Las funciones principales de la entrevista son recoger datos, informar y motivar, utilizándose también para comprobar hipótesis dentro del proceso evaluativo.",
+    "id": 7
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Clasificación y variables",
+    "q": "¿Qué cinco variables utiliza la presentación oficial para clasificar los tipos de entrevista?",
+    "opts": [
+      "Duración, coste, número de participantes, canal sensorial y soporte de registro.",
+      "Nivel de estructuración, finalidad terapéutica, número de sesiones, validez de criterio y edad del terapeuta.",
+      "Nivel educativo, género del entrevistador, diagnóstico DSM, finalidad jurídica y tipo de centro.",
+      "Nivel de estructuración, tipos de preguntas, edad del entrevistado, marco teórico y momento del proceso."
+    ],
+    "ans": 3,
+    "exp": "La diapositiva 5 enumera cinco variables: (1) nivel de estructuración, (2) tipos de preguntas, (3) edad del entrevistado, (4) marco teórico y (5) según el momento del proceso.",
+    "id": 8
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Clasificación y variables",
+    "q": "¿Qué rasgo caracteriza específicamente a una entrevista estructurada?",
+    "opts": [
+      "Carece de guion previo y el orden de los temas surge libremente de la interacción.",
+      "Sigue un guion estandarizado con preguntas, orden y opciones de respuesta prefijados y limitados.",
+      "Presenta únicamente áreas temáticas generales sobre las que se puede improvisar sin límite.",
+      "Emplea exclusivamente preguntas abiertas para maximizar el clima terapéutico inicial."
+    ],
+    "ans": 1,
+    "exp": "En la entrevista estructurada, las preguntas, su orden y las posibilidades de respuesta están prefijadas (a menudo dicotómicas o tipo Likert), lo que aporta mayores garantías psicométricas pero puede dificultar el clima terapéutico.",
+    "id": 9
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Clasificación y variables",
+    "q": "La «Entrevista Estructurada de la Historia de Juego» (Echeburúa y Báez, 1994), presentada en las diapositivas como ejemplo de entrevista estructurada, consta de:",
+    "opts": [
+      "Diez preguntas cerradas/prefijadas sobre inicio, tipos de juegos, frecuencia y dinero, evolución y repercusión.",
+      "Siete áreas temáticas abiertas sobre familia, trabajo, finanzas y situación legal.",
+      "Dos preguntas de cribado (A1 y A2) seguidas de criterios diagnósticos para depresión mayor.",
+      "Quince ítems proyectivos basados en la metáfora del libro dividido en capítulos."
+    ],
+    "ans": 0,
+    "exp": "Según la diapositiva 7, la Entrevista Estructurada de la Historia de Juego (Echeburúa y Báez, 1994) incluye 10 preguntas prefijadas: edad de inicio, tipos de juegos, frecuencia y dinero, motivos de inicio, cuándo pasó a ser problema, acontecimiento vital coincidente, evolución, tratamientos previos, repercusión y antecedentes familiares.",
+    "id": 10
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Clasificación y variables",
+    "q": "La «Entrevista Semiestructurada para personas consumidoras de sustancias psicoactivas» (Becoña y Vázquez, 2001) se organiza en:",
+    "opts": [
+      "Áreas prefijadas como datos sociodemográficos, motivos de consulta y áreas familiar, social, laboral, financiera y legal.",
+      "Un listado cerrado de diez preguntas sobre la primera vez que se consumió la sustancia.",
+      "Escalas dicotómicas de frecuencia y gravedad sobre los trastornos del DSM-5.",
+      "Un único bloque libre de exploración biográfica sin temas previamente definidos."
+    ],
+    "ans": 0,
+    "exp": "La diapositiva 7 muestra que esta entrevista semiestructurada se organiza en áreas prefijadas: datos sociodemográficos, motivos de consulta, área familiar, área social, área laboral, área financiera y área legal.",
+    "id": 11
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Clasificación y variables",
+    "q": "¿Cuál es el principal inconveniente señalado para las entrevistas estructuradas en contextos clínicos o diagnósticos?",
+    "opts": [
+      "Que impiden cuantificar la frecuencia, duración o gravedad de los síntomas.",
+      "Que tienen menores garantías psicométricas que las entrevistas libres.",
+      "Que dificultan establecer un buen clima terapéutico con el entrevistado.",
+      "Que requieren una mayor implicación personal e improvisación del psicólogo."
+    ],
+    "ans": 2,
+    "exp": "Aunque las entrevistas estructuradas facilitan la conducción, ofrecen mayores garantías psicométricas y exigen menor implicación personal, presentan el inconveniente de dificultar el establecimiento de un buen clima terapéutico en contextos clínicos o diagnósticos.",
+    "id": 12
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Clasificación y variables",
+    "q": "En una entrevista según el tipo de preguntas, ¿qué secuencia general se recomienda seguir?",
+    "opts": [
+      "Comenzar con preguntas cerradas dicotómicas y finalizar con preguntas totalmente abiertas.",
+      "Alternar al azar preguntas de confrontación con escalas numéricas de 0 a 10 desde el inicio.",
+      "Utilizar exclusivamente preguntas cerradas durante toda la evaluación inicial.",
+      "Comenzar con preguntas abiertas y progresivamente ir concretando con preguntas cerradas."
+    ],
+    "ans": 3,
+    "exp": "Se recomienda iniciar la entrevista con preguntas abiertas (que favorecen un buen clima terapéutico y permiten el relato libre) e ir avanzando de lo general a lo específico con preguntas cerradas para clarificar y acotar el motivo de consulta.",
+    "id": 13
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Clasificación y variables",
+    "q": "Al entrevistar a niños (0-11 años), ¿cuál es el esquema habitual para recabar información de distintos informantes?",
+    "opts": [
+      "Oír primero al niño en solitario y evitar contactar con padres o profesores por confidencialidad.",
+      "Oír a los padres, oír al niño y oír a otros (profesores, amigos, familia).",
+      "Oír únicamente al profesorado y a los padres, prescindiendo de la versión del menor.",
+      "Aplicar primero una entrevista no estructurada de una hora a los abuelos y después al pediatra."
+    ],
+    "ans": 1,
+    "exp": "Como los niños no piden ayuda por sí mismos y su comprensión verbal y psicológica está en desarrollo, el esquema habitual consiste en: oír a los padres, oír al niño y oír a otros informantes relevantes (profesores, amigos, familia).",
+    "id": 14
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Clasificación y variables",
+    "q": "En la entrevista con adolescentes (12-17 años), ¿qué aspecto resulta especialmente relevante subrayar y cuidar?",
+    "opts": [
+      "Prescindir de la confidencialidad para informar siempre en detalle a sus docentes y padres.",
+      "Hacer hincapié en el derecho a la intimidad y confidencialidad y respetar sus opiniones y posibles soluciones.",
+      "Emplear preguntas milagro de registro infantil evitando indagar en áreas conflictivas.",
+      "Adoptar una postura autoritaria firme que neutralice cualquier intento de iniciativa propia."
+    ],
+    "ans": 1,
+    "exp": "En la adolescencia la búsqueda de identidad propia puede generar actitudes negativas hacia adultos y figuras de autoridad; por ello es clave favorecer su iniciativa, respetar sus opiniones/soluciones, indagar áreas conflictivas y recalcar la intimidad y confidencialidad.",
+    "id": 15
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Clasificación y variables",
+    "q": "¿Qué recomendación práctica es característica de la entrevista con personas mayores (ancianos)?",
+    "opts": [
+      "Tratarlos como un grupo homogéneo aplicando siempre el mismo ritmo y vocabulario técnico.",
+      "Hablar alto y claro, escuchar atentamente, hacer preguntas sencillas y comprensibles y llevar el control de la entrevista.",
+      "Dejar la entrevista completamente abierta sin estructura para evitar fatigarles con temas concretos.",
+      "Utilizar necesariamente un ordenador entre ambos para facilitar la lectura de las notas."
+    ],
+    "ans": 1,
+    "exp": "En personas mayores existen grandes diferencias interindividuales (edad, educación, estilo de vida, déficits cognitivos/físicos); se recomienda hablar alto y claro, escuchar atentamente, formular preguntas sencillas y comprensibles y mantener el control de la entrevista.",
+    "id": 16
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Clasificación y variables",
+    "q": "Según la clasificación por finalidad de los apuntes base, ¿en qué tipos de entrevista se formulan hipótesis de relación predictiva?",
+    "opts": [
+      "En la entrevista de orientación vocacional y en la entrevista de selección.",
+      "En la entrevista diagnóstica en gabinete y en la entrevista biográfica.",
+      "Exclusivamente en la entrevista psicoanalítica y en la centrada en el cliente.",
+      "En la entrevista de devolución y en la entrevista conductual de fase inicial."
+    ],
+    "ans": 0,
+    "exp": "Tanto la entrevista de orientación vocacional (elección de estudios/salida profesional) como la de selección (ajuste del candidato al perfil del puesto) derivan hipótesis de relación predictiva.",
+    "id": 17
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Entrevista inicial y fases",
+    "q": "¿Qué tres fases componen el esquema de entrevista conductual de Llavona según la presentación oficial?",
+    "opts": [
+      "Entrada, indagación y encuadre.",
+      "Pre-entrevista, entrevista y post-entrevista.",
+      "Preparación, inicio, cuerpo y cierre.",
+      "Comienzo de la entrevista, indagación sobre la conducta problema y finalización de la entrevista."
+    ],
+    "ans": 3,
+    "exp": "El esquema de Llavona comprende: (1) Comienzo de la entrevista, (2) Indagación sobre la conducta problema y (3) Finalización de la entrevista (denominada 'Terminación' en los apuntes base).",
+    "id": 18
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Entrevista inicial y fases",
+    "q": "¿Cuál de las siguientes tareas corresponde a la fase de «Comienzo de la entrevista» de Llavona?",
+    "opts": [
+      "Pedir una narración pormenorizada de la última vez que ocurrió la conducta problema.",
+      "Valorar las variables del organismo como consumo de drogas o lesiones orgánicas.",
+      "Explicar la necesidad y utilidad de la entrevista, la colaboración, el compromiso de veracidad, la confidencialidad y aspectos prácticos (honorarios, citas).",
+      "Informar al paciente de que no es necesario recabar más información por el momento."
+    ],
+    "ans": 2,
+    "exp": "Según la diapositiva 10, en el comienzo de la entrevista hay que explicar su necesidad y utilidad, resaltar la colaboración, explicitar el compromiso de veracidad, asegurar confidencialidad, informar sobre honorarios/citas y explicar qué se quiere, para qué y cómo.",
+    "id": 19
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Entrevista inicial y fases",
+    "q": "En el esquema de Llavona, cuando el entrevistado afirma «es que me siento mal» y el entrevistador pregunta «¿qué piensa, qué hace y qué dice exactamente?», ¿qué paso se está ejecutando?",
+    "opts": [
+      "Tipo de problema (apertura).",
+      "Indagación sobre la necesidad de cambio.",
+      "Cuantificación de la conducta problema.",
+      "Especificación de las conductas problema."
+    ],
+    "ans": 3,
+    "exp": "En la especificación de las conductas problema se busca descomponer la queja global en conductas concretas explorando los tres sistemas de respuesta (motora, cognitiva y psicofisiológica), además de narrar la última vez que ocurrió.",
+    "id": 20
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Entrevista inicial y fases",
+    "q": "¿Qué tres parámetros se evalúan en el paso de «Cuantificación» de la conducta problema según Llavona?",
+    "opts": [
+      "Validez, fiabilidad y objetividad.",
+      "Frecuencia, duración e intensidad.",
+      "Antecedentes, consecuentes y organismo.",
+      "Gravedad, historia y motivación de cambio."
+    ],
+    "ans": 1,
+    "exp": "La cuantificación recoge tres parámetros de la conducta problema: frecuencia (cuántas veces), duración (cuánto dura cada vez) e intensidad (episodio de mayor intensidad, de menor intensidad y tendencia evolutiva).",
+    "id": 21
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Entrevista inicial y fases",
+    "q": "Dentro de la «Indagación sobre determinantes» en el esquema de Llavona (apuntes base), ¿qué se entiende por variables del organismo?",
+    "opts": [
+      "Exclusivamente los refuerzos sociales que proporciona la familia tras la conducta.",
+      "Las metas y expectativas futuras de cambio expresadas por el paciente.",
+      "Las condiciones biológicas u orgánicas que influyen en la conducta problema, como consumo de drogas, medicamentos o lesiones.",
+      "Los acontecimientos vitales positivos registrados en el árbol genealógico."
+    ],
+    "ans": 2,
+    "exp": "Los apuntes base (p. 64) especifican que las variables del organismo incluyen condiciones biológicas que influyen en la conducta problema, como el consumo de drogas, la ingestión de medicamentos o las lesiones orgánicas.",
+    "id": 22
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Entrevista inicial y fases",
+    "q": "En el esquema de Llavona, los antecedentes y consecuentes de la conducta problema deben explorarse:",
+    "opts": [
+      "Únicamente en el plano externo observable (situaciones y reacciones de terceros).",
+      "Exclusivamente en el plano interno (pensamientos y emociones privadas).",
+      "Tanto en su vertiente externa (situaciones/entorno) como interna (condiciones del propio sujeto).",
+      "Solo mediante cuestionarios autoadministrados una vez finalizada la entrevista."
+    ],
+    "ans": 2,
+    "exp": "Tanto los antecedentes como los consecuentes funcionalmente relacionados con la conducta problema se indagan en su dimensión externa (entorno/situaciones) e interna (condiciones o reacciones del propio sujeto).",
+    "id": 23
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Entrevista inicial y fases",
+    "q": "¿Cuándo debe finalizar la entrevista inicial según el esquema de Llavona?",
+    "opts": [
+      "Cuando el evaluador posea información suficiente para formular hipótesis sobre el funcionamiento del sujeto y los determinantes del problema.",
+      "Cuando el paciente decida unilateralmente que no quiere responder más preguntas.",
+      "Exactamente al cumplirse los 40 minutos aunque queden áreas clave sin explorar.",
+      "Únicamente cuando se haya aplicado un test psicométrico completo de personalidad."
+    ],
+    "ans": 0,
+    "exp": "Según la diapositiva 16 y los apuntes base, la entrevista se finaliza cuando se dispone de información suficiente para elaborar hipótesis sobre el funcionamiento del sujeto y los determinantes de la conducta problema.",
+    "id": 24
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Entrevista inicial y fases",
+    "q": "En el esquema de Maganto y Cruz (2005), ¿qué acción se recomienda explícitamente durante la «pre-entrevista» telefónica o web?",
+    "opts": [
+      "Realizar un diagnóstico preliminar detallado y prometer la curación en pocas sesiones.",
+      "Recoger quién llama y motivo de consulta, mostrarse cercanos y amables sin crear expectativas y reforzar al paciente por haber dado el paso de llamar.",
+      "Solicitar el consentimiento informado firmado y administrar un cribado de síntomas DSM.",
+      "Indagar exhaustivamente en la infancia del paciente y elaborar su línea de vida."
+    ],
+    "ans": 1,
+    "exp": "La diapositiva 17 destaca que llamar es un paso importante sobre el que el paciente puede haber dudado mucho; por ello se recoge quién llama y motivo de consulta, mostrándose cercanos/amables sin crear expectativas y reforzando el paso de llamar.",
+    "id": 25
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Entrevista inicial y fases",
+    "q": "Dentro del esquema de Maganto y Cruz (2005), ¿cuál es la duración aproximada de la segunda subfase (exploración e identificación del problema)?",
+    "opts": [
+      "Entre 10 y 15 minutos.",
+      "Entre 20 y 30 minutos.",
+      "Entre 50 y 60 minutos.",
+      "Entre 90 y 120 minutos."
+    ],
+    "ans": 2,
+    "exp": "Los apuntes base (p. 65) indican que la segunda fase de exploración e identificación del problema dura aproximadamente unos 50-60 minutos.",
+    "id": 26
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Entrevista inicial y fases",
+    "q": "En la tercera subfase (despedida) de Maganto y Cruz (2005), ¿qué cuidado especial debe tenerse respecto al estado del entrevistado?",
+    "opts": [
+      "Finalizar la entrevista en un momento positivo del nivel anímico del entrevistado.",
+      "Dejarle en un estado de incertidumbre elevada para mantener su motivación hacia la siguiente sesión.",
+      "Evitar resumir lo trabajado para no condicionar sus reflexiones hasta la próxima cita.",
+      "Posponer la fijación de la nueva cita hasta recibir los resultados de los tests por correo."
+    ],
+    "ans": 0,
+    "exp": "Según Maganto y Cruz (2005), es importante finalizar en un momento positivo del estado anímico del entrevistado, resumiendo lo visto, aclarando dudas, indicando el plan de trabajo, fijando nueva cita y despidiéndose físicamente.",
+    "id": 27
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Entrevista inicial y fases",
+    "q": "¿Qué actividad define la fase de «post-entrevista» en el esquema de Maganto y Cruz (2005)?",
+    "opts": [
+      "Llamar a los familiares para confirmar la veracidad de los datos obtenidos.",
+      "Aplicar el consentimiento informado retrospectivo sobre lo hablado en sesión.",
+      "Redactar inmediatamente el informe psicológico definitivo y dar el alta al paciente.",
+      "Completar y repasar las notas tomadas, reflexionar sobre el caso y elaborar hipótesis para contrastarlas posteriormente."
+    ],
+    "ans": 3,
+    "exp": "En la post-entrevista (diapo. 19 y ap. base p. 65), una vez se ha ido el paciente, el psicólogo repasa y completa las notas, reflexiona sobre el caso y elabora hipótesis que contrastará con otras técnicas.",
+    "id": 28
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Entrevista inicial y fases",
+    "q": "¿Qué modelo de fases recogido en los apuntes base distingue cuatro etapas: preparación, inicio, cuerpo y cierre de la entrevista?",
+    "opts": [
+      "El modelo de entrevista terapéutica de Barreto (citado como «Bareto»), Pérez y Benavides (1997).",
+      "El modelo de entrevista clínica de Ávila (1997).",
+      "El modelo de entrevista conductual de Llavona (1993).",
+      "El modelo de entrevista clínica de Maganto y Cruz (2005)."
+    ],
+    "ans": 0,
+    "exp": "Según la tabla comparativa de los apuntes base (p. 63), el esquema de cuatro fases (preparación, inicio, cuerpo y cierre) corresponde a la entrevista terapéutica de Bareto [Barreto], Pérez y Benavides (1997).",
+    "id": 29
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Biográfica, diagnóstica y devolución",
+    "q": "¿Cuáles son los tres objetivos de la entrevista biográfica según la presentación oficial?",
+    "opts": [
+      "Recoger información personal relevante para el problema actual, recabar antecedentes familiares y recabar la historia del problema.",
+      "Establecer un diagnóstico DSM-5, cuantificar la ansiedad y fijar honorarios terapéuticos.",
+      "Aplicar el árbol genealógico, redactar el informe final y derivar al paciente a psiquiatría.",
+      "Valorar las aptitudes laborales, los intereses académicos y el ajuste al puesto."
+    ],
+    "ans": 0,
+    "exp": "La diapositiva 20 establece tres objetivos para la entrevista biográfica: (1) recoger información personal relacionada con el problema actual, (2) antecedentes familiares e (3) historia del problema.",
+    "id": 30
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Biográfica, diagnóstica y devolución",
+    "q": "¿Qué dos recursos gráficos se destacan para obtener la información en la entrevista biográfica?",
+    "opts": [
+      "El sociograma escolar y la escala de estimación numérica.",
+      "El árbol genealógico y la línea de vida (que también puede plantearse como un libro por capítulos).",
+      "El genograma laboral y el inventario de depresión mayor.",
+      "El autorregistro diario y la curva de latencia verbal."
+    ],
+    "ans": 1,
+    "exp": "La presentación oficial (diapos. 20-21) señala el árbol genealógico y la línea de vida; esta última también puede plantearse como un libro imaginando la vida en capítulos delimitados por hitos importantes.",
+    "id": 31
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Biográfica, diagnóstica y devolución",
+    "q": "En el ejemplo de entrevista psicopatológica sobre Depresión Mayor de la diapositiva 23, ¿cuál es la condición de cribado inicial para expandir la exploración?",
+    "opts": [
+      "Que estén presentes simultáneamente todos los síntomas físicos durante más de 6 meses.",
+      "Que el paciente haya superado los 30 años de edad en el momento de la primera aparición.",
+      "Que existan antecedentes familiares confirmados de trastorno bipolar en primer grado.",
+      "Que el criterio A1 (ánimo deprimido) y/o el criterio A2 (pérdida de interés o placer) sea «Sí»."
+    ],
+    "ans": 3,
+    "exp": "El cribado inicial valora A1 (estado de ánimo deprimido/decaído) y A2 (pérdida de interés o placer); si A1 y/o A2 resulta 'Sí', se expande la exploración al resto de criterios DSM.",
+    "id": 32
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Biográfica, diagnóstica y devolución",
+    "q": "¿Qué tres opciones contempla el cierre diagnóstico en el ejemplo de entrevista psicopatológica para Depresión Mayor?",
+    "opts": [
+      "Leve / Moderada / Grave.",
+      "No / Subclínico / Sí.",
+      "Aguda / Crónica / En remisión.",
+      "Primaria / Secundaria / Orgánica."
+    ],
+    "ans": 1,
+    "exp": "En la diapositiva 23, el cierre diagnóstico a la pregunta '¿Cumple criterios para Depresión Mayor actual?' ofrece las tres opciones: No, Subclínico o Sí.",
+    "id": 33
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Biográfica, diagnóstica y devolución",
+    "q": "Según los apuntes base, ¿qué diferencia a una entrevista estructurada multidimensional de una monodimensional en la fase de comprobación de hipótesis?",
+    "opts": [
+      "La multidimensional carece de guion y la monodimensional tiene un guion rígido de diez preguntas.",
+      "La multidimensional solo se usa con adultos y la monodimensional únicamente con ancianos.",
+      "La multidimensional evalúa diversos trastornos (p. ej., entrevista clínica del DSM) y la monodimensional evalúa un constructo específico (p. ej., ADI-R para autismo).",
+      "La multidimensional mide variables biológicas y la monodimensional variables sociodemográficas."
+    ],
+    "ans": 2,
+    "exp": "Las entrevistas estructuradas multidimensionales abarcan múltiples repertorios/trastornos (como la Entrevista Clínica para los trastornos del DSM-5; DSM-IV en apuntes base), mientras que las monodimensionales se centran en un constructo concreto, como la ADI-R (citada por errata como ADIR-R en los apuntes base).",
+    "id": 34
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Biográfica, diagnóstica y devolución",
+    "q": "En la entrevista de devolución de la información (informe oral), ¿qué significa que la comunicación sea «discriminada»?",
+    "opts": [
+      "Que no es estática, sino que se adapta dinámicamente a las reacciones del sujeto ante la información.",
+      "Que se seleccionan únicamente los datos patológicos excluyendo los aspectos adaptativos.",
+      "Que solo se comunica la información al centro derivante y nunca al propio paciente.",
+      "Que se utiliza terminología técnica precisa para demostrar la competencia del profesional."
+    ],
+    "ans": 0,
+    "exp": "La devolución es una comunicación oral discriminada y dosificada: 'discriminada' significa que se adapta a las reacciones del cliente, mientras que 'dosificada' implica empezar por los aspectos adaptativos e ir introduciendo los disfuncionales según pueda tolerarlos.",
+    "id": 35
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Biográfica, diagnóstica y devolución",
+    "q": "¿Qué registro lingüístico debe emplearse en la entrevista de devolución?",
+    "opts": [
+      "Un lenguaje altamente técnico y nosológico para garantizar el rigor científico.",
+      "Un lenguaje coloquial e informal idéntico al de una charla entre amigos.",
+      "Exclusivamente gráficos estadísticos sin explicaciones verbales complementarias.",
+      "Un lenguaje no técnico que facilite la comprensión, pero sin llegar a ser coloquial."
+    ],
+    "ans": 3,
+    "exp": "Los apuntes base (p. 62) establecen que en la devolución se empleará un lenguaje no técnico que permita la comprensión de la persona, sin llegar a ser coloquial.",
+    "id": 36
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Ambiente, rapport y habilidades",
+    "q": "¿Qué disposición del mobiliario se recomienda al entrevistar a niños, adolescentes y personas mayores?",
+    "opts": [
+      "Colocar un escritorio amplio y una silla elevada para el psicólogo que refuerce su autoridad.",
+      "Situar al evaluado de espaldas a la ventana y al psicólogo detrás de un monitor.",
+      "Prescindir de mesa y ocupar asientos próximos de tamaño similar para evitar transmitir control o superioridad.",
+      "Mantener una distancia mínima de tres metros con una barrera física intermedia."
+    ],
+    "ans": 2,
+    "exp": "Para niños, adolescentes y personas mayores es mejor prescindir de mesa y usar asientos próximos de tamaño similar, evitando que se perciba una posición de control y superioridad que pueda resultar negativa.",
+    "id": 37
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Ambiente, rapport y habilidades",
+    "q": "¿Cuáles son las tres notas características de un alto nivel de rapport o clima terapéutico?",
+    "opts": [
+      "Estandarización rígida, distancia afectiva y ausencia total de silencios.",
+      "Control unilateral, lenguaje técnico y énfasis constante en los síntomas.",
+      "Alta reactividad verbal, confrontación temprana y registro por ordenador.",
+      "Atención mutua e implicación, actitud positiva y cálida, y elevada coordinación comportamental."
+    ],
+    "ans": 3,
+    "exp": "Un alto nivel de rapport se caracteriza por un alto grado de atención mutua e implicación, una actitud positiva y cálida y una elevada coordinación comportamental.",
+    "id": 38
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Ambiente, rapport y habilidades",
+    "q": "¿Cómo se clasifica la observación que se realiza durante una entrevista psicológica?",
+    "opts": [
+      "No sistematizada y no controlada, aunque ocasionalmente apoyada en escalas de estimación.",
+      "Sistemática y altamente controlada en laboratorio.",
+      "Indirecta y retrospectiva a través de vídeos grabados por terceros.",
+      "Estructurada exclusivamente mediante muestreo de tiempo instantáneo."
+    ],
+    "ans": 0,
+    "exp": "Según los apuntes base (p. 66), la observación que se lleva a cabo en la entrevista es no sistematizada y no controlada, aunque en algunos casos pueden utilizarse escalas de estimación (p. ej., cooperación, estado de ánimo).",
+    "id": 39
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Ambiente, rapport y habilidades",
+    "q": "¿De qué marco o modelo provienen principalmente las aportaciones clásicas sobre las características actitudinales de un buen entrevistador?",
+    "opts": [
+      "Del modelo conductual radical.",
+      "Del modelo psicométrico clásico.",
+      "Del modelo fenomenológico.",
+      "Del modelo neuropsicológico experimental."
+    ],
+    "ans": 2,
+    "exp": "Los apuntes base (p. 66) señalan que, en términos generales, los autores que han estudiado las características de un buen entrevistador se sitúan dentro del modelo fenomenológico.",
+    "id": 40
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Ambiente, rapport y habilidades",
+    "q": "¿Qué actitud del entrevistador se describe en la presentación como «aceptación incondicional» y «ver al otro desde sí mismo y no desde nuestra perspectiva»?",
+    "opts": [
+      "Competencia.",
+      "Empatía.",
+      "Calidez.",
+      "Ética profesional."
+    ],
+    "ans": 1,
+    "exp": "La diapositiva 27 vincula explícitamente la empatía con la aceptación incondicional, el esfuerzo por ponerse en el lugar del otro, no juzgar y verlo desde sí mismo.",
+    "id": 41
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Ambiente, rapport y habilidades",
+    "q": "En el ámbito de las habilidades de escucha, ¿qué significa mantener una «baja reactividad verbal»?",
+    "opts": [
+      "Mantener una latencia prolongada (unos segundos) desde que termina de hablar el paciente hasta que interviene el entrevistador.",
+      "Responder inmediatamente tras cada pausa para evitar que el paciente se sienta solo.",
+      "Utilizar un tono de voz extremadamente bajo y monótono durante toda la sesión.",
+      "Interrumpir al paciente cuando se desvía mínimamente del guion prefijado."
+    ],
+    "ans": 0,
+    "exp": "La reactividad es el tiempo que tarda en contestar el entrevistador tras intervenir el paciente. La baja reactividad (latencia prolongada) reduce las interrupciones y favorece que el evaluado siga hablando.",
+    "id": 42
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Ambiente, rapport y habilidades",
+    "q": "¿Qué estrategia verbal de manejo de la comunicación ejemplifica la frase: «Entonces usted cree que el problema de su hijo viene del acoso que sufrió en el colegio»?",
+    "opts": [
+      "Autorrevelación.",
+      "Pregunta guiada.",
+      "Dar la palabra.",
+      "Interpretación."
+    ],
+    "ans": 3,
+    "exp": "La diapositiva 35 define la interpretación como establecer causas y consecuencias de los hechos narrados y pone exactamente ese ejemplo.",
+    "id": 43
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Ambiente, rapport y habilidades",
+    "q": "¿Qué tipo de pregunta estratégica ejemplifica: «Al inicio de la sesión, usted me indicó que no podía más con la situación que se vivía en su casa. Dígame ahora…»?",
+    "opts": [
+      "Pregunta de confrontación.",
+      "Pregunta de sondeo.",
+      "Pregunta con encabezamiento.",
+      "Pregunta clarificadora."
+    ],
+    "ans": 2,
+    "exp": "Las preguntas con encabezamiento enmarcan primero un dato o conducta en su contexto previo y a continuación formulan la pregunta (diapositiva 36).",
+    "id": 44
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Garantías, sesgos y registro",
+    "q": "¿Qué tipo de validez es la que más se ha intentado comprobar en la entrevista psicológica, utilizando habitualmente el diagnóstico como referente?",
+    "opts": [
+      "Validez ecológica.",
+      "Validez aparente.",
+      "Validez de criterio.",
+      "Validez discriminante de ítems."
+    ],
+    "ans": 2,
+    "exp": "Según los apuntes base (p. 68), la validez más investigada en la entrevista es la validez de criterio, empleando como criterio el diagnóstico y correlacionándolo con el obtenido mediante otras técnicas; la correlación aumenta con sistemas más estructurados.",
+    "id": 45
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Garantías, sesgos y registro",
+    "q": "¿Qué conjunto de medidas recomiendan los apuntes base específicamente para incrementar la FIABILIDAD de la entrevista?",
+    "opts": [
+      "Usar racimos de preguntas, especificar temporalmente las preguntas y preguntar por indicadores observables de conducta.",
+      "Improvisar las preguntas según el estado de ánimo, usar términos abstractos y evitar delimitar el tiempo.",
+      "Emplear únicamente preguntas abiertas y registrar los datos al final de la jornada de memoria.",
+      "Asegurar la confidencialidad, dar instrucciones y neutralizar tendencias de respuesta."
+    ],
+    "ans": 0,
+    "exp": "Los apuntes base (p. 69) distinguen las medidas para fiabilidad (racimos de preguntas, especificidad temporal e indicadores observables) de las de validez (instrucciones, lenguaje comprensible, indicadores observables, neutralizar tendencias de respuesta, confidencialidad y evitar sugerencias).",
+    "id": 46
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Garantías, sesgos y registro",
+    "q": "Para mejorar específicamente la OBJETIVIDAD de la entrevista, los apuntes base recomiendan:",
+    "opts": [
+      "Estructurar preguntas y respuestas, usar categorías claramente definidas, ordenar esquemáticamente las respuestas y estar entrenado en la recogida de datos.",
+      "Eliminar cualquier categoría previa para captar de forma holística el discurso del cliente.",
+      "Realizar entrevistas libres de más de dos horas con varios terapeutas a la vez.",
+      "Evitar el entrenamiento previo del entrevistador para mantener una mirada ingenua."
+    ],
+    "ans": 0,
+    "exp": "Para asegurar mayor objetividad (p. 68), se recomienda estructurar preguntas y respuestas, utilizar categorías claramente definidas, ordenar las respuestas de forma esquemática y contar con entrenamiento en la recogida de datos.",
+    "id": 47
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Garantías, sesgos y registro",
+    "q": "¿Cuál de las siguientes situaciones constituye una fuente directa de error o sesgo en la entrevista psicológica?",
+    "opts": [
+      "Utilizar preguntas abiertas al comienzo e ir cerrando progresivamente la exploración.",
+      "Adivinar o adelantar lo que va a decir el evaluado y emitir sugerencias que induzcan su respuesta.",
+      "Mantener una latencia prolongada antes de intervenir tras la respuesta del paciente.",
+      "Comprobar que la información es consistente entre los distintos apartados de la entrevista."
+    ],
+    "ans": 1,
+    "exp": "Adivinar o adelantar el discurso, sugerir respuestas, la alta reactividad, la flexibilidad no controlada y la interferencia emocional del entrevistador constituyen fuentes de error/sesgo que deterioran la validez de los datos.",
+    "id": 48
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Garantías, sesgos y registro",
+    "q": "¿Qué patrón de duración habitual señalan los apuntes base para una entrevista clínica?",
+    "opts": [
+      "20 minutos en una única sesión breve.",
+      "Una hora como patrón habitual, pudiendo requerir dos sesiones de una hora para completar un esquema clínico exhaustivo.",
+      "Tres horas seguidas sin pausas para evitar la pérdida de rapport.",
+      "No existe ningún patrón temporal orientativo en ningún contexto."
+    ],
+    "ans": 1,
+    "exp": "Los apuntes base (p. 69) indican que usualmente se establece una hora como patrón, aunque en ocasiones se desarrollan dos sesiones de una hora para completar un esquema completo de entrevista clínica.",
+    "id": 49
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Garantías, sesgos y registro",
+    "q": "Respecto a los métodos de registro de la información, ¿qué ventaja e inconveniente principal caracteriza respectivamente a «lápiz y papel» y a «ordenador»?",
+    "opts": [
+      "Lápiz y papel aporta inmediatez y favorece la escucha activa; el ordenador implica mayor distanciamiento por la barrera física del soporte.",
+      "Lápiz y papel no altera en absoluto la interacción; el ordenador es el método recomendado por su cercanía emocional.",
+      "Lápiz y papel está prohibido por el Código Deontológico; el ordenador garantiza la captura fiel del lenguaje no verbal.",
+      "Ambos métodos eliminan el consentimiento previo del evaluado por considerarse meros apoyos internos."
+    ],
+    "ans": 0,
+    "exp": "Según los apuntes base (p. 69), en general se aconseja el registro con lápiz y papel por su inmediatez y porque favorece la escucha activa; el ordenador supone mayor distanciamiento por el soporte físico. La grabación audiovisual es la que menos altera la interacción, pero requiere permiso y se rige por el Código Deontológico.",
+    "id": 50
+  }
+];
+    const BLOCKS = ["Todos", "Concepto y proceso", "Clasificación y variables", "Entrevista inicial y fases", "Biográfica, diagnóstica y devolución", "Ambiente, rapport y habilidades", "Garantías, sesgos y registro"];
+    const EXAM_DURATION = 2700;
+
+    let currentBlock = 'Todos';
+    let reviewMistakesMode = false;
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let answers = {};
+    let timerRemaining = EXAM_DURATION;
+    let timerInterval = null;
+    let timerStarted = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnFinish = document.getElementById('btn-finish');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+    const elBtnTimer = document.getElementById('btn-timer');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      elBtnTimer.className = 'pill';
+      if (timerRemaining <= 0) {
+        elBtnTimer.classList.add('timer-done');
+        elBtnTimer.textContent = '⏱ 00:00 · Tiempo';
+        return;
+      }
+      if (timerInterval !== null) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)}`;
+        return;
+      }
+      if (timerStarted) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)} · Pausa`;
+      } else {
+        elBtnTimer.textContent = `⏱ ${formatTime(EXAM_DURATION)} · Iniciar`;
+      }
+    }
+
+    function pauseTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        updateTimerUI();
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRemaining = EXAM_DURATION;
+      timerStarted = false;
+      updateTimerUI();
+    }
+
+    elBtnTimer.onclick = () => {
+      if (timerRemaining <= 0) return;
+      if (timerInterval !== null) {
+        pauseTimer();
+      } else {
+        timerStarted = true;
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            if (timerRemaining === 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+            }
+            updateTimerUI();
+          }
+        }, 1000);
+        updateTimerUI();
+      }
+    };
+
+    function calcScore(list) {
+      const answered = list.filter(q => answers[q.id] !== undefined);
+      const correct = answered.filter(q => answers[q.id] === q.ans).length;
+      const wrong = answered.length - correct;
+      const unanswered = list.length - answered.length;
+      const net = correct - wrong / 3;
+      const grade = list.length ? Math.max(0, (net / list.length) * 10) : 0;
+      return { answered, correct, wrong, unanswered, net, grade };
+    }
+
+    function getMistakes() {
+      return QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.ans);
+    }
+
+    function updateStats() {
+      const targetList = reviewMistakesMode ? deck : (currentBlock === 'Todos' ? QUESTIONS : QUESTIONS.filter(q => q.block === currentBlock));
+      const { answered, correct, grade } = calcScore(targetList);
+      elScore.textContent = `Aciertos: ${correct}/${answered.length} · Nota: ${grade.toFixed(2)}/10`;
+
+      const mistakes = getMistakes();
+      if (mistakes.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar fallos (${mistakes.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      BLOCKS.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const chosen = answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const letters = ['a', 'b', 'c', 'd'];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      const label = q.tema && q.block !== q.tema ? `${q.tema} · ${q.block}` : q.block;
+      meta.innerHTML = `<span>Bloque: <strong>${label}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+        let cls = 'opt-btn';
+        if (isAnswered) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        btn.className = cls;
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'opt-letter';
+        letterSpan.textContent = `${letters[i]})`;
+        const textSpan = document.createElement('span');
+        textSpan.textContent = optText;
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+        btn.onclick = () => {
+          answers[q.id] = i;
+          render();
+        };
+        optsWrap.appendChild(btn);
+      });
+      card.appendChild(optsWrap);
+
+      if (isAnswered) {
+        const ok = chosen === q.ans;
+        const fb = document.createElement('div');
+        fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+        const strong = document.createElement('strong');
+        strong.textContent = ok ? 'Correcta.' : `Incorrecta (era la ${letters[q.ans]}).`;
+        fb.appendChild(strong);
+        fb.appendChild(document.createTextNode(' ' + q.exp));
+        card.appendChild(fb);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      pauseTimer();
+      const { answered, correct, wrong, unanswered, net, grade } = calcScore(deck);
+      const mistakesInDeck = answered.filter(q => answers[q.id] !== q.ans);
+      const elapsedSec = EXAM_DURATION - timerRemaining;
+      const elapsedLine = timerStarted
+        ? `<p style="font-size:0.88rem;color:#1b4965;margin-bottom:0.85rem;"><strong>Tiempo empleado:</strong> ${formatTime(elapsedSec)} de 45:00</p>`
+        : '';
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+            <strong style="font-size:1.08rem;">Resultado (${reviewMistakesMode ? 'Repaso de fallos' : currentBlock})</strong>
+            <span class="score-pill" style="font-size:1.05rem;font-weight:600;">Nota: ${grade.toFixed(2)} / 10</span>
+          </div>
+          <p style="font-size:0.93rem;color:#444;margin-bottom:0.45rem;">
+            <strong>Aciertos:</strong> ${correct} (+1) &nbsp;|&nbsp;
+            <strong>Fallos:</strong> ${wrong} (-1/3) &nbsp;|&nbsp;
+            <strong>Sin responder:</strong> ${unanswered} (0)
+          </p>
+          <p style="font-size:0.88rem;color:#666;margin-bottom:${timerStarted ? '0.45rem' : '1rem'};">
+            Puntuación neta: ${net.toFixed(2)} de ${deck.length} preguntas (${correct} − ${wrong}/3). Nota proporcional sobre 10.
+          </p>
+          ${elapsedLine}
+          <div class="pill-group">
+            ${mistakesInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${mistakesInDeck.length} fallo(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = mistakesInDeck;
+          mistakesInDeck.forEach(q => delete answers[q.id]);
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnFinish.onclick = () => { renderSummary(); };
+    elBtnMistakes.onclick = () => {
+      const m = getMistakes();
+      if (!m.length) return;
+      reviewMistakesMode = true;
+      deck = [...m];
+      m.forEach(q => delete answers[q.id]);
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      answers = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      resetTimer();
+      render();
+    };
+
+    updateTimerUI();
+    render();
+  </script>
+</body>
+</html>

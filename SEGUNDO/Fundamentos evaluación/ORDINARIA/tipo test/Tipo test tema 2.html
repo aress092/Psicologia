@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipo test Tema 2 — Concepto y modelos — Fundamentos de Evaluación | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../src/style.css?v=2" />
+  <style>
+    .quiz-shell {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .quiz-header {
+      margin-bottom: 1.25rem;
+    }
+    .quiz-header h1 {
+      font-size: 1.75rem;
+      margin: 0.4rem 0 0.25rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 0.85rem;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: #fff;
+      color: #444;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .pill:hover {
+      border-color: #1b4965;
+      color: #1b4965;
+    }
+    .pill.active {
+      background: #1b4965;
+      border-color: #1b4965;
+      color: #fff;
+      font-weight: 500;
+    }
+    .score-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      background: #f0f6fa;
+      color: #1b4965;
+      border: 1px solid #cfe0ec;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e9eef2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #1b4965;
+      transition: width 0.2s ease;
+    }
+    .q-card {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #666;
+      margin-bottom: 0.6rem;
+    }
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.13);
+      background: #fcfbfa;
+      color: #222;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      font-family: inherit;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: #1b4965;
+      background: #f4f9fc;
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-btn.correct {
+      border-color: #1e7e34;
+      background: #edf7ef;
+      color: #155724;
+      font-weight: 500;
+    }
+    .opt-btn.wrong {
+      border-color: #c82333;
+      background: #fdf0f1;
+      color: #721c24;
+    }
+    .opt-btn.dimmed {
+      opacity: 0.6;
+    }
+    .opt-letter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .feedback {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      border: 1px solid;
+    }
+    .feedback.ok {
+      background: #edf7ef;
+      border-color: #b7dfb9;
+      color: #155724;
+    }
+    .feedback.ko {
+      background: #fdf0f1;
+      border-color: #f1b8be;
+      color: #721c24;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #1b4965;
+      color: #fff;
+      border: 1px solid #1b4965;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .btn-warn {
+      background: #fff8e7;
+      color: #8a5a00;
+      border: 1px solid #d99b26;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .pill.timer-running {
+      background: #f0f6fa;
+      border-color: #1b4965;
+      color: #1b4965;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-warn {
+      background: #fff8e7;
+      border-color: #d99b26;
+      color: #8a5a00;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-done {
+      background: #fdf0f1;
+      border-color: #c82333;
+      color: #721c24;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a tipo test
+    </a>
+
+    <header class="quiz-header">
+      <h1>Tipo test Tema 2 — Concepto y modelos de evaluación psicológica</h1>
+      <p class="subtitle">50 preguntas tipo examen · 45 min (4 alternativas · acierto +1 · fallo resta 1/3 proporcional)</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Aciertos: 0/0 · Nota: 0.00/10</span>
+        <button id="btn-timer" type="button" class="pill" title="Iniciar o pausar temporizador de 45 minutos">⏱ 45:00 · Iniciar</button>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 50</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar fallos (0)</button>
+        <button id="btn-finish" type="button" class="pill">Finalizar</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "tema": "Tema 2",
+    "block": "Modelos psicodinámico, PDI y humanista",
+    "q": "¿Qué tres modelos han ejercido históricamente el mayor peso e influencia en la configuración de la Evaluación Psicológica?",
+    "opts": [
+      "El modelo médico, el modelo de rasgos y el modelo conductual",
+      "El modelo psicoanalítico, el modelo humanista y el cognitivo",
+      "El modelo médico, el psicoanalítico y el fenomenológico",
+      "El modelo de rasgos, el humanista y el de procesamiento de la información"
+    ],
+    "ans": 0,
+    "exp": "Según los apuntes base del Tema 2, aunque todos los modelos aportan conceptos o técnicas, los tres más influyentes históricamente en la Evaluación Psicológica han sido el médico, el de rasgos (psicométrico) y el conductual; el psicoanálisis, el humanismo y el enfoque cognitivo han tenido una influencia colateral.",
+    "id": 1
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos psicodinámico, PDI y humanista",
+    "q": "Según Irvin Yalom (citado en las diapositivas oficiales de 2026), la frase «Hay tantas explicaciones como sistemas explicativos» subraya que el modelo teórico del evaluador determina:",
+    "opts": [
+      "Exclusivamente la puntuación directa que se obtiene en los tests estandarizados",
+      "Cómo entiende la conducta, el objetivo de la evaluación y las técnicas elegidas",
+      "La obligatoriedad de utilizar únicamente entrevistas no directivas en clínica",
+      "El diagnóstico nosológico oficial según los criterios de la CIE y el DSM"
+    ],
+    "ans": 1,
+    "exp": "Las diapositivas oficiales de 2026 señalan que detrás de cada evaluador hay un modelo que guía su labor, determinando qué entiende por conducta (causa/mantenimiento), el objetivo evaluativo y las técnicas empleadas.",
+    "id": 2
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos psicodinámico, PDI y humanista",
+    "q": "En el modelo psicoanalítico, ¿cuál es el supuesto principal sobre la causa de los trastornos del comportamiento?",
+    "opts": [
+      "Derivan únicamente de contingencias ambientales actuales de refuerzo y castigo",
+      "Se explican por una relación lineal directa con lesiones cerebrales o defectos genéticos",
+      "Son manifestaciones de alteraciones internas de origen intrapsíquico establecidas en la infancia",
+      "Surgen por la falta de congruencia entre las aptitudes cognitivas y el grupo normativo"
+    ],
+    "ans": 2,
+    "exp": "Para el psicoanálisis freudiano, la conducta normal y anormal está determinada por factores intrapsíquicos subjetivos (inconscientes) establecidos en la infancia; el presente solo puede comprenderse conociendo el pasado.",
+    "id": 3
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos psicodinámico, PDI y humanista",
+    "q": "¿Por qué afirmó Freud que el determinismo psicológico inconsciente generó un gran escándalo en su época?",
+    "opts": [
+      "Porque desmontaba la idea de que el ser humano puede conocerse plenamente a sí mismo",
+      "Porque prohibía el uso de entrevistas clínicas y exigía baterías neuropsicológicas",
+      "Porque equiparaba la enfermedad mental con una infección biológica hereditaria",
+      "Porque defendía que las conductas humanas son completamente aleatorias y sin meta"
+    ],
+    "ans": 0,
+    "exp": "Las diapositivas 2026 y los apuntes base destacan que la existencia del inconsciente desmontaba la idea tradicional de que el ser humano es capaz de conocerse plena y racionalmente a sí mismo.",
+    "id": 4
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos psicodinámico, PDI y humanista",
+    "q": "En la evaluación psicoanalítica, ¿qué relación existe entre la evaluación y el tratamiento?",
+    "opts": [
+      "Primero se aplica un programa preventivo y la evaluación solo mide su eficacia final",
+      "Son fases estrictamente separadas y sin relación funcional entre sí, igual que en rasgos",
+      "La evaluación concluye al emitir una etiqueta DSM y se deriva a tratamiento farmacológico",
+      "No se diferencian, pues el descubrimiento de lo intrapsíquico es ya el inicio de la terapia"
+    ],
+    "ans": 3,
+    "exp": "En el modelo psicoanalítico, evaluación y tratamiento forman parte del mismo proceso: analizar el equilibrio entre ello, yo y superyó, defensas y conflictos latentes es inseparable de la intervención terapéutica.",
+    "id": 5
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos psicodinámico, PDI y humanista",
+    "q": "¿Qué autor y año se citan en las diapositivas oficiales de 2026 para aportar evidencias neurobiológicas a ciertos supuestos freudianos frente a la crítica de falta de cientificidad?",
+    "opts": [
+      "McReynolds (1971), con «Advances in Psychological Assessment»",
+      "Rorschach (1921), con la obra «Psychodiagnostik»",
+      "Kraepelin (1890), con el manual de psiquiatría clínica",
+      "Roh (2006), con el artículo «Mecanismos del inconsciente»"
+    ],
+    "ans": 3,
+    "exp": "Las diapositivas de 2026 matizan la crítica clásica de «no científico» señalando que en 2006 Roh publicó «Mecanismos del inconsciente», donde aporta evidencias desde la neurobiología a determinados supuestos freudianos.",
+    "id": 6
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos psicodinámico, PDI y humanista",
+    "q": "¿En qué perfil de personas señalan los propios psicoanalistas que su modelo de evaluación obtiene mejores resultados?",
+    "opts": [
+      "Personas sin malestar subjetivo sometidas únicamente a selección laboral masiva",
+      "Adultos mayores con psicosis grave y escasa capacidad de introspección verbal",
+      "Niños pequeños en fase preverbal con déficits motores y sensoriales profundos",
+      "Jóvenes, sin psicopatología severa, con elevada ansiedad y buen nivel educativo"
+    ],
+    "ans": 3,
+    "exp": "Según los apuntes base del Tema 2, los propios psicoanalistas reconocen limitaciones de aplicabilidad: los mejores resultados se obtienen cuando concurren ausencia de psicopatología severa, juventud, elevado grado de ansiedad y buen nivel educativo.",
+    "id": 7
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos psicodinámico, PDI y humanista",
+    "q": "En el modelo del procesamiento de la información (diapositivas 2026), ¿cuál es el objetivo principal de la evaluación psicológica?",
+    "opts": [
+      "Establecer una etiqueta diagnóstica biológica mediante baterías neuropsicológicas",
+      "Determinar la posición normativa del sujeto en rasgos estables de personalidad",
+      "Identificar los mecanismos de defensa frente a traumas infantiles inconscientes",
+      "Analizar los procesos cognitivos que lleva a cabo un sujeto al realizar una tarea"
+    ],
+    "ans": 3,
+    "exp": "Partiendo de la analogía mente-ordenador y considerando la mente como un evento real susceptible de estudio, este modelo busca analizar los procesos cognitivos que sigue el sujeto para dar una respuesta.",
+    "id": 8
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos psicodinámico, PDI y humanista",
+    "q": "¿Qué antecedentes teóricos nutren el modelo fenomenológico o humanista formulado por Carl Rogers?",
+    "opts": [
+      "El aprendizaje operante de Skinner y la psicometría factorial de Spearman",
+      "La psicología individual de Adler y las posturas holísticas de la Gestalt",
+      "La nosología orgánica de Kraepelin y el conductismo paradigmático de Staats",
+      "El asociacionismo experimental y la teoría de respuesta al ítem contemporánea"
+    ],
+    "ans": 1,
+    "exp": "Los apuntes base señalan como antecedentes del modelo humanista la psicología individual de Alfred Adler (variables personales) y la psicología de la Gestalt (conducta como un todo), junto a autores posteriores como Maslow y Kelly.",
+    "id": 9
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos psicodinámico, PDI y humanista",
+    "q": "¿Cuál de las siguientes técnicas corresponde específicamente al modelo fenomenológico o humanista?",
+    "opts": [
+      "La clasificación Q de Stephenson, las rejillas y la entrevista centrada en la persona",
+      "Las técnicas proyectivas de manchas de tinta orientadas a descifrar conflictos del ello",
+      "Los registros psicofisiológicos de activación autónoma y el análisis funcional operante",
+      "Los tests psicométricos normativos diseñados para la predicción respuesta-respuesta"
+    ],
+    "ans": 0,
+    "exp": "El modelo humanista propone técnicas subjetivas (clasificación Q de Stephenson, técnica Q de autoconcepto de Fierro, técnicas de rejilla, análisis de contenido y escalas de estimación), además de entrevista no directiva centrada en la persona, observación y auto-observación.",
+    "id": 10
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos médico y de rasgos",
+    "q": "¿Qué característica histórica distingue al modelo médico respecto al resto de los modelos psicológicos?",
+    "opts": [
+      "Es el único modelo precientífico que traspasa la barrera del cientificismo y llega hasta hoy",
+      "Surgió en la década de 1980 tras la reunión española de profesores de evaluación",
+      "Fue el primer paradigma en rechazar el concepto de enfermedad y las clasificaciones clínicas",
+      "Nació dentro de la psicología diferencial europea para medir la inteligencia normal"
+    ],
+    "ans": 0,
+    "exp": "Impulsado por Kraepelin a finales del siglo XIX y principios del XX, el modelo médico es el más antiguo de los «científicos» y el único modelo precientífico que supera esa transición hasta la actualidad.",
+    "id": 11
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos médico y de rasgos",
+    "q": "¿Cuál es la secuencia correcta de postulados básicos del modelo médico clásico?",
+    "opts": [
+      "Rasgo interno → predicción normativa → pronóstico farmacológico → modificación ambiental",
+      "Síntomas → análisis funcional ambiental → terapia cognitiva → evaluación normativa",
+      "Conflicto infantil → diagnóstico diferencial → técnicas proyectivas → clasificación R-R",
+      "Etiología orgánica → síntomas/cuadro clínico → diagnóstico/pronóstico → tratamiento biológico"
+    ],
+    "ans": 3,
+    "exp": "En el modelo médico, una causa orgánica produce síntomas que conforman un cuadro clínico; su agrupación permite el diagnóstico y pronóstico, culminando en el tratamiento biológico orientado a la etiología.",
+    "id": 12
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos médico y de rasgos",
+    "q": "¿Cómo interpretan las pruebas y los casos el modelo médico?",
+    "opts": [
+      "Evalúan exclusivamente la experiencia subjetiva del cliente mediante auto-observación",
+      "Valoran las respuestas según el contexto situacional y con grupos normativos de sanos",
+      "Interpretan cada ítem como una muestra observable directa de contingencias operantes",
+      "Valoran las respuestas asituacionalmente y estudian los casos intraindividualmente"
+    ],
+    "ans": 3,
+    "exp": "Según los apuntes base, en el modelo médico las respuestas a las pruebas (tests, baterías neuropsicológicas, observación, autoinformes) se valoran asituacionalmente (estables y generales) y los casos se estudian de forma intraindividual para el diagnóstico diferencial.",
+    "id": 13
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos médico y de rasgos",
+    "q": "¿Qué crítica de tipo actitudinal y qué evolución actual se destacan sobre el modelo médico en las diapositivas de 2026?",
+    "opts": [
+      "La ausencia total de diagnósticos diferenciales y su fusión con el conductismo radical",
+      "El exceso de subjetivismo empático y su evolución hacia la clasificación Q de Stephenson",
+      "La actitud pasiva derivada de «enfermedad mental» y su evolución hacia el modelo diátesis-estrés",
+      "El uso exclusivo de técnicas proyectivas y su evolución hacia el análisis de sueños"
+    ],
+    "ans": 2,
+    "exp": "Además del reduccionismo biológico (citando a Marino Pérez-Álvarez), se critica que asumir la etiqueta de enfermedad mental favorece una actitud pasiva. En la actualidad el modelo evoluciona hacia el modelo diátesis-estrés (vulnerabilidad biológica + condiciones ambientales).",
+    "id": 14
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos médico y de rasgos",
+    "q": "¿Qué tipo de conducta constituye el objeto preferente del modelo médico frente al modelo de rasgos?",
+    "opts": [
+      "El médico se centra solo en la conducta anormal; el de rasgos se centra en la conducta normal",
+      "El médico se centra solo en la conducta normal; el de rasgos solo en la patología severa",
+      "Ambos modelos excluyen la conducta normal y únicamente estudian trastornos orgánicos",
+      "Ambos modelos rechazan las categorías estables y solo analizan procesos inconscientes"
+    ],
+    "ans": 0,
+    "exp": "El modelo médico se interesa exclusivamente por la conducta alterada/anormal (para diagnosticarla y curarla), mientras que el modelo de rasgos se centra fundamentalmente en la conducta normal (personalidad e inteligencia).",
+    "id": 15
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos médico y de rasgos",
+    "q": "¿Qué significa que el modelo de rasgos realice una predicción «respuesta-respuesta» (R-R)?",
+    "opts": [
+      "Prever la conducta futura desde la actual gracias a la estabilidad del rasgo",
+      "Establecer relaciones causales directas manipulando estímulos ambientales externos",
+      "Asociar cada sueño manifiesto con un conflicto latente de la primera infancia",
+      "Evaluar la eficacia de un programa comparando un pretest y un postest grupal"
+    ],
+    "ans": 0,
+    "exp": "Al asumir que el rasgo es estable en el tiempo, asituacional y dimensional, el modelo correlacional o de rasgos infiere la conducta futura a partir de las respuestas actuales en tests psicométricos (predicción R-R).",
+    "id": 16
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos médico y de rasgos",
+    "q": "En el estudio de la inteligencia desde el modelo de rasgos, ¿qué autor representa clásicamente la postura monofactorial europea?",
+    "opts": [
+      "Hermann Rorschach, creador del test psicodiagnóstico de manchas de tinta",
+      "Arthur Staats, proponente de los repertorios básicos de conducta aprendidos",
+      "Carl Rogers, iniciador de la entrevista no directiva centrada en la persona",
+      "Charles Spearman (1927), defensor de un único factor general de capacidad"
+    ],
+    "ans": 3,
+    "exp": "Los apuntes base distinguen las posturas monofactoriales europeas de inteligencia, cuyo máximo representante es Spearman (1927), frente a las multifactoriales americanas y las posteriores teorías bifactoriales y jerárquicas.",
+    "id": 17
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos médico y de rasgos",
+    "q": "¿Cuál de los siguientes constituye una de las críticas clásicas más relevantes dirigidas al modelo de rasgos desde los años sesenta?",
+    "opts": [
+      "Exige manipular experimentalmente las variables del entorno en todos los sujetos",
+      "Carece de fiabilidad psicométrica y rechaza por completo el enfoque cuantitativo normativo",
+      "No informa sobre los tratamientos idóneos ni explica los procesos causales interindividuales",
+      "Resulta imposible de falsar según los criterios científicos propuestos por Karl Popper"
+    ],
+    "ans": 2,
+    "exp": "Al modelo de rasgos se le critica su enfoque interindividual no explicativo, confundir descripción con interpretación y no informar sobre el tratamiento. En cambio, su defensa señala que sí es falsable (Popper), económico, fiable y posee validez predictiva.",
+    "id": 18
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos médico y de rasgos",
+    "q": "¿Qué desarrollo psicométrico probabilístico se cita en los apuntes como actualización vigente del modelo de rasgos?",
+    "opts": [
+      "La técnica Q de autoconcepto diseñada dentro del enfoque humanista por Fierro",
+      "El análisis funcional operante de tres términos desarrollado por B. F. Skinner",
+      "La Teoría de Respuesta al Ítem (TRI), basada en la función característica del ítem",
+      "La teoría psicoanalítica de la transferencia y contratransferencia bidireccional"
+    ],
+    "ans": 2,
+    "exp": "En la actualidad el modelo de rasgos se renueva mediante modelos probabilísticos como la Teoría de Respuesta al Ítem (TRI) para estimar la puntuación verdadera, así como con la incorporación de modelos de procesamiento en la interpretación de tests.",
+    "id": 19
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos médico y de rasgos",
+    "q": "¿Por qué se formulan de manera general los ítems de los tests psicométricos del modelo de rasgos?",
+    "opts": [
+      "Porque están diseñados para medir exclusivamente el nivel IV de inferencia simbólica",
+      "Porque solo buscan registrar la frecuencia exacta de una conducta en clase durante 45 minutos",
+      "Porque permiten al paciente interpretar libremente su propio crecimiento sin baremos",
+      "Porque se asume que el rasgo es asituacional y no se contempla el influjo de variables situacionales"
+    ],
+    "ans": 3,
+    "exp": "Según los apuntes base, los ítems de los tests del modelo de rasgos se redactan de forma general sin atender a variables situacionales específicas, en coherencia con el supuesto de que los rasgos son estables y asituacionales.",
+    "id": 20
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos conductuales y Staats",
+    "q": "¿Qué obra marca el surgimiento del conductismo radical y el esquema estímulo-conducta-consecuencia?",
+    "opts": [
+      "«Ciencia y Conducta Humana» (B. F. Skinner, 1953)",
+      "«Personality Assessment» (Walter Mischel, 1968)",
+      "«Assessment of Men» (Ejército de EE. UU., 1948)",
+      "«Psychodiagnostik» (Hermann Rorschach, 1921)"
+    ],
+    "ans": 0,
+    "exp": "El conductismo radical nace al aplicar los principios del aprendizaje operante a la explicación de la conducta, recogido por primera vez en la obra de B. F. Skinner de 1953.",
+    "id": 21
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos conductuales y Staats",
+    "q": "En el ejemplo de la rabieta del niño en el supermercado desde el conductismo radical (diapositivas 2026), ¿qué papel juega el temperamento o las expectativas del niño?",
+    "opts": [
+      "Se interpretan como signo de un rasgo interno estable de personalidad",
+      "Se evalúan mediante autoinformes como variable mediacional fundamental",
+      "No se consideran relevantes porque no son variables directamente observables",
+      "Se abordan como un conflicto simbólico inconsciente frente a la madre"
+    ],
+    "ans": 2,
+    "exp": "Desde el conductismo radical, únicamente importan el antecedente ambiental, la conducta observable (tirarse al suelo, gritar, patalear, llorar) y la consecuencia (ceder o ignorar); cualquier variable no observable queda excluida.",
+    "id": 22
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos conductuales y Staats",
+    "q": "¿Cuál es la principal aportación positiva reconocida al conductismo radical en Evaluación Psicológica?",
+    "opts": [
+      "Elaborar el manual diagnóstico DSM y estandarizar la historia clínica médica",
+      "Introducir el rigor metodológico y la observación directa y rigurosa de la conducta",
+      "Impulsar la psicometría clásica y la comparación normativa con grupos amplios",
+      "Fomentar la empatía y la aceptación incondicional en la relación evaluadora"
+    ],
+    "ans": 1,
+    "exp": "Frente a la crítica de reduccionismo por ignorar lo no observable, tanto las diapositivas 2026 como los apuntes base destacan que el conductismo radical introdujo el rigor metodológico y la observación directa rigurosa en la evaluación.",
+    "id": 23
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos conductuales y Staats",
+    "q": "En los modelos conductuales mediacionales, ¿qué autores proponen la secuencia E–O–R–K–C (añadiendo contingencia)?",
+    "opts": [
+      "Kanfer y Philips (1970)",
+      "Goldfried y Sprafkin (1976)",
+      "Sundberg, Tyler y Taplin (1973)",
+      "Binet y Simon (1905)"
+    ],
+    "ans": 0,
+    "exp": "Los apuntes base distinguen la fórmula de Kanfer y Philips (1970): estímulo–organismo–respuesta–contingencia–consecuencia, frente a la de Goldfried y Sprafkin (1976): estímulo–organismo–respuesta–consecuencia.",
+    "id": 24
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos conductuales y Staats",
+    "q": "Según el triple sistema de respuesta de Lang evaluado por el modelo mediacional y la evaluación conductual, ¿cuáles son los tres niveles de conducta?",
+    "opts": [
+      "Inconsciente, preconsciente y consciente",
+      "Cognitiva, motora y fisiológica",
+      "Molar, molecular y endógena",
+      "Predisponente, distal y precipitante"
+    ],
+    "ans": 1,
+    "exp": "Siguiendo a Lang, la respuesta conductual se operacionaliza y evalúa en tres sistemas: cognitivo (autoinformes/auto-observación), motor (observación) y fisiológico (técnicas psicofisiológicas).",
+    "id": 25
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos conductuales y Staats",
+    "q": "En el ejemplo de la rabieta desde el modelo mediacional (diapositivas 2026), si la madre termina comprando las galletas, ¿qué se refuerza?",
+    "opts": [
+      "Únicamente el antecedente ambiental de ver la caja de galletas en el pasillo",
+      "Exclusivamente la activación fisiológica, sin afectar a las expectativas futuras",
+      "Tanto la conducta motora de rabieta como la expectativa «si insisto, lo consigo»",
+      "La resolución simbólica de un conflicto inconsciente ligado a la figura materna"
+    ],
+    "ans": 2,
+    "exp": "Las diapositivas de 2026 explican que al ceder la madre en el modelo mediacional se refuerzan conjuntamente la conducta motora observable y la variable mediacional (expectativa de logro por insistencia).",
+    "id": 26
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos conductuales y Staats",
+    "q": "¿Qué rasgo distingue al modelo cognitivo-conductual (años 70) respecto al mediacional en su forma de concebir el ambiente?",
+    "opts": [
+      "Excluye toda percepción subjetiva y mide únicamente estímulos físicos manipulables",
+      "Se centra en el ambiente percibido, que depende de creencias, pensamientos y expectativas",
+      "Define el ambiente como el conjunto de traumas ocurridos antes de los tres años",
+      "Equipara el ambiente exclusivamente con la predisposición genética o biológica"
+    ],
+    "ans": 1,
+    "exp": "Las diapositivas 2026 resaltan el «ambiente percibido» (creencias, pensamientos automáticos, expectativas) en interacción recíproca con la conducta emocional y motora; las técnicas clave son auto-observación, autorregistros y autoinformes.",
+    "id": 27
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos conductuales y Staats",
+    "q": "En el modelo cognitivo-conductual, ¿en qué consisten las denominadas «técnicas de producción»?",
+    "opts": [
+      "Tests proyectivos en los que el sujeto inventa una historia a partir de láminas ambiguas",
+      "Autorregistros de situación, emoción, pensamientos previos, alternativa racional y resultado",
+      "Procedimientos de clasificación de tarjetas sobre el yo real y el yo ideal del cliente",
+      "Observaciones sistemáticas de laboratorio sin participación ni registro del evaluado"
+    ],
+    "ans": 1,
+    "exp": "Los apuntes base distinguen tres procedimientos cognitivo-conductuales: técnicas de registro (p. ej., pensamiento en voz alta), técnicas de producción (situación, emoción/intensidad, pensamientos, respuesta racional y resultado) y cuestionarios.",
+    "id": 28
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos conductuales y Staats",
+    "q": "¿Qué concepto clave introduce Staats en su conductismo psicológico o de tercera generación para explicar la consistencia temporal de la conducta?",
+    "opts": [
+      "El inconsciente colectivo heredado de generaciones pasadas y manifestado en sueños",
+      "Los Repertorios Básicos de Conducta (RBC), aprendidos y predictivos",
+      "El factor general g como rasgo innato inmutable independiente del aprendizaje",
+      "La aceptación incondicional como motor intrínseco de autorrealización sana"
+    ],
+    "ans": 1,
+    "exp": "Arthur Staats propone los RBC (Repertorios Básicos de Conducta), formados por la interacción de condiciones ambientales y biológicas históricas; dan consistencia al comportamiento y permiten unir evaluación conductual y tests tradicionales.",
+    "id": 29
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos conductuales y Staats",
+    "q": "En el esquema del modelo de Staats presentado en las diapositivas de 2026 (niño con problemas de rendimiento escolar), ¿qué representa la variable O2?",
+    "opts": [
+      "Condiciones biológicas actuales que interfieren en la recepción del ambiente (p. ej., gripe y cansancio)",
+      "Condiciones biológicas históricas responsables de formar inicialmente los RBC (p. ej., ligera sordera)",
+      "Condiciones biológicas actuales que afectan a los RBC ya aprendidos (p. ej., secuelas de una meningitis)",
+      "Condiciones ambientales actuales que controlan la conducta (p. ej., nacimiento de un hermano)"
+    ],
+    "ans": 2,
+    "exp": "En Staats: O1 = biológicas históricas (ligera sordera/vista); O2 = biológicas que afectan a RBC ya aprendidos (retroceso lingüístico y motor tras meningitis); O3 = biológicas actuales que interfieren en la recepción del ambiente actual (cansancio, gripe).",
+    "id": 30
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos conductuales y Staats",
+    "q": "¿Qué ventaja integradora destacada ofrece el modelo de Staats frente a otros modelos previos?",
+    "opts": [
+      "Elimina la influencia del ambiente actual en favor de la herencia biológica exclusiva",
+      "Sustituye toda técnica de evaluación por la observación pasiva sin entrevistas ni tests",
+      "Une análisis diacrónico (historia) y sincrónico (ambiente actual) en un esquema",
+      "Reduce los objetivos de la evaluación únicamente a la clasificación diagnóstica DSM"
+    ],
+    "ans": 2,
+    "exp": "Según los apuntes base, el modelo de Staats integra el análisis sincrónico (estímulos actuales) y el diacrónico (historia que origina los RBC), dando cabida a todos los objetivos de la EP (descripción, clasificación, predicción, explicación y control).",
+    "id": 31
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Modelos conductuales y Staats",
+    "q": "¿Qué autor y año se citan en las diapositivas de 2026 al mencionar los modelos conductistas contextuales?",
+    "opts": [
+      "Coan (1968)",
+      "Skinner (1953)",
+      "Hayes (1999)",
+      "Staats (1970)"
+    ],
+    "ans": 2,
+    "exp": "En la diapositiva 2 y en la diapositiva 8 de la presentación oficial de 2026 se mencionan los «Modelos contextuales (Hayes, 1999)» dentro de la evolución histórica del modelo conductual.",
+    "id": 32
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Dimensiones e inferencia",
+    "q": "A partir de la obra de 142 teóricos relevantes, ¿cuántos factores bipolares obtuvo Coan (1968) y cuál se descarta por no ser de interés para la Evaluación Psicológica?",
+    "opts": [
+      "Obtuvo 5 factores y se descarta la dimensión cuantitativo-cualitativo",
+      "Obtuvo 6 factores y se descarta la dimensión transpersonal-personal",
+      "Obtuvo 7 factores y se descarta la dimensión endógeno-exógeno",
+      "Obtuvo 4 factores y se descarta la dimensión dinámico-estático"
+    ],
+    "ans": 1,
+    "exp": "Coan (1968) obtuvo 6 dimensiones bipolares; se descarta «transpersonal-personal» (modelos generales frente a específicos) por ser demasiado general, quedando 5 dimensiones básicas relevantes para la EP.",
+    "id": 33
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Dimensiones e inferencia",
+    "q": "En la dimensión subjetivo-objetivo de Coan (1968), ¿qué caracteriza a los modelos situados en el extremo subjetivo?",
+    "opts": [
+      "Se centran en determinantes biológicos independientes del sujeto registrados con técnicas objetivas",
+      "Estudian variables privadas no observables por el evaluador y requieren el uso de autoinformes",
+      "Rechazan toda información verbal del evaluado porque carece de validez empírica",
+      "Únicamente evalúan la frecuencia topográfica de conductas motoras mediante observación directa"
+    ],
+    "ans": 1,
+    "exp": "En el extremo subjetivo se sitúan los modelos interesados en procesos internos/privados a los que tiene acceso el propio evaluado (no directamente observables por el evaluador), por lo que requieren autoinformes.",
+    "id": 34
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Dimensiones e inferencia",
+    "q": "¿Qué implicación práctica tiene para la evaluación adoptar una postura molar frente a una postura molecular (Coan, 1968)?",
+    "opts": [
+      "La postura molar dificulta cuantificar, verificar y manipular experimentalmente variables",
+      "La postura molecular impide completamente describir la conducta o sumar rasgos específicos",
+      "La postura molar exige obligatoriamente aplicar tests psicométricos con baremos numéricos",
+      "La postura molecular solo puede emplearse en el psicoanálisis para estudiar conflictos globales"
+    ],
+    "ans": 0,
+    "exp": "El extremo molar alude a constructos globales complejos (p. ej., la personalidad psicoanalítica), lo que dificulta cuantificar y verificar experimentalmente las causas; el extremo molecular une constructos simples (p. ej., rasgos).",
+    "id": 35
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Dimensiones e inferencia",
+    "q": "En la dimensión endógeno-exógeno de Coan (1968), ¿qué modelo es el único que se sitúa en el extremo exógeno?",
+    "opts": [
+      "El modelo médico u orgánico",
+      "El modelo conductual radical",
+      "El modelo de rasgos o psicométrico",
+      "El modelo cognitivo-conductual"
+    ],
+    "ans": 1,
+    "exp": "Según los apuntes base, solo el modelo conductual radical se sitúa en el extremo exógeno porque considera que el determinante de la conducta es directamente observable por el evaluador.",
+    "id": 36
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Dimensiones e inferencia",
+    "q": "¿Qué autores propusieron la clasificación clásica de los cuatro niveles de inferencia en evaluación psicológica?",
+    "opts": [
+      "Binet y Simon (1905)",
+      "Kanfer y Philips (1970)",
+      "Goldfried y Sprafkin (1976)",
+      "Sundberg, Tyler y Taplin (1973)"
+    ],
+    "ans": 3,
+    "exp": "La consecuencia metodológica de la dimensión endógeno-exógeno se concreta en los cuatro niveles de inferencia (I muestra, II asociación, III signo, IV símbolo) propuestos por Sundberg, Tyler y Taplin (1973).",
+    "id": 37
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Dimensiones e inferencia",
+    "q": "Un evaluador concluye: «Como el alumno se levanta de la silla, interrumpe al compañero y no termina la tarea, presenta un patrón de conducta inquieto y falta de persistencia». ¿A qué nivel de inferencia corresponde?",
+    "opts": [
+      "Nivel I (muestra)",
+      "Nivel II (asociación)",
+      "Nivel III (signo)",
+      "Nivel IV (símbolo)"
+    ],
+    "ans": 1,
+    "exp": "Ejemplo literal de las diapositivas de 2026: relacionar la conducta observada con otras conductas observables similares para formar un patrón descriptivo corresponde al nivel II de inferencia (asociación).",
+    "id": 38
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Dimensiones e inferencia",
+    "q": "En el mismo ejemplo escolar de las diapositivas de 2026, afirmar «el alumno tiene un TDAH porque se levanta constantemente de la silla» ilustra el nivel de inferencia:",
+    "opts": [
+      "Nivel II (asociación), pues agrupa conductas descriptivamente sin inferir déficit",
+      "Nivel I (muestra), pues solo cuantifica la conducta en el aula",
+      "Nivel III (signo), pues la conducta manifiesta un rasgo o déficit interno",
+      "Nivel IV (símbolo), pues apela a un rechazo inconsciente a la figura paterna"
+    ],
+    "ans": 2,
+    "exp": "Interpretar levantarse de la silla como manifestación de un déficit o rasgo interno subyacente (TDAH) corresponde al nivel III (signo). El nivel IV (símbolo) sería interpretarlo como rechazo inconsciente a la figura paterna.",
+    "id": 39
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Dimensiones e inferencia",
+    "q": "En la dimensión dinámico-estático de Coan (1968), ¿qué permite afirmar que los constructos básicos son estáticos (como los rasgos)?",
+    "opts": [
+      "Equiparar el análisis de la conducta con la exploración de conflictos infantiles",
+      "Informar únicamente de un instante puntual de un proceso en continuo cambio",
+      "Eliminar la necesidad de aplicar instrumentos cuantitativos y normativos",
+      "Predecir la conducta futura del individuo dada la estabilidad del patrón de respuestas"
+    ],
+    "ans": 3,
+    "exp": "Si el constructo es estático/estable (rasgos), se puede predecir el comportamiento futuro; si es dinámico/variable (conductual o psicoanalítico), no se establece un estado fijo sino un punto de un proceso.",
+    "id": 40
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Acepciones y concepto actual",
+    "q": "¿Qué autor acuñó en 1890 el término «test mental»?",
+    "opts": [
+      "Hermann Rorschach",
+      "Emil Kraepelin",
+      "James McKeen Cattell",
+      "Charles Spearman"
+    ],
+    "ans": 2,
+    "exp": "Cattell acuñó en 1890 el término «test mental» como procedimiento para obtener información objetiva del rendimiento ante tareas-tipo, dando origen al testing y a la psicometría.",
+    "id": 41
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Acepciones y concepto actual",
+    "q": "¿Cuál es la diferencia fundamental entre la aplicación de tests (testing) y la Evaluación Psicológica (EP)?",
+    "opts": [
+      "El testing mide de forma estandarizada; la EP decide en torno a una demanda o problema",
+      "El testing analiza exclusivamente casos únicos individuales; la EP solo estudia grupos masivos",
+      "El testing requiere un conocimiento profundo de psicología; la EP solo exige dominar el manual del test",
+      "El testing se basa en entrevistas no directivas; la EP solo emplea escalas de inteligencia"
+    ],
+    "ans": 0,
+    "exp": "El testing se orienta a la medida con instrumentos estandarizados y suele describir grupos, mientras que la EP es un proceso complejo de toma de decisiones orientado a la demanda de un caso concreto que usa diversas técnicas y exige amplio conocimiento psicológico.",
+    "id": 42
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Acepciones y concepto actual",
+    "q": "Aunque Binet y Simon lo habían usado antes, ¿a qué obra y año se atribuye la popularización del término «psicodiagnóstico»?",
+    "opts": [
+      "«Psychodiagnostik» de Hermann Rorschach (1921)",
+      "«Assessment of Men» (1948)",
+      "«Ciencia y Conducta Humana» de Skinner (1953)",
+      "«Personality Assessment» de Mischel (1968)"
+    ],
+    "ans": 0,
+    "exp": "El término psicodiagnóstico, de clara connotación médica, se atribuye principalmente a la publicación de «Psychodiagnostik» de Rorschach en 1921 (presentando su prueba de manchas de tinta).",
+    "id": 43
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Acepciones y concepto actual",
+    "q": "¿Qué distingue esencialmente la «evaluación» psicológica de la «valoración» (Fernández-Ballesteros, 1985)?",
+    "opts": [
+      "La finalidad: la evaluación solo mide la eficacia final y nunca se realiza al inicio del caso",
+      "El uso de estadísticas: la valoración no admite ningún procedimiento cuantitativo o psicométrico",
+      "El idioma: en inglés «evaluation» significa exclusivamente psicodiagnóstico clínico médico",
+      "El objeto: la EP se dirige a individuos (o grupo-unidad) y la valoración a programas"
+    ],
+    "ans": 3,
+    "exp": "Aunque comparten métodos y en inglés son sinónimos, en español la evaluación se dirige a personas/grupos como unidad, mientras que la valoración establece el mérito, valor o eficacia de un programa o intervención.",
+    "id": 44
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Acepciones y concepto actual",
+    "q": "¿Cuál es la secuencia en tres etapas de la valoración de programas mostrada en las diapositivas oficiales de 2026?",
+    "opts": [
+      "Hipótesis simbólica → análisis de transferencia → pronóstico farmacológico",
+      "Evaluación inicial → programa → evaluación de eficacia del programa",
+      "Aplicación de tests → etiquetado nosológico → selección de personal",
+      "Observación encubierta → autorregistro cognitivo → eliminación de la conducta"
+    ],
+    "ans": 1,
+    "exp": "En la diapositiva 16, la valoración se esquematiza en tres fases: evaluación inicial, programa de intervención o prevención y evaluación de la eficacia del programa.",
+    "id": 45
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Acepciones y concepto actual",
+    "q": "En el caso clínico de Federico (9 años, Fernández-Parra, 2010) ilustrativo del AFC en las diapositivas de 2026, ¿qué método se usa y qué conducta problema se estudia?",
+    "opts": [
+      "Técnica proyectiva de manchas de tinta sobre miedo a la oscuridad",
+      "Batería neuropsicológica sobre dificultades de lectura y escritura",
+      "Observación directa sobre la agresión a sus hermanos",
+      "Autorregistro cognitivo sobre fobia social en el instituto"
+    ],
+    "ans": 2,
+    "exp": "En el AFC del caso Federico (9 años, mayor de tres hermanos), la conducta problema es la agresión a hermanos, evaluada mediante observación directa de sus antecedentes (jugar juntos/compartir juguetes) y consecuencias (atención paterna, obtener juguetes, control sobre hermanos).",
+    "id": 46
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Acepciones y concepto actual",
+    "q": "En el análisis funcional clínico de las diapositivas 2026 (antesala de la formulación de caso del Tema 3), ¿cómo se clasifica el episodio de acoso escolar pasado en el caso de Ana (19 años)?",
+    "opts": [
+      "Variable precipitante o desencadenante",
+      "Variable causal distal",
+      "Variable predisponente constitucional",
+      "Consecuencia reforzante actual"
+    ],
+    "ans": 1,
+    "exp": "En el caso de Ana: la introversión y sobreprotección familiar son variables predisponentes; el acoso escolar sufrido años atrás es una variable causal distal; y el inicio de la universidad hace 2 meses es la variable precipitante o desencadenante.",
+    "id": 47
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Acepciones y concepto actual",
+    "q": "¿Cuál es una diferencia clave entre el Análisis Funcional de Conducta (AFC) y la Evaluación Conductual (EC)?",
+    "opts": [
+      "El AFC se centra en E-R observable; la EC añade variables encubiertas y psicometría",
+      "El AFC incorpora autoinformes, entrevista y triple sistema de respuesta; la EC prohíbe inferir",
+      "El AFC tiene un enfoque nomotético de rasgo; la EC busca exclusivamente etiquetas médicas",
+      "El AFC solo es útil en déficits conductuales; la EC se restringe únicamente a excesos motores"
+    ],
+    "ans": 0,
+    "exp": "Según la tabla comparativa de los apuntes base (p. 25), el AFC se centra en E-R observable mediante observación/manipulación (limitado a excesos), mientras la EC amplía el foco a variables no observables, triple sistema de respuesta, autoinformes, entrevista y criterios psicométricos.",
+    "id": 48
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Acepciones y concepto actual",
+    "q": "¿Por qué surgió el término «assessment» en la obra «Assessment of Men» (1948) sustituyendo a «psychodiagnostic»?",
+    "opts": [
+      "Porque nació para evaluar únicamente la eficacia económica de programas educativos",
+      "Porque se aplicaba exclusivamente a pacientes hospitalizados con patología neurológica grave",
+      "Porque pretendía prohibir el uso de tests y volver al psicoanálisis interpretativo clásico",
+      "Porque integraba aspectos positivos y potencial, frente al foco negativo previo"
+    ],
+    "ans": 3,
+    "exp": "«Assessment» apareció en 1948 en un programa de selección de agentes especiales del ejército americano en la II Guerra Mundial, sustituyendo a «psychodiagnostic» por incorporar aspectos positivos y potencial de desarrollo.",
+    "id": 49
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Acepciones y concepto actual",
+    "q": "¿En qué año se celebró la reunión de profesores que consolidó en España la denominación integradora de «Evaluación Psicológica»?",
+    "opts": [
+      "1981",
+      "1948",
+      "1968",
+      "1999"
+    ],
+    "ans": 0,
+    "exp": "En 1981 se celebró la reunión de profesores de evaluación en la que surge y se consensua el término integrador de Evaluación Psicológica como un proceso científico de toma de decisiones guiado por la demanda.",
+    "id": 50
+  }
+];
+    const BLOCKS = ["Todos", "Modelos psicodinámico, PDI y humanista", "Modelos médico y de rasgos", "Modelos conductuales y Staats", "Dimensiones e inferencia", "Acepciones y concepto actual"];
+    const EXAM_DURATION = 2700;
+
+    let currentBlock = 'Todos';
+    let reviewMistakesMode = false;
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let answers = {};
+    let timerRemaining = EXAM_DURATION;
+    let timerInterval = null;
+    let timerStarted = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnFinish = document.getElementById('btn-finish');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+    const elBtnTimer = document.getElementById('btn-timer');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      elBtnTimer.className = 'pill';
+      if (timerRemaining <= 0) {
+        elBtnTimer.classList.add('timer-done');
+        elBtnTimer.textContent = '⏱ 00:00 · Tiempo';
+        return;
+      }
+      if (timerInterval !== null) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)}`;
+        return;
+      }
+      if (timerStarted) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)} · Pausa`;
+      } else {
+        elBtnTimer.textContent = `⏱ ${formatTime(EXAM_DURATION)} · Iniciar`;
+      }
+    }
+
+    function pauseTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        updateTimerUI();
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRemaining = EXAM_DURATION;
+      timerStarted = false;
+      updateTimerUI();
+    }
+
+    elBtnTimer.onclick = () => {
+      if (timerRemaining <= 0) return;
+      if (timerInterval !== null) {
+        pauseTimer();
+      } else {
+        timerStarted = true;
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            if (timerRemaining === 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+            }
+            updateTimerUI();
+          }
+        }, 1000);
+        updateTimerUI();
+      }
+    };
+
+    function calcScore(list) {
+      const answered = list.filter(q => answers[q.id] !== undefined);
+      const correct = answered.filter(q => answers[q.id] === q.ans).length;
+      const wrong = answered.length - correct;
+      const unanswered = list.length - answered.length;
+      const net = correct - wrong / 3;
+      const grade = list.length ? Math.max(0, (net / list.length) * 10) : 0;
+      return { answered, correct, wrong, unanswered, net, grade };
+    }
+
+    function getMistakes() {
+      return QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.ans);
+    }
+
+    function updateStats() {
+      const targetList = reviewMistakesMode ? deck : (currentBlock === 'Todos' ? QUESTIONS : QUESTIONS.filter(q => q.block === currentBlock));
+      const { answered, correct, grade } = calcScore(targetList);
+      elScore.textContent = `Aciertos: ${correct}/${answered.length} · Nota: ${grade.toFixed(2)}/10`;
+
+      const mistakes = getMistakes();
+      if (mistakes.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar fallos (${mistakes.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      BLOCKS.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const chosen = answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const letters = ['a', 'b', 'c', 'd'];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      const label = q.tema && q.block !== q.tema ? `${q.tema} · ${q.block}` : q.block;
+      meta.innerHTML = `<span>Bloque: <strong>${label}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+        let cls = 'opt-btn';
+        if (isAnswered) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        btn.className = cls;
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'opt-letter';
+        letterSpan.textContent = `${letters[i]})`;
+        const textSpan = document.createElement('span');
+        textSpan.textContent = optText;
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+        btn.onclick = () => {
+          answers[q.id] = i;
+          render();
+        };
+        optsWrap.appendChild(btn);
+      });
+      card.appendChild(optsWrap);
+
+      if (isAnswered) {
+        const ok = chosen === q.ans;
+        const fb = document.createElement('div');
+        fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+        const strong = document.createElement('strong');
+        strong.textContent = ok ? 'Correcta.' : `Incorrecta (era la ${letters[q.ans]}).`;
+        fb.appendChild(strong);
+        fb.appendChild(document.createTextNode(' ' + q.exp));
+        card.appendChild(fb);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      pauseTimer();
+      const { answered, correct, wrong, unanswered, net, grade } = calcScore(deck);
+      const mistakesInDeck = answered.filter(q => answers[q.id] !== q.ans);
+      const elapsedSec = EXAM_DURATION - timerRemaining;
+      const elapsedLine = timerStarted
+        ? `<p style="font-size:0.88rem;color:#1b4965;margin-bottom:0.85rem;"><strong>Tiempo empleado:</strong> ${formatTime(elapsedSec)} de 45:00</p>`
+        : '';
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+            <strong style="font-size:1.08rem;">Resultado (${reviewMistakesMode ? 'Repaso de fallos' : currentBlock})</strong>
+            <span class="score-pill" style="font-size:1.05rem;font-weight:600;">Nota: ${grade.toFixed(2)} / 10</span>
+          </div>
+          <p style="font-size:0.93rem;color:#444;margin-bottom:0.45rem;">
+            <strong>Aciertos:</strong> ${correct} (+1) &nbsp;|&nbsp;
+            <strong>Fallos:</strong> ${wrong} (-1/3) &nbsp;|&nbsp;
+            <strong>Sin responder:</strong> ${unanswered} (0)
+          </p>
+          <p style="font-size:0.88rem;color:#666;margin-bottom:${timerStarted ? '0.45rem' : '1rem'};">
+            Puntuación neta: ${net.toFixed(2)} de ${deck.length} preguntas (${correct} − ${wrong}/3). Nota proporcional sobre 10.
+          </p>
+          ${elapsedLine}
+          <div class="pill-group">
+            ${mistakesInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${mistakesInDeck.length} fallo(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = mistakesInDeck;
+          mistakesInDeck.forEach(q => delete answers[q.id]);
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnFinish.onclick = () => { renderSummary(); };
+    elBtnMistakes.onclick = () => {
+      const m = getMistakes();
+      if (!m.length) return;
+      reviewMistakesMode = true;
+      deck = [...m];
+      m.forEach(q => delete answers[q.id]);
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      answers = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      resetTimer();
+      render();
+    };
+
+    updateTimerUI();
+    render();
+  </script>
+</body>
+</html>
