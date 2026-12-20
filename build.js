@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 
 const IGNORE_LIST = ['.git', '.github', 'src', 'node_modules', 'build.js', 'README.md', '.DS_Store', 'practica.html', 'practica.js', 'introducción', 'markdown', 'práctica autoobservacion', 'trabajo divulgación'];
+const EMPTY_WEB_DIRS = ['Métodos', 'Fundamentos evaluación'];
 const ROOT_DIR = __dirname;
 const SITE_TITLE = "PSICOLOGIA";
 
@@ -78,7 +79,7 @@ function processDirectory(currentPath, relativePathToRoot) {
 
   const entries = fs.readdirSync(currentPath, { withFileTypes: true });
   
-  const items = entries
+  const items = EMPTY_WEB_DIRS.includes(dirName) ? [] : entries
     .filter(entry => !IGNORE_LIST.includes(entry.name) && !entry.name.startsWith('.'))
     .filter(entry => entry.name !== 'index.html' && !entry.name.endsWith('.js') && !entry.name.endsWith('.json') && !entry.name.endsWith('.md') && !entry.name.endsWith('.py') && !entry.name.endsWith('.tex') && !entry.name.endsWith(':Zone.Identifier')) // Hide index.html, JS, JSON, MD, PY, TEX and Zone.Identifier files
     .map(entry => {
