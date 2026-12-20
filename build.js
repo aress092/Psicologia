@@ -14,7 +14,7 @@ function getIcon(filename, isDirectory) {
   return '<div class="card-icon file-default">📎</div>';
 }
 
-function generateHTML(title, isRoot, items, relativePathToRoot) {
+function generateHTML(title, isRoot, items, relativePathToRoot, parentName) {
   const cardsHTML = items.map(item => {
     const icon = getIcon(item.name, item.isDirectory);
     // Links logic: 
@@ -34,9 +34,9 @@ function generateHTML(title, isRoot, items, relativePathToRoot) {
   }).join('\n');
 
   const backLink = isRoot ? '' : `
-    <a href="${relativePathToRoot}index.html" class="back-link">
+    <a href="../index.html" class="back-link">
       <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
-      Volver al inicio
+      ${relativePathToRoot === '../' ? 'Volver al inicio' : `Volver a ${parentName}`}
     </a>
   `;
 
@@ -97,7 +97,8 @@ function processDirectory(currentPath, relativePathToRoot) {
     return a.name.localeCompare(b.name);
   });
 
-  const html = generateHTML(title, isRoot, items, relativePathToRoot);
+  const parentName = path.basename(path.dirname(currentPath));
+  const html = generateHTML(title, isRoot, items, relativePathToRoot, parentName);
   fs.writeFileSync(path.join(currentPath, 'index.html'), html);
   console.log(`Generated index.html in ${currentPath}`);
 }
