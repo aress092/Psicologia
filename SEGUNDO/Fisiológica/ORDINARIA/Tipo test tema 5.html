@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipo test Tema 5 — Motivación: nutrición y sed — Fisiológica | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../src/style.css?v=2" />
+  <style>
+    .quiz-shell {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .quiz-header {
+      margin-bottom: 1.25rem;
+    }
+    .quiz-header h1 {
+      font-size: 1.75rem;
+      margin: 0.4rem 0 0.25rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 0.85rem;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: #fff;
+      color: #444;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .pill:hover {
+      border-color: #1b4965;
+      color: #1b4965;
+    }
+    .pill.active {
+      background: #1b4965;
+      border-color: #1b4965;
+      color: #fff;
+      font-weight: 500;
+    }
+    .score-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      background: #f0f6fa;
+      color: #1b4965;
+      border: 1px solid #cfe0ec;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e9eef2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #1b4965;
+      transition: width 0.2s ease;
+    }
+    .q-card {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #666;
+      margin-bottom: 0.6rem;
+    }
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.13);
+      background: #fcfbfa;
+      color: #222;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      font-family: inherit;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: #1b4965;
+      background: #f4f9fc;
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-btn.correct {
+      border-color: #1e7e34;
+      background: #edf7ef;
+      color: #155724;
+      font-weight: 500;
+    }
+    .opt-btn.wrong {
+      border-color: #c82333;
+      background: #fdf0f1;
+      color: #721c24;
+    }
+    .opt-btn.dimmed {
+      opacity: 0.6;
+    }
+    .opt-letter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .feedback {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      border: 1px solid;
+    }
+    .feedback.ok {
+      background: #edf7ef;
+      border-color: #b7dfb9;
+      color: #155724;
+    }
+    .feedback.ko {
+      background: #fdf0f1;
+      border-color: #f1b8be;
+      color: #721c24;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #1b4965;
+      color: #fff;
+      border: 1px solid #1b4965;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .btn-warn {
+      background: #fff8e7;
+      color: #8a5a00;
+      border: 1px solid #d99b26;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .pill.timer-running {
+      background: #f0f6fa;
+      border-color: #1b4965;
+      color: #1b4965;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-warn {
+      background: #fff8e7;
+      border-color: #d99b26;
+      color: #8a5a00;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-done {
+      background: #fdf0f1;
+      border-color: #c82333;
+      color: #721c24;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a ORDINARIA
+    </a>
+
+    <header class="quiz-header">
+      <h1>Tipo test Tema 5 — Motivación: nutrición y sed</h1>
+      <p class="subtitle">33 preguntas tipo examen · 30 min (4 alternativas · acierto +1 · fallo resta 1/3 proporcional)</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Aciertos: 0/0 · Nota: 0.00/10</span>
+        <button id="btn-timer" type="button" class="pill" title="Iniciar o pausar temporizador de 30 minutos">⏱ 30:00 · Iniciar</button>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 33</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar fallos (0)</button>
+        <button id="btn-finish" type="button" class="pill">Finalizar</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "tema": "Tema 5",
+    "block": "Metabolismo y digestión",
+    "q": "En el proceso digestivo, ¿qué estructura permite el paso del quimo desde el estómago hacia el duodeno y por qué vía llegan al hígado los nutrientes hidrosolubles absorbidos?",
+    "opts": [
+      "El esfínter pilórico; llegan al hígado a través de la vena porta hepática.",
+      "La válvula ileocecal; llegan al hígado a través de la arteria hepática.",
+      "El esfínter esofágico; llegan al hígado mediante la vesícula biliar.",
+      "El esfínter pilórico; llegan al hígado a través de la circulación linfática general."
+    ],
+    "ans": 0,
+    "exp": "El quimo cruza el esfínter pilórico hacia el duodeno, donde actúan enzimas pancreáticas y bilis; los nutrientes hidrosolubles absorbidos en las vellosidades intestinales pasan al hígado mediante la vena porta.",
+    "id": 1
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Metabolismo y digestión",
+    "q": "Respecto a la precisión terminológica entre páncreas exocrino y endocrino, ¿cuál de las siguientes afirmaciones es correcta?",
+    "opts": [
+      "La insulina y el glucagón son enzimas digestivas secretadas directamente al duodeno.",
+      "La bilis y la pepsina son hormonas peptídicas secretadas por los islotes de Langerhans.",
+      "La insulina y el glucagón son hormonas peptídicas secretadas a la sangre por la porción endocrina del páncreas.",
+      "Las enzimas pancreáticas como la amilasa y la lipasa se liberan directamente al torrente sanguíneo."
+    ],
+    "ans": 2,
+    "exp": "La insulina y el glucagón son hormonas peptídicas liberadas por los islotes de Langerhans (páncreas endocrino) a la sangre, mientras que las enzimas digestivas vertidas al duodeno pertenecen al páncreas exocrino.",
+    "id": 2
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Metabolismo y digestión",
+    "q": "¿Qué caracteriza específicamente a la fase cefálica del metabolismo energético?",
+    "opts": [
+      "Se activa cuando el tubo digestivo está vacío e incrementa el glucagón y el SNA simpático.",
+      "Es una fase preparatoria desencadenada por estímulos sensoriales asociados a la comida e influida por el aprendizaje, que induce liberación anticipatoria de insulina.",
+      "Comienza cuando la glucosa atraviesa las vellosidades del intestino delgado hacia la vena porta.",
+      "Provoca la degradación de triglicéridos en glicerol y tres ácidos grasos para abastecer al SNC."
+    ],
+    "ans": 1,
+    "exp": "La fase cefálica, descrita por Pávlov, precede a las fases gástrica e intestinal; se inicia por estímulos sensoriales aprendidos (vista, olor, sabor, textura) e induce salivación, secreción gástrica y liberación anticipatoria de insulina.",
+    "id": 3
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Metabolismo y digestión",
+    "q": "Durante la fase de ayuno, ¿qué perfil neuroendocrino y metabólico predomina en el organismo?",
+    "opts": [
+      "Aumento del SNA parasimpático, alta insulina, bajo glucagón y síntesis de glucógeno hepático.",
+      "Aumento del SNA simpático, alta insulina, alto glucagón y almacenamiento de triglicéridos.",
+      "Aumento del SNA parasimpático, baja insulina, alto glucagón y captación muscular de glucosa.",
+      "Aumento del SNA simpático, baja insulina, alto glucagón y movilización de glucógeno y triglicéridos."
+    ],
+    "ans": 3,
+    "exp": "En la fase de ayuno desciende la glucosa sanguínea, aumenta el SNA simpático, disminuye la insulina y aumenta el glucagón, promoviendo la glucogenólisis hepática y la descomposición de triglicéridos en glicerol y ácidos grasos.",
+    "id": 4
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Metabolismo y digestión",
+    "q": "¿Por qué las células del sistema nervioso central (SNC) pueden seguir captando glucosa incluso durante la fase de ayuno cuando los niveles de insulina son bajos?",
+    "opts": [
+      "Porque la glucosa es liposoluble y atraviesa libremente la barrera hematoencefálica por difusión simple.",
+      "Porque las células del sistema nervioso poseen transportadores de glucosa independientes de insulina.",
+      "Porque el encéfalo almacena grandes reservas propias de glucógeno equivalentes a las hepáticas.",
+      "Porque el glucagón sustituye a la insulina en los receptores de membrana neuronales."
+    ],
+    "ans": 1,
+    "exp": "La glucosa es hidrosoluble y requiere transportadores de membrana; mientras los de músculo y tejido adiposo dependen de la insulina, las células del sistema nervioso disponen de transportadores independientes de insulina.",
+    "id": 5
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Señales periféricas de hambre y saciedad",
+    "q": "¿Cuál de las siguientes afirmaciones sobre la grelina es correcta?",
+    "opts": [
+      "Es una hormona secretada por el duodeno en presencia de grasas que ralentiza el vaciamiento gástrico.",
+      "Sus niveles descienden durante el ayuno y aumentan inmediatamente tras la ingestión de alimentos.",
+      "Se secreta en el estómago cuando está vacío, está elevada de forma crónica en el síndrome de Prader-Willi y su inyección intracerebroventricular aumenta la ingesta.",
+      "Es una señal de saciedad a largo plazo secretada por el tejido adiposo en proporción a las reservas de grasa."
+    ],
+    "ans": 2,
+    "exp": "La grelina es secretada por el estómago vacío (modulada por receptores duodenales), sube en el ayuno y antes de comer, y cae tras ingerir alimentos. Su elevación crónica en el síndrome de Prader-Willi provoca hiperfagia y obesidad.",
+    "id": 6
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Señales periféricas de hambre y saciedad",
+    "q": "¿Qué fármacos o compuestos experimentales se emplean respectivamente para inducir glucoprivación y lipoprivación, provocando conductas intensas de ingesta?",
+    "opts": [
+      "2-desoxiglucosa (2-DG) para glucoprivación y mercaptoacetato para lipoprivación.",
+      "Mercaptoacetato para glucoprivación y 2-desoxiglucosa (2-DG) para lipoprivación.",
+      "Captopril para glucoprivación y colecistoquinina (CCK) para lipoprivación.",
+      "Fructosa para glucoprivación y péptido YY (PYY) para lipoprivación."
+    ],
+    "ans": 0,
+    "exp": "La glucoprivación puede inducirse con exceso de insulina o con 2-desoxiglucosa (2-DG), que compite con la glucosa; la lipoprivación (imposibilidad de oxidar ácidos grasos) se induce con mercaptoacetato.",
+    "id": 7
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Señales periféricas de hambre y saciedad",
+    "q": "En relación con las señales de saciedad a corto plazo, ¿qué papel desempeñan los factores orofaríngeos y la distensión gástrica?",
+    "opts": [
+      "Son necesarios y suficientes para finalizar la comida, como demuestra el experimento de falsa ingestión.",
+      "Actúan exclusivamente por vía humoral lenta tras la absorción completa de los nutrientes.",
+      "Solo la distensión gástrica mediante un globo es suficiente para inhibir permanentemente la búsqueda de comida.",
+      "Contribuyen a la saciedad y potencian la plenitud, pero no son necesarios ni suficientes por sí solos."
+    ],
+    "ans": 3,
+    "exp": "Tanto los factores orofaríngeos (falsa ingestión) como los mecanorreceptores gástricos (globo gástrico) contribuyen a la saciedad a corto plazo, pero no bastan por sí solos sin las señales químicas intestinales y hepáticas.",
+    "id": 8
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Señales periféricas de hambre y saciedad",
+    "q": "Dentro del paradigma experimental CORTA--PEGA--PINTA aplicado a la saciedad a corto plazo, ¿qué demuestra la infusión fisiológica de fructosa en ratas?",
+    "opts": [
+      "Que la fructosa atraviesa fácilmente la barrera hematoencefálica y activa directamente los osmorreceptores hipotalámicos.",
+      "Que una señal hepática puede suprimir la ingesta (estrategia PEGA), ya que la fructosa no atraviesa la BHE, es metabolizada por el hígado y su efecto queda abolido al seccionar el nervio vago.",
+      "Que los ratones knock-out del gen de la CCK desarrollan obesidad severa por falta de redundancia de señales.",
+      "Que la falsa ingestión reduce de forma correlacional los niveles plasmáticos de leptina (estrategia PINTA)."
+    ],
+    "ans": 1,
+    "exp": "En la estrategia PEGA de saciedad a corto plazo, infusiones fisiológicas de glucosa o fructosa reducen la ingesta; como la fructosa no atraviesa la BHE y es metabolizada por el hígado, y el efecto desaparece con la vagotomía, se demuestra la señalización hepática vía nervio vago (X).",
+    "id": 9
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Señales periféricas de hambre y saciedad",
+    "q": "¿Qué par de afirmaciones describe correctamente a la colecistoquinina (CCK) y al péptido YY (PYY3-36)?",
+    "opts": [
+      "La CCK se libera en el estómago ante carbohidratos; el PYY es secretado por el tejido adiposo en proporción a la grasa.",
+      "La CCK aumenta el vaciamiento gástrico y relaja el píloro; el PYY solo actúa tras una lesión vagal.",
+      "La CCK se secreta en el duodeno sobre todo ante grasas, contrae la vesícula y el píloro y actúa vía nervio vago; el PYY se libera tras comer en proporción a las calorías ingeridas.",
+      "Ambos son péptidos orexigénicos de larga duración que estimulan directamente las neuronas MCH del hipotálamo lateral."
+    ],
+    "ans": 2,
+    "exp": "La CCK duodenal (estimulada por grasas) contrae la vesícula biliar y el píloro, inhibe contracciones gástricas y señaliza vía nervio vago. El PYY3-36 se libera en el intestino en proporción directa a las calorías ingeridas y correlaciona con la saciedad.",
+    "id": 10
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Señales periféricas de hambre y saciedad",
+    "q": "Según el matiz genético precisado en los apuntes, ¿en qué se diferencian el ratón ob/ob y la rata Zucker (fa/fa)?",
+    "opts": [
+      "El ratón ob/ob carece de leptina por mutación en su gen, mientras que la rata Zucker tiene una mutación en el receptor de leptina y es resistente a ella.",
+      "El ratón ob/ob tiene mutado el receptor de leptina, mientras que la rata Zucker carece por completo del gen de la insulina.",
+      "Ambos carecen del gen de la colecistoquinina (CCK), lo que explica su hiperfagia y obesidad.",
+      "La rata Zucker responde con pérdida de peso inmediata a inyecciones de leptina, mientras que el ratón ob/ob es resistente a dicha hormona."
+    ],
+    "ans": 0,
+    "exp": "El ratón ob/ob presenta una mutación en el gen de la leptina (no produce la hormona), mientras que la rata Zucker (fa/fa), equivalente funcional del ratón db/db, presenta una mutación en el receptor de leptina (produce leptina en exceso pero es resistente).",
+    "id": 11
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Mecanismos cerebrales de la nutrición",
+    "q": "En el tronco encefálico, ¿qué diferencia funcional existe entre el Núcleo del Tracto Solitario (NTS) y el Área Postrema (AP)?",
+    "opts": [
+      "El NTS es un órgano circunventricular con BHE débil que capta señales humorales; el AP es el primer relevo neural del nervio vago.",
+      "El NTS forma parte de la lámina terminal del III ventrículo; el AP pertenece al hipotálamo lateral.",
+      "El NTS regula exclusivamente la sed osmótica; el AP regula la saciedad hedónica mediante receptores dopaminérgicos.",
+      "El NTS recibe información visceral y gustativa por vía neural (nervio vago, X); el AP, con una BHE más débil, detecta señales circulantes por vía humoral."
+    ],
+    "ans": 3,
+    "exp": "El NTS es el primer relevo neural del nervio vago (saciedad mecánica, CCK, señales hepáticas), mientras que el Área Postrema, situada junto al IV ventrículo, tiene una BHE más débil que le permite captar glucosa y péptidos por vía humoral.",
+    "id": 12
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Mecanismos cerebrales de la nutrición",
+    "q": "¿Qué conducta alimentaria se observa en ratas descerebradas (sección que desconecta el tronco encefálico de los hemisferios cerebrales)?",
+    "opts": [
+      "Son incapaces de discriminar sabores ni de ajustar el consumo ante la glucoprivación.",
+      "No buscan comida por iniciativa propia, pero aún discriminan sabores y ajustan el consumo ante señales de hambre, saciedad y glucoprivación.",
+      "Presentan hiperfagia extrema y búsqueda compulsiva de alimento por liberación del hipotálamo lateral.",
+      "Solo responden a la leptina y a la insulina, perdiendo todos los reflejos de masticar y tragar."
+    ],
+    "ans": 1,
+    "exp": "Los circuitos básicos de ingesta están en el tronco encefálico; por ello, las ratas descerebradas no inician la búsqueda de comida, pero conservan la discriminación gustativa y el ajuste del consumo ante señales homeostáticas.",
+    "id": 13
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Mecanismos cerebrales de la nutrición",
+    "q": "Respecto a la interacción farmacológica de los péptidos del núcleo arqueado sobre el receptor MC4R, ¿cuál es la relación correcta?",
+    "opts": [
+      "La α-MSH actúa como agonista de MC4R (suprime la ingesta y sube el metabolismo), mientras que AgRP es antagonista/agonista inverso (estimula la ingesta).",
+      "La α-MSH actúa como antagonista de MC4R (estimula la ingesta), mientras que AgRP es agonista (suprime la ingesta).",
+      "Tanto α-MSH como AgRP actúan como agonistas de MC4R, diferenciándose solo en su duración.",
+      "AgRP actúa sobre autorreceptores inhibidores Y2, mientras que α-MSH activa directamente las neuronas de orexina del HL."
+    ],
+    "ans": 0,
+    "exp": "Tal como aclaran los apuntes, α-MSH (de neuronas CART/POMC) es el agonista de MC4R (anorexigénico), mientras que AgRP (de neuronas NPY/AgRP) es su antagonista/agonista inverso (orexigénico, con efecto de hasta 6 días).",
+    "id": 14
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Mecanismos cerebrales de la nutrición",
+    "q": "¿Qué dos poblaciones neuronales orexigénicas se localizan en el hipotálamo lateral (HL) y qué función específica cumple la orexina?",
+    "opts": [
+      "NPY y AgRP; la orexina suprime la ingesta y reduce el índice metabólico.",
+      "CART y α-MSH; la orexina promueve la liberación renal de aldosterona.",
+      "MCH y orexina (hipocretina); la orexina acopla la ingesta con el arousal y el ciclo sueño-vigilia (su degeneración produce narcolepsia).",
+      "MCH y leptina; la orexina actúa como principal señal de saciedad a largo plazo."
+    ],
+    "ans": 2,
+    "exp": "El HL (cuya lesión causa afagia) contiene neuronas de MCH (estimula directamente la ingesta y reduce el metabolismo) y de orexina/hipocretina (acopla ingesta, arousal y vigilia; su degeneración produce narcolepsia).",
+    "id": 15
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Mecanismos cerebrales de la nutrición",
+    "q": "¿Cuál es la función del núcleo paraventricular (PVN) del hipotálamo y cómo actúan los endocannabinoides en la regulación del apetito?",
+    "opts": [
+      "El PVN almacena glucógeno hepático; los endocannabinoides inhiben la liberación de MCH y orexina.",
+      "El PVN detecta angiotensina II fuera de la BHE; los endocannabinoides degradan la enzima FAAH para suprimir el hambre.",
+      "El PVN es el primer relevo del nervio vago; los endocannabinoides disminuyen durante el ayuno y suben tras comer.",
+      "El PVN regula la secreción de insulina y el gasto metabólico mediante el SNA; los endocannabinoides estimulan el apetito facilitando la liberación de MCH y orexina."
+    ],
+    "ans": 3,
+    "exp": "El PVN recibe eferencias del núcleo arqueado y regula la insulina y el metabolismo vía SNA. Los endocannabinoides (degradados por la enzima FAAH) aumentan en ayuno y estimulan el apetito facilitando la liberación de MCH y orexina.",
+    "id": 16
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Mecanismos cerebrales de la nutrición",
+    "q": "Además de activar las neuronas NPY/AgRP del núcleo arqueado, ¿sobre qué estructura del sistema mesolímbico de recompensa actúa la grelina y con qué efecto?",
+    "opts": [
+      "Se une a receptores en neuronas dopaminérgicas del área tegmental ventral (ATV), incrementando la liberación de dopamina en el núcleo accumbens.",
+      "Inhibe los autorreceptores Y2 del núcleo accumbens, reduciendo la motivación por comer.",
+      "Estimula directamente la corteza prefrontal derecha para frenar el consumo hedónico.",
+      "Se une a receptores del órgano subfornical (OSF) para coordinar la ingesta de sodio con el apetito."
+    ],
+    "ans": 0,
+    "exp": "La grelina también se une a receptores en las neuronas dopaminérgicas del ATV, aumentando la liberación de dopamina en el núcleo accumbens y potenciando la motivación por comer.",
+    "id": 17
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Sed osmótica y volémica",
+    "q": "Según la distribución aproximada de agua en los compartimentos corporales, ¿qué par de compartimentos determina respectivamente la sed osmótica y la sed volémica?",
+    "opts": [
+      "El líquido cefalorraquídeo (<1 %) determina la sed osmótica y el intersticial (26 %) la sed volémica.",
+      "El líquido intravascular (7 %) determina la sed osmótica y el intracelular (67 %) la sed volémica.",
+      "El líquido intracelular (67 %) junto al intersticial (26 %) determina la sed osmótica; el líquido intravascular o plasma (7 %) determina la sed volémica.",
+      "Solo el líquido cefalorraquídeo y el plasma participan de forma equivalente en ambos tipos de sed."
+    ],
+    "ans": 2,
+    "exp": "El líquido intracelular (~67 %) y el intersticial (~26 %) determinan la sed osmótica mediante ósmosis, mientras que el líquido intravascular o plasma (~7 %) determina la presión arterial y la sed volémica.",
+    "id": 18
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Sed osmótica y volémica",
+    "q": "¿Qué ocurre a nivel celular cuando el medio extracelular se vuelve hipertónico (mayor concentración de Na+)?",
+    "opts": [
+      "El agua entra en las células, provocando hiperhidratación celular con riesgo de lisis.",
+      "El agua sale de las células, que se encogen (deshidratación celular), desencadenando sed osmótica.",
+      "No se produce flujo neto de agua, como en una solución isotónica al 0,9 % de NaCl.",
+      "Aumenta de inmediato el volumen del plasma sanguíneo, activando los barorreceptores renales."
+    ],
+    "ans": 1,
+    "exp": "Ante un medio extracelular hipertónico, por ósmosis el agua sale del espacio intracelular hacia el exterior; la célula se contrae (deshidratación celular) y se dispara la sed osmótica.",
+    "id": 19
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Sed osmótica y volémica",
+    "q": "Tras una hemorragia o un episodio intenso de vómitos y diarrea, ¿qué tipo de sed se activa y cuál es la respuesta óptima para corregirla?",
+    "opts": [
+      "Sed osmótica; beber exclusivamente agua pura para aumentar la tonicidad extracelular.",
+      "Sed osmótica; administrar antagonistas de la angiotensina II para reducir el filtrado renal.",
+      "Sed volémica; beber exclusivamente agua pura para evitar la retención de sodio.",
+      "Sed volémica (hipovolémica); ingerir agua con solutos o sal (bebidas isotónicas o suero fisiológico) para restaurar la volemia."
+    ],
+    "ans": 3,
+    "exp": "Las pérdidas de fluido intravascular (vómitos, diarrea, hemorragias) causan hipovolemia y sed volémica, cuya respuesta óptima requiere agua con solutos/sal para recuperar el volumen plasmático y la presión arterial.",
+    "id": 20
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Regulación hídrica periférica",
+    "q": "¿Cómo funcionan los osmorreceptores y qué hormona libera la neurohipófisis ante la deshidratación celular?",
+    "opts": [
+      "Disparan potenciales de acción cuando la célula se encoge por deshidratación; la neurohipófisis libera hormona antidiurética (ADH o vasopresina).",
+      "Disparan potenciales de acción solo ante la hiperhidratación celular; la neurohipófisis libera aldosterona.",
+      "Se localizan exclusivamente en las aurículas cardíacas; la neurohipófisis libera renina.",
+      "Detectan la caída del diámetro vascular; la neurohipófisis libera insulina para retener agua."
+    ],
+    "ans": 0,
+    "exp": "Los osmorreceptores (periféricos digestivos y centrales en OVLT y núcleo supraóptico) son mecanorreceptores que disparan cuando la célula se encoge, promoviendo la liberación de ADH/vasopresina desde la neurohipófisis.",
+    "id": 21
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Regulación hídrica periférica",
+    "q": "En el diagnóstico diferencial entre diabetes insípida y diabetes mellitus, ¿qué afirmación es correcta?",
+    "opts": [
+      "Ambas se deben a un déficit de ADH, diferenciándose únicamente por la edad de aparición.",
+      "La diabetes insípida produce una orina muy concentrada y dulce debido a la hiperglucemia.",
+      "La diabetes insípida se debe a un déficit de ADH y genera orina muy diluida; la diabetes mellitus se debe a déficit o resistencia a la insulina y la polidipsia es secundaria a la poliuria por exceso de glucosa.",
+      "La diabetes mellitus tipo 2 se resuelve únicamente administrando insulina exógena porque carece de células pancreáticas."
+    ],
+    "ans": 2,
+    "exp": "Ambas cursan con poliuria y polidipsia, pero la diabetes insípida se origina por déficit de ADH (orina muy diluida), mientras que la mellitus se relaciona con la insulina (tipo 1 insulinodependiente; tipo 2 resistente a la insulina).",
+    "id": 22
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Regulación hídrica periférica",
+    "q": "¿Cuál es la secuencia correcta de activación del sistema renina-angiotensina-aldosterona (SRAA) tras la detección de hipovolemia por los barorreceptores renales?",
+    "opts": [
+      "Renina -> angiotensina II -> ECA -> angiotensina I -> angiotensinógeno.",
+      "Renina -> angiotensinógeno convertido en angiotensina I -> enzima convertidora (ECA) -> angiotensina II.",
+      "Aldosterona -> renina -> angiotensina I -> ADH -> angiotensinógeno.",
+      "ECA -> renina -> angiotensina II -> angiotensina I -> angiotensinógeno."
+    ],
+    "ans": 1,
+    "exp": "La hipovolemia renal induce liberación de renina, que transforma el angiotensinógeno en angiotensina I; luego la enzima convertidora de angiotensina (ECA) la convierte en angiotensina II activa.",
+    "id": 23
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Regulación hídrica periférica",
+    "q": "¿Qué distinción fisiológica fundamental existe entre la hormona antidiurética (ADH) y la aldosterona?",
+    "opts": [
+      "La ADH es una hormona esteroidea que retiene sodio; la aldosterona se libera en la neurohipófisis y retiene agua.",
+      "La ADH induce vasoconstricción y excreción masiva de agua; la aldosterona reduce la presión arterial al eliminar sodio.",
+      "Ambas se sintetizan en la corteza suprarrenal y actúan exclusivamente en el órgano subfornical.",
+      "La ADH promueve la retención renal directa de agua; la aldosterona (corteza suprarrenal) induce la retención de sodio, arrastrando agua por ósmosis."
+    ],
+    "ans": 3,
+    "exp": "Aunque operan de forma coordinada, la ADH retiene agua directamente en los túbulos renales, mientras que la aldosterona (esteroidea, corteza suprarrenal) retiene Na+, arrastrando agua secundariamente por ósmosis.",
+    "id": 24
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Regulación hídrica periférica",
+    "q": "¿Cuál es el mecanismo de acción del captopril en la hipertensión dependiente de renina y qué provoca la mutación del gen del angiotensinógeno?",
+    "opts": [
+      "El captopril inhibe la ECA bloqueando el paso de angiotensina I a II; la mutación del angiotensinógeno suprime la sed volémica y el apetito de sal sin alterar la sed osmótica.",
+      "El captopril estimula la liberación de renina renal; la mutación del angiotensinógeno elimina únicamente la sed osmótica.",
+      "El captopril bloquea directamente los receptores de aldosterona; la mutación del angiotensinógeno causa diabetes insípida.",
+      "El captopril inhibe los osmorreceptores del OVLT; la mutación del angiotensinógeno provoca hipoaldosteronismo hipervolémico."
+    ],
+    "ans": 0,
+    "exp": "El captopril es un inhibidor de la enzima convertidora (ECA) que impide formar angiotensina II. La mutación del gen del angiotensinógeno suprime la sed volémica y el apetito de sal, manteniendo intacta la sed osmótica.",
+    "id": 25
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Mecanismos cerebrales de la sed",
+    "q": "¿Qué dos órganos circunventriculares de la lámina terminal están situados fuera de la barrera hematoencefálica y qué señal detecta cada uno?",
+    "opts": [
+      "El OSF detecta señales osmóticas mediante osmorreceptores; el OVLT detecta señales volémicas mediante receptores de angiotensina II.",
+      "El OSF (órgano subfornical) detecta angiotensina II (señal volémica); el OVLT (órgano vasculoso de la lámina terminal) posee osmorreceptores (señal osmótica).",
+      "El núcleo preóptico mediano detecta angiotensina II; la corteza cingulada anterior posee osmorreceptores.",
+      "El área postrema detecta angiotensina II para la sed volémica; el núcleo arqueado posee osmorreceptores para la sed osmótica."
+    ],
+    "ans": 1,
+    "exp": "En la lámina terminal (parte anterior del III ventrículo), el OSF posee receptores de angiotensina II (sed volémica) y el OVLT posee osmorreceptores (sed osmótica), ambos fuera de la BHE.",
+    "id": 26
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Mecanismos cerebrales de la sed",
+    "q": "¿Qué estructura hipotalámica integra las señales del OSF, del OVLT y del NTS para inducir la búsqueda y el consumo de agua, y qué efecto produce una lesión extensa de la lámina terminal?",
+    "opts": [
+      "El núcleo paraventricular; su lesión produce polidipsia compulsiva.",
+      "El núcleo supraóptico; su lesión produce hiperglucemia y diabetes mellitus.",
+      "El núcleo preóptico mediano; una lesión extensa de la lámina terminal produce adipsia (ausencia de apetito por líquidos).",
+      "El hipotálamo lateral; una lesión extensa de la lámina terminal produce narcolepsia."
+    ],
+    "ans": 2,
+    "exp": "El núcleo preóptico mediano (que rodea la comisura anterior) integra señales volémicas (OSF), osmóticas (OVLT) y vagales (NTS). Su lesión altera gravemente la sed osmótica y una lesión extensa de la lámina terminal causa adipsia.",
+    "id": 27
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Mecanismos cerebrales de la sed",
+    "q": "Durante la sed osmótica y tras empezar a beber agua, ¿cómo cambia la actividad de la corteza cingulada anterior (ACC) en comparación con la de la lámina terminal?",
+    "opts": [
+      "La actividad de la lámina terminal cae inmediatamente al beber, mientras que la de la ACC permanece alta hasta normalizar la osmolaridad.",
+      "Ambas estructuras descienden de forma instantánea y simultánea antes de que el agua llegue al estómago.",
+      "La ACC solo recibe información desde el OSF sobre la volemia y no participa en la saciedad hídrica rápida.",
+      "La actividad de la ACC (que recibe vía OVLT y tálamo dorsal de la línea media) desciende rápidamente al beber como señal de saciedad inmediata, mientras la lámina terminal sigue activa hasta que se absorbe el agua."
+    ],
+    "ans": 3,
+    "exp": "La ACC refleja la experiencia consciente de sed y la saciedad hídrica rápida: su actividad cae nada más beber, mientras la lámina terminal sigue activa hasta que la absorción normaliza la osmolaridad plasmática.",
+    "id": 28
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Lectura: Horstmann (2017)",
+    "q": "Según la teoría del sistema dual expuesta por Horstmann (2017), ¿qué diferencia al sistema habitual del sistema orientado a objetivos en la conducta alimentaria?",
+    "opts": [
+      "El sistema habitual depende del núcleo estriado, es rápido, automático y rígido ante la saciedad; el orientado a objetivos depende de la corteza prefrontal, es más lento y flexible.",
+      "El sistema habitual depende de la corteza prefrontal y se ajusta fácilmente al estado de saciedad; el orientado a objetivos depende de los ganglios basales y es automático.",
+      "Ambos sistemas son igual de flexibles frente a la saciedad, pero el sistema habitual requiere más recursos de memoria operativa.",
+      "El sistema orientado a objetivos depende del tronco encefálico y solo regula la neofobia ante sabores nuevos."
+    ],
+    "ans": 0,
+    "exp": "El sistema orientado a objetivos (corteza prefrontal/lóbulo frontal) es consciente, más lento y flexible ante la motivación actual; el sistema habitual (núcleo estriado) es rápido, automático, de bajo coste y rígido ante cambios de motivación.",
+    "id": 29
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Lectura: Horstmann (2017)",
+    "q": "¿Qué hallazgos de resonancia magnética estructural (Horstmann et al., 2011) se describieron en la sustancia gris de personas con obesidad?",
+    "opts": [
+      "Reducción generalizada de sustancia gris tanto en el núcleo accumbens como en el núcleo estriado izquierdo y aumento en la corteza prefrontal derecha.",
+      "Ausencia de cambios estructurales en los ganglios basales, con alteraciones restringidas exclusivamente al hipotálamo lateral.",
+      "Aumento de sustancia gris en el núcleo accumbens (ambos sexos) y en el núcleo estriado izquierdo (mujeres con obesidad), junto a una reducción en la corteza prefrontal derecha.",
+      "Aumento de sustancia gris en la corteza prefrontal derecha y atrofia completa de la amígdala en hombres."
+    ],
+    "ans": 2,
+    "exp": "Se hallaron cambios en ambos sentidos: mayor volumen de sustancia gris en el núcleo accumbens y en el estriado izquierdo (recompensa/hábitos) y menor volumen en la corteza prefrontal derecha (control flexible orientado a objetivos).",
+    "id": 30
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Lectura: Horstmann (2017)",
+    "q": "En el experimento de desvalorización de la recompensa (Horstmann et al., 2015) con aperitivos dulces y salados, ¿qué resultado se obtuvo tras inducir saciedad específica?",
+    "opts": [
+      "A mayor IMC, mayor era la reducción inmediata de la tasa de respuesta frente al alimento saciado.",
+      "Aunque todos afirmaron sentir menos apetito por el alimento saciado, cuanto mayor era el IMC, menor era la reducción de la tasa de respuesta ante ese estímulo.",
+      "Los participantes con IMC elevado dejaron de pulsar la tecla por completo, mientras los de normopeso siguieron respondiendo.",
+      "La saciedad específica no afectó al apetito subjetivo de ningún participante, independientemente de su IMC."
+    ],
+    "ans": 1,
+    "exp": "A pesar de informar menos apetito subjetivo tras comer libremente uno de los aperitivos, las personas con mayor IMC redujeron menos su tasa de respuesta frente al estímulo ya saciado, evidenciando predominio del hábito automático.",
+    "id": 31
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Lectura: Horstmann (2017)",
+    "q": "¿Qué mostraron las variaciones del juego de azar de Iowa y el metaanálisis sobre adicciones (García García et al., 2014) citados por Horstmann?",
+    "opts": [
+      "Las personas con obesidad prefieren recompensas mayores a largo plazo y muestran hiporreactividad en la amígdala ante estímulos gratificantes.",
+      "Solo los hombres con obesidad eligieron barajas de alto riesgo, sin observarse paralelismos cerebrales con otras adicciones.",
+      "En obesidad no se activa el núcleo accumbens ante estímulos de recompensa, a diferencia de lo que ocurre en ludopatía y alcoholismo.",
+      "Mujeres con sobrepeso eligieron más barajas de alto riesgo y personas con obesidad antepusieron recompensas inmediatas menores; además, en obesidad y adicciones hay hiperreactividad en el núcleo accumbens y la amígdala."
+    ],
+    "ans": 3,
+    "exp": "En el juego de Iowa se observó preferencia por recompensas inmediatas aunque sean menores (y mayor elección de barajas de alto riesgo en mujeres con sobrepeso); el metaanálisis halló hiperreactividad compartida con adicciones en accumbens y amígdala.",
+    "id": 32
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Lectura: Horstmann (2017)",
+    "q": "¿Cómo se describe la relación no lineal entre el IMC y el sistema dopaminérgico (receptores D2) propuesta por Horstmann, Fenske y Hankir (2015)?",
+    "opts": [
+      "Con inflexión en torno a IMC ≈ 30: en sobrepeso/obesidad leve (IMC < 30) hay mayor sensibilidad al placer y mayor disponibilidad de receptores dopaminérgicos; en obesidad grave (IMC ≥ 30) disminuyen los D2 libres e hipofunciona el estriado dorsal al recibir la recompensa.",
+      "A mayor IMC aumenta siempre de forma lineal el número de receptores D2 libres en el estriado dorsal y el placer subjetivo al comer.",
+      "En IMC < 30 desaparecen los receptores D2 y se pierde el placer al comer, mientras que en IMC ≥ 30 se multiplican dichos receptores.",
+      "No existen diferencias dopaminérgicas entre el sobrepeso y la obesidad grave, por lo que basta con ofrecer información nutricional para revertir la conducta."
+    ],
+    "ans": 0,
+    "exp": "La relación sigue una curva no lineal con inflexión cerca de IMC ≈ 30: por debajo de 30 hay mayor sensibilidad hedónica y disponibilidad dopaminérgica; con obesidad grave (IMC ≥ 30) bajan los D2 libres en el estriado (PET) e hipofunciona el estriado dorsal ante la recompensa real, necesitando comer más para lograr la misma satisfacción.",
+    "id": 33
+  }
+];
+    const BLOCKS = ["Todos", "Metabolismo y digestión", "Señales periféricas de hambre y saciedad", "Mecanismos cerebrales de la nutrición", "Sed osmótica y volémica", "Regulación hídrica periférica", "Mecanismos cerebrales de la sed", "Lectura: Horstmann (2017)"];
+    const EXAM_DURATION = 1800;
+
+    let currentBlock = 'Todos';
+    let reviewMistakesMode = false;
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let answers = {};
+    let timerRemaining = EXAM_DURATION;
+    let timerInterval = null;
+    let timerStarted = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnFinish = document.getElementById('btn-finish');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+    const elBtnTimer = document.getElementById('btn-timer');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      elBtnTimer.className = 'pill';
+      if (timerRemaining <= 0) {
+        elBtnTimer.classList.add('timer-done');
+        elBtnTimer.textContent = '⏱ 00:00 · Tiempo';
+        return;
+      }
+      if (timerInterval !== null) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)}`;
+        return;
+      }
+      if (timerStarted) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)} · Pausa`;
+      } else {
+        elBtnTimer.textContent = `⏱ ${formatTime(EXAM_DURATION)} · Iniciar`;
+      }
+    }
+
+    function pauseTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        updateTimerUI();
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRemaining = EXAM_DURATION;
+      timerStarted = false;
+      updateTimerUI();
+    }
+
+    elBtnTimer.onclick = () => {
+      if (timerRemaining <= 0) return;
+      if (timerInterval !== null) {
+        pauseTimer();
+      } else {
+        timerStarted = true;
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            if (timerRemaining === 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+            }
+            updateTimerUI();
+          }
+        }, 1000);
+        updateTimerUI();
+      }
+    };
+
+    function calcScore(list) {
+      const answered = list.filter(q => answers[q.id] !== undefined);
+      const correct = answered.filter(q => answers[q.id] === q.ans).length;
+      const wrong = answered.length - correct;
+      const unanswered = list.length - answered.length;
+      const net = correct - wrong / 3;
+      const grade = list.length ? Math.max(0, (net / list.length) * 10) : 0;
+      return { answered, correct, wrong, unanswered, net, grade };
+    }
+
+    function getMistakes() {
+      return QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.ans);
+    }
+
+    function updateStats() {
+      const targetList = reviewMistakesMode ? deck : (currentBlock === 'Todos' ? QUESTIONS : QUESTIONS.filter(q => q.block === currentBlock));
+      const { answered, correct, grade } = calcScore(targetList);
+      elScore.textContent = `Aciertos: ${correct}/${answered.length} · Nota: ${grade.toFixed(2)}/10`;
+
+      const mistakes = getMistakes();
+      if (mistakes.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar fallos (${mistakes.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      BLOCKS.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const chosen = answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const letters = ['a', 'b', 'c', 'd'];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      const label = q.tema && q.block !== q.tema ? `${q.tema} · ${q.block}` : q.block;
+      meta.innerHTML = `<span>Bloque: <strong>${label}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+        let cls = 'opt-btn';
+        if (isAnswered) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        btn.className = cls;
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'opt-letter';
+        letterSpan.textContent = `${letters[i]})`;
+        const textSpan = document.createElement('span');
+        textSpan.textContent = optText;
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+        btn.onclick = () => {
+          answers[q.id] = i;
+          render();
+        };
+        optsWrap.appendChild(btn);
+      });
+      card.appendChild(optsWrap);
+
+      if (isAnswered) {
+        const ok = chosen === q.ans;
+        const fb = document.createElement('div');
+        fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+        const strong = document.createElement('strong');
+        strong.textContent = ok ? 'Correcta.' : `Incorrecta (era la ${letters[q.ans]}).`;
+        fb.appendChild(strong);
+        fb.appendChild(document.createTextNode(' ' + q.exp));
+        card.appendChild(fb);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      pauseTimer();
+      const { answered, correct, wrong, unanswered, net, grade } = calcScore(deck);
+      const mistakesInDeck = answered.filter(q => answers[q.id] !== q.ans);
+      const elapsedSec = EXAM_DURATION - timerRemaining;
+      const elapsedLine = timerStarted
+        ? `<p style="font-size:0.88rem;color:#1b4965;margin-bottom:0.85rem;"><strong>Tiempo empleado:</strong> ${formatTime(elapsedSec)} de 30:00</p>`
+        : '';
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+            <strong style="font-size:1.08rem;">Resultado (${reviewMistakesMode ? 'Repaso de fallos' : currentBlock})</strong>
+            <span class="score-pill" style="font-size:1.05rem;font-weight:600;">Nota: ${grade.toFixed(2)} / 10</span>
+          </div>
+          <p style="font-size:0.93rem;color:#444;margin-bottom:0.45rem;">
+            <strong>Aciertos:</strong> ${correct} (+1) &nbsp;|&nbsp;
+            <strong>Fallos:</strong> ${wrong} (-1/3) &nbsp;|&nbsp;
+            <strong>Sin responder:</strong> ${unanswered} (0)
+          </p>
+          <p style="font-size:0.88rem;color:#666;margin-bottom:${timerStarted ? '0.45rem' : '1rem'};">
+            Puntuación neta: ${net.toFixed(2)} de ${deck.length} preguntas (${correct} − ${wrong}/3). Nota proporcional sobre 10.
+          </p>
+          ${elapsedLine}
+          <div class="pill-group">
+            ${mistakesInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${mistakesInDeck.length} fallo(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = mistakesInDeck;
+          mistakesInDeck.forEach(q => delete answers[q.id]);
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnFinish.onclick = () => { renderSummary(); };
+    elBtnMistakes.onclick = () => {
+      const m = getMistakes();
+      if (!m.length) return;
+      reviewMistakesMode = true;
+      deck = [...m];
+      m.forEach(q => delete answers[q.id]);
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      answers = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      resetTimer();
+      render();
+    };
+
+    updateTimerUI();
+    render();
+  </script>
+</body>
+</html>

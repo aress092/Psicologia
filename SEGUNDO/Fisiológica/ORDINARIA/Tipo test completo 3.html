@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipo test completo 3 — Fisiológica (Ordinaria) — Fisiológica | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../src/style.css?v=2" />
+  <style>
+    .quiz-shell {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .quiz-header {
+      margin-bottom: 1.25rem;
+    }
+    .quiz-header h1 {
+      font-size: 1.75rem;
+      margin: 0.4rem 0 0.25rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 0.85rem;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: #fff;
+      color: #444;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .pill:hover {
+      border-color: #1b4965;
+      color: #1b4965;
+    }
+    .pill.active {
+      background: #1b4965;
+      border-color: #1b4965;
+      color: #fff;
+      font-weight: 500;
+    }
+    .score-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      background: #f0f6fa;
+      color: #1b4965;
+      border: 1px solid #cfe0ec;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e9eef2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #1b4965;
+      transition: width 0.2s ease;
+    }
+    .q-card {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #666;
+      margin-bottom: 0.6rem;
+    }
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.13);
+      background: #fcfbfa;
+      color: #222;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      font-family: inherit;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: #1b4965;
+      background: #f4f9fc;
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-btn.correct {
+      border-color: #1e7e34;
+      background: #edf7ef;
+      color: #155724;
+      font-weight: 500;
+    }
+    .opt-btn.wrong {
+      border-color: #c82333;
+      background: #fdf0f1;
+      color: #721c24;
+    }
+    .opt-btn.dimmed {
+      opacity: 0.6;
+    }
+    .opt-letter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .feedback {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      border: 1px solid;
+    }
+    .feedback.ok {
+      background: #edf7ef;
+      border-color: #b7dfb9;
+      color: #155724;
+    }
+    .feedback.ko {
+      background: #fdf0f1;
+      border-color: #f1b8be;
+      color: #721c24;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #1b4965;
+      color: #fff;
+      border: 1px solid #1b4965;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .btn-warn {
+      background: #fff8e7;
+      color: #8a5a00;
+      border: 1px solid #d99b26;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .pill.timer-running {
+      background: #f0f6fa;
+      border-color: #1b4965;
+      color: #1b4965;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-warn {
+      background: #fff8e7;
+      border-color: #d99b26;
+      color: #8a5a00;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-done {
+      background: #fdf0f1;
+      border-color: #c82333;
+      color: #721c24;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a ORDINARIA
+    </a>
+
+    <header class="quiz-header">
+      <h1>Tipo test completo 3 — Fisiológica (Ordinaria)</h1>
+      <p class="subtitle">45 preguntas únicas de Temas 1 al 7 · Simulacro 45 min (4 alternativas · acierto +1 · fallo resta 1/3 proporcional)</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Aciertos: 0/0 · Nota: 0.00/10</span>
+        <button id="btn-timer" type="button" class="pill" title="Iniciar o pausar temporizador de 45 minutos">⏱ 45:00 · Iniciar</button>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 45</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar fallos (0)</button>
+        <button id="btn-finish" type="button" class="pill">Finalizar</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "Respecto a la precisión terminológica entre páncreas exocrino y endocrino, ¿cuál de las siguientes afirmaciones es correcta?",
+    "opts": [
+      "La insulina y el glucagón son enzimas digestivas secretadas directamente al duodeno.",
+      "La bilis y la pepsina son hormonas peptídicas secretadas por los islotes de Langerhans.",
+      "La insulina y el glucagón son hormonas peptídicas secretadas a la sangre por la porción endocrina del páncreas.",
+      "Las enzimas pancreáticas como la amilasa y la lipasa se liberan directamente al torrente sanguíneo."
+    ],
+    "ans": 2,
+    "exp": "La insulina y el glucagón son hormonas peptídicas liberadas por los islotes de Langerhans (páncreas endocrino) a la sangre, mientras que las enzimas digestivas vertidas al duodeno pertenecen al páncreas exocrino.",
+    "id": 1
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "Con relación al sistema histaminérgico del núcleo tuberomamilar (NTM), ¿cuál es el efecto correcto de inhibir la síntesis de histamina o bloquear sus receptores H1 (errata corregida del Carlson, p. 325)?",
+    "opts": [
+      "Incrementa la vigilia y reduce la duración del sueño de ondas lentas.",
+      "Suprime por completo el sueño REM sin modificar la vigilia.",
+      "Disminuye la vigilia y aumenta el sueño.",
+      "No produce efectos sobre el sueño pero induce crisis de cataplejía."
+    ],
+    "ans": 2,
+    "exp": "Errata corregida del Carlson (p. 325): impedir la síntesis de histamina (o bloquear los receptores H1 con antihistamínicos clásicos) disminuye la vigilia y aumenta el sueño.",
+    "id": 2
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "En el quiasma óptico, ¿cómo se produce la decusación parcial que garantiza el procesamiento contralateral de cada hemicampo visual?",
+    "opts": [
+      "Cruzan los axones de la mitad temporal de cada retina y permanecen ipsilaterales los de la mitad nasal.",
+      "Cruzan únicamente las fibras de la división magnocelular procedentes de ambos ojos.",
+      "Cruzan los axones de la mitad nasal (interna) de cada retina y permanecen ipsilaterales los de la mitad temporal (externa).",
+      "Cruzan todos los axones del nervio óptico excepto los procedentes de la fóvea."
+    ],
+    "ans": 2,
+    "exp": "Los axones de la hemirretina nasal cruzan al hemisferio contralateral y los de la temporal permanecen ipsilaterales. Dado que el cristalino invierte la imagen, el hemicampo izquierdo va al hemisferio derecho y el derecho al izquierdo.",
+    "id": 3
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "Respecto a las mutaciones de los genes per en el ser humano y la estrategia de exposición a la luz para el desfase horario, indique la afirmación correcta:",
+    "opts": [
+      "La mutación per2 (cromosoma 2) retrasa 4 h el sueño y la luz intensa antes del mínimo de temperatura corporal adelanta el ritmo circadiano.",
+      "La mutación per2 (cromosoma 2) provoca un avance de fase (~4 h), per3 (cromosoma 1) un retraso de fase (~4 h), y la luz intensa antes del mínimo de temperatura corporal retrasa el ritmo.",
+      "La mutación per3 (cromosoma 1) provoca un avance de fase (~4 h) y viajar hacia el este produce un retraso de fase transitorio.",
+      "Tanto per2 como per3 se localizan en el cromosoma 6 y se asocian principalmente a la cataplejía."
+    ],
+    "ans": 1,
+    "exp": "per2 (cromosoma 2) causa síndrome de avance de fase (~4 h); per3 (cromosoma 1), retraso de fase (~4 h). La luz intensa antes del mínimo de temperatura corporal retrasa el ritmo y después del mínimo lo adelanta. Viajar al este requiere avance de fase y al oeste retraso de fase.",
+    "id": 4
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "Respecto a la lesión de la zona lateral del cerebelo y los movimientos balísticos, ¿qué afirmación coincide con los hallazgos de Timmann, Watts y Hore (1999) y Holmes (1939)?",
+    "opts": [
+      "Los movimientos balísticos se corrigen continuamente mediante retroalimentación sensorial del huso muscular durante su ejecución.",
+      "Los pacientes con lesión cerebelosa lateral presentan rigidez postural pura, temblor en reposo y una ventana de liberación de pelota más precisa (11 ms) que los sanos (55 ms).",
+      "La lesión del núcleo dentado impide únicamente los reflejos monosinápticos como el rotuliano, dejando intacta la prueba dedo-nariz.",
+      "La lesión cerebelosa lateral causa hipotonía, ataxia (descomposición del movimiento), temblor intencional y fallo en la prueba dedo-nariz; en lanzamientos balísticos, la ventana temporal de suelta pasa de 11 ms (sanos) a 55 ms (pacientes)."
+    ],
+    "ans": 3,
+    "exp": "Los movimientos balísticos son demasiado rápidos para corregirse por retroalimentación sensorial una vez iniciados; el cerebelo lateral precalcula la temporización de agonistas y antagonistas. Su lesión causa hipotonía, ataxia, temblor intencional, fallo en la prueba dedo-nariz y empeora la ventana de lanzamiento de 11 ms a 55 ms.",
+    "id": 5
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "¿Cuál de las siguientes afirmaciones compara correctamente la RMN estructural, la TAC y la DTI (tractografía)?",
+    "opts": [
+      "La RMN alinea átomos de hidrógeno mediante un campo magnético y ondas de radio, tiene mayor resolución espacial que la TAC y no usa radiación ionizante; la DTI aplica la RMN para reconstruir fascículos de fibras.",
+      "La TAC ofrece mayor resolución espacial que la RMN y no utiliza radiación ionizante.",
+      "La DTI utiliza rayos X giratorios para reconstruir láminas 3D del cerebro vivo.",
+      "La RMN y la TAC miden ambas el consumo de oxígeno en sangre mediante la señal BOLD."
+    ],
+    "ans": 0,
+    "exp": "La RMN ofrece mejor resolución espacial que la TAC sin radiación ionizante (Jackson, 1968 según la presentación). La DTI/tractografía aplica la RMN al movimiento del agua paralelo a los axones mielínicos para trazar vías in vivo.",
+    "id": 6
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "¿Qué dos poblaciones neuronales orexigénicas se localizan en el hipotálamo lateral (HL) y qué función específica cumple la orexina?",
+    "opts": [
+      "NPY y AgRP; la orexina suprime la ingesta y reduce el índice metabólico.",
+      "CART y α-MSH; la orexina promueve la liberación renal de aldosterona.",
+      "MCH y orexina (hipocretina); la orexina acopla la ingesta con el arousal y el ciclo sueño-vigilia (su degeneración produce narcolepsia).",
+      "MCH y leptina; la orexina actúa como principal señal de saciedad a largo plazo."
+    ],
+    "ans": 2,
+    "exp": "El HL (cuya lesión causa afagia) contiene neuronas de MCH (estimula directamente la ingesta y reduce el metabolismo) y de orexina/hipocretina (acopla ingesta, arousal y vigilia; su degeneración produce narcolepsia).",
+    "id": 7
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Tema 7",
+    "q": "En el procedimiento experimental estándar de Lømo (1966) y Bliss y Lømo (1973) para inducir y verificar la PLP en la vía perforante, ¿qué medida extracelular (según la traducción corregida de Carlson) se registra como línea base y tras la ráfaga de alta frecuencia?",
+    "opts": [
+      "El potencial de acción antidrómico de las neuronas piramidales de la amígdala lateral.",
+      "El potencial de campo (medida extracelular de los PEPS generados en las sinapsis de la vía perforante con las células granulares del giro dentado).",
+      "La concentración de óxido nítrico en la fimbria mediante microdiálisis intracelular.",
+      "La población de potenciales inhibidores postsinápticos (PIPS) de la corteza entorrinal."
+    ],
+    "ans": 1,
+    "exp": "La traducción corregida en Carlson (p. 470) sustituye «la población de PEPS» por «el potencial de campo», que mide extracelularmente los PEPS en las sinapsis de la vía perforante con las células granulares del giro dentado.",
+    "id": 8
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "¿Qué fármaco anticonvulsivo ilustró la posibilidad de una medicina personalizada del dolor al resultar eficaz en una familia con eritromelalgia por una mutación específica de Nav1.7?",
+    "opts": [
+      "Carbamacepina",
+      "Naproxeno",
+      "Morfina",
+      "Lidocaína"
+    ],
+    "ans": 0,
+    "exp": "Waxman y Dib-Hajj demostraron que una familia con eritromelalgia debida a una mutación concreta en Nav1.7 respondía a la carbamacepina, abriendo la puerta a tratamientos guiados por el perfil genético.",
+    "id": 9
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "En el registro neurofisiológico unicelular crónico descrito por Carlson, ¿qué hallazgo clásico se observó respecto a la actividad de neuronas serotoninérgicas y noradrenérgicas?",
+    "opts": [
+      "Que solo pueden registrarse en animales anestesiados mediante microelectrodos agudos.",
+      "Que su tasa de disparo aumenta al máximo durante el sueño profundo.",
+      "Que generan ondas de gran amplitud y baja frecuencia idénticas a las del EEG en vigilia.",
+      "Que su actividad cae casi a cero durante el sueño REM."
+    ],
+    "ans": 3,
+    "exp": "El registro unicelular crónico (en animales despiertos y en movimiento) mostró que la actividad de las neuronas serotoninérgicas y noradrenérgicas cae casi a cero durante el sueño REM.",
+    "id": 10
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "¿Qué distinción fisiológica fundamental existe entre la hormona antidiurética (ADH) y la aldosterona?",
+    "opts": [
+      "La ADH es una hormona esteroidea que retiene sodio; la aldosterona se libera en la neurohipófisis y retiene agua.",
+      "La ADH induce vasoconstricción y excreción masiva de agua; la aldosterona reduce la presión arterial al eliminar sodio.",
+      "Ambas se sintetizan en la corteza suprarrenal y actúan exclusivamente en el órgano subfornical.",
+      "La ADH promueve la retención renal directa de agua; la aldosterona (corteza suprarrenal) induce la retención de sodio, arrastrando agua por ósmosis."
+    ],
+    "ans": 3,
+    "exp": "Aunque operan de forma coordinada, la ADH retiene agua directamente en los túbulos renales, mientras que la aldosterona (esteroidea, corteza suprarrenal) retiene Na+, arrastrando agua secundariamente por ósmosis.",
+    "id": 11
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "Sobre el trastorno de conducta durante el sueño REM, señale la opción correcta:",
+    "opts": [
+      "Se caracteriza por cataplejía súbita en vigilia y se trata habitualmente con modafinilo.",
+      "Es una parasomnia benigna exclusiva de la fase 4 del sueño de ondas lentas.",
+      "Consiste en deambular dormido sin representar ningún sueño y suele desencadenarse por zolpidem.",
+      "Es un trastorno neurodegenerativo asociado a α-sinucleinopatías (como el Parkinson) en el que falta la atonía muscular en REM, y se trata habitualmente con clonazepam."
+    ],
+    "ans": 3,
+    "exp": "El trastorno de conducta durante el sueño REM es opuesto sintomáticamente a la cataplejía: falta la atonía en REM y el paciente representa sus sueños. Se asocia a α-sinucleinopatías como el Parkinson y se trata con clonazepam.",
+    "id": 12
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "De acuerdo con la tabla de duración diaria del sueño en distintas especies de mamíferos, ¿cuál de los siguientes emparejamientos especie–horas al día es correcto?",
+    "opts": [
+      "Ciervo y caballo: 6 h; musaraña: 10 h.",
+      "Murciélago: 19 h; vaca y oveja: 3 h.",
+      "Rata y ratón: 8 h; jaguar: 15 h.",
+      "Gorila: 17 h; foca: 12 h."
+    ],
+    "ans": 1,
+    "exp": "En la tabla del tema figuran: murciélago 19 h, mono búho 17 h, musaraña 15 h, gato 14 h, rata/ratón 13 h, gorila 12 h, jaguar 10 h, ser humano 8 h, foca 6 h, vaca/oveja 3 h y ciervo/caballo 2 h.",
+    "id": 13
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "En el tronco encefálico, ¿qué diferencia funcional existe entre el Núcleo del Tracto Solitario (NTS) y el Área Postrema (AP)?",
+    "opts": [
+      "El NTS es un órgano circunventricular con BHE débil que capta señales humorales; el AP es el primer relevo neural del nervio vago.",
+      "El NTS forma parte de la lámina terminal del III ventrículo; el AP pertenece al hipotálamo lateral.",
+      "El NTS regula exclusivamente la sed osmótica; el AP regula la saciedad hedónica mediante receptores dopaminérgicos.",
+      "El NTS recibe información visceral y gustativa por vía neural (nervio vago, X); el AP, con una BHE más débil, detecta señales circulantes por vía humoral."
+    ],
+    "ans": 3,
+    "exp": "El NTS es el primer relevo neural del nervio vago (saciedad mecánica, CCK, señales hepáticas), mientras que el Área Postrema, situada junto al IV ventrículo, tiene una BHE más débil que le permite captar glucosa y péptidos por vía humoral.",
+    "id": 14
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "Tras una quemadura solar, una persona siente un dolor intenso con el simple roce de la ropa sobre la piel. ¿Cómo se denomina exactamente este fenómeno?",
+    "opts": [
+      "Hiperalgesia",
+      "Alodinia",
+      "Dolor espontáneo",
+      "Analgesia congénita"
+    ],
+    "ans": 1,
+    "exp": "La alodinia es la sensación de dolor evocada por un estímulo que en condiciones normales no es doloroso (como el roce de la ropa o el agua de la ducha). La hiperalgesia es una respuesta exagerada a un estímulo ya doloroso.",
+    "id": 15
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "En el mecanismo oscilador flip-flop vigilia-sueño (Saper y cols., 2001, 2010), ¿en qué estado se encuentra el animal cuando las neuronas gabaérgicas del APOvl están activadas y los sistemas de arousal están inhibidos (errata corregida de la Fig. 9.15)?",
+    "opts": [
+      "Despierto, en fase de vigilia alerta.",
+      "Dormido (sueño de ondas lentas).",
+      "En fase de vigilia tranquila con ondas alfa.",
+      "En una crisis de cataplejía con atonía muscular y consciencia plena."
+    ],
+    "ans": 1,
+    "exp": "Errata corregida de la Fig. 9.15 (Carlson, p. 328): cuando el APOvl está activado y los sistemas de arousal (NTM, rafe, LC, núcleos colinérgicos) están inhibidos, el animal está dormido (no despierto).",
+    "id": 16
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "Respecto a la precisión terminológica y la mecánica de los músculos esqueléticos en la flexión del codo, ¿cuál de las siguientes afirmaciones es correcta?",
+    "opts": [
+      "El músculo tríceps braquial se flexiona para oponerse a la acción del bíceps braquial, actuando como músculo sinergista.",
+      "Los músculos solo se contraen o relajan, mientras que las articulaciones se flexionan o extienden; el bíceps braquial actúa como agonista y el braquial anterior como sinergista en la flexión del codo.",
+      "El músculo cardíaco depende exclusivamente del sistema nervioso somático para generar su contracción rítmica y flexionar las paredes del miocardio.",
+      "El músculo braquial anterior actúa como antagonista principal de la flexión del codo, siendo el sartorio el músculo esquelético más pequeño del cuerpo humano."
+    ],
+    "ans": 1,
+    "exp": "Los músculos únicamente se contraen (acortan) o se relajan (alargan); son las articulaciones las que se flexionan o extienden. En la flexión del codo, el bíceps braquial es agonista, el tríceps braquial es antagonista y el braquial anterior (junto al coracobraquial) es sinergista.",
+    "id": 17
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "En el fenómeno del doble dolor, ¿qué diferencia correctamente al primer dolor del segundo dolor?",
+    "opts": [
+      "Primer dolor: fibras Aδ (mielínicas, 1–5 μm, 5–30 m/s, glutamato). Segundo dolor: fibras C (amielínicas, 0,1–1,6 μm, 0,6–2 m/s, sustancia P y CGRP)",
+      "Primer dolor: fibras C (mielínicas, lentas, sustancia P). Segundo dolor: fibras Aβ (amielínicas, rápidas, glutamato)",
+      "Primer dolor: fibras Aδ (amielínicas, 0,6–2 m/s, CGRP). Segundo dolor: fibras C (mielínicas, 30–70 m/s, serotonina)",
+      "Ambos dolores son conducidos por fibras Aδ, diferenciándose solo por su diámetro en el asta dorsal"
+    ],
+    "ans": 0,
+    "exp": "El primer dolor (rápido, agudo, localizado) viaja por fibras Aδ mielinizadas (5–30 m/s) que liberan glutamato; el segundo (lento, sordo, difuso) viaja por fibras C amielínicas (0,6–2 m/s) que liberan sustancia P y CGRP (además de glutamato).",
+    "id": 18
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "En el tratamiento farmacológico de la narcolepsia, ¿para qué síntomas y mediante qué mecanismo se emplean los antidepresivos tricíclicos y el modafinilo, respectivamente?",
+    "opts": [
+      "Los antidepresivos tricíclicos bloquean los receptores H1 para inducir sueño nocturno y el modafinilo potencia la GABA en el APOvl.",
+      "Los antidepresivos tricíclicos tratan las crisis de sueño y el modafinilo elimina las alucinaciones hipnagógicas inhibiendo la serotonina.",
+      "Los antidepresivos tricíclicos potencian la actividad serotoninérgica y noradrenérgica para aliviar los fenómenos REM (cataplejía, parálisis del sueño, alucinaciones), y el modafinilo reduce la somnolencia diurna activando neuronas histaminérgicas del NTM.",
+      "Ambos fármacos actúan exclusivamente como agonistas de los receptores A y B de orexina en la corteza prefrontal."
+    ],
+    "ans": 2,
+    "exp": "El modafinilo reduce la somnolencia diurna (aumenta Fos en neuronas orexinérgicas y activa las histaminérgicas del NTM). Los estimulantes (anfetaminas, metilfenidato) tratan las crisis de sueño. Los antidepresivos tricíclicos potencian 5-HT y NA para aliviar cataplejía, parálisis del sueño y alucinaciones hipnagógicas.",
+    "id": 19
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "¿Qué conjunto de datos clínicos, fisiopatológicos y terapéuticos corresponde a la enfermedad de Parkinson?",
+    "opts": [
+      "Herencia autosómica dominante (cromosoma 4), degeneración del caudado/putamen hacia el GPe, corea y ausencia de tratamiento curativo.",
+      "Degeneración dopaminérgica de la sustancia negra (vía nigroestriada), pérdida de facilitación D1 y exceso relativo de la vía indirecta, acinesia/bradicinesia, rigidez, temblor en reposo, micrografía; tratada con L-DOPA (que puede inducir discinesias/distonías) y ECP en el núcleo subtalámico.",
+      "Degeneración de las motoneuronas α espinales, hipotonía, temblor intencional y fallo en la prueba dedo-nariz tratada con bomba de baclofeno.",
+      "Destrucción autoinmune de los receptores D2 del estriado que produce movimientos balísticos excesivos y desinhibición talámica."
+    ],
+    "ans": 1,
+    "exp": "El Parkinson se debe a la degeneración dopaminérgica de la sustancia negra (haz nigroestriado), generando acinesia/bradicinesia, rigidez, temblor en reposo, inestabilidad postural, pérdida de hábitos automáticos y micrografía. Se trata con L-DOPA (puede causar discinesias/distonías) o estimulación cerebral profunda (p. ej., en el núcleo subtalámico).",
+    "id": 20
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "¿Qué ocurre a nivel celular cuando el medio extracelular se vuelve hipertónico (mayor concentración de Na+)?",
+    "opts": [
+      "El agua entra en las células, provocando hiperhidratación celular con riesgo de lisis.",
+      "El agua sale de las células, que se encogen (deshidratación celular), desencadenando sed osmótica.",
+      "No se produce flujo neto de agua, como en una solución isotónica al 0,9 % de NaCl.",
+      "Aumenta de inmediato el volumen del plasma sanguíneo, activando los barorreceptores renales."
+    ],
+    "ans": 1,
+    "exp": "Ante un medio extracelular hipertónico, por ósmosis el agua sale del espacio intracelular hacia el exterior; la célula se contrae (deshidratación celular) y se dispara la sed osmótica.",
+    "id": 21
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "Si un peso cae súbitamente sobre la mano de un sujeto que sostiene el brazo en posición horizontal, ¿cómo responden los receptores sensitivos musculotendinosos según el modelo clásico descrito en los apuntes?",
+    "opts": [
+      "El aferente MS1 mantiene una descarga nula, el MS2 no responde al cambio rápido y el órgano tendinoso de Golgi (OTG) disminuye su frecuencia.",
+      "El aferente MS2 detecta la tensión en el tendón y el OTG envía información sobre el estiramiento lento y pasivo de las fibras intrafusales.",
+      "Solo el órgano tendinoso de Golgi, dispuesto en paralelo con las fibras extrafusales, detecta la nueva longitud del músculo mientras los husos permanecen silenciosos.",
+      "El aferente MS1 aumenta brevemente su disparo hasta recuperar la posición, el MS2 emite una ráfaga breve e intensa por el cambio rápido y el OTG incrementa su frecuencia en proporción a la tensión soportada."
+    ],
+    "ans": 3,
+    "exp": "El huso muscular está en paralelo y codifica longitud (MS1: alargamiento lento; MS2: cambios rápidos), mientras que el OTG está en serie en los tendones y codifica tensión. Ante una caída súbita de peso, MS1 dispara brevemente, MS2 dispara una ráfaga intensa y el OTG aumenta su disparo proporcionalmente a la fuerza.",
+    "id": 22
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "¿Qué mostraron las variaciones del juego de azar de Iowa y el metaanálisis sobre adicciones (García García et al., 2014) citados por Horstmann?",
+    "opts": [
+      "Las personas con obesidad prefieren recompensas mayores a largo plazo y muestran hiporreactividad en la amígdala ante estímulos gratificantes.",
+      "Solo los hombres con obesidad eligieron barajas de alto riesgo, sin observarse paralelismos cerebrales con otras adicciones.",
+      "En obesidad no se activa el núcleo accumbens ante estímulos de recompensa, a diferencia de lo que ocurre en ludopatía y alcoholismo.",
+      "Mujeres con sobrepeso eligieron más barajas de alto riesgo y personas con obesidad antepusieron recompensas inmediatas menores; además, en obesidad y adicciones hay hiperreactividad en el núcleo accumbens y la amígdala."
+    ],
+    "ans": 3,
+    "exp": "En el juego de Iowa se observó preferencia por recompensas inmediatas aunque sean menores (y mayor elección de barajas de alto riesgo en mujeres con sobrepeso); el metaanálisis halló hiperreactividad compartida con adicciones en accumbens y amígdala.",
+    "id": 23
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "Sobre la codificación del color en la retina y el NGL, señale la opción correcta:",
+    "opts": [
+      "La teoría tricromática explica el procesamiento oponente en el NGL y la de procesos oponentes la absorción en los conos.",
+      "La luz amarilla estimula por igual conos rojos y verdes, anulándose en el canal rojo–verde y excitando las ganglionares amarillo–azul.",
+      "Los genes de la opsina azul se encuentran en el cromosoma X, explicando el daltonismo frecuente en varones.",
+      "La luz verde excita las células ganglionares rojo–verde y la luz roja las inhibe."
+    ],
+    "ans": 1,
+    "exp": "La teoría tricromática se da en los conos (los genes de las opsinas roja y verde están en el cromosoma X). En las ganglionares y el NGL hay procesos oponentes: la luz amarilla se anula en rojo–verde pero suma excitación en amarillo–azul.",
+    "id": 24
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "Respecto a las vías reticuloespinales (con la errata oficial de la Fig. 8.12 de Carlson corregida), ¿qué par origen–función es correcto?",
+    "opts": [
+      "La vía reticuloespinal lateral nace en la formación reticular medular y controla extensores; la medial nace en la corteza premotora y controla flexores.",
+      "La vía reticuloespinal lateral nace en la formación reticular pontina y controla la postura de la cabeza; la medial nace en la formación reticular bulbar y controla la lengua.",
+      "Ambas vías nacen en los colículos superiores y únicamente regulan movimientos finos de manipulación con los dedos.",
+      "La vía reticuloespinal lateral nace en la formación reticular bulbar (flexores de las piernas) y la vía reticuloespinal medial nace en la formación reticular pontina (extensores de las piernas)."
+    ],
+    "ans": 3,
+    "exp": "Errata oficial Fig. 8.12: «medular» se corrige por bulbar. La vía reticuloespinal lateral se origina en la formación reticular bulbar (músculos flexores de las piernas) y la medial en la formación reticular pontina (extensores). Si predomina la medial sobre la lateral, aparece rigidez o espasticidad.",
+    "id": 25
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "¿Qué aportó la secuenciación del genoma neandertal por Svante Pääbo (Premio Nobel 2022) en relación con el Tema 2?",
+    "opts": [
+      "Demostró que los neandertales carecían de fibras Aδ y no sentían primer dolor",
+      "Confirmó que los neandertales eran portadores de la mutación de insensibilidad congénita al dolor",
+      "Reveló una variante neandertal del canal Nav1.7 más sensible al dolor, presente hoy en un pequeño porcentaje de humanos modernos",
+      "Identificó el gen del cotransportador KCC2 exclusivamente en poblaciones modernas"
+    ],
+    "ans": 2,
+    "exp": "Svante Pääbo (Nobel 2022) permitió descubrir que los neandertales tenían una variante de Nav1.7 más sensible al dolor, todavía presente en una minoría de humanos actuales.",
+    "id": 26
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "En la Teoría de la puerta de control (Melzack y Wall, 1965), ¿qué fibras activan el masaje y la estimulación nerviosa transcutánea (TENS) para 'cerrar la puerta' en el asta dorsal?",
+    "opts": [
+      "Fibras C amielínicas",
+      "Fibras Aδ de dolor rápido",
+      "Fibras motoras Aγ intrafusales",
+      "Fibras Aβ del tacto no doloroso"
+    ],
+    "ans": 3,
+    "exp": "El masaje y la TENS activan mecanorreceptores de bajo umbral mediante fibras Aβ (mielinizadas, gruesas y rápidas), que excitan interneuronas inhibidoras en el asta dorsal. Es un error típico atribuirlo a fibras Aδ.",
+    "id": 27
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "En el desarrollo del reconocimiento facial, considerando la errata oficial del Carlson (p. 206) y el estudio de cataratas congénitas (Le Grand et al., 2001, 2003), ¿qué afirmación es correcta?",
+    "opts": [
+      "La mitad izquierda del AFF no alcanza su tamaño definitivo hasta la edad adulta, y las cataratas en el ojo derecho deterioran el reconocimiento facial.",
+      "Las personas con síndrome de Williams presentan un AFF más pequeño de lo normal y déficit en el reconocimiento de rostros.",
+      "El tamaño relativo del COL aumenta drásticamente en la adolescencia, mientras que el AFF ya es adulto al nacer.",
+      "La mitad derecha del AFF no alcanza su tamaño definitivo hasta la edad adulta, y las cataratas congénitas en el ojo izquierdo privan al hemisferio derecho deteriorando el reconocimiento facial."
+    ],
+    "ans": 3,
+    "exp": "La errata oficial de Carlson (p. 206) corrige «mitad izquierda» por «mitad derecha del AFF». Además, como el neonato proyecta cada ojo al hemisferio contralateral, las cataratas en el ojo izquierdo privan al hemisferio derecho y deterioran el reconocimiento facial.",
+    "id": 28
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "Respecto al nervio coclear (VIII par craneal) y el haz olivococlear eferente, señale la afirmación correcta:",
+    "opts": [
+      "El 95 % de los axones aferentes son gruesos y mielinizados e inervan las células ciliadas internas, mientras que el haz olivococlear secreta acetilcolina (ACh).",
+      "El haz olivococlear procede del núcleo geniculado medial y libera glutamato para excitar a las células ciliadas externas.",
+      "Las neuronas auditivas primarias tienen su soma en el complejo olivar superior.",
+      "El 95 % de los axones aferentes son finos y amielínicos e inervan las células ciliadas externas."
+    ],
+    "ans": 0,
+    "exp": "De los ≈50.000 axones aferentes (somas en el ganglio espiral), el 95 % son gruesos/mielinizados para las CCI y el 5 % finos/amielínicos para las CCE. El haz olivococlear eferente procede del complejo olivar superior y libera ACh inhibidora/moduladora.",
+    "id": 29
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "¿Qué par relaciona correctamente dos alteraciones POSTSINÁPTICAS de la unión neuromuscular con su mecanismo fisiopatológico?",
+    "opts": [
+      "Toxina botulínica (destrucción autoinmune de receptores nicotínicos) y ELA (mutación del gen de la distrofina).",
+      "Miastenia gravis (destrucción autoinmune de receptores nicotínicos de ACh) y curare (antagonista competitivo de los receptores nicotínicos de ACh).",
+      "Distrofia muscular de Duchenne (bloqueo de la liberación presináptica de ACh) y miastenia gravis (degeneración de motoneuronas α).",
+      "Curare (microrroturas fibrilares por ejercicio intenso) y distrofia muscular de Duchenne (inhibición selectiva de las neuronas sensoriales oculares)."
+    ],
+    "ans": 1,
+    "exp": "Tanto la miastenia gravis (autoinmune, destruye receptores nicotínicos) como el curare (veneno antagonista competitivo de receptores nicotínicos) son fallos postsinápticos a nivel de receptor. La distrofia de Duchenne es postsináptica en la fibra (distrofina, cromosoma X), mientras que ELA y toxina botulínica son presinápticas.",
+    "id": 30
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "Según el estudio de neuroimagen de Schwartz y cols. (2008) en pacientes con narcolepsia y cataplejía expuestos a estímulos humorísticos, ¿qué efecto produce la activación de la amígdala sobre el circuito REM (errata corregida de la leyenda de la Fig. 9.21)?",
+    "opts": [
+      "Estimula al SLD y aumenta la actividad de las neuronas REM-ON incluso en vigilia, provocando la cataplejía.",
+      "Aumenta la actividad de las neuronas REM-OFF en la SGPAvl, bloqueando el paso a sueño REM.",
+      "Inhibe al núcleo sublateral dorsal (SLD) y suprime la atonía muscular.",
+      "Activa el hipotálamo lateral liberando orexina para estabilizar la vigilia."
+    ],
+    "ans": 0,
+    "exp": "Errata corregida de la leyenda de la Fig. 9.21 (Carlson, p. 331): la mayor activación amigdalina (por pérdida de inhibición hipotalámica orexinérgica) estimula al SLD y aumenta la actividad de las neuronas REM-ON (NO REM-OFF) en vigilia, induciendo cataplejía.",
+    "id": 31
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "En la tabla de receptores somatosensoriales de la presentación, ¿con qué funciones se asocian clásicamente los corpúsculos de Krause y los corpúsculos (órganos tendinosos) de Golgi?",
+    "opts": [
+      "Krause con vibración de alta frecuencia y Golgi con calor doloroso",
+      "Krause con dolor visceral y Golgi con discriminación de texturas finas",
+      "Krause con estiramiento cutáneo y Golgi con detección de frío en mucosas",
+      "Krause clásicamente con sensibilidad al frío en mucosas y piel, y Golgi con fuerza contráctil / propiocepción"
+    ],
+    "ans": 3,
+    "exp": "Ambos aparecen mencionados en la diapositiva de receptores cutáneos: Krause se asocia clásicamente al frío en mucosas y piel, y los órganos tendinosos de Golgi a la fuerza contráctil y la propiocepción.",
+    "id": 32
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "¿Cuál es la secuencia correcta de relevos de la vía auditiva ascendente hasta la corteza auditiva primaria?",
+    "opts": [
+      "Órgano de Corti → ganglio espiral → núcleo geniculado medial → colículos inferiores → complejo olivar superior → A1.",
+      "Órgano de Corti → complejo olivar superior → ganglio espiral → colículos inferiores → núcleo geniculado medial → A1.",
+      "Órgano de Corti → ganglio espiral → núcleos cocleares → complejo olivar superior → lemnisco lateral → colículos inferiores → núcleo geniculado medial del tálamo → A1.",
+      "Órgano de Corti → núcleos cocleares → lemnisco lateral → colículos superiores → núcleo geniculado lateral del tálamo → A1."
+    ],
+    "ans": 2,
+    "exp": "El recorrido es: Órgano de Corti → ganglio espiral / nervio coclear (VIII) → núcleos cocleares (bulbo) → complejo olivar superior y cuerpo trapezoide → lemnisco lateral → colículos inferiores → núcleo geniculado medial (NGM) → A1.",
+    "id": 33
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "Dentro de las lesiones neurofisiológicas permanentes, ¿en qué consiste la técnica HIFU recogida en la presentación oficial (y omitida en los apuntes de soporte)?",
+    "opts": [
+      "En la inducción de campos magnéticos pulsados mediante una bobina en forma de 8.",
+      "En el paso de corriente eléctrica continua a través de electrodos corticales para quemar tejido.",
+      "En el empleo de ultrasonidos focalizados de alta intensidad para lesionar selectivamente una diana cerebral profunda.",
+      "En la perfusión de una toxina del pez globo mediante cirugía estereotáxica."
+    ],
+    "ans": 2,
+    "exp": "HIFU (High-Intensity Focused Ultrasound) utiliza ultrasonidos focalizados de alta intensidad para producir una lesión permanente selectiva en una diana profunda.",
+    "id": 34
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "En la corteza estriada (V1), ¿en qué capa(s) ingresan respectivamente las aferencias parvocelulares, magnocelulares y coniocelulares del NGL?",
+    "opts": [
+      "Parvocelular en 4Cα, magnocelular en 4Cβ y coniocelular en capa 1.",
+      "Parvocelular en capas 2 y 3, magnocelular en 4Cα y coniocelular en 4Cβ.",
+      "Parvocelular en 4Cβ, magnocelular en 4Cα y coniocelular en capas 2 y 3 (blobs de CO).",
+      "Las tres divisiones ingresan mezcladas exclusivamente en la capa 6 de V1."
+    ],
+    "ans": 2,
+    "exp": "El input parvocelular entra en la capa 4Cβ, el magnocelular en la capa 4Cα y el coniocelular en las capas 2 y 3, directamente hacia los blobs de citocromo oxidasa (CO).",
+    "id": 35
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "¿Cuáles son las dos razones principales señaladas en el Tema 1 para emplear modelos animales en Psicología Fisiológica?",
+    "opts": [
+      "Razones económicas y la mayor duración de los estudios longitudinales en ratones.",
+      "Razones éticas (invasividad de muchas técnicas) y prácticas (menor esperanza de vida para estudios longitudinales).",
+      "La imposibilidad de registrar actividad eléctrica en humanos y la menor complejidad sináptica de los mamíferos.",
+      "La ausencia de variabilidad genética entre individuos y la posibilidad de extrapolar directamente cualquier resultado al ser humano."
+    ],
+    "ans": 1,
+    "exp": "Los modelos animales se usan por motivos éticos (técnicas invasivas no aplicables en humanos) y prácticos (menor esperanza de vida permite estudios longitudinales rápidos), aunque sus resultados no son directamente extrapolables.",
+    "id": 36
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "Según los métodos genéticos poblacionales y genómicos de la lectura obligatoria (Carlson), ¿qué afirmación es CORRECTA?",
+    "opts": [
+      "En la esquizofrenia, el índice de concordancia es prácticamente idéntico entre gemelos monocigóticos y dicigóticos.",
+      "Los estudios de asociación en todo el genoma se desarrollaron antes de secuenciar el genoma humano.",
+      "Los estudios de ligamiento permitieron localizar el gen de la enfermedad de Huntington en el brazo corto del cromosoma 4 en una familia extensa de Venezuela.",
+      "En los estudios de adopción, los padres biológicos aportan únicamente la herencia genética y carecen de influencia sobre el entorno prenatal."
+    ],
+    "ans": 2,
+    "exp": "En Carlson, los estudios de ligamiento comparan marcadores de ADN en familias extensas y así localizaron el gen de Huntington en el brazo corto del cromosoma 4. Los padres biológicos aportan herencia y entorno prenatal, y en esquizofrenia la concordancia es al menos cuatro veces mayor en monocigóticos.",
+    "id": 37
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Tema 7",
+    "q": "¿Qué principio cumple la PLP asociativa y qué dos sucesos simultáneos confirmaron Kelso, Ganong y Brown (1986) que exige la inducción de la PLP?",
+    "opts": [
+      "Principio de Hebb; exige inhibición presináptica y reposo eléctrico absoluto de la neurona postsináptica.",
+      "Principio de Squire; exige activación de receptores AMPA y retirada simultánea de glutamato en vesículas.",
+      "Principio de Thompson; exige estimulación por debajo de 10 Hz y presencia constante de Mg2+ en el canal NMDA.",
+      "Principio de Hebb; exige simultáneamente activación sináptica y despolarización de la neurona postsináptica."
+    ],
+    "ans": 3,
+    "exp": "La PLP asociativa refleja el principio de Hebb: cuando sinapsis débiles y fuertes coinciden temporalmente en la misma neurona, la débil se fortalece. Kelso, Ganong y Brown (1986) confirmaron que requiere activación sináptica y despolarización postsináptica simultáneas.",
+    "id": 38
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Tema 7",
+    "q": "En la aversión gustativa condicionada, ¿qué estructuras aportan respectivamente el EC (sabor) y el EI (tóxicos en sangre) antes de converger en el núcleo parabraquial (PBN)?",
+    "opts": [
+      "EC: núcleo rojo (pares V y VI); EI: amígdala lateral (LA).",
+      "EC: núcleo geniculado lateral (NGL); EI: hipotálamo lateral (LH).",
+      "EC: núcleo del tracto solitario (NTS, vía pares VII, IX y X); EI: área postrema (AP, en el suelo del IV ventrículo).",
+      "EC: oliva inferior; EI: corteza entorrinal medial."
+    ],
+    "ans": 2,
+    "exp": "La información gustativa (EC) llega por los pares craneales VII, IX y X al núcleo del tracto solitario (NTS); la toxicidad visceral en sangre (EI) es detectada por el área postrema (AP). Ambas vías convergen en el PBN, que proyecta a amígdala (AM) y corteza gustativa (GC).",
+    "id": 39
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Tema 7",
+    "q": "¿Qué hallazgo obtuvieron Maguire et al. (2006, Hippocampus) al comparar a taxistas londinenses con conductores de autobús para descartar el efecto del estrés laboral?",
+    "opts": [
+      "Los taxistas mostraron menor volumen en el hipocampo posterior derecho y mayor en la amígdala lateral que los conductores de autobús.",
+      "Ambos grupos presentaron exactamente el mismo volumen hipocampal total, refutando los hallazgos de Maguire et al. (2000).",
+      "Los conductores de autobús presentaron un incremento del volumen en el hipocampo posterior proporcional a los años de conducción.",
+      "Los taxistas mostraron mayor volumen en el hipocampo posterior y menor volumen en el hipocampo anterior, sugiriendo una redistribución de recursos limitados del sistema declarativo."
+    ],
+    "ans": 3,
+    "exp": "Maguire et al. (2000) observaron mayor volumen en el hipocampo posterior derecho de los taxistas correlacionado con el tiempo de ejercicio. En 2006, frente a conductores de autobús (rutas fijas), hallaron mayor volumen en el hipocampo posterior y menor en el anterior.",
+    "id": 40
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "En relación con las señales de saciedad a corto plazo, ¿qué papel desempeñan los factores orofaríngeos y la distensión gástrica?",
+    "opts": [
+      "Son necesarios y suficientes para finalizar la comida, como demuestra el experimento de falsa ingestión.",
+      "Actúan exclusivamente por vía humoral lenta tras la absorción completa de los nutrientes.",
+      "Solo la distensión gástrica mediante un globo es suficiente para inhibir permanentemente la búsqueda de comida.",
+      "Contribuyen a la saciedad y potencian la plenitud, pero no son necesarios ni suficientes por sí solos."
+    ],
+    "ans": 3,
+    "exp": "Tanto los factores orofaríngeos (falsa ingestión) como los mecanorreceptores gástricos (globo gástrico) contribuyen a la saciedad a corto plazo, pero no bastan por sí solos sin las señales químicas intestinales y hepáticas.",
+    "id": 41
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "¿Por qué es posible realizar la amplificación exponencial del ADN mediante PCR a través de ciclos repetidos de calentamiento y enfriamiento?",
+    "opts": [
+      "Porque emplea ARN transferente que resiste la desnaturalización química.",
+      "Porque usa la enzima Cas9 descubierta por Francis Mojica en microorganismos marinos.",
+      "Porque utiliza una ADN polimerasa termoestable procedente de la bacteria Thermus aquaticus.",
+      "Porque las enzimas de restricción vuelven a unir los enlaces covalentes a 80 °C."
+    ],
+    "ans": 2,
+    "exp": "La PCR (K. Mullis, 1985) alterna desnaturalización (≈80 °C o más) y reasociación gracias a la ADN polimerasa termoestable de la bacteria Thermus aquaticus.",
+    "id": 42
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "Respecto al uso del ácido caínico en técnicas neuroanatómicas, ¿qué matiz clave aporta Carlson?",
+    "opts": [
+      "A dosis altas concentradas produce una lesión excitotóxica, mientras que a dosis bajas diluidas permite realizar estimulación química de somas y dendritas.",
+      "Solo se utiliza como trazador retrógrado para identificar aferencias de una región cortical.",
+      "Es una enzima mitocondrial utilizada en histoquímica para medir actividad metabólica.",
+      "A dosis bajas destruye los axones de paso y a dosis altas hiperpolariza selectivamente las neuronas GABAérgicas."
+    ],
+    "ans": 0,
+    "exp": "El ácido caínico puede lesionar (dosis altas concentradas) o estimular (dosis bajas diluidas), con la ventaja de actuar solo sobre somas y dendritas (donde hay receptores glutamatérgicos) y no sobre axones de paso.",
+    "id": 43
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Tema 7",
+    "q": "Según Frey et al. (1988), ¿qué criterio bioquímico y temporal diferencia a la PLP inicial (PLP-I) de la PLP de larga duración (PLP-LD)?",
+    "opts": [
+      "La PLP-I requiere síntesis de proteínas durante los primeros 10 minutos, mientras que la PLP-LD es totalmente independiente de la traducción proteica.",
+      "La PLP-I depende únicamente del campo CA3 y es insensible al AP5, mientras que la PLP-LD ocurre solo en la amígdala lateral.",
+      "La PLP-I no requiere síntesis de proteínas, mientras que la PLP-LD dura más de unas pocas horas y requiere síntesis proteica durante la primera hora tras la inducción.",
+      "Si se aplican inhibidores de síntesis proteica una hora después de la estimulación, la PLP-LD desaparece inmediatamente."
+    ],
+    "ans": 2,
+    "exp": "La PLP-I no requiere síntesis proteica. La PLP-LD exige síntesis de proteínas durante la primera hora tras la inducción: si los inhibidores se aplican antes, durante o justo después, desaparece en unas horas; si se aplican 1 hora después, la PLP persiste.",
+    "id": 44
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "Un paciente sufre destrucción permanente de las células ciliadas de la cóclea tras exposición a un ruido extremo (≥140 dB) y requiere un implante coclear. ¿Qué tipo de hipoacusia presenta?",
+    "opts": [
+      "Otosclerosis reversible tratable con audífono convencional.",
+      "Hipoacusia conductiva por lesión del oído externo o medio.",
+      "Hipoacusia neurosensorial por lesión del oído interno.",
+      "Sordera cortical central por lesión unilateral de A1."
+    ],
+    "ans": 2,
+    "exp": "El daño en las células ciliadas cocleares o el nervio auditivo provoca hipoacusia neurosensorial, habitualmente permanente; en casos severos o profundos requiere implante coclear.",
+    "id": 45
+  }
+];
+    const BLOCKS = ["Todos", "Tema 5", "Tema 6", "Tema 3", "Tema 4", "Tema 1", "Tema 7", "Tema 2"];
+    const EXAM_DURATION = 2700;
+
+    let currentBlock = 'Todos';
+    let reviewMistakesMode = false;
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let answers = {};
+    let timerRemaining = EXAM_DURATION;
+    let timerInterval = null;
+    let timerStarted = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnFinish = document.getElementById('btn-finish');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+    const elBtnTimer = document.getElementById('btn-timer');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      elBtnTimer.className = 'pill';
+      if (timerRemaining <= 0) {
+        elBtnTimer.classList.add('timer-done');
+        elBtnTimer.textContent = '⏱ 00:00 · Tiempo';
+        return;
+      }
+      if (timerInterval !== null) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)}`;
+        return;
+      }
+      if (timerStarted) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)} · Pausa`;
+      } else {
+        elBtnTimer.textContent = `⏱ ${formatTime(EXAM_DURATION)} · Iniciar`;
+      }
+    }
+
+    function pauseTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        updateTimerUI();
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRemaining = EXAM_DURATION;
+      timerStarted = false;
+      updateTimerUI();
+    }
+
+    elBtnTimer.onclick = () => {
+      if (timerRemaining <= 0) return;
+      if (timerInterval !== null) {
+        pauseTimer();
+      } else {
+        timerStarted = true;
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            if (timerRemaining === 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+            }
+            updateTimerUI();
+          }
+        }, 1000);
+        updateTimerUI();
+      }
+    };
+
+    function calcScore(list) {
+      const answered = list.filter(q => answers[q.id] !== undefined);
+      const correct = answered.filter(q => answers[q.id] === q.ans).length;
+      const wrong = answered.length - correct;
+      const unanswered = list.length - answered.length;
+      const net = correct - wrong / 3;
+      const grade = list.length ? Math.max(0, (net / list.length) * 10) : 0;
+      return { answered, correct, wrong, unanswered, net, grade };
+    }
+
+    function getMistakes() {
+      return QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.ans);
+    }
+
+    function updateStats() {
+      const targetList = reviewMistakesMode ? deck : (currentBlock === 'Todos' ? QUESTIONS : QUESTIONS.filter(q => q.block === currentBlock));
+      const { answered, correct, grade } = calcScore(targetList);
+      elScore.textContent = `Aciertos: ${correct}/${answered.length} · Nota: ${grade.toFixed(2)}/10`;
+
+      const mistakes = getMistakes();
+      if (mistakes.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar fallos (${mistakes.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      BLOCKS.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const chosen = answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const letters = ['a', 'b', 'c', 'd'];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      const label = q.tema && q.block !== q.tema ? `${q.tema} · ${q.block}` : q.block;
+      meta.innerHTML = `<span>Bloque: <strong>${label}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+        let cls = 'opt-btn';
+        if (isAnswered) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        btn.className = cls;
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'opt-letter';
+        letterSpan.textContent = `${letters[i]})`;
+        const textSpan = document.createElement('span');
+        textSpan.textContent = optText;
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+        btn.onclick = () => {
+          answers[q.id] = i;
+          render();
+        };
+        optsWrap.appendChild(btn);
+      });
+      card.appendChild(optsWrap);
+
+      if (isAnswered) {
+        const ok = chosen === q.ans;
+        const fb = document.createElement('div');
+        fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+        const strong = document.createElement('strong');
+        strong.textContent = ok ? 'Correcta.' : `Incorrecta (era la ${letters[q.ans]}).`;
+        fb.appendChild(strong);
+        fb.appendChild(document.createTextNode(' ' + q.exp));
+        card.appendChild(fb);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      pauseTimer();
+      const { answered, correct, wrong, unanswered, net, grade } = calcScore(deck);
+      const mistakesInDeck = answered.filter(q => answers[q.id] !== q.ans);
+      const elapsedSec = EXAM_DURATION - timerRemaining;
+      const elapsedLine = timerStarted
+        ? `<p style="font-size:0.88rem;color:#1b4965;margin-bottom:0.85rem;"><strong>Tiempo empleado:</strong> ${formatTime(elapsedSec)} de 45:00</p>`
+        : '';
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+            <strong style="font-size:1.08rem;">Resultado (${reviewMistakesMode ? 'Repaso de fallos' : currentBlock})</strong>
+            <span class="score-pill" style="font-size:1.05rem;font-weight:600;">Nota: ${grade.toFixed(2)} / 10</span>
+          </div>
+          <p style="font-size:0.93rem;color:#444;margin-bottom:0.45rem;">
+            <strong>Aciertos:</strong> ${correct} (+1) &nbsp;|&nbsp;
+            <strong>Fallos:</strong> ${wrong} (-1/3) &nbsp;|&nbsp;
+            <strong>Sin responder:</strong> ${unanswered} (0)
+          </p>
+          <p style="font-size:0.88rem;color:#666;margin-bottom:${timerStarted ? '0.45rem' : '1rem'};">
+            Puntuación neta: ${net.toFixed(2)} de ${deck.length} preguntas (${correct} − ${wrong}/3). Nota proporcional sobre 10.
+          </p>
+          ${elapsedLine}
+          <div class="pill-group">
+            ${mistakesInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${mistakesInDeck.length} fallo(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = mistakesInDeck;
+          mistakesInDeck.forEach(q => delete answers[q.id]);
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnFinish.onclick = () => { renderSummary(); };
+    elBtnMistakes.onclick = () => {
+      const m = getMistakes();
+      if (!m.length) return;
+      reviewMistakesMode = true;
+      deck = [...m];
+      m.forEach(q => delete answers[q.id]);
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      answers = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      resetTimer();
+      render();
+    };
+
+    updateTimerUI();
+    render();
+  </script>
+</body>
+</html>

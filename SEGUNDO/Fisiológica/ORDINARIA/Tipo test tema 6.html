@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipo test Tema 6 — Procesos sueño-vigilia — Fisiológica | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../src/style.css?v=2" />
+  <style>
+    .quiz-shell {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .quiz-header {
+      margin-bottom: 1.25rem;
+    }
+    .quiz-header h1 {
+      font-size: 1.75rem;
+      margin: 0.4rem 0 0.25rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 0.85rem;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: #fff;
+      color: #444;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .pill:hover {
+      border-color: #1b4965;
+      color: #1b4965;
+    }
+    .pill.active {
+      background: #1b4965;
+      border-color: #1b4965;
+      color: #fff;
+      font-weight: 500;
+    }
+    .score-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      background: #f0f6fa;
+      color: #1b4965;
+      border: 1px solid #cfe0ec;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e9eef2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #1b4965;
+      transition: width 0.2s ease;
+    }
+    .q-card {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #666;
+      margin-bottom: 0.6rem;
+    }
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.13);
+      background: #fcfbfa;
+      color: #222;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      font-family: inherit;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: #1b4965;
+      background: #f4f9fc;
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-btn.correct {
+      border-color: #1e7e34;
+      background: #edf7ef;
+      color: #155724;
+      font-weight: 500;
+    }
+    .opt-btn.wrong {
+      border-color: #c82333;
+      background: #fdf0f1;
+      color: #721c24;
+    }
+    .opt-btn.dimmed {
+      opacity: 0.6;
+    }
+    .opt-letter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .feedback {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      border: 1px solid;
+    }
+    .feedback.ok {
+      background: #edf7ef;
+      border-color: #b7dfb9;
+      color: #155724;
+    }
+    .feedback.ko {
+      background: #fdf0f1;
+      border-color: #f1b8be;
+      color: #721c24;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #1b4965;
+      color: #fff;
+      border: 1px solid #1b4965;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .btn-warn {
+      background: #fff8e7;
+      color: #8a5a00;
+      border: 1px solid #d99b26;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .pill.timer-running {
+      background: #f0f6fa;
+      border-color: #1b4965;
+      color: #1b4965;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-warn {
+      background: #fff8e7;
+      border-color: #d99b26;
+      color: #8a5a00;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-done {
+      background: #fdf0f1;
+      border-color: #c82333;
+      color: #721c24;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a ORDINARIA
+    </a>
+
+    <header class="quiz-header">
+      <h1>Tipo test Tema 6 — Procesos sueño-vigilia</h1>
+      <p class="subtitle">33 preguntas tipo examen · 30 min (4 alternativas · acierto +1 · fallo resta 1/3 proporcional)</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Aciertos: 0/0 · Nota: 0.00/10</span>
+        <button id="btn-timer" type="button" class="pill" title="Iniciar o pausar temporizador de 30 minutos">⏱ 30:00 · Iniciar</button>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 33</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar fallos (0)</button>
+        <button id="btn-finish" type="button" class="pill">Finalizar</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "tema": "Tema 6",
+    "block": "Introducción y funciones del sueño",
+    "q": "Respecto al papel complementario de las distintas fases del sueño en la consolidación de la memoria, ¿qué afirmación es correcta?",
+    "opts": [
+      "El sueño de ondas lentas favorece principalmente el aprendizaje declarativo y el sueño REM el no declarativo y el desarrollo cerebral.",
+      "El sueño REM consolida exclusivamente el aprendizaje declarativo y el sueño de ondas lentas el aprendizaje motor.",
+      "Solo el sueño de ondas lentas interviene en la consolidación mnésica; el sueño REM carece de función de aprendizaje.",
+      "El aprendizaje no declarativo depende únicamente de los complejos K de la fase 2 y es independiente del sueño REM."
+    ],
+    "ans": 0,
+    "exp": "Según los apuntes, el sueño de ondas lentas facilita principalmente el aprendizaje declarativo, mientras que el sueño REM favorece el aprendizaje no declarativo y el desarrollo cerebral.",
+    "id": 1
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Introducción y funciones del sueño",
+    "q": "De acuerdo con la tabla de duración diaria del sueño en distintas especies de mamíferos, ¿cuál de los siguientes emparejamientos especie–horas al día es correcto?",
+    "opts": [
+      "Ciervo y caballo: 6 h; musaraña: 10 h.",
+      "Murciélago: 19 h; vaca y oveja: 3 h.",
+      "Rata y ratón: 8 h; jaguar: 15 h.",
+      "Gorila: 17 h; foca: 12 h."
+    ],
+    "ans": 1,
+    "exp": "En la tabla del tema figuran: murciélago 19 h, mono búho 17 h, musaraña 15 h, gato 14 h, rata/ratón 13 h, gorila 12 h, jaguar 10 h, ser humano 8 h, foca 6 h, vaca/oveja 3 h y ciervo/caballo 2 h.",
+    "id": 2
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Ritmos biológicos",
+    "q": "Un ciclo biológico con un período de duración superior a 28 horas, como el ciclo menstrual, se clasifica como un ritmo:",
+    "opts": [
+      "Circadiano.",
+      "Ultradiano.",
+      "Infradiano.",
+      "Circanual."
+    ],
+    "ans": 2,
+    "exp": "Los ritmos infradianos tienen períodos mayores de 28 h (ej. ciclo menstrual). Los circadianos oscilan entre 20 y 28 h, los ultradianos son menores de 20 h y los circanuales duran alrededor de un año.",
+    "id": 3
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Ritmos biológicos",
+    "q": "¿Cuál de los siguientes fenómenos constituye un ejemplo de ritmo ultradiano?",
+    "opts": [
+      "La variación anual de la secreción de testosterona.",
+      "La secreción diaria de melatonina y cortisol.",
+      "El ciclo menstrual.",
+      "La alternancia sueño no REM / REM de aproximadamente 90 minutos."
+    ],
+    "ans": 3,
+    "exp": "Los ritmos ultradianos tienen un período menor de 20 h; entre ellos destacan el ciclo de arousal (~90 min) y la alternancia sueño no REM / REM (~90 min).",
+    "id": 4
+  },
+  {
+    "tema": "Tema 6",
+    "block": "NSQ y sincronización circadiana",
+    "q": "¿Qué ocurre en un animal cuando se lesiona completamente el núcleo supraquiasmático (NSQ) del hipotálamo?",
+    "opts": [
+      "Desaparecen los ritmos circadianos y el sueño se fragmenta al azar, pero la cantidad total de sueño no cambia.",
+      "El animal entra en insomnio total, coma y muere aproximadamente a los tres días.",
+      "Aumenta la cantidad total de sueño de ondas lentas al perderse la inhibición sobre el área preóptica.",
+      "El período endógeno en curso libre se alarga desde 25 horas hasta unas 36 horas."
+    ],
+    "ans": 0,
+    "exp": "La lesión del NSQ altera el control circadiano del sueño (se fragmenta en episodios al azar durante día y noche), pero preserva el control homeostático: la cantidad total de sueño no cambia.",
+    "id": 5
+  },
+  {
+    "tema": "Tema 6",
+    "block": "NSQ y sincronización circadiana",
+    "q": "La luz sincroniza el reloj circadiano del NSQ mediante la vía retinohipotalámica. ¿Qué fotorreceptores son responsables de enviar esta señal luminosa?",
+    "opts": [
+      "Los bastones periféricos de la retina encargados de la visión escotópica.",
+      "Células ganglionares retinianas especializadas que contienen melanopsina.",
+      "Los conos de longitud de onda corta proyectados a través del núcleo geniculado lateral.",
+      "Células amacrinas que proyectan directamente hacia la glándula pineal."
+    ],
+    "ans": 1,
+    "exp": "No son los conos ni los bastones los que envían esta señal, sino células ganglionares retinianas con el fotopigmento melanopsina (Provencio y cols., 2000), que detectan la luminosidad difusa y proyectan al NSQ y a los núcleos olivares pretectales.",
+    "id": 6
+  },
+  {
+    "tema": "Tema 6",
+    "block": "NSQ y sincronización circadiana",
+    "q": "En el control neural del sueño-vigilia por parte del NSQ, ¿qué proyecciones envía el núcleo dorsomedial del hipotálamo (DMH) tras recibir aferencias de la zona subparaventricular (ZSP)?",
+    "opts": [
+      "Excitadora al APOvl e inhibidora a las neuronas orexinérgicas del hipotálamo lateral.",
+      "Inhibidora al núcleo paraventricular (NPV) y excitadora a la glándula pineal.",
+      "Inhibidora al área preóptica ventrolateral (APOvl) y excitadora a las neuronas orexinérgicas del hipotálamo lateral.",
+      "Excitadora al núcleo sublateral dorsal (SLD) e inhibidora a la SGPAvl."
+    ],
+    "ans": 2,
+    "exp": "La vía sináptica del NSQ va a la ZSP ventral y de ahí al DMH, que envía una proyección inhibidora al APOvl (inhibe el sueño) y una proyección excitadora a las neuronas orexinérgicas del hipotálamo lateral (favorece la vigilia).",
+    "id": 7
+  },
+  {
+    "tema": "Tema 6",
+    "block": "NSQ y sincronización circadiana",
+    "q": "Respecto a la señalización química del NSQ y al control de los ritmos estacionales por la glándula pineal, señale la opción correcta:",
+    "opts": [
+      "Los trasplantes de tejido del NSQ restauran tanto los ritmos circadianos como los ritmos estacionales mediante la difusión de melatonina.",
+      "La procineticina 2 (PK2) se segrega exclusivamente en la glándula pineal durante la fase oscura.",
+      "La lesión del núcleo paraventricular (NPV) suprime el ritmo circadiano sueño-vigilia pero deja intactos los ritmos estacionales.",
+      "Los trasplantes de NSQ restauran los ritmos circadianos (p. ej., vía señal química como PK2), pero no los estacionales porque no restablecen las conexiones sinápticas con el NPV."
+    ],
+    "ans": 3,
+    "exp": "El NSQ usa difusión humoral (señal candidata: procineticina 2, PK2) capaz de restablecer ritmos circadianos tras un trasplante encapsulado, pero los ritmos estacionales requieren intacta la conexión sináptica NSQ→NPV→médula simpática→glándula pineal.",
+    "id": 8
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Reloj molecular y desfase horario",
+    "q": "En los mecanismos moleculares del ritmo circadiano galardonados con el Premio Nobel de Fisiología o Medicina en 2017 (en Drosophila melanogaster), ¿qué función desempeña la proteína TIM (codificada por Timeless)?",
+    "opts": [
+      "Actúa como transportador uniéndose a PER para permitirle entrar en el núcleo y autorregular la transcripción de su propio gen.",
+      "Sustituye a la melanopsina en la retina cuando los niveles de luz ambiental son muy bajos.",
+      "Degrada la adenosina extracelular en el prosencéfalo basal al final de la fase de vigilia.",
+      "Es la enzima responsable de disociar el tejido del NSQ en cultivos neuronales individuales."
+    ],
+    "ans": 0,
+    "exp": "En el hallazgo del Nobel 2017 (Hall, Rosbash y Young), PER se acumula y debe entrar en el núcleo para inhibir la transcripción de su propio gen; TIM actúa como transportador uniéndose a PER para que pueda atravesar la membrana nuclear.",
+    "id": 9
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Reloj molecular y desfase horario",
+    "q": "Respecto a las mutaciones de los genes per en el ser humano y la estrategia de exposición a la luz para el desfase horario, indique la afirmación correcta:",
+    "opts": [
+      "La mutación per2 (cromosoma 2) retrasa 4 h el sueño y la luz intensa antes del mínimo de temperatura corporal adelanta el ritmo circadiano.",
+      "La mutación per2 (cromosoma 2) provoca un avance de fase (~4 h), per3 (cromosoma 1) un retraso de fase (~4 h), y la luz intensa antes del mínimo de temperatura corporal retrasa el ritmo.",
+      "La mutación per3 (cromosoma 1) provoca un avance de fase (~4 h) y viajar hacia el este produce un retraso de fase transitorio.",
+      "Tanto per2 como per3 se localizan en el cromosoma 6 y se asocian principalmente a la cataplejía."
+    ],
+    "ans": 1,
+    "exp": "per2 (cromosoma 2) causa síndrome de avance de fase (~4 h); per3 (cromosoma 1), retraso de fase (~4 h). La luz intensa antes del mínimo de temperatura corporal retrasa el ritmo y después del mínimo lo adelanta. Viajar al este requiere avance de fase y al oeste retraso de fase.",
+    "id": 10
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Polisomnografía y fases del sueño",
+    "q": "En un registro polisomnográfico, ¿qué combinación de hallazgos caracteriza específicamente a la fase 2 del sueño no REM?",
+    "opts": [
+      "Más del 50 % de ondas delta generalizadas y ausencia total de movimientos oculares.",
+      "Actividad beta desincronizada junto con ondas theta y un EMG completamente plano.",
+      "Actividad theta acompañada de husos del sueño (12–14 Hz) y complejos K (exclusivos de esta fase).",
+      "Ondas alfa regulares (8–12 Hz) con ojos cerrados y tono muscular moderado."
+    ],
+    "ans": 2,
+    "exp": "La fase 2 se caracteriza por actividad theta junto con husos del sueño (salvas de 12–14 Hz, 2–5/min) y complejos K (ondas agudas ~1/min, exclusivas de la fase 2).",
+    "id": 11
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Polisomnografía y fases del sueño",
+    "q": "¿Cuál de las siguientes características corresponde correctamente a las oscilaciones lentas (< 1 Hz) de las fases 3 y 4 del sueño de ondas lentas?",
+    "opts": [
+      "El estado ascendente es un período de inhibición neuronal en el que se repone el glucógeno.",
+      "La fase 3 contiene más del 50 % de ondas delta y la fase 4 entre el 30 % y el 50 %.",
+      "Los movimientos oculares son rápidos y verticales, reflejando imaginería visual intensa.",
+      "Cada onda bifásica de alta amplitud tiene un estado descendente (inhibición neuronal) y un estado ascendente (breve activación de alta frecuencia)."
+    ],
+    "ans": 3,
+    "exp": "En las fases 3 (30–50 % delta) y 4 (>50 % delta) predominan ondas lentas (<1 Hz) bifásicas con un estado descendente de inhibición cortical y un estado ascendente de activación breve de alta frecuencia.",
+    "id": 12
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Polisomnografía y fases del sueño",
+    "q": "En cuanto a la arquitectura nocturna típica del sueño humano (ciclos ultradianos de ~90 minutos), ¿cómo varía la proporción de las fases a lo largo de la noche?",
+    "opts": [
+      "En la primera mitad predomina el sueño de ondas lentas (fases 3 y 4), y en la segunda mitad aumenta la fase 2 y los episodios de REM se hacen más largos.",
+      "En la primera mitad predominan los episodios largos de sueño REM y en la segunda mitad se concentra el sueño profundo (fase 4).",
+      "La proporción de sueño de ondas lentas y sueño REM se mantiene idéntica en cada ciclo de 90 minutos durante toda la noche.",
+      "El sueño REM aparece únicamente en la primera hora de sueño y desaparece antes del despertar."
+    ],
+    "ans": 0,
+    "exp": "En la primera mitad de la noche predomina el sueño de ondas lentas (fases 3 y 4). En la segunda mitad disminuye el sueño profundo, aumenta la fase 2 y los episodios de sueño REM (20–30 min) se vuelven progresivamente más largos.",
+    "id": 13
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Polisomnografía y fases del sueño",
+    "q": "Durante el sueño REM, los estudios de flujo sanguíneo cerebral explican la imaginería visual vívida y la aceptación acrítica de situaciones irreales porque se observa:",
+    "opts": [
+      "Alto flujo en la corteza visual primaria y prefrontal, y bajo flujo en la corteza visual de asociación.",
+      "Alto flujo en la corteza visual de asociación, y bajo flujo en la corteza visual primaria y la corteza prefrontal.",
+      "Bajo flujo sanguíneo y menor consumo de oxígeno en todo el encéfalo respecto al sueño profundo.",
+      "Activación exclusiva de la corteza prefrontal dorsolateral sin participación de áreas motoras o del lenguaje."
+    ],
+    "ans": 1,
+    "exp": "En el sueño REM hay un alto flujo en la corteza visual de asociación (imaginería intensa) y bajo flujo en la corteza visual primaria (sin aferencias externas) y la corteza prefrontal (deficiente organización temporal, falta de planificación y aceptación acrítica).",
+    "id": 14
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Control químico: adenosina",
+    "q": "¿Qué demostró el estudio del delfín morro de botella (Mukhametov, 1984; Oleksenko y cols., 1992) respecto a las sustancias inductoras del sueño?",
+    "opts": [
+      "Que el sueño de ondas lentas depende de una hormona secretada por la glándula pineal que circula por el torrente sanguíneo.",
+      "Que la privación de sueño en un hemisferio produce un rebote de sueño REM exclusivamente en el hemisferio contralateral.",
+      "Que las sustancias inductoras del sueño no circulan por la sangre, sino que se producen y actúan localmente dentro del propio cerebro.",
+      "Que la cafeína es incapaz de atravesar la barrera hematoencefálica en mamíferos acuáticos."
+    ],
+    "ans": 2,
+    "exp": "En el delfín morro de botella, cuyos hemisferios duermen de forma alterna, privar de sueño a un solo hemisferio provoca rebote de ondas lentas únicamente en ese hemisferio, demostrando que las sustancias inductoras actúan localmente en el cerebro y no circulan por la sangre.",
+    "id": 15
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Control químico: adenosina",
+    "q": "¿Cuál es el mecanismo de acción por el cual la cafeína promueve la vigilia?",
+    "opts": [
+      "Inhibe la enzima adenosinadesaminasa acelerando la degradación del glucógeno astrocitario.",
+      "Activa directamente los receptores H1 de histamina en el núcleo tuberomamilar.",
+      "Estimula la liberación masiva de adenosina extracelular en el prosencéfalo basal.",
+      "Bloquea los receptores de adenosina, impidiendo su efecto inhibidor sobre la actividad neural."
+    ],
+    "ans": 3,
+    "exp": "Durante la vigilia prolongada se acumula adenosina extracelular (por descenso del glucógeno astrocitario), inhibiendo la actividad neural y generando somnolencia. La cafeína promueve la vigilia bloqueando los receptores de adenosina.",
+    "id": 16
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Control químico: adenosina",
+    "q": "Respecto a la variabilidad genética humana en la enzima adenosinadesaminasa (Rétey y cols., 2005), las personas portadoras del alelo G/A en comparación con el alelo G/G más frecuente:",
+    "opts": [
+      "Degradan la adenosina más lentamente y pasan unos 30 minutos más en sueño de ondas lentas.",
+      "Degradan la adenosina más rápido y presentan insomnio crónico de conciliación.",
+      "Carecen completamente de sueño REM durante la primera mitad de la noche.",
+      "Presentan una mayor vulnerabilidad a la narcolepsia por pérdida de neuronas orexinérgicas."
+    ],
+    "ans": 0,
+    "exp": "El alelo G/A del gen de la adenosinadesaminasa degrada la adenosina más lentamente, por lo que sus portadores acumulan más presión homeostática y pasan unos 30 minutos más en sueño de ondas lentas que los portadores de G/G.",
+    "id": 17
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Los cinco sistemas de arousal",
+    "q": "Sobre el sistema colinérgico (ACh) implicado en el arousal y la activación cortical, señale la afirmación correcta (incluyendo la corrección de la errata del Carlson, p. 323):",
+    "opts": [
+      "Los agonistas colinérgicos disminuyen la activación EEG y los antagonistas la aumentan.",
+      "Los agonistas colinérgicos aumentan la activación EEG cortical y los antagonistas la disminuyen.",
+      "La liberación de ACh es máxima durante el sueño de ondas lentas y mínima en vigilia y REM.",
+      "La estimulación pontina reduce la ACh cortical un 350 % cuando el prosencéfalo basal está intacto."
+    ],
+    "ans": 1,
+    "exp": "Errata corregida del Carlson (p. 323): los agonistas de ACh aumentan los signos EEG de activación cortical y los antagonistas los disminuyen. La ACh es alta en vigilia y REM y baja en SOL; la estimulación pontina la eleva un 350 % vía prosencéfalo basal.",
+    "id": 18
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Los cinco sistemas de arousal",
+    "q": "Con relación al sistema histaminérgico del núcleo tuberomamilar (NTM), ¿cuál es el efecto correcto de inhibir la síntesis de histamina o bloquear sus receptores H1 (errata corregida del Carlson, p. 325)?",
+    "opts": [
+      "Incrementa la vigilia y reduce la duración del sueño de ondas lentas.",
+      "Suprime por completo el sueño REM sin modificar la vigilia.",
+      "Disminuye la vigilia y aumenta el sueño.",
+      "No produce efectos sobre el sueño pero induce crisis de cataplejía."
+    ],
+    "ans": 2,
+    "exp": "Errata corregida del Carlson (p. 325): impedir la síntesis de histamina (o bloquear los receptores H1 con antihistamínicos clásicos) disminuye la vigilia y aumenta el sueño.",
+    "id": 19
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Los cinco sistemas de arousal",
+    "q": "¿Qué par de sistemas neurotransmisores del arousal presentan una frecuencia de descarga máxima en vigilia, baja en sueño de ondas lentas y casi nula durante el sueño REM?",
+    "opts": [
+      "Acetilcolina (protuberancia dorsal) y orexina (hipotálamo lateral).",
+      "Acetilcolina (prosencéfalo basal) y serotonina (núcleos del rafe).",
+      "Histamina (núcleo tuberomamilar) y acetilcolina (septum medial).",
+      "Noradrenalina (locus coeruleus) y serotonina (núcleos del rafe)."
+    ],
+    "ans": 3,
+    "exp": "Tanto la noradrenalina (locus coeruleus) como la serotonina (núcleos del rafe) descargan al máximo en vigilia, disminuyen en SOL y son casi nulas en REM. En cambio, la ACh está alta tanto en vigilia como en REM.",
+    "id": 20
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Los cinco sistemas de arousal",
+    "q": "¿Qué hallazgo experimental respalda el papel de las neuronas noradrenérgicas del locus coeruleus (LC) y de las serotoninérgicas del rafe en el arousal?",
+    "opts": [
+      "En optogenética (Carter y cols., 2010), estimular el LC con luz azul (ChR2) despierta de inmediato; la PCPA (bloquea síntesis de 5-HT) reduce el arousal cortical.",
+      "La luz amarilla (NpHR) sobre el LC despierta inmediatamente del sueño REM.",
+      "La PCPA aumenta la descarga de los núcleos del rafe e induce vigilia continua.",
+      "La serotonina se origina principalmente en el núcleo tuberomamilar y la noradrenalina en el hipotálamo lateral."
+    ],
+    "ans": 0,
+    "exp": "Según los apuntes, la estimulación optogenética del LC con luz azul (ChR2) despierta de inmediato, mientras que la luz amarilla (NpHR) lo inhibe y aumenta el SOL. Además, la PCPA bloquea la síntesis de 5-HT y reduce el arousal cortical.",
+    "id": 21
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Oscilador flip-flop vigilia-sueño",
+    "q": "En el mecanismo oscilador flip-flop vigilia-sueño (Saper y cols., 2001, 2010), ¿en qué estado se encuentra el animal cuando las neuronas gabaérgicas del APOvl están activadas y los sistemas de arousal están inhibidos (errata corregida de la Fig. 9.15)?",
+    "opts": [
+      "Despierto, en fase de vigilia alerta.",
+      "Dormido (sueño de ondas lentas).",
+      "En fase de vigilia tranquila con ondas alfa.",
+      "En una crisis de cataplejía con atonía muscular y consciencia plena."
+    ],
+    "ans": 1,
+    "exp": "Errata corregida de la Fig. 9.15 (Carlson, p. 328): cuando el APOvl está activado y los sistemas de arousal (NTM, rafe, LC, núcleos colinérgicos) están inhibidos, el animal está dormido (no despierto).",
+    "id": 22
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Oscilador flip-flop vigilia-sueño",
+    "q": "¿Qué papel desempeñan las neuronas orexinérgicas del hipotálamo lateral dentro del oscilador flip-flop vigilia-sueño?",
+    "opts": [
+      "Constituyen el centro inhibidor principal que apaga los sistemas de arousal mediante GABA.",
+      "Generan por sí mismas el sueño de ondas lentas cuando se acumula adenosina.",
+      "Actúan como estabilizador inclinando el flip-flop hacia la vigilia e integrando factores circadianos, alostáticos y homeostáticos.",
+      "Sustituyen al núcleo supraquiasmático cuando este se lesiona."
+    ],
+    "ans": 2,
+    "exp": "Las neuronas orexinérgicas estabilizan el flip-flop inclinando el circuito hacia la vigilia. Integran el factor circadiano (input excitador del NSQ), alostático (hambre las activa, saciedad las inhibe) y homeostático (input inhibidor del APOvl).",
+    "id": 23
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Oscilador flip-flop REM y componentes",
+    "q": "En el oscilador flip-flop que controla la alternancia entre sueño de ondas lentas y sueño REM, ¿qué estructuras corresponden a las regiones REM-ON y REM-OFF, respectivamente (errata corregida de la Fig. 9.20)?",
+    "opts": [
+      "REM-ON: núcleo tuberomamilar (NTM); REM-OFF: área preóptica ventrolateral (APOvl).",
+      "REM-ON: locus coeruleus (LC); REM-OFF: núcleo sublateral dorsal (SLD).",
+      "REM-ON: núcleo supraquiasmático (NSQ); REM-OFF: hipotálamo lateral (HL).",
+      "REM-ON: núcleo sublateral dorsal (SLD); REM-OFF: sustancia gris periacueductal ventrolateral (SGPAvl)."
+    ],
+    "ans": 3,
+    "exp": "Errata corregida de la Fig. 9.20 (Carlson, p. 331): la región REM-ON es el núcleo sublateral dorsal (SLD) y la región REM-OFF es la sustancia gris periacueductal ventrolateral (SGPAvl), NO el APOvl.",
+    "id": 24
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Oscilador flip-flop REM y componentes",
+    "q": "Según el estudio de neuroimagen de Schwartz y cols. (2008) en pacientes con narcolepsia y cataplejía expuestos a estímulos humorísticos, ¿qué efecto produce la activación de la amígdala sobre el circuito REM (errata corregida de la leyenda de la Fig. 9.21)?",
+    "opts": [
+      "Estimula al SLD y aumenta la actividad de las neuronas REM-ON incluso en vigilia, provocando la cataplejía.",
+      "Aumenta la actividad de las neuronas REM-OFF en la SGPAvl, bloqueando el paso a sueño REM.",
+      "Inhibe al núcleo sublateral dorsal (SLD) y suprime la atonía muscular.",
+      "Activa el hipotálamo lateral liberando orexina para estabilizar la vigilia."
+    ],
+    "ans": 0,
+    "exp": "Errata corregida de la leyenda de la Fig. 9.21 (Carlson, p. 331): la mayor activación amigdalina (por pérdida de inhibición hipotalámica orexinérgica) estimula al SLD y aumenta la actividad de las neuronas REM-ON (NO REM-OFF) en vigilia, induciendo cataplejía.",
+    "id": 25
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Oscilador flip-flop REM y componentes",
+    "q": "¿Qué circuito neural es responsable de la atonía muscular durante el sueño REM?",
+    "opts": [
+      "Proyecciones colinérgicas de la protuberancia dorsal hacia los colículos superiores (tectum).",
+      "Neuronas ventrales al SLD (REM-ON) que activan interneuronas inhibidoras en la médula espinal para bloquear las motoneuronas espinales.",
+      "Conexiones directas de neuronas colinérgicas pontinas con el área preóptica lateral.",
+      "Neuronas gabaérgicas del NSQ que proyectan directamente sobre la corteza motora primaria."
+    ],
+    "ans": 1,
+    "exp": "La atonía muscular en REM se debe a neuronas ventrales al SLD que envían axones a la médula espinal, activando interneuronas inhibidoras que bloquean las motoneuronas espinales.",
+    "id": 26
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Oscilador flip-flop REM y componentes",
+    "q": "¿Qué estructura diencefálica recibe conexiones directas de las neuronas colinérgicas pontinas para producir la activación genital (erecciones) durante el sueño REM?",
+    "opts": [
+      "Los colículos superiores (tectum).",
+      "El núcleo paraventricular (NPV).",
+      "El área preóptica lateral.",
+      "La zona subparaventricular (ZSP)."
+    ],
+    "ans": 2,
+    "exp": "La activación genital en REM depende de conexiones directas de neuronas colinérgicas pontinas con el área preóptica lateral; su lesión en ratas suprime las erecciones en REM sin afectar a las de la vigilia (Schmidt y cols., 2000). Los colículos superiores intervienen en los movimientos oculares rápidos.",
+    "id": 27
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Trastornos: insomnio y apnea",
+    "q": "Aunque las benzodiacepinas (BZD) son eficaces a corto plazo frente al insomnio, ¿qué alteración característica del patrón EEG produce su uso prolongado?",
+    "opts": [
+      "Aumento de la fase 4 y del sueño REM, con reducción de la fase 2.",
+      "Aumento de las ondas beta en vigilia tranquila y desaparición de los complejos K.",
+      "Abolición completa de los husos del sueño y aumento del sueño de ondas lentas.",
+      "Reducción de las fases 4 y REM frente a un aumento de la fase 2."
+    ],
+    "ans": 3,
+    "exp": "El uso prolongado de BZD produce tolerancia, exacerbación del insomnio (rebote), potencial adictivo y alteración del patrón EEG: reducción de las fases 4 y REM y aumento de la fase 2.",
+    "id": 28
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Trastornos: insomnio y apnea",
+    "q": "En la apnea del sueño, ¿qué mecanismo fisiológico provoca que la persona se despierte jadeando durante la noche?",
+    "opts": [
+      "La acumulación de CO₂ en sangre estimula a los quimiorreceptores, induciendo el despertar para reanudar la respiración.",
+      "El descenso brusco de orexina dispara una crisis de parálisis del sueño sobre los músculos respiratorios.",
+      "La hiperactivación del área preóptica ventrolateral bloquea el centro respiratorio por exceso de adenosina.",
+      "La disminución de melatonina en el troncoencéfalo suprime el reflejo tusígeno."
+    ],
+    "ans": 0,
+    "exp": "Durante la pausa respiratoria en la apnea del sueño se acumula CO₂ en sangre, lo que estimula a los quimiorreceptores y hace que la persona despierte jadeando. Se trata mediante cirugía o dispositivo CPAP.",
+    "id": 29
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Narcolepsia y farmacología",
+    "q": "Respecto a la fisiopatología de la narcolepsia humana y canina descrita en los apuntes, ¿qué afirmación es correcta?",
+    "opts": [
+      "Tanto en perros como en humanos se debe siempre a una lesión traumática de la sustancia gris periacueductal ventrolateral.",
+      "En la mayoría de los humanos hay ausencia de orexina por destrucción autoinmune de neuronas del hipotálamo lateral; en la canina hay una mutación hereditaria en el receptor B de orexina.",
+      "La narcolepsia humana se produce exclusivamente por exceso de histamina en el núcleo tuberomamilar.",
+      "La narcolepsia carece de componente hereditario y se vincula a una mutación del cromosoma 2."
+    ],
+    "ans": 1,
+    "exp": "En la mayoría de los casos humanos (7 de cada 9) falta orexina por un proceso autoinmune que destruye neuronas del HL (en los otros 2 hubo mutación en el receptor B). La narcolepsia canina se debe a la mutación hereditaria del gen del receptor B de orexina. En humanos se vincula a un gen del cromosoma 6.",
+    "id": 30
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Narcolepsia y farmacología",
+    "q": "En el tratamiento farmacológico de la narcolepsia, ¿para qué síntomas y mediante qué mecanismo se emplean los antidepresivos tricíclicos y el modafinilo, respectivamente?",
+    "opts": [
+      "Los antidepresivos tricíclicos bloquean los receptores H1 para inducir sueño nocturno y el modafinilo potencia la GABA en el APOvl.",
+      "Los antidepresivos tricíclicos tratan las crisis de sueño y el modafinilo elimina las alucinaciones hipnagógicas inhibiendo la serotonina.",
+      "Los antidepresivos tricíclicos potencian la actividad serotoninérgica y noradrenérgica para aliviar los fenómenos REM (cataplejía, parálisis del sueño, alucinaciones), y el modafinilo reduce la somnolencia diurna activando neuronas histaminérgicas del NTM.",
+      "Ambos fármacos actúan exclusivamente como agonistas de los receptores A y B de orexina en la corteza prefrontal."
+    ],
+    "ans": 2,
+    "exp": "El modafinilo reduce la somnolencia diurna (aumenta Fos en neuronas orexinérgicas y activa las histaminérgicas del NTM). Los estimulantes (anfetaminas, metilfenidato) tratan las crisis de sueño. Los antidepresivos tricíclicos potencian 5-HT y NA para aliviar cataplejía, parálisis del sueño y alucinaciones hipnagógicas.",
+    "id": 31
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Trastorno de conducta en REM",
+    "q": "Sobre el trastorno de conducta durante el sueño REM, señale la opción correcta:",
+    "opts": [
+      "Se caracteriza por cataplejía súbita en vigilia y se trata habitualmente con modafinilo.",
+      "Es una parasomnia benigna exclusiva de la fase 4 del sueño de ondas lentas.",
+      "Consiste en deambular dormido sin representar ningún sueño y suele desencadenarse por zolpidem.",
+      "Es un trastorno neurodegenerativo asociado a α-sinucleinopatías (como el Parkinson) en el que falta la atonía muscular en REM, y se trata habitualmente con clonazepam."
+    ],
+    "ans": 3,
+    "exp": "El trastorno de conducta durante el sueño REM es opuesto sintomáticamente a la cataplejía: falta la atonía en REM y el paciente representa sus sueños. Se asocia a α-sinucleinopatías como el Parkinson y se trata con clonazepam.",
+    "id": 32
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Parasomnias del sueño de ondas lentas",
+    "q": "En relación con los trastornos asociados a la fase 4 del sueño de ondas lentas, ¿cuál de las siguientes afirmaciones es correcta?",
+    "opts": [
+      "Los terrores nocturnos ocurren en fase 4 con amnesia del episodio (no deben confundirse con pesadillas de REM), y el trastorno de ingesta asociado al sueño puede ser desencadenado por zolpidem.",
+      "Los terrores nocturnos ocurren durante el sueño REM y el paciente recuerda vívidamente la trama del sueño.",
+      "Durante el sonambulismo el paciente representa físicamente un sueño vívido debido a la pérdida de atonía REM.",
+      "La enuresis nocturna suele tratarse con antidepresivos tricíclicos y topiramato como primera elección."
+    ],
+    "ans": 0,
+    "exp": "Los terrores nocturnos ocurren en fase 4 con gritos, angustia y amnesia (distintos de las pesadillas, propias del REM). En el sonambulismo no se representa un sueño. El trastorno de ingesta asociado al sueño puede ser desencadenado por zolpidem y responde a agonistas dopaminérgicos o topiramato. La enuresis se aborda con entrenamiento conductual.",
+    "id": 33
+  }
+];
+    const BLOCKS = ["Todos", "Introducción y funciones del sueño", "Ritmos biológicos", "NSQ y sincronización circadiana", "Reloj molecular y desfase horario", "Polisomnografía y fases del sueño", "Control químico: adenosina", "Los cinco sistemas de arousal", "Oscilador flip-flop vigilia-sueño", "Oscilador flip-flop REM y componentes", "Trastornos: insomnio y apnea", "Narcolepsia y farmacología", "Trastorno de conducta en REM", "Parasomnias del sueño de ondas lentas"];
+    const EXAM_DURATION = 1800;
+
+    let currentBlock = 'Todos';
+    let reviewMistakesMode = false;
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let answers = {};
+    let timerRemaining = EXAM_DURATION;
+    let timerInterval = null;
+    let timerStarted = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnFinish = document.getElementById('btn-finish');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+    const elBtnTimer = document.getElementById('btn-timer');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      elBtnTimer.className = 'pill';
+      if (timerRemaining <= 0) {
+        elBtnTimer.classList.add('timer-done');
+        elBtnTimer.textContent = '⏱ 00:00 · Tiempo';
+        return;
+      }
+      if (timerInterval !== null) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)}`;
+        return;
+      }
+      if (timerStarted) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)} · Pausa`;
+      } else {
+        elBtnTimer.textContent = `⏱ ${formatTime(EXAM_DURATION)} · Iniciar`;
+      }
+    }
+
+    function pauseTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        updateTimerUI();
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRemaining = EXAM_DURATION;
+      timerStarted = false;
+      updateTimerUI();
+    }
+
+    elBtnTimer.onclick = () => {
+      if (timerRemaining <= 0) return;
+      if (timerInterval !== null) {
+        pauseTimer();
+      } else {
+        timerStarted = true;
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            if (timerRemaining === 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+            }
+            updateTimerUI();
+          }
+        }, 1000);
+        updateTimerUI();
+      }
+    };
+
+    function calcScore(list) {
+      const answered = list.filter(q => answers[q.id] !== undefined);
+      const correct = answered.filter(q => answers[q.id] === q.ans).length;
+      const wrong = answered.length - correct;
+      const unanswered = list.length - answered.length;
+      const net = correct - wrong / 3;
+      const grade = list.length ? Math.max(0, (net / list.length) * 10) : 0;
+      return { answered, correct, wrong, unanswered, net, grade };
+    }
+
+    function getMistakes() {
+      return QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.ans);
+    }
+
+    function updateStats() {
+      const targetList = reviewMistakesMode ? deck : (currentBlock === 'Todos' ? QUESTIONS : QUESTIONS.filter(q => q.block === currentBlock));
+      const { answered, correct, grade } = calcScore(targetList);
+      elScore.textContent = `Aciertos: ${correct}/${answered.length} · Nota: ${grade.toFixed(2)}/10`;
+
+      const mistakes = getMistakes();
+      if (mistakes.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar fallos (${mistakes.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      BLOCKS.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const chosen = answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const letters = ['a', 'b', 'c', 'd'];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      const label = q.tema && q.block !== q.tema ? `${q.tema} · ${q.block}` : q.block;
+      meta.innerHTML = `<span>Bloque: <strong>${label}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+        let cls = 'opt-btn';
+        if (isAnswered) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        btn.className = cls;
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'opt-letter';
+        letterSpan.textContent = `${letters[i]})`;
+        const textSpan = document.createElement('span');
+        textSpan.textContent = optText;
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+        btn.onclick = () => {
+          answers[q.id] = i;
+          render();
+        };
+        optsWrap.appendChild(btn);
+      });
+      card.appendChild(optsWrap);
+
+      if (isAnswered) {
+        const ok = chosen === q.ans;
+        const fb = document.createElement('div');
+        fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+        const strong = document.createElement('strong');
+        strong.textContent = ok ? 'Correcta.' : `Incorrecta (era la ${letters[q.ans]}).`;
+        fb.appendChild(strong);
+        fb.appendChild(document.createTextNode(' ' + q.exp));
+        card.appendChild(fb);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      pauseTimer();
+      const { answered, correct, wrong, unanswered, net, grade } = calcScore(deck);
+      const mistakesInDeck = answered.filter(q => answers[q.id] !== q.ans);
+      const elapsedSec = EXAM_DURATION - timerRemaining;
+      const elapsedLine = timerStarted
+        ? `<p style="font-size:0.88rem;color:#1b4965;margin-bottom:0.85rem;"><strong>Tiempo empleado:</strong> ${formatTime(elapsedSec)} de 30:00</p>`
+        : '';
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+            <strong style="font-size:1.08rem;">Resultado (${reviewMistakesMode ? 'Repaso de fallos' : currentBlock})</strong>
+            <span class="score-pill" style="font-size:1.05rem;font-weight:600;">Nota: ${grade.toFixed(2)} / 10</span>
+          </div>
+          <p style="font-size:0.93rem;color:#444;margin-bottom:0.45rem;">
+            <strong>Aciertos:</strong> ${correct} (+1) &nbsp;|&nbsp;
+            <strong>Fallos:</strong> ${wrong} (-1/3) &nbsp;|&nbsp;
+            <strong>Sin responder:</strong> ${unanswered} (0)
+          </p>
+          <p style="font-size:0.88rem;color:#666;margin-bottom:${timerStarted ? '0.45rem' : '1rem'};">
+            Puntuación neta: ${net.toFixed(2)} de ${deck.length} preguntas (${correct} − ${wrong}/3). Nota proporcional sobre 10.
+          </p>
+          ${elapsedLine}
+          <div class="pill-group">
+            ${mistakesInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${mistakesInDeck.length} fallo(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = mistakesInDeck;
+          mistakesInDeck.forEach(q => delete answers[q.id]);
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnFinish.onclick = () => { renderSummary(); };
+    elBtnMistakes.onclick = () => {
+      const m = getMistakes();
+      if (!m.length) return;
+      reviewMistakesMode = true;
+      deck = [...m];
+      m.forEach(q => delete answers[q.id]);
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      answers = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      resetTimer();
+      render();
+    };
+
+    updateTimerUI();
+    render();
+  </script>
+</body>
+</html>

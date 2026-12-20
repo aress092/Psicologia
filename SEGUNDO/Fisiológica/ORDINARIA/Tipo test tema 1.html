@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipo test Tema 1 — Concepto y técnicas — Fisiológica | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../src/style.css?v=2" />
+  <style>
+    .quiz-shell {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .quiz-header {
+      margin-bottom: 1.25rem;
+    }
+    .quiz-header h1 {
+      font-size: 1.75rem;
+      margin: 0.4rem 0 0.25rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 0.85rem;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: #fff;
+      color: #444;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .pill:hover {
+      border-color: #1b4965;
+      color: #1b4965;
+    }
+    .pill.active {
+      background: #1b4965;
+      border-color: #1b4965;
+      color: #fff;
+      font-weight: 500;
+    }
+    .score-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      background: #f0f6fa;
+      color: #1b4965;
+      border: 1px solid #cfe0ec;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e9eef2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #1b4965;
+      transition: width 0.2s ease;
+    }
+    .q-card {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #666;
+      margin-bottom: 0.6rem;
+    }
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.13);
+      background: #fcfbfa;
+      color: #222;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      font-family: inherit;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: #1b4965;
+      background: #f4f9fc;
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-btn.correct {
+      border-color: #1e7e34;
+      background: #edf7ef;
+      color: #155724;
+      font-weight: 500;
+    }
+    .opt-btn.wrong {
+      border-color: #c82333;
+      background: #fdf0f1;
+      color: #721c24;
+    }
+    .opt-btn.dimmed {
+      opacity: 0.6;
+    }
+    .opt-letter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .feedback {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      border: 1px solid;
+    }
+    .feedback.ok {
+      background: #edf7ef;
+      border-color: #b7dfb9;
+      color: #155724;
+    }
+    .feedback.ko {
+      background: #fdf0f1;
+      border-color: #f1b8be;
+      color: #721c24;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #1b4965;
+      color: #fff;
+      border: 1px solid #1b4965;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .btn-warn {
+      background: #fff8e7;
+      color: #8a5a00;
+      border: 1px solid #d99b26;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .pill.timer-running {
+      background: #f0f6fa;
+      border-color: #1b4965;
+      color: #1b4965;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-warn {
+      background: #fff8e7;
+      border-color: #d99b26;
+      color: #8a5a00;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-done {
+      background: #fdf0f1;
+      border-color: #c82333;
+      color: #721c24;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a ORDINARIA
+    </a>
+
+    <header class="quiz-header">
+      <h1>Tipo test Tema 1 — Concepto y técnicas</h1>
+      <p class="subtitle">33 preguntas tipo examen · 30 min (4 alternativas · acierto +1 · fallo resta 1/3 proporcional)</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Aciertos: 0/0 · Nota: 0.00/10</span>
+        <button id="btn-timer" type="button" class="pill" title="Iniciar o pausar temporizador de 30 minutos">⏱ 30:00 · Iniciar</button>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 33</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar fallos (0)</button>
+        <button id="btn-finish" type="button" class="pill">Finalizar</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "tema": "Tema 1",
+    "block": "Concepto y disciplinas",
+    "q": "Según las definiciones de la presentación, ¿cómo se entiende el concepto de «ambiente» en Neurociencias frente a su acepción en Psicología?",
+    "opts": [
+      "En Psicología se refiere únicamente al entorno físico detectable; en Neurociencias incluye las esferas individual, social y cultural.",
+      "En ambas disciplinas se define exclusivamente como el entorno que rodea al organismo completo y que puede modificar su conducta.",
+      "En Neurociencias equivale al entorno social inmediato y en Psicología se restringe a los estímulos viscerales e intracelulares.",
+      "En Neurociencias alude al medio intracelular (para una molécula) o extracelular (para una neurona), mientras que en Psicología comprende las esferas individual, social y cultural."
+    ],
+    "ans": 3,
+    "exp": "En Psicología, el ambiente abarca las esferas individual, social y cultural (lo que no detectamos no nos afecta). En Neurociencias varía con la escala: intracelular para una molécula y extracelular para una neurona.",
+    "id": 1
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Concepto y disciplinas",
+    "q": "En la jerarquía de niveles de análisis del organismo recogida en el Tema 1, ¿qué nivel se empareja específicamente con la Psicología Fisiológica?",
+    "opts": [
+      "Nivel de órgano",
+      "Nivel de circuito",
+      "Nivel celular",
+      "Nivel de sistema"
+    ],
+    "ans": 0,
+    "exp": "El esquema asigna Organismo a Psicología, Órgano a Psicología Fisiológica, Sistema a Fisiología de la Conducta, Circuito a Psicobiología y Celular/Molecular a Fisiología/Biología.",
+    "id": 2
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Concepto y disciplinas",
+    "q": "¿Cuál de las siguientes afirmaciones distingue correctamente a las subdisciplinas de la Psicobiología según el papel del sistema nervioso (SN) en el diseño experimental?",
+    "opts": [
+      "En todas las subdisciplinas de la Psicobiología el SN es siempre la variable independiente y la conducta la variable dependiente.",
+      "En la Psicofisiología y la Neurociencia Cognitiva el SN actúa como variable dependiente (VD), mientras que en la Psicología Fisiológica y la Psicofarmacología actúa como variable independiente (VI).",
+      "La Psicofisiología emplea intervenciones invasivas en animales con el SN como VI, a diferencia de la Psicología Fisiológica.",
+      "En la Psicología Fisiológica y la Neurociencia Cognitiva el SN se manipula como VI, mientras que en la Psicofarmacología se registra como VD."
+    ],
+    "ans": 1,
+    "exp": "Cuando el SN es VI (se manipula y se mide la conducta) corresponden Psicología Fisiológica y Psicofarmacología. Cuando es VD (se manipula la conducta/estímulo y se registra el SN) corresponden Psicofisiología y Neurociencia Cognitiva.",
+    "id": 3
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Concepto y disciplinas",
+    "q": "¿Qué distingue específicamente al psicobiólogo (o psicólogo fisiológico) de otros neurocientíficos como un neurobiólogo molecular?",
+    "opts": [
+      "Que estudia exclusivamente la relación entre el entorno cultural y la expresión de proteínas.",
+      "Que vincula necesariamente la actividad del sistema nervioso con el comportamiento del organismo completo, integrando dos niveles de análisis.",
+      "Que utiliza únicamente técnicas no invasivas en participantes humanos.",
+      "Que excluye el nivel celular y molecular de su investigación para centrarse en la conducta observable."
+    ],
+    "ans": 1,
+    "exp": "No todos los neurocientíficos estudian conducta. El psicobiólogo debe relacionar necesariamente la actividad del SN con el comportamiento del organismo íntegro, dominando ambos niveles y sus técnicas.",
+    "id": 4
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Concepto y disciplinas",
+    "q": "¿Qué hitos institucionales y científicos destacan en los apuntes del Tema 1 sobre la consolidación de las Neurociencias y la Psicobiología?",
+    "opts": [
+      "La creación de SEPSICOBIO en 1971 y el Nobel 2014 por la invención de la resonancia magnética nuclear.",
+      "La fundación de la International Society for Neurosciences en 2015 y el Nobel 2014 por el descubrimiento de la GFP.",
+      "La fundación de la SENC en 1962, la creación de SEPSICOBIO en 1995 y el Nobel 2014 a Ambros y Ruvkun.",
+      "La fundación de la International Society for Neurosciences en 1971, la creación de SEPSICOBIO en noviembre de 2015 y el Nobel de Fisiología o Medicina 2014 a O'Keefe y los Moser."
+    ],
+    "ans": 3,
+    "exp": "En 1971 se crea la International Society for Neurosciences; en noviembre de 2015 nace SEPSICOBIO; y el Nobel 2014 premió a John O'Keefe, May-Britt Moser y Edvard I. Moser por el sistema de posicionamiento cerebral.",
+    "id": 5
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Clasificación de técnicas y metodología",
+    "q": "En la matriz metodológica del Tema 1, ¿qué lógica experimental corresponde a la estrategia mnemotécnica «PEGAR»?",
+    "opts": [
+      "Realizar estudios longitudinales en animales de corta esperanza de vida para inferir causalidad.",
+      "Activar artificialmente una estructura, circuito o gen para comprobar si induce o facilita la conducta.",
+      "Observar la estructura anatómica, expresión génica o actividad fisiológica durante la conducta.",
+      "Eliminar o inactivar temporalmente un elemento del SN para observar qué conducta se pierde."
+    ],
+    "ans": 1,
+    "exp": "La matriz organiza las técnicas en CORTAR (lesión/inactivación), PEGAR (estimulación o activación artificial) y PINTA (visualización/registro).",
+    "id": 6
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Clasificación de técnicas y metodología",
+    "q": "Si al lesionar («cortar») una estructura cerebral desaparece una conducta concreta, ¿qué conclusión metodológica es correcta según la cautela inferencial del Tema 1?",
+    "opts": [
+      "Se demuestra de forma concluyente que esa estructura es la causa única y suficiente de dicha conducta.",
+      "No puede inferirse ni siquiera implicación, ya que las técnicas de lesión nunca aportan información funcional.",
+      "Puede inferirse que la estructura está implicada (relación correlacional), pero no que sea su causa única; demostrar causalidad requiere combinar lesión, registro y especialmente estimulación.",
+      "La inferencia solo es válida si la lesión se realizó mediante radiofrecuencia en lugar de ácido caínico."
+    ],
+    "ans": 2,
+    "exp": "Implicación ≠ causalidad. Cortar una estructura solo permite inferir implicación; para establecer causalidad es necesario integrar las tres estrategias, muy especialmente la estimulación.",
+    "id": 7
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Clasificación de técnicas y metodología",
+    "q": "¿Cuáles son las dos razones principales señaladas en el Tema 1 para emplear modelos animales en Psicología Fisiológica?",
+    "opts": [
+      "Razones económicas y la mayor duración de los estudios longitudinales en ratones.",
+      "Razones éticas (invasividad de muchas técnicas) y prácticas (menor esperanza de vida para estudios longitudinales).",
+      "La imposibilidad de registrar actividad eléctrica en humanos y la menor complejidad sináptica de los mamíferos.",
+      "La ausencia de variabilidad genética entre individuos y la posibilidad de extrapolar directamente cualquier resultado al ser humano."
+    ],
+    "ans": 1,
+    "exp": "Los modelos animales se usan por motivos éticos (técnicas invasivas no aplicables en humanos) y prácticos (menor esperanza de vida permite estudios longitudinales rápidos), aunque sus resultados no son directamente extrapolables.",
+    "id": 8
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Técnicas genéticas y moleculares",
+    "q": "En relación con la estructura del ADN, ¿qué tipo de enlace mantiene unidas las dos cadenas complementarias entre sí y qué ocurre al aumentar la temperatura?",
+    "opts": [
+      "Enlaces covalentes entre fosfato y desoxirribosa, que se rompen con el calor permitiendo la replicación.",
+      "Puentes de hidrógeno entre las bases (A–T y C–G), que son más débiles y reversibles, rompiéndose con el calor (desnaturalización).",
+      "Enlaces covalentes entre las bases nitrogenadas, que se vuelven irreversibles al enfriar.",
+      "Puentes de hidrógeno entre purinas (A–G) y entre pirimidinas (T–C) que solo se separan mediante enzimas de restricción."
+    ],
+    "ans": 1,
+    "exp": "Dentro de cada cadena los nucleótidos se unen por enlaces covalentes fuertes; entre ambas cadenas, las bases complementarias (A–T, C–G) se unen por puentes de hidrógeno, débiles y reversibles (se desnaturalizan con calor).",
+    "id": 9
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Técnicas genéticas y moleculares",
+    "q": "¿Qué hallazgo fue reconocido con el Premio Nobel de Fisiología o Medicina de 2024 citado en los apuntes?",
+    "opts": [
+      "El descubrimiento de la reacción en cadena de la polimerasa (PCR), por Kary Mullis.",
+      "El descubrimiento del microARN y su papel en la regulación génica postranscripcional, por Victor Ambros y Gary Ruvkun.",
+      "El desarrollo de la herramienta de edición genética CRISPR/Cas9, por Jennifer Doudna y Emmanuelle Charpentier.",
+      "El descubrimiento de la proteína verde fluorescente (GFP), por Osamu Shimomura, Martin Chalfie y Roger Tsien."
+    ],
+    "ans": 1,
+    "exp": "El Nobel de Fisiología o Medicina 2024 fue concedido a Victor Ambros y Gary Ruvkun por el descubrimiento del microARN y su papel en la regulación génica postranscripcional.",
+    "id": 10
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Técnicas genéticas y moleculares",
+    "q": "Si un investigador desea comprobar mediante hibridación con una sonda marcada si un gen concreto se está transcribiendo en una muestra, ¿qué técnica debe emplear?",
+    "opts": [
+      "Southern blot, porque detecta secuencias de ADN.",
+      "Western blot, porque detecta cadenas de ARN mensajero.",
+      "Northern blot, porque aplica el principio de hibridación a secuencias de ARN.",
+      "PCR convencional con enzimas de restricción."
+    ],
+    "ans": 2,
+    "exp": "Southern blot detecta ADN, Northern blot detecta ARN (útil para evaluar transcripción) y Western blot detecta proteínas.",
+    "id": 11
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Técnicas genéticas y moleculares",
+    "q": "¿Por qué es posible realizar la amplificación exponencial del ADN mediante PCR a través de ciclos repetidos de calentamiento y enfriamiento?",
+    "opts": [
+      "Porque emplea ARN transferente que resiste la desnaturalización química.",
+      "Porque usa la enzima Cas9 descubierta por Francis Mojica en microorganismos marinos.",
+      "Porque utiliza una ADN polimerasa termoestable procedente de la bacteria Thermus aquaticus.",
+      "Porque las enzimas de restricción vuelven a unir los enlaces covalentes a 80 °C."
+    ],
+    "ans": 2,
+    "exp": "La PCR (K. Mullis, 1985) alterna desnaturalización (≈80 °C o más) y reasociación gracias a la ADN polimerasa termoestable de la bacteria Thermus aquaticus.",
+    "id": 12
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Técnicas genéticas y moleculares",
+    "q": "Dentro de las técnicas genéticas de estrategia «CORTA», ¿cómo actúan los oligonucleótidos antisentido?",
+    "opts": [
+      "Modifican permanentemente la doble hélice de ADN mediante repeticiones palindrómicas cortas.",
+      "Se unen de forma complementaria a un ARNm específico y provocan su destrucción enzimática, bloqueando la traducción.",
+      "Se insertan en las células madre de la blástula para eliminar el gen en toda la descendencia.",
+      "Activan receptores de membrana modificados únicamente en presencia de un fármaco de diseño."
+    ],
+    "ans": 1,
+    "exp": "Los oligonucleótidos antisentido son cadenas cortas de ADN o ARN complementarias a un ARNm; al unirse provocan su destrucción por enzimas celulares e impiden la síntesis proteica (traducción).",
+    "id": 13
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Técnicas genéticas y moleculares",
+    "q": "¿Qué caracteriza a un organismo «quimera» en la generación de un ratón transgénico según el Tema 1?",
+    "opts": [
+      "Es un ratón nacido de la modificación directa de un óvulo fecundado, idéntico genéticamente en todas sus células.",
+      "Es un ratón en el que un gen reportero LacZ tiñe de color verde fluorescente las neuronas hipocampales.",
+      "Es un mutante knock-out condicional cuyo gen solo se expresa tras administrar una droga.",
+      "Es el organismo resultante de introducir células madre embrionarias modificadas en una blástula receptora, combinando células modificadas y no modificadas."
+    ],
+    "ans": 3,
+    "exp": "Al modificar células madre embrionarias en fase de blástula e insertarlas en un embrión receptor, el ratón resultante mezcla células modificadas y no modificadas (quimera). Además, LacZ produce tinción marrón (β-galactosidasa) y GFP fluorescencia verde.",
+    "id": 14
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Técnicas genéticas y moleculares",
+    "q": "Según los métodos genéticos poblacionales y genómicos de la lectura obligatoria (Carlson), ¿qué afirmación es CORRECTA?",
+    "opts": [
+      "En la esquizofrenia, el índice de concordancia es prácticamente idéntico entre gemelos monocigóticos y dicigóticos.",
+      "Los estudios de asociación en todo el genoma se desarrollaron antes de secuenciar el genoma humano.",
+      "Los estudios de ligamiento permitieron localizar el gen de la enfermedad de Huntington en el brazo corto del cromosoma 4 en una familia extensa de Venezuela.",
+      "En los estudios de adopción, los padres biológicos aportan únicamente la herencia genética y carecen de influencia sobre el entorno prenatal."
+    ],
+    "ans": 2,
+    "exp": "En Carlson, los estudios de ligamiento comparan marcadores de ADN en familias extensas y así localizaron el gen de Huntington en el brazo corto del cromosoma 4. Los padres biológicos aportan herencia y entorno prenatal, y en esquizofrenia la concordancia es al menos cuatro veces mayor en monocigóticos.",
+    "id": 15
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Técnicas neuroanatómicas",
+    "q": "¿Cuál es la ventaja diferencial de una lesión química excitotóxica (como el ácido caínico) frente a una lesión eléctrica por radiofrecuencia?",
+    "opts": [
+      "La lesión excitotóxica destruye únicamente los somas neuronales próximos a la cánula y respeta los axones de paso.",
+      "La radiofrecuencia es selectiva para las dendritas, mientras que el ácido caínico daña los vasos sanguíneos.",
+      "La lesión excitotóxica es siempre reversible en 1–2 horas, mientras que la radiofrecuencia es permanente.",
+      "La lesión excitotóxica solo destruye neuronas catecolaminérgicas, igual que la 6-hidroxidopamina (6-HD)."
+    ],
+    "ans": 0,
+    "exp": "Las lesiones excitotóxicas destruyen solo los somas cercanos a la cánula respetando los axones de paso, mientras que la radiofrecuencia destruye todo el tejido cercano (somas, axones y vasos). La especificidad catecolaminérgica corresponde a la 6-HD.",
+    "id": 16
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Técnicas neuroanatómicas",
+    "q": "¿Qué ventaja metodológica fundamental señala Carlson respecto a la inactivación reversible (p. ej., lidocaína o toxina del pez globo)?",
+    "opts": [
+      "Produce lesiones permanentes que pueden verificarse sin necesidad de histología post mortem.",
+      "Bloquea selectivamente los canales de cloro dependientes de voltaje durante varias semanas.",
+      "No requiere cirugía estereotáxica para acceder a estructuras cerebrales profundas.",
+      "Permite que el propio animal sirva como su propio control al evaluar su conducta antes, durante y después del efecto."
+    ],
+    "ans": 3,
+    "exp": "Al ser temporal (lidocaína: 1–2 h; toxina del pez globo: 3–12 h, bloqueando canales de Na+), el animal sirve como su propio control antes, durante y después de la inactivación.",
+    "id": 17
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Técnicas neuroanatómicas",
+    "q": "Respecto al uso del ácido caínico en técnicas neuroanatómicas, ¿qué matiz clave aporta Carlson?",
+    "opts": [
+      "A dosis altas concentradas produce una lesión excitotóxica, mientras que a dosis bajas diluidas permite realizar estimulación química de somas y dendritas.",
+      "Solo se utiliza como trazador retrógrado para identificar aferencias de una región cortical.",
+      "Es una enzima mitocondrial utilizada en histoquímica para medir actividad metabólica.",
+      "A dosis bajas destruye los axones de paso y a dosis altas hiperpolariza selectivamente las neuronas GABAérgicas."
+    ],
+    "ans": 0,
+    "exp": "El ácido caínico puede lesionar (dosis altas concentradas) o estimular (dosis bajas diluidas), con la ventaja de actuar solo sobre somas y dendritas (donde hay receptores glutamatérgicos) y no sobre axones de paso.",
+    "id": 18
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Técnicas neuroanatómicas",
+    "q": "En la histología convencional post mortem, ¿qué combinación de tinciones y estructuras teñidas es correcta?",
+    "opts": [
+      "Violeta de Cresilo tiñe axones mielínicos; Weil–Weigert tiñe somas neuronales.",
+      "Weil–Weigert tiñe somas neuronales; Violeta de Cresilo contrasta simultáneamente somas y axones.",
+      "Klüver–Barrera tiñe únicamente receptores glutamatérgicos; Auletta tiñe vesículas sinápticas.",
+      "Violeta de Cresilo tiñe somas neuronales; Weil–Weigert (hematoxilina) tiñe axones (mielina); Klüver–Barrera/Auletta contrasta ambos."
+    ],
+    "ans": 3,
+    "exp": "El Violeta de Cresilo tiñe somas neuronales, la tinción de Weil–Weigert (hematoxilina) tiñe axones/mielina, y Klüver–Barrera / Auletta contrasta ambos elementos.",
+    "id": 19
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Técnicas neuroanatómicas",
+    "q": "Un investigador quiere visualizar específicamente los botones terminales hacia los que proyectan (eferencias) las neuronas de una región y, en un segundo experimento, rastrear una cadena sináptica en sentido anterógrado. ¿Qué par de trazadores debe seleccionar?",
+    "opts": [
+      "Oro fluorado y virus del herpes simple.",
+      "PHA-L y virus del herpes simple.",
+      "PHA-L y virus de la seudorrabia.",
+      "Oro fluorado y virus de la seudorrabia."
+    ],
+    "ans": 1,
+    "exp": "Para trazado anterógrado (eferencias) se usa PHA-L; para trazado transneuronal anterógrado, el virus del herpes simple. El oro fluorado y el virus de la seudorrabia son trazadores retrógrados.",
+    "id": 20
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Técnicas neuroanatómicas",
+    "q": "¿Qué técnica post mortem permite detectar activación sináptica reciente mediante la localización de proteínas nucleares de genes inmediatos tempranos como c-fos (Fos)?",
+    "opts": [
+      "Microscopía electrónica de barrido con oro fluorado.",
+      "Autorradiografía con 2-desoxiglucosa (2-DG).",
+      "Inmunohistoquímica de genes inmediatos tempranos.",
+      "Histoquímica de la citocromo oxidasa."
+    ],
+    "ans": 2,
+    "exp": "La inmunohistoquímica de genes inmediatos tempranos detecta proteínas como c-fos (Fos) producidas tras estimulación sináptica reciente (p. ej., en la amígdala medial de la rata hembra tras la cópula, según Carlson).",
+    "id": 21
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Técnicas neuroanatómicas",
+    "q": "¿Cuál de las siguientes afirmaciones compara correctamente la RMN estructural, la TAC y la DTI (tractografía)?",
+    "opts": [
+      "La RMN alinea átomos de hidrógeno mediante un campo magnético y ondas de radio, tiene mayor resolución espacial que la TAC y no usa radiación ionizante; la DTI aplica la RMN para reconstruir fascículos de fibras.",
+      "La TAC ofrece mayor resolución espacial que la RMN y no utiliza radiación ionizante.",
+      "La DTI utiliza rayos X giratorios para reconstruir láminas 3D del cerebro vivo.",
+      "La RMN y la TAC miden ambas el consumo de oxígeno en sangre mediante la señal BOLD."
+    ],
+    "ans": 0,
+    "exp": "La RMN ofrece mejor resolución espacial que la TAC sin radiación ionizante (Jackson, 1968 según la presentación). La DTI/tractografía aplica la RMN al movimiento del agua paralelo a los axones mielínicos para trazar vías in vivo.",
+    "id": 22
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Técnicas neuroanatómicas",
+    "q": "¿Qué ventaja única conserva la PET/TEP frente a la RMf (fMRI), a pesar de su mayor coste, necesidad de ciclotrón y menor resolución espacio-temporal?",
+    "opts": [
+      "Que ofrece una resolución temporal de milisegundos gracias a los detectores SQUID.",
+      "Que no requiere ningún tipo de trazador radioactivo ni exposición a radiación.",
+      "Que permite estimar sustancias neuroquímicas específicas (p. ej., L-dopa) en el cerebro humano in vivo.",
+      "Que permite recoger por difusión neurotransmisores extracelulares mediante una membrana semipermeable."
+    ],
+    "ans": 2,
+    "exp": "La PET tiene vida media muy corta (2-DG: 110 min; agua: 2 min), requiere ciclotrón y tiene menor resolución que la RMf, pero su ventaja única es estimar sustancias neuroquímicas concretas in vivo en humanos (como L-dopa). La recogida por difusión corresponde a la microdiálisis.",
+    "id": 23
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Técnicas neurofisiológicas",
+    "q": "Dentro de las lesiones neurofisiológicas permanentes, ¿en qué consiste la técnica HIFU recogida en la presentación oficial (y omitida en los apuntes de soporte)?",
+    "opts": [
+      "En la inducción de campos magnéticos pulsados mediante una bobina en forma de 8.",
+      "En el paso de corriente eléctrica continua a través de electrodos corticales para quemar tejido.",
+      "En el empleo de ultrasonidos focalizados de alta intensidad para lesionar selectivamente una diana cerebral profunda.",
+      "En la perfusión de una toxina del pez globo mediante cirugía estereotáxica."
+    ],
+    "ans": 2,
+    "exp": "HIFU (High-Intensity Focused Ultrasound) utiliza ultrasonidos focalizados de alta intensidad para producir una lesión permanente selectiva en una diana profunda.",
+    "id": 24
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Técnicas neurofisiológicas",
+    "q": "¿Cuál es la diferencia fundamental entre la tDCS (estimulación transcraneal de corriente continua) y la EMT/TMS (estimulación magnética transcraneal)?",
+    "opts": [
+      "La tDCS no genera potenciales de acción directamente (solo modula la excitabilidad de membrana), mientras que la EMT sí genera potenciales de acción.",
+      "Ambas generan potenciales de acción directamente, pero la tDCS tiene mejor resolución espacial.",
+      "La tDCS es invasiva y genera potenciales de acción, mientras que la EMT no es invasiva.",
+      "La EMT utiliza corriente continua de baja intensidad y no puede interferir en la función cortical."
+    ],
+    "ans": 0,
+    "exp": "Ambas son no invasivas, pero la tDCS no genera potenciales de acción directamente (modula levemente la excitabilidad), mientras que la EMT/TMS (bobina en 8) sí genera potenciales de acción y puede excitar o interferir temporalmente.",
+    "id": 25
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Técnicas neurofisiológicas",
+    "q": "En optogenética, ¿qué ocurre al iluminar neuronas que expresan halorrodopsina (NpHR) con luz amarilla?",
+    "opts": [
+      "Se activa la síntesis de proteína verde fluorescente (GFP) en las dendritas.",
+      "Se destruyen las neuronas seleccionadas por acumulación de ácido caínico.",
+      "Se abren canales que permiten la entrada de Na+ y Ca2+, produciendo despolarización (excitación).",
+      "Se introduce Cl− en la neurona, produciendo hiperpolarización (inhibición)."
+    ],
+    "ans": 3,
+    "exp": "En optogenética, ChR2 (algas verdes) responde a luz azul dejando entrar Na+ y Ca2+ (despolarización/excitación), mientras que NpHR (Natronomonas pharaonis) responde a luz amarilla introduciendo Cl− (hiperpolarización/inhibición).",
+    "id": 26
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Técnicas neurofisiológicas",
+    "q": "¿Qué perfil de resolución presenta la farmacogenética o quimiogenética (DREADDs) en comparación con la optogenética y la estimulación eléctrica?",
+    "opts": [
+      "Muy alta precisión espacial y celular, pero menor resolución temporal.",
+      "Baja precisión celular y espacial, pero máxima resolución temporal (milisegundos).",
+      "Solo permite excitar neuronas y nunca inhibirlas.",
+      "No es invasiva y carece de especificidad celular."
+    ],
+    "ans": 0,
+    "exp": "Los DREADDs son receptores de diseño activados exclusivamente por fármacos concretos: ofrecen muy alta precisión celular/espacial, pero menor resolución temporal que la optogenética o la estimulación eléctrica.",
+    "id": 27
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Técnicas neurofisiológicas",
+    "q": "En el registro neurofisiológico unicelular crónico descrito por Carlson, ¿qué hallazgo clásico se observó respecto a la actividad de neuronas serotoninérgicas y noradrenérgicas?",
+    "opts": [
+      "Que solo pueden registrarse en animales anestesiados mediante microelectrodos agudos.",
+      "Que su tasa de disparo aumenta al máximo durante el sueño profundo.",
+      "Que generan ondas de gran amplitud y baja frecuencia idénticas a las del EEG en vigilia.",
+      "Que su actividad cae casi a cero durante el sueño REM."
+    ],
+    "ans": 3,
+    "exp": "El registro unicelular crónico (en animales despiertos y en movimiento) mostró que la actividad de las neuronas serotoninérgicas y noradrenérgicas cae casi a cero durante el sueño REM.",
+    "id": 28
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Técnicas neurofisiológicas",
+    "q": "¿Cuál es la relación correcta entre el patrón de ondas del EEG en vigilia frente a sueño profundo, y qué rasgo distingue a la magnetoencefalografía (MEG)?",
+    "opts": [
+      "Vigilia: alta amplitud y baja frecuencia; sueño profundo: baja amplitud y alta frecuencia; la MEG tiene mejor resolución espacial que la RMf.",
+      "En ambos estados predominan ondas idénticas y solo los potenciales evocados promediados distinguen el sueño.",
+      "La MEG mide campos eléctricos con 70–200 macroelectrodos sobre el cuero cabelludo y tiene peor resolución temporal que la PET.",
+      "Vigilia: baja amplitud y alta frecuencia (actividad desincronizada); sueño profundo: mayor amplitud y menor frecuencia; la MEG usa detectores SQUID con excelente resolución temporal."
+    ],
+    "ans": 3,
+    "exp": "En EEG la vigilia presenta ondas de baja amplitud y alta frecuencia (desincronizadas) y el sueño profundo mayor amplitud y menor frecuencia. La MEG emplea detectores superconductores SQUID (p. ej., 275) con excelente resolución temporal, aunque menor resolución espacial que la RMf.",
+    "id": 29
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Técnicas neurofisiológicas",
+    "q": "¿Cuál de los siguientes conjuntos incluye exclusivamente técnicas de registro neurofisiológico periférico recogidas en la presentación oficial del Tema 1?",
+    "opts": [
+      "Electromiografía (EMG), electrooculografía (EOG), conductancia de la piel y medidas cardiovasculares.",
+      "EMG, EOG, tDCS y PET.",
+      "Conductancia de la piel, frecuencia cardíaca, RMf y DTI.",
+      "EEG, MEG, potenciales evocados promediados y microdiálisis."
+    ],
+    "ans": 0,
+    "exp": "El bloque de registro neurofisiológico periférico (presente en la presentación oficial) comprende EMG (actividad muscular), EOG (movimientos oculares), conductancia de la piel (respuesta simpática) y medidas cardiovasculares.",
+    "id": 30
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Técnicas comportamentales",
+    "q": "En la memoria de reconocimiento gustativa (incluida en la presentación oficial del Tema 1), ¿qué ocurre inicialmente ante un sabor nuevo y cómo se consolida posteriormente?",
+    "opts": [
+      "Se clasifica mediante condicionamiento instrumental como estímulo de memoria de trabajo espacial.",
+      "El animal ignora el sabor hasta que se le administra un agonista GABAérgico por cánula guía.",
+      "Surge inicialmente la neofobia; en función de las consecuencias viscerales posteriores, la memoria gustativa se consolida como segura o aversiva.",
+      "Se produce una preferencia innata inmediata; después se extingue si no se asocia a un laberinto radial."
+    ],
+    "ans": 2,
+    "exp": "La memoria de reconocimiento gustativa evalúa cómo el organismo clasifica un sabor nuevo frente a uno conocido: primero aparece neofobia y, según las consecuencias viscerales, se consolida como segura o aversiva.",
+    "id": 31
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Técnicas comportamentales",
+    "q": "¿Qué paradigma conductual se menciona específicamente en los apuntes del Tema 1 como ejemplo para evaluar miedo/ansiedad y cuál para evaluar memoria de trabajo espacial?",
+    "opts": [
+      "Laberinto en cruz elevado para miedo/ansiedad y laberinto radial para memoria de trabajo espacial.",
+      "Laberinto radial para ansiedad y laberinto en cruz elevado para memoria de trabajo espacial.",
+      "Registro EOG para ansiedad y microdiálisis para navegación espacial.",
+      "Condicionamiento clásico para ansiedad y neofobia gustativa para navegación espacial."
+    ],
+    "ans": 0,
+    "exp": "Las técnicas comportamentales destacan el laberinto en cruz elevado para respuestas emocionales (miedo/ansiedad) y el laberinto radial para memoria de trabajo en navegación y memoria espacial.",
+    "id": 32
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Técnicas comportamentales",
+    "q": "¿Cuál de los siguientes ámbitos NO forma parte de los cuatro grandes bloques de evaluación conductual destacados en la presentación del Tema 1?",
+    "opts": [
+      "Estimulación magnética transcraneal (EMT) aplicada al aprendizaje verbal.",
+      "Condicionamiento clásico (CC) e instrumental/operante (CO).",
+      "Memoria de reconocimiento gustativa.",
+      "Respuestas emocionales (miedo y ansiedad)."
+    ],
+    "ans": 0,
+    "exp": "Los cuatro ámbitos conductuales destacados son: respuestas emocionales, CC/CO, navegación/aprendizaje/memoria espacial y memoria de reconocimiento gustativa. La EMT es una técnica neurofisiológica, no comportamental.",
+    "id": 33
+  }
+];
+    const BLOCKS = ["Todos", "Concepto y disciplinas", "Clasificación de técnicas y metodología", "Técnicas genéticas y moleculares", "Técnicas neuroanatómicas", "Técnicas neurofisiológicas", "Técnicas comportamentales"];
+    const EXAM_DURATION = 1800;
+
+    let currentBlock = 'Todos';
+    let reviewMistakesMode = false;
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let answers = {};
+    let timerRemaining = EXAM_DURATION;
+    let timerInterval = null;
+    let timerStarted = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnFinish = document.getElementById('btn-finish');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+    const elBtnTimer = document.getElementById('btn-timer');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      elBtnTimer.className = 'pill';
+      if (timerRemaining <= 0) {
+        elBtnTimer.classList.add('timer-done');
+        elBtnTimer.textContent = '⏱ 00:00 · Tiempo';
+        return;
+      }
+      if (timerInterval !== null) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)}`;
+        return;
+      }
+      if (timerStarted) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)} · Pausa`;
+      } else {
+        elBtnTimer.textContent = `⏱ ${formatTime(EXAM_DURATION)} · Iniciar`;
+      }
+    }
+
+    function pauseTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        updateTimerUI();
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRemaining = EXAM_DURATION;
+      timerStarted = false;
+      updateTimerUI();
+    }
+
+    elBtnTimer.onclick = () => {
+      if (timerRemaining <= 0) return;
+      if (timerInterval !== null) {
+        pauseTimer();
+      } else {
+        timerStarted = true;
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            if (timerRemaining === 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+            }
+            updateTimerUI();
+          }
+        }, 1000);
+        updateTimerUI();
+      }
+    };
+
+    function calcScore(list) {
+      const answered = list.filter(q => answers[q.id] !== undefined);
+      const correct = answered.filter(q => answers[q.id] === q.ans).length;
+      const wrong = answered.length - correct;
+      const unanswered = list.length - answered.length;
+      const net = correct - wrong / 3;
+      const grade = list.length ? Math.max(0, (net / list.length) * 10) : 0;
+      return { answered, correct, wrong, unanswered, net, grade };
+    }
+
+    function getMistakes() {
+      return QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.ans);
+    }
+
+    function updateStats() {
+      const targetList = reviewMistakesMode ? deck : (currentBlock === 'Todos' ? QUESTIONS : QUESTIONS.filter(q => q.block === currentBlock));
+      const { answered, correct, grade } = calcScore(targetList);
+      elScore.textContent = `Aciertos: ${correct}/${answered.length} · Nota: ${grade.toFixed(2)}/10`;
+
+      const mistakes = getMistakes();
+      if (mistakes.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar fallos (${mistakes.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      BLOCKS.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const chosen = answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const letters = ['a', 'b', 'c', 'd'];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      const label = q.tema && q.block !== q.tema ? `${q.tema} · ${q.block}` : q.block;
+      meta.innerHTML = `<span>Bloque: <strong>${label}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+        let cls = 'opt-btn';
+        if (isAnswered) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        btn.className = cls;
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'opt-letter';
+        letterSpan.textContent = `${letters[i]})`;
+        const textSpan = document.createElement('span');
+        textSpan.textContent = optText;
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+        btn.onclick = () => {
+          answers[q.id] = i;
+          render();
+        };
+        optsWrap.appendChild(btn);
+      });
+      card.appendChild(optsWrap);
+
+      if (isAnswered) {
+        const ok = chosen === q.ans;
+        const fb = document.createElement('div');
+        fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+        const strong = document.createElement('strong');
+        strong.textContent = ok ? 'Correcta.' : `Incorrecta (era la ${letters[q.ans]}).`;
+        fb.appendChild(strong);
+        fb.appendChild(document.createTextNode(' ' + q.exp));
+        card.appendChild(fb);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      pauseTimer();
+      const { answered, correct, wrong, unanswered, net, grade } = calcScore(deck);
+      const mistakesInDeck = answered.filter(q => answers[q.id] !== q.ans);
+      const elapsedSec = EXAM_DURATION - timerRemaining;
+      const elapsedLine = timerStarted
+        ? `<p style="font-size:0.88rem;color:#1b4965;margin-bottom:0.85rem;"><strong>Tiempo empleado:</strong> ${formatTime(elapsedSec)} de 30:00</p>`
+        : '';
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+            <strong style="font-size:1.08rem;">Resultado (${reviewMistakesMode ? 'Repaso de fallos' : currentBlock})</strong>
+            <span class="score-pill" style="font-size:1.05rem;font-weight:600;">Nota: ${grade.toFixed(2)} / 10</span>
+          </div>
+          <p style="font-size:0.93rem;color:#444;margin-bottom:0.45rem;">
+            <strong>Aciertos:</strong> ${correct} (+1) &nbsp;|&nbsp;
+            <strong>Fallos:</strong> ${wrong} (-1/3) &nbsp;|&nbsp;
+            <strong>Sin responder:</strong> ${unanswered} (0)
+          </p>
+          <p style="font-size:0.88rem;color:#666;margin-bottom:${timerStarted ? '0.45rem' : '1rem'};">
+            Puntuación neta: ${net.toFixed(2)} de ${deck.length} preguntas (${correct} − ${wrong}/3). Nota proporcional sobre 10.
+          </p>
+          ${elapsedLine}
+          <div class="pill-group">
+            ${mistakesInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${mistakesInDeck.length} fallo(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = mistakesInDeck;
+          mistakesInDeck.forEach(q => delete answers[q.id]);
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnFinish.onclick = () => { renderSummary(); };
+    elBtnMistakes.onclick = () => {
+      const m = getMistakes();
+      if (!m.length) return;
+      reviewMistakesMode = true;
+      deck = [...m];
+      m.forEach(q => delete answers[q.id]);
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      answers = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      resetTimer();
+      render();
+    };
+
+    updateTimerUI();
+    render();
+  </script>
+</body>
+</html>

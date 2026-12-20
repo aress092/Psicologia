@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipo test completo 4 — Fisiológica (Ordinaria) — Fisiológica | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../src/style.css?v=2" />
+  <style>
+    .quiz-shell {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .quiz-header {
+      margin-bottom: 1.25rem;
+    }
+    .quiz-header h1 {
+      font-size: 1.75rem;
+      margin: 0.4rem 0 0.25rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 0.85rem;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: #fff;
+      color: #444;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .pill:hover {
+      border-color: #1b4965;
+      color: #1b4965;
+    }
+    .pill.active {
+      background: #1b4965;
+      border-color: #1b4965;
+      color: #fff;
+      font-weight: 500;
+    }
+    .score-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      background: #f0f6fa;
+      color: #1b4965;
+      border: 1px solid #cfe0ec;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e9eef2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #1b4965;
+      transition: width 0.2s ease;
+    }
+    .q-card {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #666;
+      margin-bottom: 0.6rem;
+    }
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.13);
+      background: #fcfbfa;
+      color: #222;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      font-family: inherit;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: #1b4965;
+      background: #f4f9fc;
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-btn.correct {
+      border-color: #1e7e34;
+      background: #edf7ef;
+      color: #155724;
+      font-weight: 500;
+    }
+    .opt-btn.wrong {
+      border-color: #c82333;
+      background: #fdf0f1;
+      color: #721c24;
+    }
+    .opt-btn.dimmed {
+      opacity: 0.6;
+    }
+    .opt-letter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .feedback {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      border: 1px solid;
+    }
+    .feedback.ok {
+      background: #edf7ef;
+      border-color: #b7dfb9;
+      color: #155724;
+    }
+    .feedback.ko {
+      background: #fdf0f1;
+      border-color: #f1b8be;
+      color: #721c24;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #1b4965;
+      color: #fff;
+      border: 1px solid #1b4965;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .btn-warn {
+      background: #fff8e7;
+      color: #8a5a00;
+      border: 1px solid #d99b26;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .pill.timer-running {
+      background: #f0f6fa;
+      border-color: #1b4965;
+      color: #1b4965;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-warn {
+      background: #fff8e7;
+      border-color: #d99b26;
+      color: #8a5a00;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-done {
+      background: #fdf0f1;
+      border-color: #c82333;
+      color: #721c24;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a ORDINARIA
+    </a>
+
+    <header class="quiz-header">
+      <h1>Tipo test completo 4 — Fisiológica (Ordinaria)</h1>
+      <p class="subtitle">45 preguntas únicas de Temas 1 al 7 · Simulacro 45 min (4 alternativas · acierto +1 · fallo resta 1/3 proporcional)</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Aciertos: 0/0 · Nota: 0.00/10</span>
+        <button id="btn-timer" type="button" class="pill" title="Iniciar o pausar temporizador de 45 minutos">⏱ 45:00 · Iniciar</button>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 45</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar fallos (0)</button>
+        <button id="btn-finish" type="button" class="pill">Finalizar</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "¿Cuál es la función del núcleo paraventricular (PVN) del hipotálamo y cómo actúan los endocannabinoides en la regulación del apetito?",
+    "opts": [
+      "El PVN almacena glucógeno hepático; los endocannabinoides inhiben la liberación de MCH y orexina.",
+      "El PVN detecta angiotensina II fuera de la BHE; los endocannabinoides degradan la enzima FAAH para suprimir el hambre.",
+      "El PVN es el primer relevo del nervio vago; los endocannabinoides disminuyen durante el ayuno y suben tras comer.",
+      "El PVN regula la secreción de insulina y el gasto metabólico mediante el SNA; los endocannabinoides estimulan el apetito facilitando la liberación de MCH y orexina."
+    ],
+    "ans": 3,
+    "exp": "El PVN recibe eferencias del núcleo arqueado y regula la insulina y el metabolismo vía SNA. Los endocannabinoides (degradados por la enzima FAAH) aumentan en ayuno y estimulan el apetito facilitando la liberación de MCH y orexina.",
+    "id": 1
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "¿Por qué las células del sistema nervioso central (SNC) pueden seguir captando glucosa incluso durante la fase de ayuno cuando los niveles de insulina son bajos?",
+    "opts": [
+      "Porque la glucosa es liposoluble y atraviesa libremente la barrera hematoencefálica por difusión simple.",
+      "Porque las células del sistema nervioso poseen transportadores de glucosa independientes de insulina.",
+      "Porque el encéfalo almacena grandes reservas propias de glucógeno equivalentes a las hepáticas.",
+      "Porque el glucagón sustituye a la insulina en los receptores de membrana neuronales."
+    ],
+    "ans": 1,
+    "exp": "La glucosa es hidrosoluble y requiere transportadores de membrana; mientras los de músculo y tejido adiposo dependen de la insulina, las células del sistema nervioso disponen de transportadores independientes de insulina.",
+    "id": 2
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "¿Cuál es el mecanismo de acción por el cual la cafeína promueve la vigilia?",
+    "opts": [
+      "Inhibe la enzima adenosinadesaminasa acelerando la degradación del glucógeno astrocitario.",
+      "Activa directamente los receptores H1 de histamina en el núcleo tuberomamilar.",
+      "Estimula la liberación masiva de adenosina extracelular en el prosencéfalo basal.",
+      "Bloquea los receptores de adenosina, impidiendo su efecto inhibidor sobre la actividad neural."
+    ],
+    "ans": 3,
+    "exp": "Durante la vigilia prolongada se acumula adenosina extracelular (por descenso del glucógeno astrocitario), inhibiendo la actividad neural y generando somnolencia. La cafeína promueve la vigilia bloqueando los receptores de adenosina.",
+    "id": 3
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "¿Qué combinación relaciona correctamente los otros tres tipos principales de apraxia con su lesión típica y su déficit nuclear?",
+    "opts": [
+      "Apraxia constructiva (lóbulo parietal izquierdo: dificultad para el habla); apraxia oral (lóbulo parietal derecho: copia de cubos); agrafia apráxica (cerebelo: micrografía).",
+      "Apraxia constructiva (lóbulo parietal derecho: incapacidad de percibir/imaginar relaciones geométricas y espaciales, p. ej., dibujar o ensamblar bloques); apraxia oral (hemisferio izquierdo: movimientos de los músculos del habla); agrafia apráxica (hemisferio izquierdo: movimientos de la escritura).",
+      "Apraxia constructiva (lóbulo frontal derecho: temblor intencional); apraxia oral (sustancia negra: parálisis facial total); agrafia apráxica (ganglios basales: corea).",
+      "Apraxia constructiva (hemisferio izquierdo: uso de herramientas); apraxia oral (corteza premotora derecha: deambulación); agrafia apráxica (lóbulo occipital: ceguera cortical)."
+    ],
+    "ans": 1,
+    "exp": "Los otros tres tipos de apraxia son: apraxia constructiva (lesión parietal derecha; dificultad para dibujar/copiar cubos, ensamblar bloques o seguir mapas conservando el uso de herramientas), apraxia oral (hemisferio izquierdo; movimientos de los músculos del habla) y agrafia apráxica (hemisferio izquierdo; movimientos implicados en la escritura).",
+    "id": 4
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "¿Dónde se localiza exactamente la corteza somatosensorial primaria (S1), clave en el componente discriminativo del dolor?",
+    "opts": [
+      "En el giro precentral del lóbulo frontal",
+      "En el giro postcentral del lóbulo parietal, inmediatamente posterior a la cisura central",
+      "En la corteza cingulada anterior del lóbulo límbico",
+      "En el lóbulo occipital medial"
+    ],
+    "ans": 1,
+    "exp": "Es una errata frecuente confundirla con M1: el giro precentral (frontal) es la corteza motora primaria; S1 está en el giro postcentral (lóbulo parietal).",
+    "id": 5
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Tema 7",
+    "q": "En el modelo de condicionamiento clásico palpebral identificado por Richard F. Thompson, ¿qué vía media el reflejo incondicionado (RI) ante un soplo de aire en la córnea?",
+    "opts": [
+      "Nervio trigémino (V par) como aferencia sensorial hacia los núcleos motores facial (VII par) y abducens (VI par).",
+      "Nervio vago (X par) hacia el núcleo del tracto solitario y la amígdala central.",
+      "Vía visual ventral hacia la corteza temporal inferior y los ganglios basales.",
+      "Nervio glosofaríngeo (IX par) hacia el área postrema y el núcleo parabraquial."
+    ],
+    "ans": 0,
+    "exp": "El soplo de aire corneal (EI) es detectado por el trigémino (V par), que desencadena el reflejo polisináptico actuando sobre los núcleos motores facial (VII) y abducens (VI) en el modelo clásico de conejo.",
+    "id": 6
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "Según los estudios de Lau et al. (2004), Sirigu et al. (2004) y Soon et al. (2008), ¿cuál es la secuencia temporal de activación implicada en la toma de decisión e intención de un movimiento espontáneo?",
+    "opts": [
+      "M1 → ZMS/pre-ZMS → corteza parietal posterior → corteza frontopolar.",
+      "Corteza parietal posterior → corteza premotora → corteza frontopolar → núcleo rojo.",
+      "Corteza premotora → corteza frontopolar (2–3 s antes) → M1 (10 s antes).",
+      "Corteza frontopolar (hasta ~10 s antes) → corteza parietal posterior → pre-ZMS/ZMS (2–3 s antes en RMf) → corteza motora primaria (M1)."
+    ],
+    "ans": 3,
+    "exp": "En Soon et al. (2008) la actividad de la corteza frontopolar predice la decisión hasta 10 s antes; la cascada temporal es: corteza frontopolar → corteza parietal posterior (consciencia de la intención previa, Sirigu) → pre-ZMS/ZMS (2–3 s antes, Lau et al., 2004) → M1.",
+    "id": 7
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "De los 9 subtipos humanos de canales de sodio dependientes de voltaje (Nav), ¿cuáles se restringen casi exclusivamente al sistema nervioso periférico?",
+    "opts": [
+      "Nav1.7, Nav1.8 y Nav1.9",
+      "Nav1.1, Nav1.2 y Nav1.3",
+      "Nav1.4, Nav1.5 y Nav1.6",
+      "Únicamente Nav1.7; los otros ocho se expresan solo en el corazón y el cerebro"
+    ],
+    "ans": 0,
+    "exp": "Los subtipos Nav1.7, Nav1.8 y Nav1.9 están restringidos casi exclusivamente al SNP (no presentes en médula ni cerebro), lo que los convierte en dianas clave para evitar efectos letales sistémicos.",
+    "id": 8
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "En la jerarquía de niveles de análisis del organismo recogida en el Tema 1, ¿qué nivel se empareja específicamente con la Psicología Fisiológica?",
+    "opts": [
+      "Nivel de órgano",
+      "Nivel de circuito",
+      "Nivel celular",
+      "Nivel de sistema"
+    ],
+    "ans": 0,
+    "exp": "El esquema asigna Organismo a Psicología, Órgano a Psicología Fisiológica, Sistema a Fisiología de la Conducta, Circuito a Psicobiología y Celular/Molecular a Fisiología/Biología.",
+    "id": 9
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "¿Cuál es la función de los músculos tensor del tímpano y del estapedio situados en el oído medio?",
+    "opts": [
+      "Sostener el órgano de Corti sobre la membrana basilar dentro de la rampa media.",
+      "Aumentar indefinidamente la amplificación de la ventana redonda para detectar ultrasonidos.",
+      "Regular la amplificación de los huesecillos; el estapedio media el reflejo estapedial que atenúa la percusión del estribo ante sonidos intensos.",
+      "Comunicar la rampa vestibular con la timpánica en el ápex de la cóclea."
+    ],
+    "ans": 2,
+    "exp": "El tensor del tímpano y el músculo del estapedio regulan la amplificación de la cadena osicular. El reflejo estapedial protege el oído interno atenuando la percusión del estribo ante sonidos intensos.",
+    "id": 10
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "En la apnea del sueño, ¿qué mecanismo fisiológico provoca que la persona se despierte jadeando durante la noche?",
+    "opts": [
+      "La acumulación de CO₂ en sangre estimula a los quimiorreceptores, induciendo el despertar para reanudar la respiración.",
+      "El descenso brusco de orexina dispara una crisis de parálisis del sueño sobre los músculos respiratorios.",
+      "La hiperactivación del área preóptica ventrolateral bloquea el centro respiratorio por exceso de adenosina.",
+      "La disminución de melatonina en el troncoencéfalo suprime el reflejo tusígeno."
+    ],
+    "ans": 0,
+    "exp": "Durante la pausa respiratoria en la apnea del sueño se acumula CO₂ en sangre, lo que estimula a los quimiorreceptores y hace que la persona despierte jadeando. Se trata mediante cirugía o dispositivo CPAP.",
+    "id": 11
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "¿Cuál de las siguientes afirmaciones sobre la grelina es correcta?",
+    "opts": [
+      "Es una hormona secretada por el duodeno en presencia de grasas que ralentiza el vaciamiento gástrico.",
+      "Sus niveles descienden durante el ayuno y aumentan inmediatamente tras la ingestión de alimentos.",
+      "Se secreta en el estómago cuando está vacío, está elevada de forma crónica en el síndrome de Prader-Willi y su inyección intracerebroventricular aumenta la ingesta.",
+      "Es una señal de saciedad a largo plazo secretada por el tejido adiposo en proporción a las reservas de grasa."
+    ],
+    "ans": 2,
+    "exp": "La grelina es secretada por el estómago vacío (modulada por receptores duodenales), sube en el ayuno y antes de comer, y cae tras ingerir alimentos. Su elevación crónica en el síndrome de Prader-Willi provoca hiperfagia y obesidad.",
+    "id": 12
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "En relación con la anatomía del globo ocular y la acomodación, señale la afirmación correcta:",
+    "opts": [
+      "Si la imagen se proyecta por delante de la retina se produce miopía, y si se proyecta por detrás, hipermetropía.",
+      "El cristalino realiza la mayor parte de la refracción fija y la córnea modifica su curvatura mediante los músculos ciliares.",
+      "Los movimientos de convergencia son desplazamientos rápidos y balísticos que exploran la escena con la fóvea.",
+      "La papila óptica (disco óptico) es la región de máxima agudeza visual porque concentra la mayor densidad de conos."
+    ],
+    "ans": 0,
+    "exp": "La córnea efectúa la mayor refracción fija y el cristalino acomoda mediante los músculos ciliares. La miopía ocurre cuando la imagen cae delante de la retina y la hipermetropía detrás. La papila óptica origina el punto ciego.",
+    "id": 13
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "Sobre las características físicas y perceptuales de las ondas sonoras en el ser humano, señale la opción correcta:",
+    "opts": [
+      "El rango confortable humano oscila entre 0 y 80 dB, los 140 dB constituyen el umbral del dolor y el espectro audible es de 20 a 20.000 Hz.",
+      "El rango audible humano es de 20 a 2.000 Hz, y los sonidos superiores a 2.000 Hz son ultrasonidos.",
+      "A mayor longitud de onda sonora, mayor frecuencia y más agudo se percibe el tono.",
+      "El timbre depende exclusivamente de la amplitud de la onda y se mide en hercios."
+    ],
+    "ans": 0,
+    "exp": "El ser humano oye entre 20 y 20.000 Hz (por debajo: infrasonidos; por encima: ultrasonidos). El rango confortable es 0–80 dB y los 140 dB son el umbral del dolor capaz de destruir células ciliadas.",
+    "id": 14
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "En el mecanismo de 'cableado entrecruzado' del dolor neuropático (Sutherland, 2015), ¿qué papel desempeñan la microglía y el transportador KCC2?",
+    "opts": [
+      "La microglía sobreexpresa KCC2, aumentando el potasio extracelular y produciendo analgesia permanente",
+      "La microglía destruye directamente las fibras Aβ para impedir la entrada táctil al asta dorsal",
+      "La pérdida de KCC2 bloquea la entrada de cationes por TRPV1 y suprime la alodinia",
+      "Tras una lesión nerviosa, la microglía libera señales que reducen KCC2, alteran el equilibrio de Cl− y hacen fallar la inhibición, causando que el tacto active vías del dolor"
+    ],
+    "ans": 3,
+    "exp": "La pérdida de KCC2 (cotransportador K+/Cl−) inducida por la microglía altera el gradiente de Cl− en las neuronas medulares, haciendo que las interneuronas inhibidoras fallen y el tacto provoque dolor (alodinia).",
+    "id": 15
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "Respecto a los trastornos PRESINÁPTICOS de la unión neuromuscular y el manejo de la espasticidad, ¿qué opción es correcta?",
+    "opts": [
+      "La ELA afecta selectivamente a los receptores nicotínicos y a las motoneuronas de los movimientos oculares, preservando las motoneuronas α espinales.",
+      "La toxina botulínica aumenta masivamente la liberación de ACh en la terminal motora, provocando espasticidad irreversible.",
+      "El baclofeno es un antagonista nicotínico que destruye las terminales axónicas motoras en las paraplejías.",
+      "La toxina botulínica (Clostridium botulinum) impide la liberación presináptica de ACh (usándose en dosis controladas para tics, distonías, estrabismo o espasticidad), y la bomba de baclofeno inhibe sinapsis previas sobre la motoneurona."
+    ],
+    "ans": 3,
+    "exp": "La ELA y la toxina botulínica son presinápticas: la ELA degenera motoneuronas α (preservando sensoriales y oculares) y la toxina botulínica bloquea la liberación de ACh. Como terapia reversible frente a la espasticidad se emplea la bomba subcutánea de baclofeno, que inhibe sinapsis previas sobre la motoneurona.",
+    "id": 16
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "Durante un movimiento voluntario en el que el encéfalo coactiva las motoneuronas α y γ, ¿qué ocurre si la extremidad encuentra una resistencia inesperada?",
+    "opts": [
+      "Las fibras extrafusales e intrafusales se acortan al mismo ritmo y el huso muscular reduce completamente su disparo.",
+      "Las fibras intrafusales se alargan menos que las extrafusales, inhibiendo al reflejo miotático para evitar que el músculo ejerza más fuerza.",
+      "Las fibras intrafusales se acortan más que las extrafusales, estirando la región central del huso y disparando el reflejo miotático para reforzar la contracción.",
+      "Se desactiva el tono muscular basal porque el sistema motor γ solo funciona durante el reposo absoluto."
+    ],
+    "ans": 2,
+    "exp": "Si hay poca resistencia, fibras extrafusales e intrafusales se acortan al mismo ritmo y el huso casi no dispara. Si hay resistencia, las intrafusales se acortan más que las extrafusales, estirando la región central del huso, lo que activa el reflejo miotático y refuerza la contracción.",
+    "id": 17
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "El experimento de RMf de Murray, Boyaci y Kersten (2006) con dos esferas de idéntico tamaño retiniano pero distinta distancia aparente demostró que:",
+    "opts": [
+      "La constancia de tamaño depende exclusivamente del diámetro pupilar.",
+      "Existen vías descendentes desde la corteza visual de asociación que modulan retroactivamente la actividad de V1.",
+      "V1 procesa únicamente información física pura sin influencia de áreas superiores.",
+      "Las postimágenes se proyectan más pequeñas en una pared lejana que en la mano cercana."
+    ],
+    "ans": 1,
+    "exp": "La esfera aparentemente más lejana (y por tanto más grande percibida) activó una extensión mayor en V1. Como la distancia se procesa en áreas superiores, esto demuestra la existencia de vías descendentes hacia V1.",
+    "id": 18
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "¿Qué perfil de resolución presenta la farmacogenética o quimiogenética (DREADDs) en comparación con la optogenética y la estimulación eléctrica?",
+    "opts": [
+      "Muy alta precisión espacial y celular, pero menor resolución temporal.",
+      "Baja precisión celular y espacial, pero máxima resolución temporal (milisegundos).",
+      "Solo permite excitar neuronas y nunca inhibirlas.",
+      "No es invasiva y carece de especificidad celular."
+    ],
+    "ans": 0,
+    "exp": "Los DREADDs son receptores de diseño activados exclusivamente por fármacos concretos: ofrecen muy alta precisión celular/espacial, pero menor resolución temporal que la optogenética o la estimulación eléctrica.",
+    "id": 19
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "¿Qué tres sustancias algógenas liberadas durante la inflamación destacan los apuntes y qué Premio Nobel se vincula a una de ellas?",
+    "opts": [
+      "Dopamina, GABA y serotonina; Nobel 2021 por la serotonina",
+      "Glutamato, sustancia P y CGRP; Nobel 2022 por la sustancia P",
+      "Endorfinas, encefalinas y dinorfinas; Nobel 1965 por las endorfinas",
+      "Bradiquinina, histamina y prostaglandinas; Nobel 1982 (Bergström, Samuelsson y Vane) por las prostaglandinas"
+    ],
+    "ans": 3,
+    "exp": "Las sustancias algógenas mencionadas son bradiquinina, histamina y prostaglandinas; el descubrimiento y metabolismo de estas últimas recibió el Nobel de 1982.",
+    "id": 20
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "En cuanto a la arquitectura nocturna típica del sueño humano (ciclos ultradianos de ~90 minutos), ¿cómo varía la proporción de las fases a lo largo de la noche?",
+    "opts": [
+      "En la primera mitad predomina el sueño de ondas lentas (fases 3 y 4), y en la segunda mitad aumenta la fase 2 y los episodios de REM se hacen más largos.",
+      "En la primera mitad predominan los episodios largos de sueño REM y en la segunda mitad se concentra el sueño profundo (fase 4).",
+      "La proporción de sueño de ondas lentas y sueño REM se mantiene idéntica en cada ciclo de 90 minutos durante toda la noche.",
+      "El sueño REM aparece únicamente en la primera hora de sueño y desaparece antes del despertar."
+    ],
+    "ans": 0,
+    "exp": "En la primera mitad de la noche predomina el sueño de ondas lentas (fases 3 y 4). En la segunda mitad disminuye el sueño profundo, aumenta la fase 2 y los episodios de sueño REM (20–30 min) se vuelven progresivamente más largos.",
+    "id": 21
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "Respecto a la variabilidad genética humana en la enzima adenosinadesaminasa (Rétey y cols., 2005), las personas portadoras del alelo G/A en comparación con el alelo G/G más frecuente:",
+    "opts": [
+      "Degradan la adenosina más lentamente y pasan unos 30 minutos más en sueño de ondas lentas.",
+      "Degradan la adenosina más rápido y presentan insomnio crónico de conciliación.",
+      "Carecen completamente de sueño REM durante la primera mitad de la noche.",
+      "Presentan una mayor vulnerabilidad a la narcolepsia por pérdida de neuronas orexinérgicas."
+    ],
+    "ans": 0,
+    "exp": "El alelo G/A del gen de la adenosinadesaminasa degrada la adenosina más lentamente, por lo que sus portadores acumulan más presión homeostática y pasan unos 30 minutos más en sueño de ondas lentas que los portadores de G/G.",
+    "id": 22
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "Según la teoría del sistema dual expuesta por Horstmann (2017), ¿qué diferencia al sistema habitual del sistema orientado a objetivos en la conducta alimentaria?",
+    "opts": [
+      "El sistema habitual depende del núcleo estriado, es rápido, automático y rígido ante la saciedad; el orientado a objetivos depende de la corteza prefrontal, es más lento y flexible.",
+      "El sistema habitual depende de la corteza prefrontal y se ajusta fácilmente al estado de saciedad; el orientado a objetivos depende de los ganglios basales y es automático.",
+      "Ambos sistemas son igual de flexibles frente a la saciedad, pero el sistema habitual requiere más recursos de memoria operativa.",
+      "El sistema orientado a objetivos depende del tronco encefálico y solo regula la neofobia ante sabores nuevos."
+    ],
+    "ans": 0,
+    "exp": "El sistema orientado a objetivos (corteza prefrontal/lóbulo frontal) es consciente, más lento y flexible ante la motivación actual; el sistema habitual (núcleo estriado) es rápido, automático, de bajo coste y rígido ante cambios de motivación.",
+    "id": 23
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "¿Cuál de las siguientes afirmaciones sobre los canales mecanosensibles PIEZO1 y PIEZO2 es correcta?",
+    "opts": [
+      "Fueron identificados por David Julius en 1997 usando capsaicina",
+      "Son canales dependientes de voltaje encargados de liberar sustancia P en la médula",
+      "Fueron identificados por Ardem Patapoutian y se activan por fuerza mecánica",
+      "Solo se encuentran en el sistema nervioso central y regulan el equilibrio de cloruro"
+    ],
+    "ans": 2,
+    "exp": "Ardem Patapoutian (Nobel 2021) identificó PIEZO1 silenciando genes en células mecanosensibles en cultivo y luego PIEZO2 por similitud estructural.",
+    "id": 24
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "¿Qué trastorno provoca la lesión bilateral del área V8 humana (homóloga al área TEO del mono) ubicada en las circunvoluciones lingual y fusiforme?",
+    "opts": [
+      "Acromatopsia cerebral (visión en blanco y negro, sin pérdida de agudeza visual).",
+      "Ceguera cortical total por interrupción de las radiaciones ópticas.",
+      "Acinetopsia (incapacidad de percibir el movimiento).",
+      "Prosopagnosia (incapacidad de reconocer rostros individuales)."
+    ],
+    "ans": 0,
+    "exp": "La lesión bilateral de V8 causa acromatopsia cerebral (pérdida de percepción, discriminación, imaginación y recuerdo del color con agudeza conservada). El caso inverso es el paciente P.B. (Zeki et al., 1999), que perdió la forma pero conservó el color.",
+    "id": 25
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "¿Cuál es la diferencia fundamental entre la tDCS (estimulación transcraneal de corriente continua) y la EMT/TMS (estimulación magnética transcraneal)?",
+    "opts": [
+      "La tDCS no genera potenciales de acción directamente (solo modula la excitabilidad de membrana), mientras que la EMT sí genera potenciales de acción.",
+      "Ambas generan potenciales de acción directamente, pero la tDCS tiene mejor resolución espacial.",
+      "La tDCS es invasiva y genera potenciales de acción, mientras que la EMT no es invasiva.",
+      "La EMT utiliza corriente continua de baja intensidad y no puede interferir en la función cortical."
+    ],
+    "ans": 0,
+    "exp": "Ambas son no invasivas, pero la tDCS no genera potenciales de acción directamente (modula levemente la excitabilidad), mientras que la EMT/TMS (bobina en 8) sí genera potenciales de acción y puede excitar o interferir temporalmente.",
+    "id": 26
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "¿Qué estructura diencefálica recibe conexiones directas de las neuronas colinérgicas pontinas para producir la activación genital (erecciones) durante el sueño REM?",
+    "opts": [
+      "Los colículos superiores (tectum).",
+      "El núcleo paraventricular (NPV).",
+      "El área preóptica lateral.",
+      "La zona subparaventricular (ZSP)."
+    ],
+    "ans": 2,
+    "exp": "La activación genital en REM depende de conexiones directas de neuronas colinérgicas pontinas con el área preóptica lateral; su lesión en ratas suprime las erecciones en REM sin afectar a las de la vigilia (Schmidt y cols., 2000). Los colículos superiores intervienen en los movimientos oculares rápidos.",
+    "id": 27
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "¿Cuál es la secuencia correcta de activación del sistema renina-angiotensina-aldosterona (SRAA) tras la detección de hipovolemia por los barorreceptores renales?",
+    "opts": [
+      "Renina -> angiotensina II -> ECA -> angiotensina I -> angiotensinógeno.",
+      "Renina -> angiotensinógeno convertido en angiotensina I -> enzima convertidora (ECA) -> angiotensina II.",
+      "Aldosterona -> renina -> angiotensina I -> ADH -> angiotensinógeno.",
+      "ECA -> renina -> angiotensina II -> angiotensina I -> angiotensinógeno."
+    ],
+    "ans": 1,
+    "exp": "La hipovolemia renal induce liberación de renina, que transforma el angiotensinógeno en angiotensina I; luego la enzima convertidora de angiotensina (ECA) la convierte en angiotensina II activa.",
+    "id": 28
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "En el experimento de desvalorización de la recompensa (Horstmann et al., 2015) con aperitivos dulces y salados, ¿qué resultado se obtuvo tras inducir saciedad específica?",
+    "opts": [
+      "A mayor IMC, mayor era la reducción inmediata de la tasa de respuesta frente al alimento saciado.",
+      "Aunque todos afirmaron sentir menos apetito por el alimento saciado, cuanto mayor era el IMC, menor era la reducción de la tasa de respuesta ante ese estímulo.",
+      "Los participantes con IMC elevado dejaron de pulsar la tecla por completo, mientras los de normopeso siguieron respondiendo.",
+      "La saciedad específica no afectó al apetito subjetivo de ningún participante, independientemente de su IMC."
+    ],
+    "ans": 1,
+    "exp": "A pesar de informar menos apetito subjetivo tras comer libremente uno de los aperitivos, las personas con mayor IMC redujeron menos su tasa de respuesta frente al estímulo ya saciado, evidenciando predominio del hábito automático.",
+    "id": 29
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Tema 7",
+    "q": "Respecto a la conectividad y función del sistema hipocampal, ¿por qué una lesión hipocampal destruye recuerdos recientes aún no consolidados pero respeta los más antiguos?",
+    "opts": [
+      "Porque el hipocampo almacena de forma permanente únicamente las memorias motoras antiguas, mientras que las nuevas se guardan en el cerebelo.",
+      "Porque los recuerdos antiguos se transfieren definitivamente a la amígdala basolateral al cabo de una hora.",
+      "Porque el hipocampo forma nuevos recuerdos conscientes y coordina su consolidación progresiva, pero los recuerdos a largo plazo se consolidan finalmente en las áreas neocorticales donde se procesaron.",
+      "Porque las aferencias troncoencefálicas y diencefálicas regeneran únicamente las neuronas de CA1 encargadas de la memoria remota."
+    ],
+    "ans": 2,
+    "exp": "El hipocampo integra información multimodal recibida vía cortezas perirrinal, parahipocampal y entorrinal y coordina la consolidación progresiva, pero la MLP no permanece almacenada dentro del hipocampo sino en la neocorteza correspondiente.",
+    "id": 30
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "¿Qué paradigma conductual se menciona específicamente en los apuntes del Tema 1 como ejemplo para evaluar miedo/ansiedad y cuál para evaluar memoria de trabajo espacial?",
+    "opts": [
+      "Laberinto en cruz elevado para miedo/ansiedad y laberinto radial para memoria de trabajo espacial.",
+      "Laberinto radial para ansiedad y laberinto en cruz elevado para memoria de trabajo espacial.",
+      "Registro EOG para ansiedad y microdiálisis para navegación espacial.",
+      "Condicionamiento clásico para ansiedad y neofobia gustativa para navegación espacial."
+    ],
+    "ans": 0,
+    "exp": "Las técnicas comportamentales destacan el laberinto en cruz elevado para respuestas emocionales (miedo/ansiedad) y el laberinto radial para memoria de trabajo en navegación y memoria espacial.",
+    "id": 31
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Tema 7",
+    "q": "En el aprendizaje perceptivo visual, tras el paso por el núcleo geniculado lateral (NGL), V1 y la corteza extraestriada, ¿cómo se organizan las dos vías de la corteza visual de asociación?",
+    "opts": [
+      "La vía ventral (corteza temporal inferior) identifica qué es el objeto y la vía dorsal (corteza parietal posterior) localiza dónde está.",
+      "La vía ventral (corteza parietal posterior) localiza dónde está el objeto y la vía dorsal (corteza temporal inferior) identifica qué es.",
+      "La vía ventral (corteza frontal medial) controla los movimientos oculares y la vía dorsal (hipocampo) procesa el color.",
+      "Ambas vías procesan exclusivamente la orientación de bordes y convergen únicamente en la amígdala lateral."
+    ],
+    "ans": 0,
+    "exp": "En la corteza visual de asociación, la vía ventral (temporal inferior) identifica qué es el objeto y la vía dorsal (parietal posterior) determina dónde está.",
+    "id": 32
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "¿Cuál es la ventaja diferencial de una lesión química excitotóxica (como el ácido caínico) frente a una lesión eléctrica por radiofrecuencia?",
+    "opts": [
+      "La lesión excitotóxica destruye únicamente los somas neuronales próximos a la cánula y respeta los axones de paso.",
+      "La radiofrecuencia es selectiva para las dendritas, mientras que el ácido caínico daña los vasos sanguíneos.",
+      "La lesión excitotóxica es siempre reversible en 1–2 horas, mientras que la radiofrecuencia es permanente.",
+      "La lesión excitotóxica solo destruye neuronas catecolaminérgicas, igual que la 6-hidroxidopamina (6-HD)."
+    ],
+    "ans": 0,
+    "exp": "Las lesiones excitotóxicas destruyen solo los somas cercanos a la cánula respetando los axones de paso, mientras que la radiofrecuencia destruye todo el tejido cercano (somas, axones y vasos). La especificidad catecolaminérgica corresponde a la 6-HD.",
+    "id": 33
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "En el paradigma experimental 'Corta, Pega y Pinta' aplicado al componente emocional del dolor (ACC e ínsula), ¿qué resultado produce la estrategia CORTA?",
+    "opts": [
+      "Induce dolor no localizado con sensaciones de quemazón o pinchazos",
+      "Activa intensamente la corteza motora primaria en fMRI",
+      "Suprime por completo la capacidad de localizar en qué parte del cuerpo se aplica el pinchazo",
+      "Elimina la respuesta emocional al dolor sin afectar al componente discriminativo"
+    ],
+    "ans": 3,
+    "exp": "La lesión (CORTA) en ACC/ínsula suprime el malestar afectivo sin impedir que el paciente perciba y localice el estímulo; PEGA (estimulación) induce dolor no localizado; PINTA (PET/fMRI) muestra su activación.",
+    "id": 34
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Tema 7",
+    "q": "En relación con la errata oficial detectada en la Figura 13.2 de Carlson (2014, p. 468), ¿qué corrección debe aplicarse para interpretar correctamente el esquema?",
+    "opts": [
+      "Intercambiar la posición de las etiquetas «Sistema perceptivo» y «Sistema motor», ya que figuran colocadas debajo del recuadro incorrecto.",
+      "Sustituir «Memoria declarativa» por «Memoria procedimental» en la columna del hipocampo.",
+      "Eliminar la flecha bidireccional entre el aprendizaje perceptivo y la corteza de asociación visual.",
+      "Cambiar «Condicionamiento instrumental» por «Aprendizaje no asociativo» debajo de los ganglios basales."
+    ],
+    "ans": 0,
+    "exp": "La errata oficial en Carlson (2014), p. 468, Figura 13.2 indica que las etiquetas «Sistema perceptivo» y «Sistema motor» están intercambiadas, por lo que deben permutarse.",
+    "id": 35
+  },
+  {
+    "tema": "Tema 6",
+    "block": "Tema 6",
+    "q": "Respecto al papel complementario de las distintas fases del sueño en la consolidación de la memoria, ¿qué afirmación es correcta?",
+    "opts": [
+      "El sueño de ondas lentas favorece principalmente el aprendizaje declarativo y el sueño REM el no declarativo y el desarrollo cerebral.",
+      "El sueño REM consolida exclusivamente el aprendizaje declarativo y el sueño de ondas lentas el aprendizaje motor.",
+      "Solo el sueño de ondas lentas interviene en la consolidación mnésica; el sueño REM carece de función de aprendizaje.",
+      "El aprendizaje no declarativo depende únicamente de los complejos K de la fase 2 y es independiente del sueño REM."
+    ],
+    "ans": 0,
+    "exp": "Según los apuntes, el sueño de ondas lentas facilita principalmente el aprendizaje declarativo, mientras que el sueño REM favorece el aprendizaje no declarativo y el desarrollo cerebral.",
+    "id": 36
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Tema 7",
+    "q": "¿Cuáles son los dos lugares de convergencia cerebelosa del EC y el EI en el condicionamiento clásico palpebral, y a través de qué núcleo se ejecuta la respuesta condicionada (RC)?",
+    "opts": [
+      "Amígdala lateral y núcleo accumbens; vía eferente por el área tegmental ventral.",
+      "Núcleo del tracto solitario y área postrema; vía eferente por el núcleo parabraquial.",
+      "Giro dentado y campo CA3; vía eferente por la fimbria y los cuerpos mamilares.",
+      "Núcleo interpósito y células de Purkinje; vía eferente por el núcleo rojo (vía rubroespinal) hacia los núcleos facial y abducens."
+    ],
+    "ans": 3,
+    "exp": "El EI alcanza el cerebelo vía oliva inferior y converge con el EC en el núcleo interpósito y las células de Purkinje. Una vez aprendido, el cerebelo proyecta mediante el núcleo rojo (vía rubroespinal) a los núcleos facial (VII) y abducens (VI).",
+    "id": 37
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "De acuerdo con la definición anatómica y funcional corregida (errata de la p. 272 de Carlson, 2014), ¿cómo está constituida una unidad motora y qué relación guarda con la precisión del movimiento?",
+    "opts": [
+      "Está formada por una motoneurona alfa (α) y todas las fibras musculares intrafusales que inerva; en los músculos de los dedos cada α inerva cientos de fibras.",
+      "Está formada por una motoneurona gamma (γ) y todas las fibras musculares extrafusales que inerva; la fuerza de una fibra individual es gradual.",
+      "Está formada por una interneurona medular y las fibras intrafusales del huso; a nivel de músculo completo rige la ley del todo o nada.",
+      "Está formada por una motoneurona alfa (α) y todas las fibras musculares extrafusales que inerva; en músculos precisos (dedos, ojos) inerva muy pocas fibras (de menos de 1 a 10)."
+    ],
+    "ans": 3,
+    "exp": "La errata oficial de Carlson p. 272 corrige «intrafusales» por extrafusales: la unidad motora es una motoneurona α y todas las fibras musculares extrafusales que inerva. La fibra individual sigue la ley del todo o nada, mientras que la fuerza del músculo completo es gradual; en dedos u ojos la relación de inervación es baja (<1 a 10).",
+    "id": 38
+  },
+  {
+    "tema": "Tema 5",
+    "block": "Tema 5",
+    "q": "¿Qué dos órganos circunventriculares de la lámina terminal están situados fuera de la barrera hematoencefálica y qué señal detecta cada uno?",
+    "opts": [
+      "El OSF detecta señales osmóticas mediante osmorreceptores; el OVLT detecta señales volémicas mediante receptores de angiotensina II.",
+      "El OSF (órgano subfornical) detecta angiotensina II (señal volémica); el OVLT (órgano vasculoso de la lámina terminal) posee osmorreceptores (señal osmótica).",
+      "El núcleo preóptico mediano detecta angiotensina II; la corteza cingulada anterior posee osmorreceptores.",
+      "El área postrema detecta angiotensina II para la sed volémica; el núcleo arqueado posee osmorreceptores para la sed osmótica."
+    ],
+    "ans": 1,
+    "exp": "En la lámina terminal (parte anterior del III ventrículo), el OSF posee receptores de angiotensina II (sed volémica) y el OVLT posee osmorreceptores (sed osmótica), ambos fuera de la BHE.",
+    "id": 39
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "Según los principios de codificación coclear demostrados por Georg von Békésy (Nobel 1961), ¿cómo se codifican el tono y la intensidad para las frecuencias muy bajas (graves)?",
+    "opts": [
+      "Desplazan al máximo el ápex; el tono se codifica de forma temporal (sincronía de disparo) y la intensidad de forma espacial (número de neuronas activadas).",
+      "Desplazan al máximo la base; el tono se codifica de forma espacial y la intensidad de forma temporal.",
+      "No pueden codificarse temporalmente porque las neuronas auditivas primarias no superan los 100 Hz.",
+      "Desplazan al máximo la base; tanto el tono como la intensidad se codifican de forma espacial."
+    ],
+    "ans": 0,
+    "exp": "Las frecuencias graves desplazan al máximo el ápex y su tono se codifica temporalmente (sincronizadas con la onda; la intensidad de modo espacial). Las agudas no admiten codificación temporal porque una neurona no dispara por encima de ≈1.000 Hz.",
+    "id": 40
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tema 2",
+    "q": "¿Cómo explica la neurofisiología del Tema 2 que el efecto placebo, la sugestión o la hipnosis puedan reducir realmente el dolor?",
+    "opts": [
+      "Destruyen temporalmente los canales TRPV1 de la piel",
+      "Activan las vías descendentes desde la corteza prefrontal, liberando opiáceos endógenos en el asta dorsal",
+      "Bloquean directamente el poro principal de los canales de sodio periféricos",
+      "Impiden que el tálamo proyecte hacia el giro precentral"
+    ],
+    "ans": 1,
+    "exp": "El placebo es un fenómeno real y comprobable: la expectativa y la sugestión activan las vías analgésicas descendentes desde la corteza prefrontal, provocando la liberación de opiáceos endógenos.",
+    "id": 41
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Tema 7",
+    "q": "¿Qué descubrimientos fueron galardonados con el Premio Nobel de Fisiología o Medicina en 2014 por revelar el «GPS cerebral»?",
+    "opts": [
+      "Eleanor Maguire por las células de lugar en la corteza prefrontal y Brenda Milner por las células en red en el cerebelo.",
+      "John O'Keefe (1/2) por las células de lugar en el hipocampo, y May-Britt y Edvard I. Moser (1/4 cada uno) por las células en red (grid cells) en la corteza entorrinal.",
+      "Richard F. Thompson por el circuito palpebral cerebeloso y Eric Kandel por los receptores AMPA.",
+      "Terje Lømo y Tim Bliss por la potenciación a largo plazo en la vía perforante del giro dentado."
+    ],
+    "ans": 1,
+    "exp": "El Nobel 2014 premió a John O'Keefe (células de lugar en el hipocampo) y a May-Britt y Edvard I. Moser (células en red o rejilla con métrica hexagonal en la corteza entorrinal).",
+    "id": 42
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Tema 4",
+    "q": "¿Cómo participa la región locomotora mesencefálica de la formación reticular en la locomoción según Shik y Orlovsky (1976)?",
+    "opts": [
+      "Está situada ventral al colículo inferior y desencadena patrones alternantes de marcha no proyectando directamente a la médula, sino modulando las neuronas de la vía reticuloespinal.",
+      "Se ubica en el bulbo raquídeo dorsal y proyecta monosinápticamente a las motoneuronas α de los dedos.",
+      "Se localiza en el núcleo dentado del cerebelo y sustituye a la corteza motora primaria en los movimientos balísticos.",
+      "Solo interviene en la tos, los estornudos y el vómito, sin relación con la deambulación ni con el tono muscular."
+    ],
+    "ans": 0,
+    "exp": "La formación reticular (bulbo, protuberancia y mesencéfalo) regula tono/sistema γ, respuestas automáticas (respiración, tos, estornudo, vómito) y locomoción. La región locomotora mesencefálica (ventral al colículo inferior) desencadena la marcha modulando las neuronas de la vía reticuloespinal, sin proyectar directamente a la médula.",
+    "id": 43
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Tema 3",
+    "q": "Respecto a la luz como estímulo adecuado de la visión humana, ¿qué parámetro físico determina el matiz (color) percibido y cuál es aproximadamente el rango visible?",
+    "opts": [
+      "La amplitud de onda, entre aproximadamente 380 y 760 nm.",
+      "La longitud de onda, entre aproximadamente 20 y 20.000 Hz.",
+      "La amplitud de onda, entre aproximadamente 390 y 600 nm.",
+      "La longitud de onda, entre aproximadamente 380 y 760 nm."
+    ],
+    "ans": 3,
+    "exp": "El matiz o color depende de la longitud de onda (λ), y el espectro visible humano abarca aproximadamente de 380 a 760 nm. La amplitud determina la intensidad o luminosidad.",
+    "id": 44
+  },
+  {
+    "tema": "Tema 1",
+    "block": "Tema 1",
+    "q": "¿Cuál es la relación correcta entre el patrón de ondas del EEG en vigilia frente a sueño profundo, y qué rasgo distingue a la magnetoencefalografía (MEG)?",
+    "opts": [
+      "Vigilia: alta amplitud y baja frecuencia; sueño profundo: baja amplitud y alta frecuencia; la MEG tiene mejor resolución espacial que la RMf.",
+      "En ambos estados predominan ondas idénticas y solo los potenciales evocados promediados distinguen el sueño.",
+      "La MEG mide campos eléctricos con 70–200 macroelectrodos sobre el cuero cabelludo y tiene peor resolución temporal que la PET.",
+      "Vigilia: baja amplitud y alta frecuencia (actividad desincronizada); sueño profundo: mayor amplitud y menor frecuencia; la MEG usa detectores SQUID con excelente resolución temporal."
+    ],
+    "ans": 3,
+    "exp": "En EEG la vigilia presenta ondas de baja amplitud y alta frecuencia (desincronizadas) y el sueño profundo mayor amplitud y menor frecuencia. La MEG emplea detectores superconductores SQUID (p. ej., 275) con excelente resolución temporal, aunque menor resolución espacial que la RMf.",
+    "id": 45
+  }
+];
+    const BLOCKS = ["Todos", "Tema 5", "Tema 6", "Tema 4", "Tema 2", "Tema 7", "Tema 1", "Tema 3"];
+    const EXAM_DURATION = 2700;
+
+    let currentBlock = 'Todos';
+    let reviewMistakesMode = false;
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let answers = {};
+    let timerRemaining = EXAM_DURATION;
+    let timerInterval = null;
+    let timerStarted = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnFinish = document.getElementById('btn-finish');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+    const elBtnTimer = document.getElementById('btn-timer');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      elBtnTimer.className = 'pill';
+      if (timerRemaining <= 0) {
+        elBtnTimer.classList.add('timer-done');
+        elBtnTimer.textContent = '⏱ 00:00 · Tiempo';
+        return;
+      }
+      if (timerInterval !== null) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)}`;
+        return;
+      }
+      if (timerStarted) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)} · Pausa`;
+      } else {
+        elBtnTimer.textContent = `⏱ ${formatTime(EXAM_DURATION)} · Iniciar`;
+      }
+    }
+
+    function pauseTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        updateTimerUI();
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRemaining = EXAM_DURATION;
+      timerStarted = false;
+      updateTimerUI();
+    }
+
+    elBtnTimer.onclick = () => {
+      if (timerRemaining <= 0) return;
+      if (timerInterval !== null) {
+        pauseTimer();
+      } else {
+        timerStarted = true;
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            if (timerRemaining === 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+            }
+            updateTimerUI();
+          }
+        }, 1000);
+        updateTimerUI();
+      }
+    };
+
+    function calcScore(list) {
+      const answered = list.filter(q => answers[q.id] !== undefined);
+      const correct = answered.filter(q => answers[q.id] === q.ans).length;
+      const wrong = answered.length - correct;
+      const unanswered = list.length - answered.length;
+      const net = correct - wrong / 3;
+      const grade = list.length ? Math.max(0, (net / list.length) * 10) : 0;
+      return { answered, correct, wrong, unanswered, net, grade };
+    }
+
+    function getMistakes() {
+      return QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.ans);
+    }
+
+    function updateStats() {
+      const targetList = reviewMistakesMode ? deck : (currentBlock === 'Todos' ? QUESTIONS : QUESTIONS.filter(q => q.block === currentBlock));
+      const { answered, correct, grade } = calcScore(targetList);
+      elScore.textContent = `Aciertos: ${correct}/${answered.length} · Nota: ${grade.toFixed(2)}/10`;
+
+      const mistakes = getMistakes();
+      if (mistakes.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar fallos (${mistakes.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      BLOCKS.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const chosen = answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const letters = ['a', 'b', 'c', 'd'];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      const label = q.tema && q.block !== q.tema ? `${q.tema} · ${q.block}` : q.block;
+      meta.innerHTML = `<span>Bloque: <strong>${label}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+        let cls = 'opt-btn';
+        if (isAnswered) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        btn.className = cls;
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'opt-letter';
+        letterSpan.textContent = `${letters[i]})`;
+        const textSpan = document.createElement('span');
+        textSpan.textContent = optText;
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+        btn.onclick = () => {
+          answers[q.id] = i;
+          render();
+        };
+        optsWrap.appendChild(btn);
+      });
+      card.appendChild(optsWrap);
+
+      if (isAnswered) {
+        const ok = chosen === q.ans;
+        const fb = document.createElement('div');
+        fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+        const strong = document.createElement('strong');
+        strong.textContent = ok ? 'Correcta.' : `Incorrecta (era la ${letters[q.ans]}).`;
+        fb.appendChild(strong);
+        fb.appendChild(document.createTextNode(' ' + q.exp));
+        card.appendChild(fb);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      pauseTimer();
+      const { answered, correct, wrong, unanswered, net, grade } = calcScore(deck);
+      const mistakesInDeck = answered.filter(q => answers[q.id] !== q.ans);
+      const elapsedSec = EXAM_DURATION - timerRemaining;
+      const elapsedLine = timerStarted
+        ? `<p style="font-size:0.88rem;color:#1b4965;margin-bottom:0.85rem;"><strong>Tiempo empleado:</strong> ${formatTime(elapsedSec)} de 45:00</p>`
+        : '';
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+            <strong style="font-size:1.08rem;">Resultado (${reviewMistakesMode ? 'Repaso de fallos' : currentBlock})</strong>
+            <span class="score-pill" style="font-size:1.05rem;font-weight:600;">Nota: ${grade.toFixed(2)} / 10</span>
+          </div>
+          <p style="font-size:0.93rem;color:#444;margin-bottom:0.45rem;">
+            <strong>Aciertos:</strong> ${correct} (+1) &nbsp;|&nbsp;
+            <strong>Fallos:</strong> ${wrong} (-1/3) &nbsp;|&nbsp;
+            <strong>Sin responder:</strong> ${unanswered} (0)
+          </p>
+          <p style="font-size:0.88rem;color:#666;margin-bottom:${timerStarted ? '0.45rem' : '1rem'};">
+            Puntuación neta: ${net.toFixed(2)} de ${deck.length} preguntas (${correct} − ${wrong}/3). Nota proporcional sobre 10.
+          </p>
+          ${elapsedLine}
+          <div class="pill-group">
+            ${mistakesInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${mistakesInDeck.length} fallo(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = mistakesInDeck;
+          mistakesInDeck.forEach(q => delete answers[q.id]);
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnFinish.onclick = () => { renderSummary(); };
+    elBtnMistakes.onclick = () => {
+      const m = getMistakes();
+      if (!m.length) return;
+      reviewMistakesMode = true;
+      deck = [...m];
+      m.forEach(q => delete answers[q.id]);
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      answers = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      resetTimer();
+      render();
+    };
+
+    updateTimerUI();
+    render();
+  </script>
+</body>
+</html>

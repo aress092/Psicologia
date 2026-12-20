@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipo test Tema 2 — El dolor — Fisiológica | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../src/style.css?v=2" />
+  <style>
+    .quiz-shell {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .quiz-header {
+      margin-bottom: 1.25rem;
+    }
+    .quiz-header h1 {
+      font-size: 1.75rem;
+      margin: 0.4rem 0 0.25rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 0.85rem;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: #fff;
+      color: #444;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .pill:hover {
+      border-color: #1b4965;
+      color: #1b4965;
+    }
+    .pill.active {
+      background: #1b4965;
+      border-color: #1b4965;
+      color: #fff;
+      font-weight: 500;
+    }
+    .score-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      background: #f0f6fa;
+      color: #1b4965;
+      border: 1px solid #cfe0ec;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e9eef2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #1b4965;
+      transition: width 0.2s ease;
+    }
+    .q-card {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #666;
+      margin-bottom: 0.6rem;
+    }
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.13);
+      background: #fcfbfa;
+      color: #222;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      font-family: inherit;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: #1b4965;
+      background: #f4f9fc;
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-btn.correct {
+      border-color: #1e7e34;
+      background: #edf7ef;
+      color: #155724;
+      font-weight: 500;
+    }
+    .opt-btn.wrong {
+      border-color: #c82333;
+      background: #fdf0f1;
+      color: #721c24;
+    }
+    .opt-btn.dimmed {
+      opacity: 0.6;
+    }
+    .opt-letter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .feedback {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      border: 1px solid;
+    }
+    .feedback.ok {
+      background: #edf7ef;
+      border-color: #b7dfb9;
+      color: #155724;
+    }
+    .feedback.ko {
+      background: #fdf0f1;
+      border-color: #f1b8be;
+      color: #721c24;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #1b4965;
+      color: #fff;
+      border: 1px solid #1b4965;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .btn-warn {
+      background: #fff8e7;
+      color: #8a5a00;
+      border: 1px solid #d99b26;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .pill.timer-running {
+      background: #f0f6fa;
+      border-color: #1b4965;
+      color: #1b4965;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-warn {
+      background: #fff8e7;
+      border-color: #d99b26;
+      color: #8a5a00;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-done {
+      background: #fdf0f1;
+      border-color: #c82333;
+      color: #721c24;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a ORDINARIA
+    </a>
+
+    <header class="quiz-header">
+      <h1>Tipo test Tema 2 — El dolor</h1>
+      <p class="subtitle">33 preguntas tipo examen · 30 min (4 alternativas · acierto +1 · fallo resta 1/3 proporcional)</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Aciertos: 0/0 · Nota: 0.00/10</span>
+        <button id="btn-timer" type="button" class="pill" title="Iniciar o pausar temporizador de 30 minutos">⏱ 30:00 · Iniciar</button>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 33</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar fallos (0)</button>
+        <button id="btn-finish" type="button" class="pill">Finalizar</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "tema": "Tema 2",
+    "block": "Introducción y receptores",
+    "q": "Según la clasificación de los tres grandes sentidos corporales, ¿qué característica define específicamente a los sentidos cutáneos frente a la propiocepción y los sentidos orgánicos?",
+    "opts": [
+      "Dan lugar a percepciones conscientes y precisas como tacto fino, presión, vibración, temperatura y dolor",
+      "Proceden de músculos, tendones y articulaciones y suelen permanecer fuera de la conciencia",
+      "Informan de estados como el hambre o la sed mediante percepciones vagas y mal localizadas",
+      "Se transmiten exclusivamente por el V par craneal independientemente de la zona corporal"
+    ],
+    "ans": 0,
+    "exp": "Los sentidos cutáneos proceden de la piel y generan percepciones conscientes y precisas; los propioceptivos suelen ser inconscientes y los orgánicos (viscerales) son vagos y mal localizados.",
+    "id": 1
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Introducción y receptores",
+    "q": "¿Dónde se localiza el soma de las neuronas sensoriales primarias bipolares (seudounipolares) que recogen la información somatosensorial del cuerpo (excepto cabeza y cara)?",
+    "opts": [
+      "En el asta ventral de la médula espinal",
+      "En los ganglios de la raíz dorsal de la médula espinal",
+      "En los núcleos de las columnas dorsales del bulbo raquídeo",
+      "En el núcleo ventral posterolateral (VPL) del tálamo"
+    ],
+    "ans": 1,
+    "exp": "Su soma se sitúa en los ganglios de la raíz dorsal, con una prolongación hacia la periferia y otra hacia la médula. La cabeza y la cara se transmiten por el nervio trigémino (V par craneal).",
+    "id": 2
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Introducción y receptores",
+    "q": "¿Qué combinación describe correctamente a los corpúsculos de Meissner y los discos de Merkel?",
+    "opts": [
+      "Ambos tienen campo receptivo grande y adaptación rápida",
+      "Meissner: campo grande y adaptación lenta; Merkel: campo pequeño y adaptación rápida",
+      "Meissner: campo pequeño y adaptación rápida (piel glabra); Merkel: campo pequeño y adaptación lenta",
+      "Ambos son terminaciones nerviosas libres especializadas en presión profunda y dolor"
+    ],
+    "ans": 2,
+    "exp": "Meissner detecta contornos y textura fina en piel lampiña (campo pequeño, adaptación rápida), mientras que Merkel detecta forma y rugosidad con alta discriminación espacial (campo pequeño, adaptación lenta).",
+    "id": 3
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Introducción y receptores",
+    "q": "En la tabla de receptores somatosensoriales de la presentación, ¿con qué funciones se asocian clásicamente los corpúsculos de Krause y los corpúsculos (órganos tendinosos) de Golgi?",
+    "opts": [
+      "Krause con vibración de alta frecuencia y Golgi con calor doloroso",
+      "Krause con dolor visceral y Golgi con discriminación de texturas finas",
+      "Krause con estiramiento cutáneo y Golgi con detección de frío en mucosas",
+      "Krause clásicamente con sensibilidad al frío en mucosas y piel, y Golgi con fuerza contráctil / propiocepción"
+    ],
+    "ans": 3,
+    "exp": "Ambos aparecen mencionados en la diapositiva de receptores cutáneos: Krause se asocia clásicamente al frío en mucosas y piel, y los órganos tendinosos de Golgi a la fuerza contráctil y la propiocepción.",
+    "id": 4
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Introducción y receptores",
+    "q": "¿Qué hallazgo correspondió conjuntamente a David Julius y Ardem Patapoutian (Premio Nobel de Fisiología o Medicina 2021)?",
+    "opts": [
+      "Identificaron de forma independiente el canal TRPM8, sensible al frío",
+      "Descubrieron conjuntamente el canal TRPV1 utilizando capsaicina",
+      "Descubrieron conjuntamente el metabolismo de las prostaglandinas",
+      "Identificaron de forma conjunta los canales de sodio dependientes de voltaje Nav1.7"
+    ],
+    "ans": 0,
+    "exp": "Julius identificó TRPV1 (calor/capsaicina), Patapoutian identificó los mecanorreceptores PIEZO1 y PIEZO2, y ambos identificaron de forma independiente el canal TRPM8 sensible al frío.",
+    "id": 5
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Clasificación y conceptos clínicos",
+    "q": "Tras una quemadura solar, una persona siente un dolor intenso con el simple roce de la ropa sobre la piel. ¿Cómo se denomina exactamente este fenómeno?",
+    "opts": [
+      "Hiperalgesia",
+      "Alodinia",
+      "Dolor espontáneo",
+      "Analgesia congénita"
+    ],
+    "ans": 1,
+    "exp": "La alodinia es la sensación de dolor evocada por un estímulo que en condiciones normales no es doloroso (como el roce de la ropa o el agua de la ducha). La hiperalgesia es una respuesta exagerada a un estímulo ya doloroso.",
+    "id": 6
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Clasificación y conceptos clínicos",
+    "q": "Según Sutherland (2015), ¿cuáles son los tres síntomas distintivos que presenta la mayoría de los pacientes con dolor neuropático?",
+    "opts": [
+      "Anosmia, pérdida de tacto fino y bradicardia",
+      "Dolor visceral referido, fiebre e hiperreflexia",
+      "Hipersensibilidad a estímulos dolorosos (hiperalgesia), dolor espontáneo y alodinia",
+      "Insensibilidad térmica, rigidez muscular y pérdida de conciencia"
+    ],
+    "ans": 2,
+    "exp": "La mayoría de los pacientes con dolor neuropático presentan hiperalgesia, dolor espontáneo (sin estímulo aparente) y alodinia.",
+    "id": 7
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Clasificación y conceptos clínicos",
+    "q": "Respecto a la clasificación y magnitud del dolor crónico (presentación y Sutherland, 2015), señale la afirmación correcta:",
+    "opts": [
+      "El dolor crónico se define por durar menos de 3 semanas y responde siempre a los AINE",
+      "El tejido cerebral propiamente dicho posee la mayor densidad de nociceptores del organismo",
+      "El dolor neuropático se origina por osteoartritis y tiene un coste menor que las cardiopatías",
+      "El dolor crónico supera los 3–6 meses y en EE. UU. afecta a unos 100 millones de personas con un coste estimado de 635.000 millones de dólares anuales"
+    ],
+    "ans": 3,
+    "exp": "El dolor crónico dura más de 3–6 meses, en EE. UU. afecta a unos 100 millones de personas (635.000 millones de dólares/año) y suele dividirse en inflamatorio y neuropático; el tejido cerebral carece de nociceptores.",
+    "id": 8
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Mecanismos periféricos",
+    "q": "¿Qué tipo de canal iónico es TRPV1 y qué estímulos principales lo activan?",
+    "opts": [
+      "Un canal no selectivo permeable a cationes activado por calor nocivo, capsaicina y acidez (H+)",
+      "Un canal selectivo de Cl− activado únicamente por frío extremo",
+      "Un canal de sodio dependiente de voltaje restringido al corazón y cerebro",
+      "Un receptor acoplado a proteínas G activado por prostaglandinas y morfina"
+    ],
+    "ans": 0,
+    "exp": "Los canales TRP son no selectivos permeables a cationes (Na+, Ca2+, H+). TRPV1 responde a calor nocivo, capsaicina, pH ácido, toxinas de arañas y mediadores inflamatorios.",
+    "id": 9
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Mecanismos periféricos",
+    "q": "¿Qué canal TRP está específicamente implicado en la detección de daño tisular e inflamación?",
+    "opts": [
+      "TRPM8",
+      "TRPA1",
+      "PIEZO1",
+      "KCC2"
+    ],
+    "ans": 1,
+    "exp": "Según los apuntes, TRPA1 participa en la detección de daño tisular e inflamación, mientras que TRPM8 detecta frío, PIEZO1/2 son mecanorreceptores y KCC2 es un cotransportador de K+/Cl−.",
+    "id": 10
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Mecanismos periféricos",
+    "q": "¿Cuál de las siguientes afirmaciones sobre los canales mecanosensibles PIEZO1 y PIEZO2 es correcta?",
+    "opts": [
+      "Fueron identificados por David Julius en 1997 usando capsaicina",
+      "Son canales dependientes de voltaje encargados de liberar sustancia P en la médula",
+      "Fueron identificados por Ardem Patapoutian y se activan por fuerza mecánica",
+      "Solo se encuentran en el sistema nervioso central y regulan el equilibrio de cloruro"
+    ],
+    "ans": 2,
+    "exp": "Ardem Patapoutian (Nobel 2021) identificó PIEZO1 silenciando genes en células mecanosensibles en cultivo y luego PIEZO2 por similitud estructural.",
+    "id": 11
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Mecanismos periféricos",
+    "q": "¿Qué tres sustancias algógenas liberadas durante la inflamación destacan los apuntes y qué Premio Nobel se vincula a una de ellas?",
+    "opts": [
+      "Dopamina, GABA y serotonina; Nobel 2021 por la serotonina",
+      "Glutamato, sustancia P y CGRP; Nobel 2022 por la sustancia P",
+      "Endorfinas, encefalinas y dinorfinas; Nobel 1965 por las endorfinas",
+      "Bradiquinina, histamina y prostaglandinas; Nobel 1982 (Bergström, Samuelsson y Vane) por las prostaglandinas"
+    ],
+    "ans": 3,
+    "exp": "Las sustancias algógenas mencionadas son bradiquinina, histamina y prostaglandinas; el descubrimiento y metabolismo de estas últimas recibió el Nobel de 1982.",
+    "id": 12
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Mecanismos periféricos",
+    "q": "De los 9 subtipos humanos de canales de sodio dependientes de voltaje (Nav), ¿cuáles se restringen casi exclusivamente al sistema nervioso periférico?",
+    "opts": [
+      "Nav1.7, Nav1.8 y Nav1.9",
+      "Nav1.1, Nav1.2 y Nav1.3",
+      "Nav1.4, Nav1.5 y Nav1.6",
+      "Únicamente Nav1.7; los otros ocho se expresan solo en el corazón y el cerebro"
+    ],
+    "ans": 0,
+    "exp": "Los subtipos Nav1.7, Nav1.8 y Nav1.9 están restringidos casi exclusivamente al SNP (no presentes en médula ni cerebro), lo que los convierte en dianas clave para evitar efectos letales sistémicos.",
+    "id": 13
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Mecanismos periféricos",
+    "q": "¿Qué relación genética se ha demostrado entre el canal Nav1.7 y la sensibilidad al dolor en humanos (Sutherland, 2015)?",
+    "opts": [
+      "La pérdida de función de Nav1.7 causa eritromelalgia hereditaria y dolor paroxístico extremo",
+      "Mutaciones de hiperactividad causan eritromelalgia y dolor paroxístico extremo, mientras que la pérdida de función provoca insensibilidad congénita al dolor",
+      "Solo las mutaciones de ganancia de función provocan insensibilidad congénita al dolor",
+      "Las mutaciones en Nav1.7 no se han encontrado en la polineuropatía de fibras pequeñas idiopática"
+    ],
+    "ans": 1,
+    "exp": "La hiperactividad de Nav1.7 provoca eritromelalgia hereditaria y trastorno de dolor paroxístico extremo; la pérdida de función causa insensibilidad congénita al dolor. En polineuropatía de fibras pequeñas idiopática se halló mutación en Nav1.7 en ~30%.",
+    "id": 14
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Mecanismos periféricos",
+    "q": "¿Qué aportó la secuenciación del genoma neandertal por Svante Pääbo (Premio Nobel 2022) en relación con el Tema 2?",
+    "opts": [
+      "Demostró que los neandertales carecían de fibras Aδ y no sentían primer dolor",
+      "Confirmó que los neandertales eran portadores de la mutación de insensibilidad congénita al dolor",
+      "Reveló una variante neandertal del canal Nav1.7 más sensible al dolor, presente hoy en un pequeño porcentaje de humanos modernos",
+      "Identificó el gen del cotransportador KCC2 exclusivamente en poblaciones modernas"
+    ],
+    "ans": 2,
+    "exp": "Svante Pääbo (Nobel 2022) permitió descubrir que los neandertales tenían una variante de Nav1.7 más sensible al dolor, todavía presente en una minoría de humanos actuales.",
+    "id": 15
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Mecanismos periféricos",
+    "q": "¿Por qué los antagonistas selectivos experimentales de Nav1.7 son más prometedores que los anestésicos locales clásicos (como la lidocaína)?",
+    "opts": [
+      "Porque bloquean simultáneamente el poro principal de los 9 subtipos de Nav y también el tacto",
+      "Porque inhiben la síntesis de prostaglandinas en la corteza somatosensorial primaria",
+      "Porque destruyen selectivamente las interneuronas opioides del asta dorsal",
+      "Porque se unen al sensor de voltaje (variable entre subtipos) en lugar del poro principal, evitando bloquear otros órganos o el tacto"
+    ],
+    "ans": 3,
+    "exp": "Los anestésicos locales taponan el poro principal de forma indiscriminada (afectando dolor y tacto). Los antagonistas selectivos de Nav1.7 actúan sobre el sensor de voltaje, específico de cada subtipo.",
+    "id": 16
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Mecanismos periféricos",
+    "q": "En el fenómeno del doble dolor, ¿qué diferencia correctamente al primer dolor del segundo dolor?",
+    "opts": [
+      "Primer dolor: fibras Aδ (mielínicas, 1–5 μm, 5–30 m/s, glutamato). Segundo dolor: fibras C (amielínicas, 0,1–1,6 μm, 0,6–2 m/s, sustancia P y CGRP)",
+      "Primer dolor: fibras C (mielínicas, lentas, sustancia P). Segundo dolor: fibras Aβ (amielínicas, rápidas, glutamato)",
+      "Primer dolor: fibras Aδ (amielínicas, 0,6–2 m/s, CGRP). Segundo dolor: fibras C (mielínicas, 30–70 m/s, serotonina)",
+      "Ambos dolores son conducidos por fibras Aδ, diferenciándose solo por su diámetro en el asta dorsal"
+    ],
+    "ans": 0,
+    "exp": "El primer dolor (rápido, agudo, localizado) viaja por fibras Aδ mielinizadas (5–30 m/s) que liberan glutamato; el segundo (lento, sordo, difuso) viaja por fibras C amielínicas (0,6–2 m/s) que liberan sustancia P y CGRP (además de glutamato).",
+    "id": 17
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Vías ascendentes y médula",
+    "q": "¿Cuál es el nivel de decusación y las modalidades principales del sistema anterolateral (haz espinotalámico)?",
+    "opts": [
+      "Decusa en el bulbo raquídeo y transmite tacto fino, vibración y propiocepción",
+      "Decusa en la propia médula espinal y transmite dolor y temperatura (y tacto grueso)",
+      "No decusa en ningún nivel y proyecta directamente al cerebelo",
+      "Decusa en el tálamo (núcleo VPL) y transmite exclusivamente fibras Aβ"
+    ],
+    "ans": 1,
+    "exp": "El sistema anterolateral (haz espinotalámico) lleva dolor y temperatura por fibras Aδ y C, hace sinapsis en el asta dorsal y decusa en la propia médula espinal, ascendiendo contralateralmente.",
+    "id": 18
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Vías ascendentes y médula",
+    "q": "¿Qué característica anatómica permite realizar cordotomías para aliviar el dolor sin suprimir el tacto fino?",
+    "opts": [
+      "Que el dolor y el tacto fino comparten exactamente el mismo fascículo en las columnas dorsales",
+      "Que la vía del lemnisco medial es la principal responsable de transmitir el dolor visceral",
+      "Que el dolor asciende por el haz espinotalámico (decusación medular) y el tacto fino por la columna dorsal–lemnisco medial (decusación bulbar)",
+      "Que los receptores de tacto fino carecen de relevo en el tálamo"
+    ],
+    "ans": 2,
+    "exp": "La disociación anatómica entre el haz espinotalámico (dolor/temperatura) y la columna dorsal–lemnisco medial (tacto fino/vibración/propiocepción) hace posible seccionar selectivamente el primero.",
+    "id": 19
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Vías ascendentes y médula",
+    "q": "En el mecanismo de 'cableado entrecruzado' del dolor neuropático (Sutherland, 2015), ¿qué papel desempeñan la microglía y el transportador KCC2?",
+    "opts": [
+      "La microglía sobreexpresa KCC2, aumentando el potasio extracelular y produciendo analgesia permanente",
+      "La microglía destruye directamente las fibras Aβ para impedir la entrada táctil al asta dorsal",
+      "La pérdida de KCC2 bloquea la entrada de cationes por TRPV1 y suprime la alodinia",
+      "Tras una lesión nerviosa, la microglía libera señales que reducen KCC2, alteran el equilibrio de Cl− y hacen fallar la inhibición, causando que el tacto active vías del dolor"
+    ],
+    "ans": 3,
+    "exp": "La pérdida de KCC2 (cotransportador K+/Cl−) inducida por la microglía altera el gradiente de Cl− en las neuronas medulares, haciendo que las interneuronas inhibidoras fallen y el tacto provoque dolor (alodinia).",
+    "id": 20
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Vías ascendentes y médula",
+    "q": "¿Qué ventaja destacan De Koninck y Salter (2013) respecto al potenciador experimental de KCC2 desarrollado en modelos animales?",
+    "opts": [
+      "Dirige más transportador KCC2 a la membrana solo en las células defectuosas, sin efectos secundarios en neuronas sanas",
+      "Sustituye completamente a las interneuronas opioides de la sustancia gris periacueductal",
+      "Se administra por vía oral en forma de anillo peptídico derivado de caracoles marinos",
+      "Aumenta la actividad de Nav1.7 para acelerar la conducción de las fibras Aδ"
+    ],
+    "ans": 0,
+    "exp": "El potenciador de KCC2 (De Koninck y Salter, 2013) restaura el equilibrio de Cl− dirigiendo más transportador a la membrana únicamente en las neuronas defectuosas, aliviando el dolor neuropático.",
+    "id": 21
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Procesamiento cortical",
+    "q": "¿Dónde se localiza exactamente la corteza somatosensorial primaria (S1), clave en el componente discriminativo del dolor?",
+    "opts": [
+      "En el giro precentral del lóbulo frontal",
+      "En el giro postcentral del lóbulo parietal, inmediatamente posterior a la cisura central",
+      "En la corteza cingulada anterior del lóbulo límbico",
+      "En el lóbulo occipital medial"
+    ],
+    "ans": 1,
+    "exp": "Es una errata frecuente confundirla con M1: el giro precentral (frontal) es la corteza motora primaria; S1 está en el giro postcentral (lóbulo parietal).",
+    "id": 22
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Procesamiento cortical",
+    "q": "¿Qué refleja la desproporción de áreas corporales en el homúnculo somatosensorial de Penfield?",
+    "opts": [
+      "El tamaño físico absoluto de cada órgano o extremidad",
+      "La velocidad de conducción de las fibras C que llegan desde cada zona",
+      "La sensibilidad y densidad de receptores cutáneos de cada región (mayor en labios, cara y manos; reducida en espalda y vísceras)",
+      "El número de interneuronas opioides localizadas en cada dermatoma medular"
+    ],
+    "ans": 2,
+    "exp": "El homúnculo somatosensorial es una representación somatotópica proporcional a la sensibilidad y densidad de receptores, no al tamaño físico, lo que explica la escasa localización del dolor visceral.",
+    "id": 23
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Procesamiento cortical",
+    "q": "En el paradigma experimental 'Corta, Pega y Pinta' aplicado al componente emocional del dolor (ACC e ínsula), ¿qué resultado produce la estrategia CORTA?",
+    "opts": [
+      "Induce dolor no localizado con sensaciones de quemazón o pinchazos",
+      "Activa intensamente la corteza motora primaria en fMRI",
+      "Suprime por completo la capacidad de localizar en qué parte del cuerpo se aplica el pinchazo",
+      "Elimina la respuesta emocional al dolor sin afectar al componente discriminativo"
+    ],
+    "ans": 3,
+    "exp": "La lesión (CORTA) en ACC/ínsula suprime el malestar afectivo sin impedir que el paciente perciba y localice el estímulo; PEGA (estimulación) induce dolor no localizado; PINTA (PET/fMRI) muestra su activación.",
+    "id": 24
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Procesamiento cortical",
+    "q": "¿Qué áreas corticales integran principalmente el componente emocional del dolor y también se activan durante la empatía al dolor ajeno?",
+    "opts": [
+      "Corteza cingulada anterior (ACC) e ínsula (junto con la corteza prefrontal en el control cognitivo)",
+      "Únicamente la corteza somatosensorial primaria (S1) y el tálamo ventral lateral",
+      "Los núcleos de las columnas dorsales y el cerebelo",
+      "El giro precentral (M1) y el bulbo raquídeo"
+    ],
+    "ans": 0,
+    "exp": "El componente emocional depende de la ACC, la ínsula y la corteza prefrontal. En estudios de empatía al dolor (p. ej., observar a la pareja recibir una descarga), se activan ACC e ínsula.",
+    "id": 25
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Vulnerabilidad al dolor crónico",
+    "q": "Según Sutherland (2015), ¿aproximadamente cuántas de cada diez personas con la misma lesión de espalda o neuropatía diabética desarrollan dolor crónico?",
+    "opts": [
+      "Menos de una de cada diez",
+      "Unas tres de cada diez",
+      "Aproximadamente siete de cada diez",
+      "Todas, en función únicamente de la intensidad inicial del estímulo"
+    ],
+    "ans": 1,
+    "exp": "Solo unas tres de cada diez personas con la misma lesión de espalda o diabetes desarrollan dolor crónico debido a factores de vulnerabilidad individual.",
+    "id": 26
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Vulnerabilidad al dolor crónico",
+    "q": "¿Cuáles son los tres grandes factores de vulnerabilidad al dolor crónico identificados en la lectura de Sutherland (2015)?",
+    "opts": [
+      "Dieta, índice de masa corporal y grupo sanguíneo",
+      "Tipo de receptor cutáneo, grosor de la epidermis y longitud axial del nervio ciático",
+      "Herencia (incluido el sexo femenino como factor de riesgo), experiencia (estrés/trauma epigenético y edad) y personalidad (pesimismo, aprensión, catastrofismo)",
+      "Únicamente el nivel de opiáceos endógenos, el nivel socioeconómico y la densidad de corpúsculos de Ruffini"
+    ],
+    "ans": 2,
+    "exp": "Los tres factores principales son: herencia (donde destaca el sexo, mayor riesgo en mujeres), experiencia (estrés/trauma con cambios epigenéticos y edad) y personalidad (pesimismo, aprensión, catastrofismo y circuitos de motivación/refuerzo).",
+    "id": 27
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Analgesia, puerta de control y vías descendentes",
+    "q": "En la Teoría de la puerta de control (Melzack y Wall, 1965), ¿qué fibras activan el masaje y la estimulación nerviosa transcutánea (TENS) para 'cerrar la puerta' en el asta dorsal?",
+    "opts": [
+      "Fibras C amielínicas",
+      "Fibras Aδ de dolor rápido",
+      "Fibras motoras Aγ intrafusales",
+      "Fibras Aβ del tacto no doloroso"
+    ],
+    "ans": 3,
+    "exp": "El masaje y la TENS activan mecanorreceptores de bajo umbral mediante fibras Aβ (mielinizadas, gruesas y rápidas), que excitan interneuronas inhibidoras en el asta dorsal. Es un error típico atribuirlo a fibras Aδ.",
+    "id": 28
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Analgesia, puerta de control y vías descendentes",
+    "q": "¿Cuál es la secuencia correcta del sistema analgésico descendente endógeno descrito en la presentación (Carlson, 2014)?",
+    "opts": [
+      "Corteza prefrontal → Sustancia gris periacueductal (PAG) → Núcleos del rafe (5-HT) → Asta dorsal medular (interneuronas opioides)",
+      "Sustancia gris periacueductal → Corteza somatosensorial S1 → Columnas dorsales → Músculo esquelético",
+      "Núcleos del rafe → Corteza prefrontal → Tálamo VPL → Ganglio de la raíz dorsal",
+      "Ínsula → Núcleo trigémino → Asta ventral → Terminaciones libres de fibras C"
+    ],
+    "ans": 0,
+    "exp": "La corteza prefrontal activa la PAG (mesencéfalo), que proyecta a los núcleos del rafe (bulbo; neuronas serotonérgicas 5-HT), los cuales descienden al asta dorsal para activar interneuronas que liberan opiáceos endógenos.",
+    "id": 29
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Analgesia, puerta de control y vías descendentes",
+    "q": "¿Cómo explica la neurofisiología del Tema 2 que el efecto placebo, la sugestión o la hipnosis puedan reducir realmente el dolor?",
+    "opts": [
+      "Destruyen temporalmente los canales TRPV1 de la piel",
+      "Activan las vías descendentes desde la corteza prefrontal, liberando opiáceos endógenos en el asta dorsal",
+      "Bloquean directamente el poro principal de los canales de sodio periféricos",
+      "Impiden que el tálamo proyecte hacia el giro precentral"
+    ],
+    "ans": 1,
+    "exp": "El placebo es un fenómeno real y comprobable: la expectativa y la sugestión activan las vías analgésicas descendentes desde la corteza prefrontal, provocando la liberación de opiáceos endógenos.",
+    "id": 30
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tratamientos y toxinas",
+    "q": "Entre los tratamientos recogidos en la presentación oficial, ¿cuál es el mecanismo de acción exacto de la saporina y de los triptanes?",
+    "opts": [
+      "Saporina: inhibe la síntesis de prostaglandinas; Triptanes: bloquean canales ASIC",
+      "Saporina: activa fibras Aβ; Triptanes: destruyen la microglía medular",
+      "Saporina: toxina selectiva unida a sustancia P que destruye neuronas con receptores NK-1; Triptanes: agonistas de 5-HT1B y 5-HT1D usados en migraña",
+      "Saporina: agonista opiáceo endógeno en la PAG; Triptanes: anestésicos sistémicos que causan pérdida de conciencia"
+    ],
+    "ans": 2,
+    "exp": "La saporina (unida a SP) elimina selectivamente neuronas nociceptivas con receptores NK-1 en el asta dorsal. Los triptanes son agonistas de los receptores 5-HT1B y 5-HT1D con efecto vasoconstrictor empleados en la migraña.",
+    "id": 31
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tratamientos y toxinas",
+    "q": "¿Qué par toxina animal / mecanismo o característica está emparejado correctamente según Sutherland (2015)?",
+    "opts": [
+      "Mambalginas (mamba negra): bloquean exclusivamente el canal Nav1.7",
+      "Ziconotide (Conus magus): se administra por vía oral por su gran resistencia gástrica",
+      "m-SLPTX-Ssm6a (ciempiés chino): activa canales sensibles a los ácidos (ASIC)",
+      "cVc1.1 (Conus victoriae): conotoxina rediseñada en anillo para resistir la degradación digestiva, 100 veces más potente que la gabapentina por vía oral en ratas"
+    ],
+    "ans": 3,
+    "exp": "cVc1.1 (David Craik, 2014) es una conotoxina circular resistente al aparato digestivo. En cambio, m-SLPTX-Ssm6a inhibe Nav1.7, las mambalginas bloquean canales ASIC y ziconotide requiere bomba intratecal.",
+    "id": 32
+  },
+  {
+    "tema": "Tema 2",
+    "block": "Tratamientos y toxinas",
+    "q": "¿Qué fármaco anticonvulsivo ilustró la posibilidad de una medicina personalizada del dolor al resultar eficaz en una familia con eritromelalgia por una mutación específica de Nav1.7?",
+    "opts": [
+      "Carbamacepina",
+      "Naproxeno",
+      "Morfina",
+      "Lidocaína"
+    ],
+    "ans": 0,
+    "exp": "Waxman y Dib-Hajj demostraron que una familia con eritromelalgia debida a una mutación concreta en Nav1.7 respondía a la carbamacepina, abriendo la puerta a tratamientos guiados por el perfil genético.",
+    "id": 33
+  }
+];
+    const BLOCKS = ["Todos", "Introducción y receptores", "Clasificación y conceptos clínicos", "Mecanismos periféricos", "Vías ascendentes y médula", "Procesamiento cortical", "Vulnerabilidad al dolor crónico", "Analgesia, puerta de control y vías descendentes", "Tratamientos y toxinas"];
+    const EXAM_DURATION = 1800;
+
+    let currentBlock = 'Todos';
+    let reviewMistakesMode = false;
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let answers = {};
+    let timerRemaining = EXAM_DURATION;
+    let timerInterval = null;
+    let timerStarted = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnFinish = document.getElementById('btn-finish');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+    const elBtnTimer = document.getElementById('btn-timer');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      elBtnTimer.className = 'pill';
+      if (timerRemaining <= 0) {
+        elBtnTimer.classList.add('timer-done');
+        elBtnTimer.textContent = '⏱ 00:00 · Tiempo';
+        return;
+      }
+      if (timerInterval !== null) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)}`;
+        return;
+      }
+      if (timerStarted) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)} · Pausa`;
+      } else {
+        elBtnTimer.textContent = `⏱ ${formatTime(EXAM_DURATION)} · Iniciar`;
+      }
+    }
+
+    function pauseTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        updateTimerUI();
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRemaining = EXAM_DURATION;
+      timerStarted = false;
+      updateTimerUI();
+    }
+
+    elBtnTimer.onclick = () => {
+      if (timerRemaining <= 0) return;
+      if (timerInterval !== null) {
+        pauseTimer();
+      } else {
+        timerStarted = true;
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            if (timerRemaining === 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+            }
+            updateTimerUI();
+          }
+        }, 1000);
+        updateTimerUI();
+      }
+    };
+
+    function calcScore(list) {
+      const answered = list.filter(q => answers[q.id] !== undefined);
+      const correct = answered.filter(q => answers[q.id] === q.ans).length;
+      const wrong = answered.length - correct;
+      const unanswered = list.length - answered.length;
+      const net = correct - wrong / 3;
+      const grade = list.length ? Math.max(0, (net / list.length) * 10) : 0;
+      return { answered, correct, wrong, unanswered, net, grade };
+    }
+
+    function getMistakes() {
+      return QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.ans);
+    }
+
+    function updateStats() {
+      const targetList = reviewMistakesMode ? deck : (currentBlock === 'Todos' ? QUESTIONS : QUESTIONS.filter(q => q.block === currentBlock));
+      const { answered, correct, grade } = calcScore(targetList);
+      elScore.textContent = `Aciertos: ${correct}/${answered.length} · Nota: ${grade.toFixed(2)}/10`;
+
+      const mistakes = getMistakes();
+      if (mistakes.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar fallos (${mistakes.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      BLOCKS.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const chosen = answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const letters = ['a', 'b', 'c', 'd'];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      const label = q.tema && q.block !== q.tema ? `${q.tema} · ${q.block}` : q.block;
+      meta.innerHTML = `<span>Bloque: <strong>${label}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+        let cls = 'opt-btn';
+        if (isAnswered) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        btn.className = cls;
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'opt-letter';
+        letterSpan.textContent = `${letters[i]})`;
+        const textSpan = document.createElement('span');
+        textSpan.textContent = optText;
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+        btn.onclick = () => {
+          answers[q.id] = i;
+          render();
+        };
+        optsWrap.appendChild(btn);
+      });
+      card.appendChild(optsWrap);
+
+      if (isAnswered) {
+        const ok = chosen === q.ans;
+        const fb = document.createElement('div');
+        fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+        const strong = document.createElement('strong');
+        strong.textContent = ok ? 'Correcta.' : `Incorrecta (era la ${letters[q.ans]}).`;
+        fb.appendChild(strong);
+        fb.appendChild(document.createTextNode(' ' + q.exp));
+        card.appendChild(fb);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      pauseTimer();
+      const { answered, correct, wrong, unanswered, net, grade } = calcScore(deck);
+      const mistakesInDeck = answered.filter(q => answers[q.id] !== q.ans);
+      const elapsedSec = EXAM_DURATION - timerRemaining;
+      const elapsedLine = timerStarted
+        ? `<p style="font-size:0.88rem;color:#1b4965;margin-bottom:0.85rem;"><strong>Tiempo empleado:</strong> ${formatTime(elapsedSec)} de 30:00</p>`
+        : '';
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+            <strong style="font-size:1.08rem;">Resultado (${reviewMistakesMode ? 'Repaso de fallos' : currentBlock})</strong>
+            <span class="score-pill" style="font-size:1.05rem;font-weight:600;">Nota: ${grade.toFixed(2)} / 10</span>
+          </div>
+          <p style="font-size:0.93rem;color:#444;margin-bottom:0.45rem;">
+            <strong>Aciertos:</strong> ${correct} (+1) &nbsp;|&nbsp;
+            <strong>Fallos:</strong> ${wrong} (-1/3) &nbsp;|&nbsp;
+            <strong>Sin responder:</strong> ${unanswered} (0)
+          </p>
+          <p style="font-size:0.88rem;color:#666;margin-bottom:${timerStarted ? '0.45rem' : '1rem'};">
+            Puntuación neta: ${net.toFixed(2)} de ${deck.length} preguntas (${correct} − ${wrong}/3). Nota proporcional sobre 10.
+          </p>
+          ${elapsedLine}
+          <div class="pill-group">
+            ${mistakesInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${mistakesInDeck.length} fallo(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = mistakesInDeck;
+          mistakesInDeck.forEach(q => delete answers[q.id]);
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnFinish.onclick = () => { renderSummary(); };
+    elBtnMistakes.onclick = () => {
+      const m = getMistakes();
+      if (!m.length) return;
+      reviewMistakesMode = true;
+      deck = [...m];
+      m.forEach(q => delete answers[q.id]);
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      answers = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      resetTimer();
+      render();
+    };
+
+    updateTimerUI();
+    render();
+  </script>
+</body>
+</html>

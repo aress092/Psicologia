@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipo test Tema 3 — Visión y audición — Fisiológica | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../src/style.css?v=2" />
+  <style>
+    .quiz-shell {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .quiz-header {
+      margin-bottom: 1.25rem;
+    }
+    .quiz-header h1 {
+      font-size: 1.75rem;
+      margin: 0.4rem 0 0.25rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 0.85rem;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: #fff;
+      color: #444;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .pill:hover {
+      border-color: #1b4965;
+      color: #1b4965;
+    }
+    .pill.active {
+      background: #1b4965;
+      border-color: #1b4965;
+      color: #fff;
+      font-weight: 500;
+    }
+    .score-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      background: #f0f6fa;
+      color: #1b4965;
+      border: 1px solid #cfe0ec;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e9eef2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #1b4965;
+      transition: width 0.2s ease;
+    }
+    .q-card {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #666;
+      margin-bottom: 0.6rem;
+    }
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.13);
+      background: #fcfbfa;
+      color: #222;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      font-family: inherit;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: #1b4965;
+      background: #f4f9fc;
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-btn.correct {
+      border-color: #1e7e34;
+      background: #edf7ef;
+      color: #155724;
+      font-weight: 500;
+    }
+    .opt-btn.wrong {
+      border-color: #c82333;
+      background: #fdf0f1;
+      color: #721c24;
+    }
+    .opt-btn.dimmed {
+      opacity: 0.6;
+    }
+    .opt-letter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .feedback {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      border: 1px solid;
+    }
+    .feedback.ok {
+      background: #edf7ef;
+      border-color: #b7dfb9;
+      color: #155724;
+    }
+    .feedback.ko {
+      background: #fdf0f1;
+      border-color: #f1b8be;
+      color: #721c24;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #1b4965;
+      color: #fff;
+      border: 1px solid #1b4965;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .btn-warn {
+      background: #fff8e7;
+      color: #8a5a00;
+      border: 1px solid #d99b26;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .pill.timer-running {
+      background: #f0f6fa;
+      border-color: #1b4965;
+      color: #1b4965;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-warn {
+      background: #fff8e7;
+      border-color: #d99b26;
+      color: #8a5a00;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-done {
+      background: #fdf0f1;
+      border-color: #c82333;
+      color: #721c24;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a ORDINARIA
+    </a>
+
+    <header class="quiz-header">
+      <h1>Tipo test Tema 3 — Visión y audición</h1>
+      <p class="subtitle">33 preguntas tipo examen · 30 min (4 alternativas · acierto +1 · fallo resta 1/3 proporcional)</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Aciertos: 0/0 · Nota: 0.00/10</span>
+        <button id="btn-timer" type="button" class="pill" title="Iniciar o pausar temporizador de 30 minutos">⏱ 30:00 · Iniciar</button>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 33</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar fallos (0)</button>
+        <button id="btn-finish" type="button" class="pill">Finalizar</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "tema": "Tema 3",
+    "block": "Retina y transducción",
+    "q": "Respecto a la luz como estímulo adecuado de la visión humana, ¿qué parámetro físico determina el matiz (color) percibido y cuál es aproximadamente el rango visible?",
+    "opts": [
+      "La amplitud de onda, entre aproximadamente 380 y 760 nm.",
+      "La longitud de onda, entre aproximadamente 20 y 20.000 Hz.",
+      "La amplitud de onda, entre aproximadamente 390 y 600 nm.",
+      "La longitud de onda, entre aproximadamente 380 y 760 nm."
+    ],
+    "ans": 3,
+    "exp": "El matiz o color depende de la longitud de onda (λ), y el espectro visible humano abarca aproximadamente de 380 a 760 nm. La amplitud determina la intensidad o luminosidad.",
+    "id": 1
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Retina y transducción",
+    "q": "En relación con la anatomía del globo ocular y la acomodación, señale la afirmación correcta:",
+    "opts": [
+      "Si la imagen se proyecta por delante de la retina se produce miopía, y si se proyecta por detrás, hipermetropía.",
+      "El cristalino realiza la mayor parte de la refracción fija y la córnea modifica su curvatura mediante los músculos ciliares.",
+      "Los movimientos de convergencia son desplazamientos rápidos y balísticos que exploran la escena con la fóvea.",
+      "La papila óptica (disco óptico) es la región de máxima agudeza visual porque concentra la mayor densidad de conos."
+    ],
+    "ans": 0,
+    "exp": "La córnea efectúa la mayor refracción fija y el cristalino acomoda mediante los músculos ciliares. La miopía ocurre cuando la imagen cae delante de la retina y la hipermetropía detrás. La papila óptica origina el punto ciego.",
+    "id": 2
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Retina y transducción",
+    "q": "De acuerdo con la corrección terminológica oficial del manual de Carlson (p. 177), ¿qué afirmación es correcta sobre la organización laminar de la retina?",
+    "opts": [
+      "Las únicas células retinianas sin axón son las ganglionares, que transmiten la señal mediante cambios graduados.",
+      "Las células bipolares, horizontales y amacrinas no tienen axones; la célula amacrina conecta células bipolares con axones de las células ganglionares.",
+      "La célula amacrina conecta directamente los conos con las células horizontales adyacentes.",
+      "Las células bipolares, horizontales y amacrinas son neuronas con axones cortos que generan potenciales de acción."
+    ],
+    "ans": 1,
+    "exp": "Las células bipolares, horizontales y amacrinas no poseen axones (deben llamarse células, no neuronas). La célula amacrina conecta células bipolares con axones de las células (neuronas) ganglionares, que sí tienen axones y forman el nervio óptico.",
+    "id": 3
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Retina y transducción",
+    "q": "En comparación con los bastones, los conos retinianos se caracterizan por:",
+    "opts": [
+      "Ser sensibles principalmente entre 390 y 600 nm y no responder bien al rojo puro.",
+      "Presentar umbral alto, concentrarse en la fóvea, detectar color y ofrecer alta agudeza visual.",
+      "Concentrarse en la periferia, contener rodopsina y poseer alta convergencia.",
+      "Tener umbral bajo, mediar la visión escotópica y ser acromáticos."
+    ],
+    "ans": 1,
+    "exp": "Los conos se concentran en la fóvea, tienen tres tipos de opsinas (azul ≈445 nm, verde ≈535 nm, rojo ≈575 nm), umbral alto (visión fotópica), alta agudeza por baja convergencia y permiten ver el color.",
+    "id": 4
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Retina y transducción",
+    "q": "Durante la transducción visual en la vía ON, ¿qué sucede cuando un fotón incide sobre un fotorreceptor?",
+    "opts": [
+      "La opsina y el retineno se fusionan, abriendo canales de sodio en la célula bipolar y causando una hiperpolarización.",
+      "El fotorreceptor dispara un potencial de acción que viaja por el nervio óptico hasta el NGL.",
+      "El fotorreceptor se despolariza, libera más glutamato e inhibe directamente a la célula ganglionar.",
+      "El fotorreceptor se hiperpolariza, disminuye su liberación de glutamato e induce un PEPS en las células bipolares y ganglionares sucesivamente."
+    ],
+    "ans": 3,
+    "exp": "En oscuridad los fotorreceptores están despolarizados y liberan glutamato. La luz hiperpolariza el fotorreceptor y reduce la liberación de glutamato, lo que desinhibe (PEPS) a la célula bipolar y excita a la ganglionar, única que genera potenciales de acción.",
+    "id": 5
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Retina y transducción",
+    "q": "¿Por qué se emplea luz roja para evitar el deslumbramiento nocturno en cabinas o señales de aviso?",
+    "opts": [
+      "Porque los bastones contienen tres opsinas que se bloquean selectivamente ante el color rojo.",
+      "Porque las longitudes de onda largas apenas activan a los bastones, evitando la descomposición masiva de la rodopsina.",
+      "Porque la luz roja tiene menor longitud de onda y activa únicamente la división magnocelular.",
+      "Porque los conos rojos se regeneran de forma instantánea incluso en plena oscuridad."
+    ],
+    "ans": 1,
+    "exp": "Los bastones son sensibles sobre todo a ≈390–600 nm y apenas responden al rojo puro; por ello la luz roja evita blanquear masivamente la rodopsina y mantiene la visión escotópica.",
+    "id": 6
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Vía retino-genículo-estriada y V1",
+    "q": "En el quiasma óptico, ¿cómo se produce la decusación parcial que garantiza el procesamiento contralateral de cada hemicampo visual?",
+    "opts": [
+      "Cruzan los axones de la mitad temporal de cada retina y permanecen ipsilaterales los de la mitad nasal.",
+      "Cruzan únicamente las fibras de la división magnocelular procedentes de ambos ojos.",
+      "Cruzan los axones de la mitad nasal (interna) de cada retina y permanecen ipsilaterales los de la mitad temporal (externa).",
+      "Cruzan todos los axones del nervio óptico excepto los procedentes de la fóvea."
+    ],
+    "ans": 2,
+    "exp": "Los axones de la hemirretina nasal cruzan al hemisferio contralateral y los de la temporal permanecen ipsilaterales. Dado que el cristalino invierte la imagen, el hemicampo izquierdo va al hemisferio derecho y el derecho al izquierdo.",
+    "id": 7
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Vía retino-genículo-estriada y V1",
+    "q": "Según la tabla de propiedades del núcleo geniculado lateral (NGL) dorsal, ¿qué división presenta resolución temporal lenta (respuesta mantenida), baja sensibilidad al contraste y alta resolución espacial?",
+    "opts": [
+      "División retino-tectal.",
+      "División parvocelular (4 capas externas).",
+      "División coniocelular (subcapas ventrales).",
+      "División magnocelular (2 capas internas)."
+    ],
+    "ans": 1,
+    "exp": "La división parvocelular (4 capas externas) recibe aferencias de los conos «rojo» y «verde», tiene alta resolución espacial (detalles finos), baja sensibilidad al contraste y respuesta temporal lenta (mantenida).",
+    "id": 8
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Vía retino-genículo-estriada y V1",
+    "q": "Teniendo en cuenta la corrección oficial de la errata del Carlson (p. 183), ¿qué células aumentan su tasa de disparo cuando la luz incide en el centro de su campo receptor y se inhiben cuando incide en la periferia?",
+    "opts": [
+      "Células ganglionares OFF.",
+      "Células ganglionares ON.",
+      "Células bipolares ON.",
+      "Células horizontales ON/OFF."
+    ],
+    "ans": 1,
+    "exp": "En Carlson p. 183 aparece erróneamente «células bipolares ON», cuando la corrección oficial indica «células ganglionares ON» (centro encendido / periferia apagada). Su diseño detecta incrementos locales de luz y bordes/contrastes.",
+    "id": 9
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Vía retino-genículo-estriada y V1",
+    "q": "Sobre la codificación del color en la retina y el NGL, señale la opción correcta:",
+    "opts": [
+      "La teoría tricromática explica el procesamiento oponente en el NGL y la de procesos oponentes la absorción en los conos.",
+      "La luz amarilla estimula por igual conos rojos y verdes, anulándose en el canal rojo–verde y excitando las ganglionares amarillo–azul.",
+      "Los genes de la opsina azul se encuentran en el cromosoma X, explicando el daltonismo frecuente en varones.",
+      "La luz verde excita las células ganglionares rojo–verde y la luz roja las inhibe."
+    ],
+    "ans": 1,
+    "exp": "La teoría tricromática se da en los conos (los genes de las opsinas roja y verde están en el cromosoma X). En las ganglionares y el NGL hay procesos oponentes: la luz amarilla se anula en rojo–verde pero suma excitación en amarillo–azul.",
+    "id": 10
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Vía retino-genículo-estriada y V1",
+    "q": "En la corteza estriada (V1), ¿en qué capa(s) ingresan respectivamente las aferencias parvocelulares, magnocelulares y coniocelulares del NGL?",
+    "opts": [
+      "Parvocelular en 4Cα, magnocelular en 4Cβ y coniocelular en capa 1.",
+      "Parvocelular en capas 2 y 3, magnocelular en 4Cα y coniocelular en 4Cβ.",
+      "Parvocelular en 4Cβ, magnocelular en 4Cα y coniocelular en capas 2 y 3 (blobs de CO).",
+      "Las tres divisiones ingresan mezcladas exclusivamente en la capa 6 de V1."
+    ],
+    "ans": 2,
+    "exp": "El input parvocelular entra en la capa 4Cβ, el magnocelular en la capa 4Cα y el coniocelular en las capas 2 y 3, directamente hacia los blobs de citocromo oxidasa (CO).",
+    "id": 11
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Vía retino-genículo-estriada y V1",
+    "q": "En la clasificación de Hubel y Wiesel (Nobel 1981) de las neuronas de V1, ¿cuál es el rasgo distintivo de las células complejas frente a las simples?",
+    "opts": [
+      "Responden solo a barras de una longitud específica que terminan en una esquina.",
+      "Poseen campos receptores circulares centro–periferia insensibles a la orientación.",
+      "Detectan movimiento y responden a barras con una orientación determinada en cualquier lugar de su campo receptor, sin periferia inhibidora estricta.",
+      "Se localizan exclusivamente en los blobs de CO y son monoculares."
+    ],
+    "ans": 2,
+    "exp": "Las células simples exigen una orientación y posición retiniana exacta. Las complejas responden a la orientación y movimiento en cualquier parte de su campo receptor sin periferia inhibidora estricta. Las hipercomplejas detectan extremos y esquinas.",
+    "id": 12
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Corteza visual de asociación y agnosias",
+    "q": "El experimento de RMf de Murray, Boyaci y Kersten (2006) con dos esferas de idéntico tamaño retiniano pero distinta distancia aparente demostró que:",
+    "opts": [
+      "La constancia de tamaño depende exclusivamente del diámetro pupilar.",
+      "Existen vías descendentes desde la corteza visual de asociación que modulan retroactivamente la actividad de V1.",
+      "V1 procesa únicamente información física pura sin influencia de áreas superiores.",
+      "Las postimágenes se proyectan más pequeñas en una pared lejana que en la mano cercana."
+    ],
+    "ans": 1,
+    "exp": "La esfera aparentemente más lejana (y por tanto más grande percibida) activó una extensión mayor en V1. Como la distancia se procesa en áreas superiores, esto demuestra la existencia de vías descendentes hacia V1.",
+    "id": 13
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Corteza visual de asociación y agnosias",
+    "q": "¿Cómo se conectan los blobs e interblobs de V1 con las bandas de citocromo oxidasa en V2 y con las vías dorsal y ventral?",
+    "opts": [
+      "Blobs → bandas pálidas (V2) → vía dorsal; interblobs → bandas finas (vía ventral).",
+      "Blobs → bandas gruesas (V2) → vía dorsal; interblobs → bandas finas y pálidas (vía ventral).",
+      "Tanto blobs como interblobs proyectan exclusivamente a las bandas gruesas de V2.",
+      "Blobs → bandas finas (V2) → vía ventral; interblobs → bandas gruesas (vía dorsal) y bandas pálidas (vía ventral)."
+    ],
+    "ans": 3,
+    "exp": "Los blobs de CO proyectan a las bandas finas de V2 (color), y los interblobs a las bandas gruesas y pálidas. La vía dorsal parte de las bandas gruesas y la ventral de las bandas pálidas y finas.",
+    "id": 14
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Corteza visual de asociación y agnosias",
+    "q": "Según el estudio de Schein y Desimone (1990) con la corrección oficial de la errata del Carlson (p. 200), las neuronas de V4 implicadas en la constancia del color reciben aferencias de:",
+    "opts": [
+      "Las bandas gruesas del área V5 (TM).",
+      "Las capas magnocelulares del colículo superior.",
+      "Las bandas pálidas y finas del área V2.",
+      "Las bandas pálidas y finas del área V4."
+    ],
+    "ans": 2,
+    "exp": "La errata oficial de Carlson (p. 200) corrige «bandas pálidas y finas del área V4» por «bandas pálidas y finas del área V2». Además, Schein y Desimone describieron un campo receptor secundario periférico que sustenta la constancia del color.",
+    "id": 15
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Corteza visual de asociación y agnosias",
+    "q": "¿Qué trastorno provoca la lesión bilateral del área V8 humana (homóloga al área TEO del mono) ubicada en las circunvoluciones lingual y fusiforme?",
+    "opts": [
+      "Acromatopsia cerebral (visión en blanco y negro, sin pérdida de agudeza visual).",
+      "Ceguera cortical total por interrupción de las radiaciones ópticas.",
+      "Acinetopsia (incapacidad de percibir el movimiento).",
+      "Prosopagnosia (incapacidad de reconocer rostros individuales)."
+    ],
+    "ans": 0,
+    "exp": "La lesión bilateral de V8 causa acromatopsia cerebral (pérdida de percepción, discriminación, imaginación y recuerdo del color con agudeza conservada). El caso inverso es el paciente P.B. (Zeki et al., 1999), que perdió la forma pero conservó el color.",
+    "id": 16
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Corteza visual de asociación y agnosias",
+    "q": "Respecto a la Tabla 6.3 corregida de la corteza visual humana, ¿qué región responde de forma general a una amplia variedad de objetos y formas (y cómo fue corregida su sigla en la errata)?",
+    "opts": [
+      "Área corporal extraestriada (ACE), corregida desde «CE».",
+      "Área de lugar parahipocámpica (ALP), corregida desde «LP».",
+      "Área facial fusiforme (AFF), corregida desde «OF».",
+      "Complejo occipital lateral (COL), corregido desde «OL»."
+    ],
+    "ans": 3,
+    "exp": "En la Tabla 6.3 de Carlson (p. 214) aparecía erróneamente «OL». La corrección oficial es COL (complejo occipital lateral), encargado del reconocimiento general de objetos.",
+    "id": 17
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Corteza visual de asociación y agnosias",
+    "q": "¿Qué evidencia ilustra la especialización por categorías de la vía ventral entre AFF, ACE y ALP?",
+    "opts": [
+      "La paciente D.F. (intoxicación por CO) tenía agnosia para objetos pero conservaba intacta la ALP y reconocía escenas y lugares.",
+      "El paciente de Moscovitch et al. (1997) reconocía las frutas y verduras de Vertumnus pero no el rostro que formaban.",
+      "El área corporal extraestriada (ACE) responde selectivamente a rostros y utensilios domésticos.",
+      "La alteración temporal del ALP con EMT impide específicamente reconocer partes del cuerpo sin cabeza."
+    ],
+    "ans": 0,
+    "exp": "La paciente D.F. conservaba la ALP y reconocía playas, bosques o habitaciones pese a su intensa agnosia para objetos. En Moscovitch et al. (1997) ocurría lo contrario: el paciente reconocía el rostro de Vertumnus pero no las frutas.",
+    "id": 18
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Corteza visual de asociación y agnosias",
+    "q": "En el desarrollo del reconocimiento facial, considerando la errata oficial del Carlson (p. 206) y el estudio de cataratas congénitas (Le Grand et al., 2001, 2003), ¿qué afirmación es correcta?",
+    "opts": [
+      "La mitad izquierda del AFF no alcanza su tamaño definitivo hasta la edad adulta, y las cataratas en el ojo derecho deterioran el reconocimiento facial.",
+      "Las personas con síndrome de Williams presentan un AFF más pequeño de lo normal y déficit en el reconocimiento de rostros.",
+      "El tamaño relativo del COL aumenta drásticamente en la adolescencia, mientras que el AFF ya es adulto al nacer.",
+      "La mitad derecha del AFF no alcanza su tamaño definitivo hasta la edad adulta, y las cataratas congénitas en el ojo izquierdo privan al hemisferio derecho deteriorando el reconocimiento facial."
+    ],
+    "ans": 3,
+    "exp": "La errata oficial de Carlson (p. 206) corrige «mitad izquierda» por «mitad derecha del AFF». Además, como el neonato proyecta cada ojo al hemisferio contralateral, las cataratas en el ojo izquierdo privan al hemisferio derecho y deterioran el reconocimiento facial.",
+    "id": 19
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Corteza visual de asociación y agnosias",
+    "q": "Respecto a la percepción del movimiento en la vía dorsal y su disociación clínica, señale la afirmación correcta:",
+    "opts": [
+      "La lesión bilateral de la confluencia temporoparietal provoca acromatopsia pero preserva la estabilidad del mundo durante los sacádicos.",
+      "La paciente L.M. (lesión bilateral de V5/TM) sufría acinetopsia pero reconocía puntos de luz en movimiento humano, mientras que el paciente R.A. percibía movimiento pero no la forma a partir del movimiento.",
+      "Una lesión aislada de V1 en monos elimina por completo toda sensibilidad al movimiento en V5.",
+      "El centro de expansión del flujo óptico se analiza en la subregión V4d y permite reconocer el sexo de actores por puntos luminosos."
+    ],
+    "ans": 1,
+    "exp": "V5 (TM) media la percepción del movimiento (su lesión causa acinetopsia: L.M.). El movimiento biológico depende del margen ventral del extremo posterior del surco temporal superior (afectado en R.A.), generando una doble disociación.",
+    "id": 20
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Corteza visual de asociación y agnosias",
+    "q": "Dentro del surco intraparietal (SIP) en la corteza parietal posterior, ¿qué par subregión–función es correcto?",
+    "opts": [
+      "IPV: percepción de profundidad basada únicamente en claves monoculares.",
+      "IPA: atención visual y control de movimientos sacádicos; IPL: asir y manipular objetos.",
+      "IPM: control visual de los movimientos de alcanzar y señalar objetos; IPC: percepción de profundidad basada en estereopsia.",
+      "IPC: control visual de las manos para asir y manipular objetos."
+    ],
+    "ans": 2,
+    "exp": "Las 5 subregiones del SIP son: IPA (asir/manipular), IPL (atención visual y sacádicos), IPV (atención a lugares, movimientos oculares y señalar), IPM (alcanzar y señalar) e IPC (profundidad basada en estereopsia).",
+    "id": 21
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Oído y transducción auditiva",
+    "q": "Sobre las características físicas y perceptuales de las ondas sonoras en el ser humano, señale la opción correcta:",
+    "opts": [
+      "El rango confortable humano oscila entre 0 y 80 dB, los 140 dB constituyen el umbral del dolor y el espectro audible es de 20 a 20.000 Hz.",
+      "El rango audible humano es de 20 a 2.000 Hz, y los sonidos superiores a 2.000 Hz son ultrasonidos.",
+      "A mayor longitud de onda sonora, mayor frecuencia y más agudo se percibe el tono.",
+      "El timbre depende exclusivamente de la amplitud de la onda y se mide en hercios."
+    ],
+    "ans": 0,
+    "exp": "El ser humano oye entre 20 y 20.000 Hz (por debajo: infrasonidos; por encima: ultrasonidos). El rango confortable es 0–80 dB y los 140 dB son el umbral del dolor capaz de destruir células ciliadas.",
+    "id": 22
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Oído y transducción auditiva",
+    "q": "¿Cuál es la función de los músculos tensor del tímpano y del estapedio situados en el oído medio?",
+    "opts": [
+      "Sostener el órgano de Corti sobre la membrana basilar dentro de la rampa media.",
+      "Aumentar indefinidamente la amplificación de la ventana redonda para detectar ultrasonidos.",
+      "Regular la amplificación de los huesecillos; el estapedio media el reflejo estapedial que atenúa la percusión del estribo ante sonidos intensos.",
+      "Comunicar la rampa vestibular con la timpánica en el ápex de la cóclea."
+    ],
+    "ans": 2,
+    "exp": "El tensor del tímpano y el músculo del estapedio regulan la amplificación de la cadena osicular. El reflejo estapedial protege el oído interno atenuando la percusión del estribo ante sonidos intensos.",
+    "id": 23
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Oído y transducción auditiva",
+    "q": "Un paciente sufre destrucción permanente de las células ciliadas de la cóclea tras exposición a un ruido extremo (≥140 dB) y requiere un implante coclear. ¿Qué tipo de hipoacusia presenta?",
+    "opts": [
+      "Otosclerosis reversible tratable con audífono convencional.",
+      "Hipoacusia conductiva por lesión del oído externo o medio.",
+      "Hipoacusia neurosensorial por lesión del oído interno.",
+      "Sordera cortical central por lesión unilateral de A1."
+    ],
+    "ans": 2,
+    "exp": "El daño en las células ciliadas cocleares o el nervio auditivo provoca hipoacusia neurosensorial, habitualmente permanente; en casos severos o profundos requiere implante coclear.",
+    "id": 24
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Oído y transducción auditiva",
+    "q": "¿Qué líquido llena la rampa media (ducto coclear) y qué membranas la separan de la rampa vestibular y de la rampa timpánica?",
+    "opts": [
+      "Endolinfa rica en K+; separada de la rampa vestibular por la membrana de Reissner y de la timpánica por la membrana basilar.",
+      "Endolinfa rica en Na+; separada por el helicotrema y la ventana redonda.",
+      "Perilinfa; separada por la membrana tectorial (arriba) y la membrana reticular (abajo).",
+      "Perilinfa rica en Ca2+; separada de ambas rampas por el órgano de Corti."
+    ],
+    "ans": 0,
+    "exp": "La rampa vestibular y la timpánica contienen perilinfa (comunicadas por el helicotrema). La rampa media contiene endolinfa rica en K+ y está delimitada por la membrana de Reissner (superior) y la membrana basilar (inferior).",
+    "id": 25
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Oído y transducción auditiva",
+    "q": "En el órgano de Corti, ¿qué ocurre durante la transducción auditiva cuando el haz de cilios se flexiona hacia el cilio más largo?",
+    "opts": [
+      "Las células ciliadas internas se contraen mediante acetilcolina para bloquear la entrada de cationes.",
+      "En reposo todos los canales TRPA1 están cerrados (0 %) y la flexión hacia el cilio más corto los abre al 100 %.",
+      "Los nexos de punta se relajan, se cierran los canales TRPA1 (0 %) y la célula ciliada se hiperpolariza.",
+      "Los nexos de punta se tensan, se abren los canales TRPA1, entran K+ y Ca2+ y la célula ciliada se despolariza."
+    ],
+    "ans": 3,
+    "exp": "En reposo ≈10 % de los canales TRPA1 están abiertos. La flexión hacia el cilio más largo tensa los nexos de punta, abre los TRPA1 y permite la entrada de K+ y Ca2+ (despolarización); hacia el cilio más corto los cierra (0 %, hiperpolarización).",
+    "id": 26
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Oído y transducción auditiva",
+    "q": "Según los principios de codificación coclear demostrados por Georg von Békésy (Nobel 1961), ¿cómo se codifican el tono y la intensidad para las frecuencias muy bajas (graves)?",
+    "opts": [
+      "Desplazan al máximo el ápex; el tono se codifica de forma temporal (sincronía de disparo) y la intensidad de forma espacial (número de neuronas activadas).",
+      "Desplazan al máximo la base; el tono se codifica de forma espacial y la intensidad de forma temporal.",
+      "No pueden codificarse temporalmente porque las neuronas auditivas primarias no superan los 100 Hz.",
+      "Desplazan al máximo la base; tanto el tono como la intensidad se codifican de forma espacial."
+    ],
+    "ans": 0,
+    "exp": "Las frecuencias graves desplazan al máximo el ápex y su tono se codifica temporalmente (sincronizadas con la onda; la intensidad de modo espacial). Las agudas no admiten codificación temporal porque una neurona no dispara por encima de ≈1.000 Hz.",
+    "id": 27
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Localización y vías auditivas",
+    "q": "En la localización binaural de sonidos en el plano horizontal, ¿qué mecanismo predomina para las frecuencias altas (agudas) y en qué fenómeno físico se basa?",
+    "opts": [
+      "Modulación del reflejo estapedial exclusivamente en el oído contralateral.",
+      "Diferencia interaural de tiempo y fase, porque la longitud de onda es mayor que el diámetro de la cabeza.",
+      "Diferencia interaural de frecuencia, generada por el helicotrema.",
+      "Diferencia interaural de intensidad, basada en la sombra acústica de la cabeza."
+    ],
+    "ans": 3,
+    "exp": "Para sonidos agudos (longitud de onda menor que la cabeza humana, distancia entre oídos ≈22 cm), la sombra acústica atenúa el sonido en el oído lejano, generando una diferencia interaural de intensidad. Para graves se usa tiempo/fase.",
+    "id": 28
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Localización y vías auditivas",
+    "q": "Cuando un sonido procede exactamente de la línea media (directamente delante o detrás de la cabeza), ambas diferencias interaurales son nulas. ¿Cómo resuelve el sistema nervioso esta ambigüedad?",
+    "opts": [
+      "Activando el haz olivococlear para suprimir las células ciliadas externas ipsilaterales.",
+      "Cambiando la codificación de espacial a temporal en la base de la cóclea.",
+      "A través de la decusación completa del nervio coclear en el quiasma auditivo.",
+      "Mediante ligeros movimientos de la cabeza y las claves espectrales moduladas por el pabellón auricular."
+    ],
+    "ans": 3,
+    "exp": "Ante sonidos en la línea media las diferencias interaurales de tiempo e intensidad son nulas; la ambigüedad delante/detrás se resuelve mediante ligeros movimientos cefálicos y claves espectrales del pabellón auricular.",
+    "id": 29
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Localización y vías auditivas",
+    "q": "Respecto al nervio coclear (VIII par craneal) y el haz olivococlear eferente, señale la afirmación correcta:",
+    "opts": [
+      "El 95 % de los axones aferentes son gruesos y mielinizados e inervan las células ciliadas internas, mientras que el haz olivococlear secreta acetilcolina (ACh).",
+      "El haz olivococlear procede del núcleo geniculado medial y libera glutamato para excitar a las células ciliadas externas.",
+      "Las neuronas auditivas primarias tienen su soma en el complejo olivar superior.",
+      "El 95 % de los axones aferentes son finos y amielínicos e inervan las células ciliadas externas."
+    ],
+    "ans": 0,
+    "exp": "De los ≈50.000 axones aferentes (somas en el ganglio espiral), el 95 % son gruesos/mielinizados para las CCI y el 5 % finos/amielínicos para las CCE. El haz olivococlear eferente procede del complejo olivar superior y libera ACh inhibidora/moduladora.",
+    "id": 30
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Localización y vías auditivas",
+    "q": "¿Cuál es la secuencia correcta de relevos de la vía auditiva ascendente hasta la corteza auditiva primaria?",
+    "opts": [
+      "Órgano de Corti → ganglio espiral → núcleo geniculado medial → colículos inferiores → complejo olivar superior → A1.",
+      "Órgano de Corti → complejo olivar superior → ganglio espiral → colículos inferiores → núcleo geniculado medial → A1.",
+      "Órgano de Corti → ganglio espiral → núcleos cocleares → complejo olivar superior → lemnisco lateral → colículos inferiores → núcleo geniculado medial del tálamo → A1.",
+      "Órgano de Corti → núcleos cocleares → lemnisco lateral → colículos superiores → núcleo geniculado lateral del tálamo → A1."
+    ],
+    "ans": 2,
+    "exp": "El recorrido es: Órgano de Corti → ganglio espiral / nervio coclear (VIII) → núcleos cocleares (bulbo) → complejo olivar superior y cuerpo trapezoide → lemnisco lateral → colículos inferiores → núcleo geniculado medial (NGM) → A1.",
+    "id": 31
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Localización y vías auditivas",
+    "q": "Sobre la corteza auditiva primaria (A1) y de asociación, señale la opción correcta:",
+    "opts": [
+      "La vía auditiva dorsal finaliza en la corteza parietal posterior (localización del sonido) y la ventral alcanza el paracinturón en el lóbulo temporal anterior (sonidos complejos).",
+      "El paracinturón rodea a A1 directamente y recibe aferencias del núcleo geniculado lateral del tálamo.",
+      "El experimento de condicionamiento de evitación en ratas con un tono de 10.000 Hz demostró que las curvas de sintonía corticales son inmodificables.",
+      "La organización tonotópica desaparece en los núcleos cocleares y reaparece solo en el paracinturón."
+    ],
+    "ans": 0,
+    "exp": "El cinturón rodea a A1 y el paracinturón rodea al cinturón (ambos reciben aferencias del núcleo geniculado medial, no lateral). La vía dorsal localiza sonidos y la ventral analiza sonidos complejos. La plasticidad desplaza la mejor frecuencia hacia el tono relevante.",
+    "id": 32
+  },
+  {
+    "tema": "Tema 3",
+    "block": "Localización y vías auditivas",
+    "q": "Según el nivel de la lesión en la vía auditiva, ¿qué correspondencia lesión–efecto es correcta?",
+    "opts": [
+      "Daño del complejo olivar superior: dificultad marcada para la localización sonora por comparación binaural.",
+      "Daño del nervio coclear (VIII) unilateral: pérdida exclusiva del análisis de música con audición simple intacta.",
+      "Daño del tálamo (NGM): alteración exclusiva del reflejo estapedial.",
+      "Daño unilateral de la corteza auditiva (A1): sordera total del oído contralateral."
+    ],
+    "ans": 0,
+    "exp": "Como la representación cortical es bilateral, el daño unilateral de A1 rara vez causa sordera total. La lesión del complejo olivar superior afecta a la localización sonora; la del VIII par unilateral causa sordera completa en ese oído; la del NGM altera el análisis complejo (ej. música).",
+    "id": 33
+  }
+];
+    const BLOCKS = ["Todos", "Retina y transducción", "Vía retino-genículo-estriada y V1", "Corteza visual de asociación y agnosias", "Oído y transducción auditiva", "Localización y vías auditivas"];
+    const EXAM_DURATION = 1800;
+
+    let currentBlock = 'Todos';
+    let reviewMistakesMode = false;
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let answers = {};
+    let timerRemaining = EXAM_DURATION;
+    let timerInterval = null;
+    let timerStarted = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnFinish = document.getElementById('btn-finish');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+    const elBtnTimer = document.getElementById('btn-timer');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      elBtnTimer.className = 'pill';
+      if (timerRemaining <= 0) {
+        elBtnTimer.classList.add('timer-done');
+        elBtnTimer.textContent = '⏱ 00:00 · Tiempo';
+        return;
+      }
+      if (timerInterval !== null) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)}`;
+        return;
+      }
+      if (timerStarted) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)} · Pausa`;
+      } else {
+        elBtnTimer.textContent = `⏱ ${formatTime(EXAM_DURATION)} · Iniciar`;
+      }
+    }
+
+    function pauseTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        updateTimerUI();
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRemaining = EXAM_DURATION;
+      timerStarted = false;
+      updateTimerUI();
+    }
+
+    elBtnTimer.onclick = () => {
+      if (timerRemaining <= 0) return;
+      if (timerInterval !== null) {
+        pauseTimer();
+      } else {
+        timerStarted = true;
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            if (timerRemaining === 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+            }
+            updateTimerUI();
+          }
+        }, 1000);
+        updateTimerUI();
+      }
+    };
+
+    function calcScore(list) {
+      const answered = list.filter(q => answers[q.id] !== undefined);
+      const correct = answered.filter(q => answers[q.id] === q.ans).length;
+      const wrong = answered.length - correct;
+      const unanswered = list.length - answered.length;
+      const net = correct - wrong / 3;
+      const grade = list.length ? Math.max(0, (net / list.length) * 10) : 0;
+      return { answered, correct, wrong, unanswered, net, grade };
+    }
+
+    function getMistakes() {
+      return QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.ans);
+    }
+
+    function updateStats() {
+      const targetList = reviewMistakesMode ? deck : (currentBlock === 'Todos' ? QUESTIONS : QUESTIONS.filter(q => q.block === currentBlock));
+      const { answered, correct, grade } = calcScore(targetList);
+      elScore.textContent = `Aciertos: ${correct}/${answered.length} · Nota: ${grade.toFixed(2)}/10`;
+
+      const mistakes = getMistakes();
+      if (mistakes.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar fallos (${mistakes.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      BLOCKS.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const chosen = answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const letters = ['a', 'b', 'c', 'd'];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      const label = q.tema && q.block !== q.tema ? `${q.tema} · ${q.block}` : q.block;
+      meta.innerHTML = `<span>Bloque: <strong>${label}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+        let cls = 'opt-btn';
+        if (isAnswered) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        btn.className = cls;
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'opt-letter';
+        letterSpan.textContent = `${letters[i]})`;
+        const textSpan = document.createElement('span');
+        textSpan.textContent = optText;
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+        btn.onclick = () => {
+          answers[q.id] = i;
+          render();
+        };
+        optsWrap.appendChild(btn);
+      });
+      card.appendChild(optsWrap);
+
+      if (isAnswered) {
+        const ok = chosen === q.ans;
+        const fb = document.createElement('div');
+        fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+        const strong = document.createElement('strong');
+        strong.textContent = ok ? 'Correcta.' : `Incorrecta (era la ${letters[q.ans]}).`;
+        fb.appendChild(strong);
+        fb.appendChild(document.createTextNode(' ' + q.exp));
+        card.appendChild(fb);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      pauseTimer();
+      const { answered, correct, wrong, unanswered, net, grade } = calcScore(deck);
+      const mistakesInDeck = answered.filter(q => answers[q.id] !== q.ans);
+      const elapsedSec = EXAM_DURATION - timerRemaining;
+      const elapsedLine = timerStarted
+        ? `<p style="font-size:0.88rem;color:#1b4965;margin-bottom:0.85rem;"><strong>Tiempo empleado:</strong> ${formatTime(elapsedSec)} de 30:00</p>`
+        : '';
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+            <strong style="font-size:1.08rem;">Resultado (${reviewMistakesMode ? 'Repaso de fallos' : currentBlock})</strong>
+            <span class="score-pill" style="font-size:1.05rem;font-weight:600;">Nota: ${grade.toFixed(2)} / 10</span>
+          </div>
+          <p style="font-size:0.93rem;color:#444;margin-bottom:0.45rem;">
+            <strong>Aciertos:</strong> ${correct} (+1) &nbsp;|&nbsp;
+            <strong>Fallos:</strong> ${wrong} (-1/3) &nbsp;|&nbsp;
+            <strong>Sin responder:</strong> ${unanswered} (0)
+          </p>
+          <p style="font-size:0.88rem;color:#666;margin-bottom:${timerStarted ? '0.45rem' : '1rem'};">
+            Puntuación neta: ${net.toFixed(2)} de ${deck.length} preguntas (${correct} − ${wrong}/3). Nota proporcional sobre 10.
+          </p>
+          ${elapsedLine}
+          <div class="pill-group">
+            ${mistakesInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${mistakesInDeck.length} fallo(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = mistakesInDeck;
+          mistakesInDeck.forEach(q => delete answers[q.id]);
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnFinish.onclick = () => { renderSummary(); };
+    elBtnMistakes.onclick = () => {
+      const m = getMistakes();
+      if (!m.length) return;
+      reviewMistakesMode = true;
+      deck = [...m];
+      m.forEach(q => delete answers[q.id]);
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      answers = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      resetTimer();
+      render();
+    };
+
+    updateTimerUI();
+    render();
+  </script>
+</body>
+</html>

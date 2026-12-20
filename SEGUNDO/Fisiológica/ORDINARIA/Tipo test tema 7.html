@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipo test Tema 7 — Aprendizaje y memoria — Fisiológica | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../src/style.css?v=2" />
+  <style>
+    .quiz-shell {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .quiz-header {
+      margin-bottom: 1.25rem;
+    }
+    .quiz-header h1 {
+      font-size: 1.75rem;
+      margin: 0.4rem 0 0.25rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 0.85rem;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: #fff;
+      color: #444;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .pill:hover {
+      border-color: #1b4965;
+      color: #1b4965;
+    }
+    .pill.active {
+      background: #1b4965;
+      border-color: #1b4965;
+      color: #fff;
+      font-weight: 500;
+    }
+    .score-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      background: #f0f6fa;
+      color: #1b4965;
+      border: 1px solid #cfe0ec;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e9eef2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #1b4965;
+      transition: width 0.2s ease;
+    }
+    .q-card {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #666;
+      margin-bottom: 0.6rem;
+    }
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.13);
+      background: #fcfbfa;
+      color: #222;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      font-family: inherit;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: #1b4965;
+      background: #f4f9fc;
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-btn.correct {
+      border-color: #1e7e34;
+      background: #edf7ef;
+      color: #155724;
+      font-weight: 500;
+    }
+    .opt-btn.wrong {
+      border-color: #c82333;
+      background: #fdf0f1;
+      color: #721c24;
+    }
+    .opt-btn.dimmed {
+      opacity: 0.6;
+    }
+    .opt-letter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .feedback {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      border: 1px solid;
+    }
+    .feedback.ok {
+      background: #edf7ef;
+      border-color: #b7dfb9;
+      color: #155724;
+    }
+    .feedback.ko {
+      background: #fdf0f1;
+      border-color: #f1b8be;
+      color: #721c24;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #1b4965;
+      color: #fff;
+      border: 1px solid #1b4965;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .btn-warn {
+      background: #fff8e7;
+      color: #8a5a00;
+      border: 1px solid #d99b26;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .pill.timer-running {
+      background: #f0f6fa;
+      border-color: #1b4965;
+      color: #1b4965;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-warn {
+      background: #fff8e7;
+      border-color: #d99b26;
+      color: #8a5a00;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-done {
+      background: #fdf0f1;
+      border-color: #c82333;
+      color: #721c24;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a ORDINARIA
+    </a>
+
+    <header class="quiz-header">
+      <h1>Tipo test Tema 7 — Aprendizaje y memoria</h1>
+      <p class="subtitle">33 preguntas tipo examen · 30 min (4 alternativas · acierto +1 · fallo resta 1/3 proporcional)</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Aciertos: 0/0 · Nota: 0.00/10</span>
+        <button id="btn-timer" type="button" class="pill" title="Iniciar o pausar temporizador de 30 minutos">⏱ 30:00 · Iniciar</button>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 33</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar fallos (0)</button>
+        <button id="btn-finish" type="button" class="pill">Finalizar</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "tema": "Tema 7",
+    "block": "Introducción y dinámicas de memoria",
+    "q": "Según la definición fundamental de aprendizaje recogida en Carlson (2014), ¿cuál de las siguientes afirmaciones refleja correctamente cómo funciona el sistema nervioso ante la experiencia?",
+    "opts": [
+      "Las experiencias se archivan de forma estática en un almacén cortical específico y el recuerdo consiste en leer la copia literal depositada.",
+      "Las experiencias no se almacenan, sino que modifican el sistema nervioso cambiando la forma en que percibimos, actuamos, pensamos y planificamos.",
+      "El aprendizaje designa únicamente el mantenimiento temporal de los recuerdos, mientras que la memoria alude al proceso inicial de inducción sináptica.",
+      "La plasticidad neural desaparece en la edad adulta, por lo que los nuevos aprendizajes solo reclutan neuronas previamente no utilizadas."
+    ],
+    "ans": 1,
+    "exp": "Carlson (2014) rechaza la metáfora de la biblioteca o almacén: el aprendizaje es el proceso por el cual las experiencias modifican el SN (estructura o bioquímica de los circuitos), y la memoria designa el mantenimiento en el tiempo de esos cambios (plasticidad neural).",
+    "id": 1
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Introducción y dinámicas de memoria",
+    "q": "En la dinámica temporal de los procesos de memoria, ¿qué ocurre cuando se reactiva una memoria a largo plazo (MLP) previamente consolidada?",
+    "opts": [
+      "Permanece inalterable y protegida frente a cualquier modificación, impidiendo incorporar información nueva.",
+      "Se borra definitivamente del circuito neural y debe reaprenderse desde cero como una adquisición completamente independiente.",
+      "Regresa transitoriamente a un estado lábil y modificable (MCP2) que requiere reconsolidación para persistir como una nueva memoria a largo plazo (MLP2).",
+      "Pasa de forma directa a un proceso de extinción irreversible sin posibilidad de recuperación posterior."
+    ],
+    "ans": 2,
+    "exp": "Al reactivarse (recordarse), la MLP vuelve transitoriamente a un estado lábil (MCP2); para persistir debe atravesar una reconsolidación que origina una nueva MLP2 que puede integrar elementos nuevos.",
+    "id": 2
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Introducción y dinámicas de memoria",
+    "q": "Respecto al proceso de extinción y a la naturaleza de las representaciones cerebrales, señale la opción correcta:",
+    "opts": [
+      "La extinción implica un debilitamiento de las conexiones sinápticas (no un borrado), y los circuitos de aprendizaje y memoria están distribuidos en distintas áreas cerebrales.",
+      "La extinción consiste en la eliminación física definitiva de las sinapsis fortalecidas durante la adquisición en un único núcleo central.",
+      "El cerebro construye una copia fiel e idéntica del ambiente localizada exclusivamente en la corteza sensorial primaria.",
+      "Las representaciones neurales son fijas e inmodificables una vez consolidada la MLP, independientemente de los cambios del entorno."
+    ],
+    "ans": 0,
+    "exp": "La extinción supone debilitamiento de las conexiones, no borrado. Además, las representaciones no son copias fieles sino elaboraciones distribuidas en múltiples áreas cerebrales según características sensoriales y significado biológico o emocional.",
+    "id": 3
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Sistemas de aprendizaje y memoria",
+    "q": "De acuerdo con la taxonomía funcional de Squire (2004) y Carlson (2014), ¿qué emparejamiento entre categoría de aprendizaje, tipo de memoria y estructuras clave es correcto?",
+    "opts": [
+      "Aprendizaje perceptivo — Declarativa (explícita) — Ganglios basales, cerebelo y corteza motora.",
+      "Aprendizaje relacional — No declarativa (implícita) — Amígdala, núcleo parabraquial y sistema mesolímbico.",
+      "Aprendizaje motor — Declarativa (explícita) — Cortezas sensoriales primarias y de asociación.",
+      "Aprendizaje estímulo-respuesta (E-R) — No declarativa (implícita) — Amígdala, cerebelo, núcleo parabraquial y sistema mesolímbico."
+    ],
+    "ans": 3,
+    "exp": "En la taxonomía de Squire (2004) y Carlson (2014), el aprendizaje E-R sustenta memoria no declarativa y depende de la amígdala, el cerebelo, el núcleo parabraquial y el sistema mesolímbico.",
+    "id": 4
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Sistemas de aprendizaje y memoria",
+    "q": "¿Qué rasgo distingue funcionalmente a la memoria declarativa (explícita o relacional) y cómo suele modelarse en animales de laboratorio?",
+    "opts": [
+      "Es inconsciente y rígida, y se evalúa habitualmente mediante tareas de habituación ante un único estímulo.",
+      "Es consciente y flexible (accesible desde múltiples claves), abarca los subtipos semántico y episódico, y en animales se modela con tareas de aprendizaje espacial.",
+      "Es específica de cada modalidad sensorial y se restringe exclusivamente al recuerdo de secuencias motoras automatizadas.",
+      "Se adquiere únicamente mediante repetición mecánica y no permite integrar información emocional ni temporal."
+    ],
+    "ans": 1,
+    "exp": "La memoria declarativa es consciente y flexible, integra relaciones multimodales (semántica: hechos generales; episódica: sucesos personales con orden temporal) y en animales se estudia mediante aprendizaje espacial (laberintos y mapas cognitivos).",
+    "id": 5
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Sistemas de aprendizaje y memoria",
+    "q": "Dentro de la memoria no declarativa (implícita), ¿cómo se diferencian el priming y el aprendizaje no asociativo (habituación y sensibilización)?",
+    "opts": [
+      "El priming es un tipo de condicionamiento clásico emocional, mientras que la habituación aumenta la respuesta ante estímulos aversivos repetidos.",
+      "La sensibilización reduce progresivamente la respuesta ante estímulos irrelevantes, mientras que el priming depende exclusivamente del hipocampo.",
+      "El priming forma parte del aprendizaje perceptivo (facilitación inconsciente tras exposición previa), mientras que habituación (disminución) y sensibilización (incremento) modifican la respuesta ante un único estímulo repetido.",
+      "Tanto el priming como la habituación son formas de memoria episódica consciente que requieren práctica motora explícita."
+    ],
+    "ans": 2,
+    "exp": "El priming (facilitación perceptiva) pertenece al aprendizaje perceptivo. El aprendizaje no asociativo modifica la respuesta a un único estímulo repetido: disminuye en la habituación (irrelevante) e incrementa en la sensibilización (intenso o aversivo).",
+    "id": 6
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Sistemas de aprendizaje y memoria",
+    "q": "En relación con la errata oficial detectada en la Figura 13.2 de Carlson (2014, p. 468), ¿qué corrección debe aplicarse para interpretar correctamente el esquema?",
+    "opts": [
+      "Intercambiar la posición de las etiquetas «Sistema perceptivo» y «Sistema motor», ya que figuran colocadas debajo del recuadro incorrecto.",
+      "Sustituir «Memoria declarativa» por «Memoria procedimental» en la columna del hipocampo.",
+      "Eliminar la flecha bidireccional entre el aprendizaje perceptivo y la corteza de asociación visual.",
+      "Cambiar «Condicionamiento instrumental» por «Aprendizaje no asociativo» debajo de los ganglios basales."
+    ],
+    "ans": 0,
+    "exp": "La errata oficial en Carlson (2014), p. 468, Figura 13.2 indica que las etiquetas «Sistema perceptivo» y «Sistema motor» están intercambiadas, por lo que deben permutarse.",
+    "id": 7
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Neuroanatomía de la memoria no declarativa",
+    "q": "En el estudio del aprendizaje perceptivo en el sistema auditivo, ¿qué demostraron Bakin, South y Weinberger (1996)?",
+    "opts": [
+      "Que el aprendizaje perceptivo auditivo se generaliza automáticamente a la modalidad visual y táctil sin requerir entrenamiento.",
+      "Que depende de la eliminación de conexiones en la corteza motora primaria sin cambios en las áreas sensoriales.",
+      "Que la exposición auditiva no modifica los campos receptivos corticales, sino únicamente los núcleos motores del troncoencéfalo.",
+      "Que las neuronas de la corteza auditiva modifican y estrechan sus campos receptivos según la relevancia de los estímulos, incrementando su sensibilidad hacia frecuencias concretas."
+    ],
+    "ans": 3,
+    "exp": "Bakin, South y Weinberger (1996) demostraron plasticidad en la corteza auditiva: sus neuronas modifican y estrechan los campos receptivos según la relevancia del estímulo, afinando la sensibilidad a frecuencias concretas.",
+    "id": 8
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Neuroanatomía de la memoria no declarativa",
+    "q": "En el aprendizaje perceptivo visual, tras el paso por el núcleo geniculado lateral (NGL), V1 y la corteza extraestriada, ¿cómo se organizan las dos vías de la corteza visual de asociación?",
+    "opts": [
+      "La vía ventral (corteza temporal inferior) identifica qué es el objeto y la vía dorsal (corteza parietal posterior) localiza dónde está.",
+      "La vía ventral (corteza parietal posterior) localiza dónde está el objeto y la vía dorsal (corteza temporal inferior) identifica qué es.",
+      "La vía ventral (corteza frontal medial) controla los movimientos oculares y la vía dorsal (hipocampo) procesa el color.",
+      "Ambas vías procesan exclusivamente la orientación de bordes y convergen únicamente en la amígdala lateral."
+    ],
+    "ans": 0,
+    "exp": "En la corteza visual de asociación, la vía ventral (temporal inferior) identifica qué es el objeto y la vía dorsal (parietal posterior) determina dónde está.",
+    "id": 9
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Neuroanatomía de la memoria no declarativa",
+    "q": "En el condicionamiento instrumental y la adquisición de hábitos motores, ¿qué circuito de refuerzo y qué estructura de automatización intervienen principalmente?",
+    "opts": [
+      "Núcleo parabraquial → amígdala → corteza gustativa, con automatización en el área postrema.",
+      "Oliva inferior → núcleo interpósito → núcleo rojo, con automatización en el giro dentado.",
+      "Sistema dopaminérgico mesolímbico (ATV → núcleo accumbens → corteza prefrontal) como refuerzo, y ganglios basales para consolidar automatismos y hábitos.",
+      "Corteza entorrinal → vía perforante → CA3, con automatización en el núcleo geniculado lateral."
+    ],
+    "ans": 2,
+    "exp": "El refuerzo en el condicionamiento instrumental activa el sistema dopaminérgico mesolímbico (ATV → núcleo accumbens → CPF). Con la práctica, los ganglios basales asumen el control de los hábitos y automatismos.",
+    "id": 10
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Neuroanatomía de la memoria no declarativa",
+    "q": "En el circuito neuroanatómico del miedo condicionado clásico, ¿dónde convergen la información del estímulo condicionado (EC) y del estímulo incondicionado (EI) para producir la asociación plástica?",
+    "opts": [
+      "En las neuronas granulares del giro dentado.",
+      "En las células piramidales de la amígdala lateral (LA).",
+      "En el núcleo paraventricular (PVN) del hipotálamo.",
+      "En las células de Purkinje de la corteza cerebelosa."
+    ],
+    "ans": 1,
+    "exp": "La información auditiva/visual (EC) y somatosensorial nociceptiva (EI) procedentes del tálamo y la corteza convergen en las células piramidales de la amígdala lateral (LA), donde se refuerzan las sinapsis débiles del EC.",
+    "id": 11
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Neuroanatomía de la memoria no declarativa",
+    "q": "Una vez activada la amígdala central (CE) en el miedo condicionado, ¿cuál es la correspondencia correcta entre sus tres dianas efectoras y la respuesta que coordinan?",
+    "opts": [
+      "CG: respuesta endocrina; LH: paralización (freezing); PVN: respuesta autonómica.",
+      "CG: respuesta autonómica; LH: respuesta endocrina; PVN: paralización (freezing).",
+      "AP: paralización (freezing); NTS: respuesta autonómica; PBN: respuesta endocrina.",
+      "CG (sustancia gris periacueductal): paralización (freezing); LH (hipotálamo lateral): respuesta autonómica; PVN (núcleo paraventricular): respuesta endocrina del estrés."
+    ],
+    "ans": 3,
+    "exp": "La CE proyecta a CG (paralización conductual o freezing), LH (respuesta autonómica: frecuencia cardiaca, respiratoria y PA) y PVN (respuesta endocrina: hormonas del estrés).",
+    "id": 12
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Neuroanatomía de la memoria no declarativa",
+    "q": "En la aversión gustativa condicionada, ¿qué estructuras aportan respectivamente el EC (sabor) y el EI (tóxicos en sangre) antes de converger en el núcleo parabraquial (PBN)?",
+    "opts": [
+      "EC: núcleo rojo (pares V y VI); EI: amígdala lateral (LA).",
+      "EC: núcleo geniculado lateral (NGL); EI: hipotálamo lateral (LH).",
+      "EC: núcleo del tracto solitario (NTS, vía pares VII, IX y X); EI: área postrema (AP, en el suelo del IV ventrículo).",
+      "EC: oliva inferior; EI: corteza entorrinal medial."
+    ],
+    "ans": 2,
+    "exp": "La información gustativa (EC) llega por los pares craneales VII, IX y X al núcleo del tracto solitario (NTS); la toxicidad visceral en sangre (EI) es detectada por el área postrema (AP). Ambas vías convergen en el PBN, que proyecta a amígdala (AM) y corteza gustativa (GC).",
+    "id": 13
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Neuroanatomía de la memoria no declarativa",
+    "q": "En el modelo de condicionamiento clásico palpebral identificado por Richard F. Thompson, ¿qué vía media el reflejo incondicionado (RI) ante un soplo de aire en la córnea?",
+    "opts": [
+      "Nervio trigémino (V par) como aferencia sensorial hacia los núcleos motores facial (VII par) y abducens (VI par).",
+      "Nervio vago (X par) hacia el núcleo del tracto solitario y la amígdala central.",
+      "Vía visual ventral hacia la corteza temporal inferior y los ganglios basales.",
+      "Nervio glosofaríngeo (IX par) hacia el área postrema y el núcleo parabraquial."
+    ],
+    "ans": 0,
+    "exp": "El soplo de aire corneal (EI) es detectado por el trigémino (V par), que desencadena el reflejo polisináptico actuando sobre los núcleos motores facial (VII) y abducens (VI) en el modelo clásico de conejo.",
+    "id": 14
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Neuroanatomía de la memoria no declarativa",
+    "q": "¿Cuáles son los dos lugares de convergencia cerebelosa del EC y el EI en el condicionamiento clásico palpebral, y a través de qué núcleo se ejecuta la respuesta condicionada (RC)?",
+    "opts": [
+      "Amígdala lateral y núcleo accumbens; vía eferente por el área tegmental ventral.",
+      "Núcleo del tracto solitario y área postrema; vía eferente por el núcleo parabraquial.",
+      "Giro dentado y campo CA3; vía eferente por la fimbria y los cuerpos mamilares.",
+      "Núcleo interpósito y células de Purkinje; vía eferente por el núcleo rojo (vía rubroespinal) hacia los núcleos facial y abducens."
+    ],
+    "ans": 3,
+    "exp": "El EI alcanza el cerebelo vía oliva inferior y converge con el EC en el núcleo interpósito y las células de Purkinje. Una vez aprendido, el cerebelo proyecta mediante el núcleo rojo (vía rubroespinal) a los núcleos facial (VII) y abducens (VI).",
+    "id": 15
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Memoria declarativa e hipocampo",
+    "q": "Tras la extirpación bilateral de los lóbulos temporales mediales practicada por William Scoville en 1953 para tratar su epilepsia, ¿qué perfil de amnesia presentó el paciente H.M. (Henry Molaison)?",
+    "opts": [
+      "Amnesia retrógrada total de toda su vida previa, con capacidad intacta para consolidar nuevos recuerdos declarativos.",
+      "Amnesia anterógrada profunda (incapacidad para consolidar nuevos recuerdos declarativos) acompañada de amnesia retrógrada temporalmente graduada.",
+      "Pérdida selectiva de la memoria procedimental y de los hábitos motores, conservando intactos los recuerdos episódicos nuevos.",
+      "Pérdida exclusiva del lenguaje y de la memoria a corto plazo, sin afectación de la consolidación declarativa."
+    ],
+    "ans": 1,
+    "exp": "H.M. sufrió una profunda amnesia anterógrada (no podía consolidar nuevos recuerdos declarativos) y una amnesia retrógrada temporalmente graduada (pérdida de recuerdos recientes no consolidados, conservando los remotos).",
+    "id": 16
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Memoria declarativa e hipocampo",
+    "q": "¿Qué hallazgo revolucionario de Brenda Milner (Scoville y Milner, 1957; Penfield y Milner, 1958) en el caso H.M. demostró la existencia de sistemas de memoria disociables?",
+    "opts": [
+      "Su mejora progresiva en el dibujo de la estrella en espejo pese a no recordar conscientemente haber realizado la prueba, demostrando preservación de la memoria no declarativa.",
+      "La recuperación completa de recuerdos episódicos recientes al ser sometido a tareas de navegación virtual en Londres.",
+      "La incapacidad absoluta para mejorar cualquier destreza visomotora, aunque recordaba explícitamente cada ensayo previo.",
+      "La abolición del reflejo palpebral incondicionado tras la lesión bilateral del hipocampo y la corteza entorrinal."
+    ],
+    "ans": 0,
+    "exp": "En la tarea de dibujo de la estrella en espejo (coordinación visomotora), H.M. mejoró su ejecución ensayo tras ensayo aunque negaba haber hecho nunca la prueba, probando la disociación entre memoria declarativa y no declarativa.",
+    "id": 17
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Memoria declarativa e hipocampo",
+    "q": "Respecto a la conectividad y función del sistema hipocampal, ¿por qué una lesión hipocampal destruye recuerdos recientes aún no consolidados pero respeta los más antiguos?",
+    "opts": [
+      "Porque el hipocampo almacena de forma permanente únicamente las memorias motoras antiguas, mientras que las nuevas se guardan en el cerebelo.",
+      "Porque los recuerdos antiguos se transfieren definitivamente a la amígdala basolateral al cabo de una hora.",
+      "Porque el hipocampo forma nuevos recuerdos conscientes y coordina su consolidación progresiva, pero los recuerdos a largo plazo se consolidan finalmente en las áreas neocorticales donde se procesaron.",
+      "Porque las aferencias troncoencefálicas y diencefálicas regeneran únicamente las neuronas de CA1 encargadas de la memoria remota."
+    ],
+    "ans": 2,
+    "exp": "El hipocampo integra información multimodal recibida vía cortezas perirrinal, parahipocampal y entorrinal y coordina la consolidación progresiva, pero la MLP no permanece almacenada dentro del hipocampo sino en la neocorteza correspondiente.",
+    "id": 18
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Memoria declarativa e hipocampo",
+    "q": "¿Qué descubrimientos fueron galardonados con el Premio Nobel de Fisiología o Medicina en 2014 por revelar el «GPS cerebral»?",
+    "opts": [
+      "Eleanor Maguire por las células de lugar en la corteza prefrontal y Brenda Milner por las células en red en el cerebelo.",
+      "John O'Keefe (1/2) por las células de lugar en el hipocampo, y May-Britt y Edvard I. Moser (1/4 cada uno) por las células en red (grid cells) en la corteza entorrinal.",
+      "Richard F. Thompson por el circuito palpebral cerebeloso y Eric Kandel por los receptores AMPA.",
+      "Terje Lømo y Tim Bliss por la potenciación a largo plazo en la vía perforante del giro dentado."
+    ],
+    "ans": 1,
+    "exp": "El Nobel 2014 premió a John O'Keefe (células de lugar en el hipocampo) y a May-Britt y Edvard I. Moser (células en red o rejilla con métrica hexagonal en la corteza entorrinal).",
+    "id": 19
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Memoria declarativa e hipocampo",
+    "q": "¿Qué hallazgo obtuvieron Maguire et al. (2006, Hippocampus) al comparar a taxistas londinenses con conductores de autobús para descartar el efecto del estrés laboral?",
+    "opts": [
+      "Los taxistas mostraron menor volumen en el hipocampo posterior derecho y mayor en la amígdala lateral que los conductores de autobús.",
+      "Ambos grupos presentaron exactamente el mismo volumen hipocampal total, refutando los hallazgos de Maguire et al. (2000).",
+      "Los conductores de autobús presentaron un incremento del volumen en el hipocampo posterior proporcional a los años de conducción.",
+      "Los taxistas mostraron mayor volumen en el hipocampo posterior y menor volumen en el hipocampo anterior, sugiriendo una redistribución de recursos limitados del sistema declarativo."
+    ],
+    "ans": 3,
+    "exp": "Maguire et al. (2000) observaron mayor volumen en el hipocampo posterior derecho de los taxistas correlacionado con el tiempo de ejercicio. En 2006, frente a conductores de autobús (rutas fijas), hallaron mayor volumen en el hipocampo posterior y menor en el anterior.",
+    "id": 20
+  },
+  {
+    "tema": "Tema 7",
+    "block": "Memoria declarativa e hipocampo",
+    "q": "En la evaluación del paciente TT (taxista londinense con atrofia hipocampal bilateral) mediante el videojuego The Getaway (Maguire et al., 2006, Brain), ¿qué patrón de ejecución mostró en pruebas como la Ruta 11?",
+    "opts": [
+      "Un deterioro grave al intentar utilizar calles secundarias que exigían mapas cognitivos flexibles, aunque podía desplazarse apoyándose en señales externas y vías principales conocidas.",
+      "Una incapacidad total para reconocer cualquier lugar famoso de Londres, acompañada de pérdida del lenguaje y de la memoria a corto plazo.",
+      "Una ejecución idéntica y óptima a la de los 10 controles en todas las calles secundarias y atajos.",
+      "Una mejora significativa en el aprendizaje de nuevas rutas complejas respecto a los controles gracias a la preservación del hipocampo anterior."
+    ],
+    "ans": 0,
+    "exp": "TT conservaba la MCP, la memoria de trabajo y recuerdos remotos como el lenguaje. En The Getaway (p. ej., Ruta 11: St Paul's → Bank of England), fallaba gravemente en calles secundarias que exigían mapas cognitivos flexibles, pero se orientaba con señales externas y vías principales conocidas.",
+    "id": 21
+  },
+  {
+    "tema": "Tema 7",
+    "block": "PLP, DLP y plasticidad sináptica",
+    "q": "Atendiendo a la nomenclatura corregida en los apuntes, ¿cuál es la secuencia correcta del circuito trisináptico de la formación hipocampal?",
+    "opts": [
+      "Corteza entorrinal → (colaterales de Schaffer) → neuronas piramidales de CA1 → (fibras musgosas) → CA3 → (vía perforante) → células granulares del giro dentado.",
+      "Giro dentado → (fibras musgosas) → corteza entorrinal → (vía perforante) → CA1 → (colaterales de Schaffer) → CA3.",
+      "Corteza entorrinal → (vía perforante) → neuronas granulares del giro dentado → (fibras musgosas) → neuronas piramidales de CA3 → (colaterales de Schaffer) → neuronas piramidales de CA1.",
+      "Corteza perirrinal → (fimbria) → células de la circunvolución dentada → (vía rubroespinal) → piramidales de CA3 → (vía perforante) → CA1."
+    ],
+    "ans": 2,
+    "exp": "El circuito trisináptico es: corteza entorrinal → vía perforante → neuronas granulares del giro dentado → fibras musgosas → piramidales de CA3 → colaterales de Schaffer → piramidales de CA1. (Correcciones oficiales: «giro dentado» y «células/neuronas granulares»).",
+    "id": 22
+  },
+  {
+    "tema": "Tema 7",
+    "block": "PLP, DLP y plasticidad sináptica",
+    "q": "En el procedimiento experimental estándar de Lømo (1966) y Bliss y Lømo (1973) para inducir y verificar la PLP en la vía perforante, ¿qué medida extracelular (según la traducción corregida de Carlson) se registra como línea base y tras la ráfaga de alta frecuencia?",
+    "opts": [
+      "El potencial de acción antidrómico de las neuronas piramidales de la amígdala lateral.",
+      "El potencial de campo (medida extracelular de los PEPS generados en las sinapsis de la vía perforante con las células granulares del giro dentado).",
+      "La concentración de óxido nítrico en la fimbria mediante microdiálisis intracelular.",
+      "La población de potenciales inhibidores postsinápticos (PIPS) de la corteza entorrinal."
+    ],
+    "ans": 1,
+    "exp": "La traducción corregida en Carlson (p. 470) sustituye «la población de PEPS» por «el potencial de campo», que mide extracelularmente los PEPS en las sinapsis de la vía perforante con las células granulares del giro dentado.",
+    "id": 23
+  },
+  {
+    "tema": "Tema 7",
+    "block": "PLP, DLP y plasticidad sináptica",
+    "q": "¿Qué principio cumple la PLP asociativa y qué dos sucesos simultáneos confirmaron Kelso, Ganong y Brown (1986) que exige la inducción de la PLP?",
+    "opts": [
+      "Principio de Hebb; exige inhibición presináptica y reposo eléctrico absoluto de la neurona postsináptica.",
+      "Principio de Squire; exige activación de receptores AMPA y retirada simultánea de glutamato en vesículas.",
+      "Principio de Thompson; exige estimulación por debajo de 10 Hz y presencia constante de Mg2+ en el canal NMDA.",
+      "Principio de Hebb; exige simultáneamente activación sináptica y despolarización de la neurona postsináptica."
+    ],
+    "ans": 3,
+    "exp": "La PLP asociativa refleja el principio de Hebb: cuando sinapsis débiles y fuertes coinciden temporalmente en la misma neurona, la débil se fortalece. Kelso, Ganong y Brown (1986) confirmaron que requiere activación sináptica y despolarización postsináptica simultáneas.",
+    "id": 24
+  },
+  {
+    "tema": "Tema 7",
+    "block": "PLP, DLP y plasticidad sináptica",
+    "q": "¿Por qué el receptor NMDA actúa como un detector de coincidencias y qué efecto ejerce el fármaco AP5 sobre la PLP?",
+    "opts": [
+      "Su canal de Ca2+ está bloqueado en reposo por Mg2+ y solo se abre si hay glutamato y despolarización postsináptica que expulse el Mg2+; el AP5 lo bloquea e impide la PLP.",
+      "Es un canal de Na+ regulado exclusivamente por voltaje que no requiere glutamato; el AP5 acelera su apertura.",
+      "Permite la entrada constante de Ca2+ en reposo hasta que llega una ráfaga de alta frecuencia; el AP5 induce PLP-LD directamente.",
+      "Es un receptor metabotrópico acoplado a proteínas G que libera Mg2+ al espacio extracelular; el AP5 bloquea los receptores AMPA."
+    ],
+    "ans": 0,
+    "exp": "El receptor NMDA es dependiente tanto de ligando (glutamato) como de voltaje (la despolarización expulsa el tapón de Mg2+), permitiendo la entrada de Ca2+. El fármaco AP5 bloquea los receptores NMDA y abole la PLP (Lynch et al., 1984; Brown et al., 1989).",
+    "id": 25
+  },
+  {
+    "tema": "Tema 7",
+    "block": "PLP, DLP y plasticidad sináptica",
+    "q": "En el estudio de las espigas dendríticas y la PLP asociativa en neuronas piramidales de CA1, ¿cómo demostraron Magee y Johnston (1997) que la despolarización retrógrada es necesaria para la potenciación?",
+    "opts": [
+      "Aplicando AP5 exclusivamente en el axón de la neurona presináptica y midiendo GMP cíclico.",
+      "Inyectando ZIP en los cuerpos mamilares para bloquear la síntesis de PKM-ζ durante 24 horas.",
+      "Inyectando calcium-green 1 (observando «puntos calientes» de Ca2+ en las sinapsis coincidentes) y bloqueando selectivamente las espigas dendríticas con TTX (tetrodotoxina), lo que impidió la potenciación.",
+      "Destruyendo la corteza entorrinal y registrando la actividad espontánea de las células de Purkinje."
+    ],
+    "ans": 2,
+    "exp": "Magee y Johnston (1997) usaron el tinte fluorescente calcium-green 1 en piramidales de CA1 y demostraron que bloquear las espigas dendríticas con TTX (tetrodotoxina) impide la entrada coincidente de Ca2+ y la potenciación.",
+    "id": 26
+  },
+  {
+    "tema": "Tema 7",
+    "block": "PLP, DLP y plasticidad sináptica",
+    "q": "¿Qué ocurre con los receptores AMPA (Shi et al., 1999; Makino y Malinow, 2009) y con la morfología de las espinas dendríticas (Bourne y Harris, 2007; Nägerl et al., 2007) durante la PLP?",
+    "opts": [
+      "Los receptores AMPA se endocitan en vesículas para reducir el PEPS y las espinas gruesas se transforman en espinas delgadas.",
+      "Aumentan los AMPA en la membrana postsináptica (primero por desplazamiento lateral y luego por inserción desde el interior celular), y las espinas se vuelven gruesas en forma de hongo, pudiendo formarse nuevas sinapsis funcionales tras 15–19 horas.",
+      "Los receptores AMPA se sustituyen por receptores NMDA impermeables al Na+ y no se producen cambios estructurales en ninguna fase.",
+      "Disminuye el número total de espinas dendríticas en CA1 para ahorrar energía metabólica durante la consolidación."
+    ],
+    "ans": 1,
+    "exp": "Durante la PLP se incrementan los receptores AMPA en la membrana postsináptica (desplazamiento lateral inicial seguido de inserción intracelular). Estructuralmente, las espinas delgadas pasan a gruesas en forma de hongo y crecen nuevas espinas que forman sinapsis funcionales en 15–19 h.",
+    "id": 27
+  },
+  {
+    "tema": "Tema 7",
+    "block": "PLP, DLP y plasticidad sináptica",
+    "q": "Respecto a la señalización intracelular y los cambios presinápticos en la PLP, ¿qué papel desempeñan la CaM-KII, la PKA y el óxido nítrico (NO)?",
+    "opts": [
+      "La CaM-KII bloquea los receptores NMDA, la PKA inhibe la síntesis de proteínas nucleares y el NO impide la liberación de glutamato.",
+      "La CaM-KII se degrada tras la inducción, la PKA actúa como neurotransmisor retrógrado y el NO se almacena en vesículas sinápticas clásicas.",
+      "El NO actúa en la membrana postsináptica para expulsar Mg2+, mientras que CaM-KII y PKA son exclusivos del campo CA3.",
+      "El complejo Ca2+/calmodulina activa a CaM-KII (fosforila e inserta AMPA; Silva et al., 1992a) y a adenilato ciclasas/PKA (señalización al núcleo); además, el NO (sintetizado desde arginina) difunde retrógradamente y estimula GMPc presináptico."
+    ],
+    "ans": 3,
+    "exp": "La entrada de Ca2+ forma Ca2+/calmodulina, que activa CaM-KII (esencial para insertar AMPA; mutantes de Silva et al. no muestran PLP en CA1) y adenilato ciclasas/PKA (regulación transcripcional). El NO retrógrado (sintetizado desde arginina) estimula GMP cíclico en el terminal presináptico.",
+    "id": 28
+  },
+  {
+    "tema": "Tema 7",
+    "block": "PLP, DLP y plasticidad sináptica",
+    "q": "Según Frey et al. (1988), ¿qué criterio bioquímico y temporal diferencia a la PLP inicial (PLP-I) de la PLP de larga duración (PLP-LD)?",
+    "opts": [
+      "La PLP-I requiere síntesis de proteínas durante los primeros 10 minutos, mientras que la PLP-LD es totalmente independiente de la traducción proteica.",
+      "La PLP-I depende únicamente del campo CA3 y es insensible al AP5, mientras que la PLP-LD ocurre solo en la amígdala lateral.",
+      "La PLP-I no requiere síntesis de proteínas, mientras que la PLP-LD dura más de unas pocas horas y requiere síntesis proteica durante la primera hora tras la inducción.",
+      "Si se aplican inhibidores de síntesis proteica una hora después de la estimulación, la PLP-LD desaparece inmediatamente."
+    ],
+    "ans": 2,
+    "exp": "La PLP-I no requiere síntesis proteica. La PLP-LD exige síntesis de proteínas durante la primera hora tras la inducción: si los inhibidores se aplican antes, durante o justo después, desaparece en unas horas; si se aplican 1 hora después, la PLP persiste.",
+    "id": 29
+  },
+  {
+    "tema": "Tema 7",
+    "block": "PLP, DLP y plasticidad sináptica",
+    "q": "En el mecanismo automantenido de la PKM-ζ durante la PLP-LD, ¿qué relación funcional mantienen Pin1, NSF y el inhibidor ZIP?",
+    "opts": [
+      "Pin1 bloquea en reposo la traducción del ARNm de PKM-ζ; tras la inducción, CaM-KII y luego PKM-ζ inactivan a Pin1, PKM-ζ actúa sobre NSF para trasladar AMPA y el inhibidor ZIP anula la PLP-LD.",
+      "Pin1 activa continuamente la síntesis de PKM-ζ; ZIP refuerza la unión de Pin1 con NSF y multiplica la duración de la PLP-LD.",
+      "NSF destruye el ARNm de PKM-ζ durante la PLP-I, mientras que la mutación dirigida del gen Pin1 elimina por completo tanto la PLP-I como la PLP-LD.",
+      "La perfusión directa de PKM-ζ en células de CA1 impide cualquier forma de potenciación si no se estimulan previamente los receptores NMDA."
+    ],
+    "ans": 0,
+    "exp": "Pin1 inhibe la traducción de PKM-ζ. Al entrar Ca2+, CaM-KII inactiva a Pin1 permitiendo sintetizar PKM-ζ, que actúa sobre NSF (tráfico de AMPA) y además sigue inactivando a Pin1 en un bucle positivo. ZIP inhibe PKM-ζ y anula la PLP-LD (Sacktor, 2011); mutantes de Pin1 muestran PLP-LD aumentada (Westmark et al., 2010).",
+    "id": 30
+  },
+  {
+    "tema": "Tema 7",
+    "block": "PLP, DLP y plasticidad sináptica",
+    "q": "En el estudio de Dudek y Bear (1992) sobre colaterales de Schaffer en CA1 con 900 pulsos entre 1 y 50 Hz, ¿qué frecuencias indujeron PLP y DLP respectivamente, y cuál es el mecanismo de expresión de la DLP asociativa?",
+    "opts": [
+      "Inferiores a 10 Hz indujeron PLP y superiores a 10 Hz indujeron DLP; ambas son insensibles al AP5.",
+      "Superiores a 10 Hz indujeron PLP e inferiores a 10 Hz indujeron DLP (ambas bloqueadas por AP5); la DLP asociativa implica la retirada de receptores AMPA en vesículas.",
+      "Solo 50 Hz indujo PLP y solo 1 Hz indujo DLP; la DLP depende exclusivamente de receptores muscarínicos.",
+      "Superiores a 10 Hz indujeron DLP mediante inserción de receptores AMPA y retirada de receptores NMDA."
+    ],
+    "ans": 1,
+    "exp": "Dudek y Bear (1992) mostraron que >10 Hz induce PLP y <10 Hz induce DLP en CA1, ambas bloqueadas por AP5 (dependientes de NMDA). La DLP asociativa ocurre con membrana hiperpolarizada o débilmente despolarizada y retira AMPA en vesículas (Carroll et al., 1999; Lüscher et al., 1999).",
+    "id": 31
+  },
+  {
+    "tema": "Tema 7",
+    "block": "PLP, DLP y plasticidad sináptica",
+    "q": "Aplicando la corrección de la errata de Carlson (2014, p. 478) sobre la hipótesis de Lisman (1989) y el respaldo posterior de Liu et al. (2004), ¿cómo explica el Ca2+ la inducción opuesta de PLP y DLP?",
+    "opts": [
+      "La estimulación intensa de alta frecuencia produce DLP con un aumento modesto de Ca2+, mientras que la baja frecuencia produce PLP con un aumento elevado y rápido.",
+      "Tanto la PLP como la DLP requieren exactamente la misma magnitud y duración de entrada de Ca2+ a través de un único subtipo homogéneo de receptor NMDA.",
+      "Liu et al. (2004) refutaron a Lisman demostrando que la DLP no utiliza receptores NMDA ni entrada de Ca2+.",
+      "La baja frecuencia que produce DLP genera un aumento modesto pero prolongado de Ca2+, mientras que la alta frecuencia que produce PLP provoca un aumento mucho mayor y rápido; además existen al menos dos subtipos de receptores NMDA con distintas subunidades (Liu et al., 2004)."
+    ],
+    "ans": 3,
+    "exp": "Errata oficial en Carlson (p. 478): el texto original decía erróneamente que la alta frecuencia producía DLP. Lo correcto es que la alta frecuencia produce PLP (aumento elevado y rápido de Ca2+) y la baja frecuencia produce DLP (aumento modesto y prolongado de Ca2+). Liu et al. (2004) hallaron al menos dos subtipos de NMDA específicos.",
+    "id": 32
+  },
+  {
+    "tema": "Tema 7",
+    "block": "PLP, DLP y plasticidad sináptica",
+    "q": "¿Qué caracteriza específicamente a la PLP inducida por las fibras musgosas en el campo CA3 del hipocampo frente a la PLP clásica de CA1?",
+    "opts": [
+      "En CA3 existen muy pocos receptores NMDA (Monaghan y Cotman, 1985), por lo que su PLP decae gradualmente en varias horas, es insensible al AP5 y no parece implicar alteraciones estructurales de las espinas dendríticas.",
+      "Es la forma de PLP más dependiente de receptores NMDA y del fármaco AP5 de todo el sistema hipocampal.",
+      "Produce una transformación inmediata y permanente de espinas delgadas en espinas en forma de hongo en menos de 10 minutos.",
+      "Se mantiene estable durante meses sin decaer jamás gracias a la sobreexpresión masiva de receptores NMDA en las fibras musgosas."
+    ],
+    "ans": 0,
+    "exp": "En la región de CA3 que recibe las fibras musgosas existen muy pocos receptores NMDA (Monaghan y Cotman, 1985): su PLP decae en varias horas (Staubli, Larson y Lynch, 1990), es insensible al AP5 y parece no conllevar cambios estructurales en las espinas (Reid et al., 2004).",
+    "id": 33
+  }
+];
+    const BLOCKS = ["Todos", "Introducción y dinámicas de memoria", "Sistemas de aprendizaje y memoria", "Neuroanatomía de la memoria no declarativa", "Memoria declarativa e hipocampo", "PLP, DLP y plasticidad sináptica"];
+    const EXAM_DURATION = 1800;
+
+    let currentBlock = 'Todos';
+    let reviewMistakesMode = false;
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let answers = {};
+    let timerRemaining = EXAM_DURATION;
+    let timerInterval = null;
+    let timerStarted = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnFinish = document.getElementById('btn-finish');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+    const elBtnTimer = document.getElementById('btn-timer');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      elBtnTimer.className = 'pill';
+      if (timerRemaining <= 0) {
+        elBtnTimer.classList.add('timer-done');
+        elBtnTimer.textContent = '⏱ 00:00 · Tiempo';
+        return;
+      }
+      if (timerInterval !== null) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)}`;
+        return;
+      }
+      if (timerStarted) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)} · Pausa`;
+      } else {
+        elBtnTimer.textContent = `⏱ ${formatTime(EXAM_DURATION)} · Iniciar`;
+      }
+    }
+
+    function pauseTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        updateTimerUI();
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRemaining = EXAM_DURATION;
+      timerStarted = false;
+      updateTimerUI();
+    }
+
+    elBtnTimer.onclick = () => {
+      if (timerRemaining <= 0) return;
+      if (timerInterval !== null) {
+        pauseTimer();
+      } else {
+        timerStarted = true;
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            if (timerRemaining === 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+            }
+            updateTimerUI();
+          }
+        }, 1000);
+        updateTimerUI();
+      }
+    };
+
+    function calcScore(list) {
+      const answered = list.filter(q => answers[q.id] !== undefined);
+      const correct = answered.filter(q => answers[q.id] === q.ans).length;
+      const wrong = answered.length - correct;
+      const unanswered = list.length - answered.length;
+      const net = correct - wrong / 3;
+      const grade = list.length ? Math.max(0, (net / list.length) * 10) : 0;
+      return { answered, correct, wrong, unanswered, net, grade };
+    }
+
+    function getMistakes() {
+      return QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.ans);
+    }
+
+    function updateStats() {
+      const targetList = reviewMistakesMode ? deck : (currentBlock === 'Todos' ? QUESTIONS : QUESTIONS.filter(q => q.block === currentBlock));
+      const { answered, correct, grade } = calcScore(targetList);
+      elScore.textContent = `Aciertos: ${correct}/${answered.length} · Nota: ${grade.toFixed(2)}/10`;
+
+      const mistakes = getMistakes();
+      if (mistakes.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar fallos (${mistakes.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      BLOCKS.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const chosen = answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const letters = ['a', 'b', 'c', 'd'];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      const label = q.tema && q.block !== q.tema ? `${q.tema} · ${q.block}` : q.block;
+      meta.innerHTML = `<span>Bloque: <strong>${label}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+        let cls = 'opt-btn';
+        if (isAnswered) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        btn.className = cls;
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'opt-letter';
+        letterSpan.textContent = `${letters[i]})`;
+        const textSpan = document.createElement('span');
+        textSpan.textContent = optText;
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+        btn.onclick = () => {
+          answers[q.id] = i;
+          render();
+        };
+        optsWrap.appendChild(btn);
+      });
+      card.appendChild(optsWrap);
+
+      if (isAnswered) {
+        const ok = chosen === q.ans;
+        const fb = document.createElement('div');
+        fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+        const strong = document.createElement('strong');
+        strong.textContent = ok ? 'Correcta.' : `Incorrecta (era la ${letters[q.ans]}).`;
+        fb.appendChild(strong);
+        fb.appendChild(document.createTextNode(' ' + q.exp));
+        card.appendChild(fb);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      pauseTimer();
+      const { answered, correct, wrong, unanswered, net, grade } = calcScore(deck);
+      const mistakesInDeck = answered.filter(q => answers[q.id] !== q.ans);
+      const elapsedSec = EXAM_DURATION - timerRemaining;
+      const elapsedLine = timerStarted
+        ? `<p style="font-size:0.88rem;color:#1b4965;margin-bottom:0.85rem;"><strong>Tiempo empleado:</strong> ${formatTime(elapsedSec)} de 30:00</p>`
+        : '';
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+            <strong style="font-size:1.08rem;">Resultado (${reviewMistakesMode ? 'Repaso de fallos' : currentBlock})</strong>
+            <span class="score-pill" style="font-size:1.05rem;font-weight:600;">Nota: ${grade.toFixed(2)} / 10</span>
+          </div>
+          <p style="font-size:0.93rem;color:#444;margin-bottom:0.45rem;">
+            <strong>Aciertos:</strong> ${correct} (+1) &nbsp;|&nbsp;
+            <strong>Fallos:</strong> ${wrong} (-1/3) &nbsp;|&nbsp;
+            <strong>Sin responder:</strong> ${unanswered} (0)
+          </p>
+          <p style="font-size:0.88rem;color:#666;margin-bottom:${timerStarted ? '0.45rem' : '1rem'};">
+            Puntuación neta: ${net.toFixed(2)} de ${deck.length} preguntas (${correct} − ${wrong}/3). Nota proporcional sobre 10.
+          </p>
+          ${elapsedLine}
+          <div class="pill-group">
+            ${mistakesInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${mistakesInDeck.length} fallo(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = mistakesInDeck;
+          mistakesInDeck.forEach(q => delete answers[q.id]);
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnFinish.onclick = () => { renderSummary(); };
+    elBtnMistakes.onclick = () => {
+      const m = getMistakes();
+      if (!m.length) return;
+      reviewMistakesMode = true;
+      deck = [...m];
+      m.forEach(q => delete answers[q.id]);
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      answers = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      resetTimer();
+      render();
+    };
+
+    updateTimerUI();
+    render();
+  </script>
+</body>
+</html>

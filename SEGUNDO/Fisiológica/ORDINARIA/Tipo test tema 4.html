@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipo test Tema 4 — Comportamiento motor — Fisiológica | PSICOLOGIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../src/style.css?v=2" />
+  <style>
+    .quiz-shell {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .quiz-header {
+      margin-bottom: 1.25rem;
+    }
+    .quiz-header h1 {
+      font-size: 1.75rem;
+      margin: 0.4rem 0 0.25rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 0.85rem;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: #fff;
+      color: #444;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .pill:hover {
+      border-color: #1b4965;
+      color: #1b4965;
+    }
+    .pill.active {
+      background: #1b4965;
+      border-color: #1b4965;
+      color: #fff;
+      font-weight: 500;
+    }
+    .score-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      background: #f0f6fa;
+      color: #1b4965;
+      border: 1px solid #cfe0ec;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e9eef2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #1b4965;
+      transition: width 0.2s ease;
+    }
+    .q-card {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #666;
+      margin-bottom: 0.6rem;
+    }
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.13);
+      background: #fcfbfa;
+      color: #222;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      font-family: inherit;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: #1b4965;
+      background: #f4f9fc;
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-btn.correct {
+      border-color: #1e7e34;
+      background: #edf7ef;
+      color: #155724;
+      font-weight: 500;
+    }
+    .opt-btn.wrong {
+      border-color: #c82333;
+      background: #fdf0f1;
+      color: #721c24;
+    }
+    .opt-btn.dimmed {
+      opacity: 0.6;
+    }
+    .opt-letter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .feedback {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      border: 1px solid;
+    }
+    .feedback.ok {
+      background: #edf7ef;
+      border-color: #b7dfb9;
+      color: #155724;
+    }
+    .feedback.ko {
+      background: #fdf0f1;
+      border-color: #f1b8be;
+      color: #721c24;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #1b4965;
+      color: #fff;
+      border: 1px solid #1b4965;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .btn-warn {
+      background: #fff8e7;
+      color: #8a5a00;
+      border: 1px solid #d99b26;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .pill.timer-running {
+      background: #f0f6fa;
+      border-color: #1b4965;
+      color: #1b4965;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-warn {
+      background: #fff8e7;
+      border-color: #d99b26;
+      color: #8a5a00;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+    }
+    .pill.timer-done {
+      background: #fdf0f1;
+      border-color: #c82333;
+      color: #721c24;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-shell">
+    <a href="index.html" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      Volver a ORDINARIA
+    </a>
+
+    <header class="quiz-header">
+      <h1>Tipo test Tema 4 — Comportamiento motor</h1>
+      <p class="subtitle">33 preguntas tipo examen · 30 min (4 alternativas · acierto +1 · fallo resta 1/3 proporcional)</p>
+    </header>
+
+    <div class="toolbar">
+      <div id="filters" class="pill-group"></div>
+      <div class="pill-group" style="align-items:center;">
+        <span id="score-badge" class="score-pill">Aciertos: 0/0 · Nota: 0.00/10</span>
+        <button id="btn-timer" type="button" class="pill" title="Iniciar o pausar temporizador de 30 minutos">⏱ 30:00 · Iniciar</button>
+        <button id="btn-shuffle" type="button" class="pill">Barajar</button>
+        <button id="btn-reset" type="button" class="pill">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="stage"></div>
+
+    <div class="nav-bar">
+      <button id="btn-prev" type="button" class="pill">← Anterior</button>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 33</span>
+      <div class="pill-group">
+        <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar fallos (0)</button>
+        <button id="btn-finish" type="button" class="pill">Finalizar</button>
+        <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "tema": "Tema 4",
+    "block": "Músculos y unión neuromuscular",
+    "q": "Respecto a la precisión terminológica y la mecánica de los músculos esqueléticos en la flexión del codo, ¿cuál de las siguientes afirmaciones es correcta?",
+    "opts": [
+      "El músculo tríceps braquial se flexiona para oponerse a la acción del bíceps braquial, actuando como músculo sinergista.",
+      "Los músculos solo se contraen o relajan, mientras que las articulaciones se flexionan o extienden; el bíceps braquial actúa como agonista y el braquial anterior como sinergista en la flexión del codo.",
+      "El músculo cardíaco depende exclusivamente del sistema nervioso somático para generar su contracción rítmica y flexionar las paredes del miocardio.",
+      "El músculo braquial anterior actúa como antagonista principal de la flexión del codo, siendo el sartorio el músculo esquelético más pequeño del cuerpo humano."
+    ],
+    "ans": 1,
+    "exp": "Los músculos únicamente se contraen (acortan) o se relajan (alargan); son las articulaciones las que se flexionan o extienden. En la flexión del codo, el bíceps braquial es agonista, el tríceps braquial es antagonista y el braquial anterior (junto al coracobraquial) es sinergista.",
+    "id": 1
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Músculos y unión neuromuscular",
+    "q": "En el sarcómero de una fibra muscular esquelética, ¿qué mecanismo molecular produce directamente el acortamiento de la fibra durante la contracción?",
+    "opts": [
+      "La salida pasiva de iones calcio (Ca²⁺) del citoplasma permite que los filamentos de actina se disuelvan temporalmente sobre los de miosina.",
+      "La síntesis de ATP a partir de ADP permite que los filamentos de miosina se estiren y separen las estrías transversales.",
+      "El aumento intracelular de Ca²⁺ actúa como cofactor para hidrolizar ATP en ADP, permitiendo que los puentes cruzados de miosina se unan a la actina y se doblen en movimiento de remo.",
+      "La entrada de potasio (K⁺) despolariza las miofibrillas y provoca que los puentes cruzados de actina empujen a los filamentos finos de miosina."
+    ],
+    "ans": 2,
+    "exp": "Al aumentar el Ca²⁺ intracelular, este actúa como cofactor para hidrolizar ATP en ADP; los puentes cruzados de los filamentos gruesos de miosina se unen a los filamentos finos de actina, se doblan (movimiento de remo/trinquete), se desprenden y vuelven a unirse más abajo, deslizando los filamentos y acortando la fibra.",
+    "id": 2
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Músculos y unión neuromuscular",
+    "q": "Si un peso cae súbitamente sobre la mano de un sujeto que sostiene el brazo en posición horizontal, ¿cómo responden los receptores sensitivos musculotendinosos según el modelo clásico descrito en los apuntes?",
+    "opts": [
+      "El aferente MS1 mantiene una descarga nula, el MS2 no responde al cambio rápido y el órgano tendinoso de Golgi (OTG) disminuye su frecuencia.",
+      "El aferente MS2 detecta la tensión en el tendón y el OTG envía información sobre el estiramiento lento y pasivo de las fibras intrafusales.",
+      "Solo el órgano tendinoso de Golgi, dispuesto en paralelo con las fibras extrafusales, detecta la nueva longitud del músculo mientras los husos permanecen silenciosos.",
+      "El aferente MS1 aumenta brevemente su disparo hasta recuperar la posición, el MS2 emite una ráfaga breve e intensa por el cambio rápido y el OTG incrementa su frecuencia en proporción a la tensión soportada."
+    ],
+    "ans": 3,
+    "exp": "El huso muscular está en paralelo y codifica longitud (MS1: alargamiento lento; MS2: cambios rápidos), mientras que el OTG está en serie en los tendones y codifica tensión. Ante una caída súbita de peso, MS1 dispara brevemente, MS2 dispara una ráfaga intensa y el OTG aumenta su disparo proporcionalmente a la fuerza.",
+    "id": 3
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Músculos y unión neuromuscular",
+    "q": "De acuerdo con la definición anatómica y funcional corregida (errata de la p. 272 de Carlson, 2014), ¿cómo está constituida una unidad motora y qué relación guarda con la precisión del movimiento?",
+    "opts": [
+      "Está formada por una motoneurona alfa (α) y todas las fibras musculares intrafusales que inerva; en los músculos de los dedos cada α inerva cientos de fibras.",
+      "Está formada por una motoneurona gamma (γ) y todas las fibras musculares extrafusales que inerva; la fuerza de una fibra individual es gradual.",
+      "Está formada por una interneurona medular y las fibras intrafusales del huso; a nivel de músculo completo rige la ley del todo o nada.",
+      "Está formada por una motoneurona alfa (α) y todas las fibras musculares extrafusales que inerva; en músculos precisos (dedos, ojos) inerva muy pocas fibras (de menos de 1 a 10)."
+    ],
+    "ans": 3,
+    "exp": "La errata oficial de Carlson p. 272 corrige «intrafusales» por extrafusales: la unidad motora es una motoneurona α y todas las fibras musculares extrafusales que inerva. La fibra individual sigue la ley del todo o nada, mientras que la fuerza del músculo completo es gradual; en dedos u ojos la relación de inervación es baja (<1 a 10).",
+    "id": 4
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Músculos y unión neuromuscular",
+    "q": "En la sinapsis neuromuscular, ¿cuál es la secuencia correcta que explica cómo una sucesión rápida de potenciales de acción produce una contracción muscular mantenida?",
+    "opts": [
+      "Liberación de ACh → unión a receptores nicotínicos en la placa motora → potencial de placa motora → entrada de Ca²⁺ → contracción; los efectos físicos duran más que el PA y se solapan.",
+      "Liberación de glicina → unión a receptores muscarínicos → salida de Ca²⁺ → contracción; cada PA dura más que el efecto mecánico de la fibra.",
+      "Liberación de ACh → unión a receptores D1 en la placa motora → hiperpolarización de la fibra → relajación mantenida por bombeo pasivo de Ca²⁺.",
+      "Liberación de glutamato → activación de motoneuronas γ → potencial de placa motora gradual que solo contrae la fibra si hay sumación espacial de varias motoneuronas."
+    ],
+    "ans": 0,
+    "exp": "La unión neuromuscular es una sinapsis colinérgica con receptores nicotínicos cuyo potencial de placa motora siempre activa la fibra. Como la contracción física (y la extracción activa de Ca²⁺) dura bastante más que el PA, una descarga rápida solapa las contracciones y produce una contracción mantenida.",
+    "id": 5
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Músculos y unión neuromuscular",
+    "q": "¿Qué par relaciona correctamente dos alteraciones POSTSINÁPTICAS de la unión neuromuscular con su mecanismo fisiopatológico?",
+    "opts": [
+      "Toxina botulínica (destrucción autoinmune de receptores nicotínicos) y ELA (mutación del gen de la distrofina).",
+      "Miastenia gravis (destrucción autoinmune de receptores nicotínicos de ACh) y curare (antagonista competitivo de los receptores nicotínicos de ACh).",
+      "Distrofia muscular de Duchenne (bloqueo de la liberación presináptica de ACh) y miastenia gravis (degeneración de motoneuronas α).",
+      "Curare (microrroturas fibrilares por ejercicio intenso) y distrofia muscular de Duchenne (inhibición selectiva de las neuronas sensoriales oculares)."
+    ],
+    "ans": 1,
+    "exp": "Tanto la miastenia gravis (autoinmune, destruye receptores nicotínicos) como el curare (veneno antagonista competitivo de receptores nicotínicos) son fallos postsinápticos a nivel de receptor. La distrofia de Duchenne es postsináptica en la fibra (distrofina, cromosoma X), mientras que ELA y toxina botulínica son presinápticas.",
+    "id": 6
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Músculos y unión neuromuscular",
+    "q": "Respecto a los trastornos PRESINÁPTICOS de la unión neuromuscular y el manejo de la espasticidad, ¿qué opción es correcta?",
+    "opts": [
+      "La ELA afecta selectivamente a los receptores nicotínicos y a las motoneuronas de los movimientos oculares, preservando las motoneuronas α espinales.",
+      "La toxina botulínica aumenta masivamente la liberación de ACh en la terminal motora, provocando espasticidad irreversible.",
+      "El baclofeno es un antagonista nicotínico que destruye las terminales axónicas motoras en las paraplejías.",
+      "La toxina botulínica (Clostridium botulinum) impide la liberación presináptica de ACh (usándose en dosis controladas para tics, distonías, estrabismo o espasticidad), y la bomba de baclofeno inhibe sinapsis previas sobre la motoneurona."
+    ],
+    "ans": 3,
+    "exp": "La ELA y la toxina botulínica son presinápticas: la ELA degenera motoneuronas α (preservando sensoriales y oculares) y la toxina botulínica bloquea la liberación de ACh. Como terapia reversible frente a la espasticidad se emplea la bomba subcutánea de baclofeno, que inhibe sinapsis previas sobre la motoneurona.",
+    "id": 7
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Reflejos medulares",
+    "q": "¿Qué caracteriza al reflejo miotático (o de estiramiento) frente al resto de reflejos medulares?",
+    "opts": [
+      "Es el único reflejo medular monosináptico conocido: la fibra aferente del huso muscular hace una sola sinapsis excitadora con la motoneurona α del mismo músculo (latencia ~50 ms en el rotuliano).",
+      "Es un reflejo polisináptico mediado por interneuronas glicinérgicas que relajan el músculo gastrocnemio al inclinarnos hacia delante.",
+      "Se origina en terminaciones nerviosas libres del tendón y su latencia requiere siempre la intervención previa de la corteza motora primaria.",
+      "Inhibe la contracción de las fibras extrafusales del mismo músculo estirado para proteger el tendón frente a una sobrecarga súbita."
+    ],
+    "ans": 0,
+    "exp": "El reflejo miotático es el único reflejo monosináptico conocido: una sinapsis excitadora directa entre la neurona sensitiva del huso y la motoneurona α del mismo músculo, con una latencia muy breve (~50 ms en el reflejo rotuliano). Controla la postura (gastrocnemio), el tono y la compensación de cargas.",
+    "id": 8
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Reflejos medulares",
+    "q": "Durante un movimiento voluntario en el que el encéfalo coactiva las motoneuronas α y γ, ¿qué ocurre si la extremidad encuentra una resistencia inesperada?",
+    "opts": [
+      "Las fibras extrafusales e intrafusales se acortan al mismo ritmo y el huso muscular reduce completamente su disparo.",
+      "Las fibras intrafusales se alargan menos que las extrafusales, inhibiendo al reflejo miotático para evitar que el músculo ejerza más fuerza.",
+      "Las fibras intrafusales se acortan más que las extrafusales, estirando la región central del huso y disparando el reflejo miotático para reforzar la contracción.",
+      "Se desactiva el tono muscular basal porque el sistema motor γ solo funciona durante el reposo absoluto."
+    ],
+    "ans": 2,
+    "exp": "Si hay poca resistencia, fibras extrafusales e intrafusales se acortan al mismo ritmo y el huso casi no dispara. Si hay resistencia, las intrafusales se acortan más que las extrafusales, estirando la región central del huso, lo que activa el reflejo miotático y refuerza la contracción.",
+    "id": 9
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Reflejos medulares",
+    "q": "En el reflejo inhibitorio tendinoso iniciado en el órgano tendinoso de Golgi (OTG), ¿qué neurotransmisor y qué circuito participan para proteger tendones y huesos?",
+    "opts": [
+      "Es monosináptico y libera acetilcolina directamente sobre las fibras intrafusales.",
+      "Es polisináptico: las fibras aferentes menos sensibles sinaptan con interneuronas inhibidoras medulares que liberan glicina sobre la motoneurona α del mismo músculo.",
+      "Es polisináptico y utiliza glutamato para activar simultáneamente a las motoneuronas α agonistas y antagonistas.",
+      "Es monosináptico y depende de las células de Purkinje para generar potenciales postsinápticos excitadores en el músculo."
+    ],
+    "ans": 1,
+    "exp": "El reflejo inhibitorio tendinoso del OTG es polisináptico: sus fibras menos sensibles activan interneuronas inhibidoras medulares que liberan glicina sobre la motoneurona α del mismo músculo (generando PPSI), reduciendo la tensión excesiva para evitar desgarros.",
+    "id": 10
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Reflejos medulares",
+    "q": "En un gato con rigidez de descerebración, ¿por qué se produce el «reflejo de navaja en resorte» al flexionar a la fuerza una pata rígida extendida?",
+    "opts": [
+      "Porque la sección del tronco elimina la formación reticular caudal y activa de forma permanente el reflejo de retirada nociceptivo.",
+      "Porque el exceso de dopamina en la sustancia negra bloquea los receptores nicotínicos de la placa motora.",
+      "Porque al dejar sin inhibición superior a la formación reticular caudal excitadora hay gran tono extensor, pero al forzar la flexión se activa bruscamente el reflejo inhibidor del OTG y la pata cede de golpe.",
+      "Porque el reflejo de retirada, a diferencia de los demás reflejos medulares, no puede ser inhibido ni regulado por la corteza cerebral."
+    ],
+    "ans": 2,
+    "exp": "La rigidez de descerebración ocurre al eliminar la inhibición reticular superior, dejando sin contrapeso la formación reticular caudal excitadora (facilita el sistema γ y los extensores). Al forzar la flexión, el OTG se activa bruscamente e inhibe al músculo extensor, cediendo súbitamente como una navaja en resorte.",
+    "id": 11
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Vías motoras descendentes",
+    "q": "Señale la afirmación correcta sobre el recorrido y la función de la vía corticoespinal lateral (incluyendo la corrección de la errata de la p. 281 de Carlson):",
+    "opts": [
+      "Nace en los núcleos vestibulares, forma las pirámides en el mesencéfalo y sus fibras descienden de forma ipsilateral para controlar la postura del tronco.",
+      "Pertenece al grupo ventromedial y su lesión produce siempre una parálisis flácida total de los músculos de la cara y de la lengua.",
+      "Nace en el núcleo rojo mesencefálico, cruza la línea media en la médula lumbar y controla exclusivamente la musculatura axial y la deambulación.",
+      "Nace mayoritariamente en la corteza motora primaria (células de Betz) y la ZMS, forma las pirámides bulbares y en la zona caudal del bulbo la mayoría de las fibras decusan (no «se decusan») para controlar músculos distales."
+    ],
+    "ans": 3,
+    "exp": "La vía corticoespinal lateral nace en M1 (células de Betz) y ZMS, desciende por pedúnculos cerebrales y pirámides bulbares, decusa (sin el pronombre «se», errata p. 281) en el bulbo caudal y termina contralateralmente para controlar movimientos finos de músculos distales (dedos, manos, pies).",
+    "id": 12
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Vías motoras descendentes",
+    "q": "¿Cuál es la diferencia anatómica y funcional principal entre la vía corticobulbar y la vía rubroespinal dentro del grupo lateral?",
+    "opts": [
+      "La vía corticobulbar termina en los pares craneales V, VII, IX, X, XI y XII (cara, cuello, lengua, habla y parte de extraoculares); la rubroespinal nace en el núcleo rojo mesencefálico y controla antebrazos, manos (no dedos), piernas y pies.",
+      "La vía corticobulbar nace en el núcleo rojo y controla la deambulación; la rubroespinal termina en los pares craneales motores del bulbo raquídeo.",
+      "La vía rubroespinal controla el agarre independiente de cada dedo mediante sinapsis monosinápticas; la corticobulbar regula exclusivamente la postura axial.",
+      "Ambas pertenecen al grupo ventromedial y terminan bilateralmente en la porción ventromedial de la sustancia gris medular."
+    ],
+    "ans": 0,
+    "exp": "Ambas son del grupo lateral: la corticobulbar inerva los núcleos motores de los pares craneales V, VII, IX, X, XI y XII; la rubroespinal se origina en el núcleo rojo (mesencéfalo) y controla contralateralmente antebrazos, manos (no dedos), parte inferior de piernas y pies.",
+    "id": 13
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Vías motoras descendentes",
+    "q": "¿Qué distingue correctamente a la vía corticoespinal ventral respecto a la vía corticoespinal lateral?",
+    "opts": [
+      "Pertenece al grupo lateral, decusa en las pirámides bulbares y se representa en líneas azules claras en la figura 8.11 de Carlson.",
+      "Nace en los colículos superiores y coordina exclusivamente el movimiento de los dedos con la mirada.",
+      "Se origina en el núcleo vestibular lateral y controla la flexión rápida e independiente de los dedos.",
+      "Se origina en las regiones superiores de la pierna y el tronco de M1, pertenece al grupo ventromedial (líneas azules oscuras en la Fig. 8.11 corregida) y desciende ipsilateralmente antes de proyectar bilateralmente sobre tronco y parte superior de las piernas."
+    ],
+    "ans": 3,
+    "exp": "Aunque forma parte del sistema corticoespinal, la vía ventral pertenece funcional y anatómicamente al grupo ventromedial (errata Fig. 8.11: líneas azules oscuras, no claras). Desciende ipsilateralmente y en la médula se divide bilateralmente para controlar tronco y parte superior de las piernas.",
+    "id": 14
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Vías motoras descendentes",
+    "q": "Respecto a las vías reticuloespinales (con la errata oficial de la Fig. 8.12 de Carlson corregida), ¿qué par origen–función es correcto?",
+    "opts": [
+      "La vía reticuloespinal lateral nace en la formación reticular medular y controla extensores; la medial nace en la corteza premotora y controla flexores.",
+      "La vía reticuloespinal lateral nace en la formación reticular pontina y controla la postura de la cabeza; la medial nace en la formación reticular bulbar y controla la lengua.",
+      "Ambas vías nacen en los colículos superiores y únicamente regulan movimientos finos de manipulación con los dedos.",
+      "La vía reticuloespinal lateral nace en la formación reticular bulbar (flexores de las piernas) y la vía reticuloespinal medial nace en la formación reticular pontina (extensores de las piernas)."
+    ],
+    "ans": 3,
+    "exp": "Errata oficial Fig. 8.12: «medular» se corrige por bulbar. La vía reticuloespinal lateral se origina en la formación reticular bulbar (músculos flexores de las piernas) y la medial en la formación reticular pontina (extensores). Si predomina la medial sobre la lateral, aparece rigidez o espasticidad.",
+    "id": 15
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Vías motoras descendentes",
+    "q": "Si al escuchar un ruido intenso a nuestra derecha giramos automáticamente la cabeza y el tronco en coordinación con los ojos mientras mantenemos el equilibrio corporal, ¿qué dos vías del grupo ventromedial son especialmente relevantes?",
+    "opts": [
+      "Vía tectoespinal (desde los colículos superiores) y vía vestibuloespinal (desde los núcleos vestibulares).",
+      "Vía rubroespinal (desde el núcleo rojo) y vía corticobulbar (pares craneales V y VII).",
+      "Vía corticoespinal lateral (células de Betz) y vía hiperdirecta (pre-ZMS al núcleo subtalámico).",
+      "Vía corticoespinal lateral y vía olivocerebelosa (fibras trepadoras)."
+    ],
+    "ans": 0,
+    "exp": "La vía tectoespinal nace en los colículos superiores del téctum y coordina la orientación de cabeza y tronco con los movimientos oculares ante estímulos visuales o auditivos. La vía vestibuloespinal nace en los núcleos vestibulares y mantiene el equilibrio y la postura del tronco y las piernas.",
+    "id": 16
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Corteza cerebral y control motor",
+    "q": "En relación con la corteza motora primaria (M1), ¿cuál de los siguientes hallazgos es coherente con los estudios de Penfield y Rasmussen (1950) y de Graziano y Aflalo (2007)?",
+    "opts": [
+      "Se sitúa caudal al surco central y la extensión cortical de cada parte del cuerpo es estrictamente proporcional al tamaño físico de sus músculos.",
+      "Se ubica en la circunvolución precentral (anterior/rostral al surco central), su somatotopía refleja la precisión motora y codifica movimientos coordinados (la estimulación prolongada evoca categorías completas de acciones).",
+      "Codifica únicamente músculos aislados: la estimulación eléctrica prolongada produce solo contracciones simples y breves de una sola fibra extrafusal.",
+      "Su lesión provoca incapacidad exclusiva para imitar gestos con ambas manos sin afectar la fuerza ni la precisión contralateral."
+    ],
+    "ans": 1,
+    "exp": "M1 está en la circunvolución precentral (anterior/rostral al surco central). El homúnculo motor refleja la precisión del movimiento (manos, habla). Graziano y Aflalo (2007) demostraron que M1 codifica movimientos y no músculos aislados: la estimulación breve produce gestos simples y la prolongada evoca acciones complejas completas.",
+    "id": 17
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Corteza cerebral y control motor",
+    "q": "Atendiendo a las correcciones terminológicas y anatómicas oficiales sobre Carlson (2014, pp. 279 y 287), ¿cuál es la denominación y ubicación correctas de las regiones de la corteza asociativa motora?",
+    "opts": [
+      "Zona motora complementaria, zona motora precomplementaria y corteza premotora, situadas en posición superior a la corteza motora primaria.",
+      "Zona motora suplementaria (ZMS), zona motora presuplementaria (pre-ZMS) y corteza premotora, situadas en posición posterior/caudal al surco central.",
+      "Zona motora suplementaria (ZMS), zona motora presuplementaria (pre-ZMS) y corteza premotora, situadas en posición anterior/rostral a la corteza motora primaria.",
+      "Zona motora complementaria y corteza parietal posterior, situadas en posición inferior/ventral a la corteza motora primaria."
+    ],
+    "ans": 2,
+    "exp": "Dos erratas oficiales de traducción en Carlson (pp. 279 y 287): se corrige «complementaria/precomplementaria» por suplementaria (ZMS) y presuplementaria (pre-ZMS), y «superior» a M1 por anterior/rostral a la corteza motora primaria.",
+    "id": 18
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Corteza cerebral y control motor",
+    "q": "¿Qué demuestran conjuntamente los registros unicelulares en monos (Mushiake et al.; Shima y Tanji) y el experimento con EMT de Gerloff et al. (1997) sobre la zona motora suplementaria (ZMS)?",
+    "opts": [
+      "La ZMS planifica y controla secuencias memorizadas de movimientos (con antelación: al interrumpirla con EMT la secuencia de piano se detiene ~1 s después, no al instante) y permite la transferencia intermanual.",
+      "La ZMS solo se activa durante respuestas guiadas por pistas visuales externas arbitrarias y nunca al imaginar una secuencia motora.",
+      "La inactivación de la ZMS con muscimol impide cualquier movimiento simple aislado, pero deja intactas las secuencias complejas aprendidas.",
+      "Al aplicar EMT sobre la ZMS durante una secuencia de 16 teclas, el sujeto se detiene instantáneamente porque la ejecución inmediata recae en la ZMS y no en M1."
+    ],
+    "ans": 0,
+    "exp": "Los registros unicelulares (errata corregida frente a «una sola unidad») muestran neuronas de la ZMS activas en secuencias memorizadas y transiciones específicas. Con muscimol fallan las secuencias pero no los movimientos simples. Con EMT (Gerloff et al., 1997) la detención ocurre tras ~1 s, indicando que la ZMS planifica elementos futuros mientras M1 ejecuta los inmediatos.",
+    "id": 19
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Corteza cerebral y control motor",
+    "q": "Según los estudios de Lau et al. (2004), Sirigu et al. (2004) y Soon et al. (2008), ¿cuál es la secuencia temporal de activación implicada en la toma de decisión e intención de un movimiento espontáneo?",
+    "opts": [
+      "M1 → ZMS/pre-ZMS → corteza parietal posterior → corteza frontopolar.",
+      "Corteza parietal posterior → corteza premotora → corteza frontopolar → núcleo rojo.",
+      "Corteza premotora → corteza frontopolar (2–3 s antes) → M1 (10 s antes).",
+      "Corteza frontopolar (hasta ~10 s antes) → corteza parietal posterior → pre-ZMS/ZMS (2–3 s antes en RMf) → corteza motora primaria (M1)."
+    ],
+    "ans": 3,
+    "exp": "En Soon et al. (2008) la actividad de la corteza frontopolar predice la decisión hasta 10 s antes; la cascada temporal es: corteza frontopolar → corteza parietal posterior (consciencia de la intención previa, Sirigu) → pre-ZMS/ZMS (2–3 s antes, Lau et al., 2004) → M1.",
+    "id": 20
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Corteza cerebral y control motor",
+    "q": "¿Qué par relaciona adecuadamente a la corteza premotora y al sistema de neuronas espejo con sus propiedades funcionales?",
+    "opts": [
+      "Corteza premotora: movimientos espontáneos sin pistas externas; neuronas espejo: localizadas exclusivamente en la corteza motora primaria (M1) y activas solo al ejecutar una acción.",
+      "Corteza premotora: planificación de movimientos guiados por estímulos externos arbitrarios (p. ej., color de un semáforo); neuronas espejo (F5 / premotora ventral y parietal inferior): responden al ejecutar, observar, imitar e incluso oír acciones familiares, moduladas por la competencia motora y la intención.",
+      "Corteza premotora: transferencia intermanual de secuencias memorizadas; neuronas espejo: insensibles al sonido de las acciones y a la experiencia motora previa del observador.",
+      "Corteza premotora: solo responde a pistas espaciales no arbitrarias; neuronas espejo: solo se activan cuando pianistas ven vídeos con sonido, nunca en vídeos mudos."
+    ],
+    "ans": 1,
+    "exp": "La corteza premotora (lateral, rostral a M1) media movimientos guiados por estímulos externos arbitrarios. Las neuronas espejo (F5 en mono; premotora ventral y lóbulo parietal inferior en humanos) responden al ejecutar, observar, imitar y ante sonidos de acciones (Kohler) o vídeos sin sonido en pianistas (Haslinger), dependiendo de la competencia motora (Calvo-Merino) y del contexto/intención (Iacoboni).",
+    "id": 21
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Corteza cerebral y control motor",
+    "q": "Durante la interacción visomotora con un objeto (corriente dorsal), si en un «ensayo perturbado» el objeto gira bruscamente mientras el brazo se aproxima y aplicamos EMT para bloquear la corrección de la postura de mano y dedos, ¿qué región parietal hemos interrumpido?",
+    "opts": [
+      "La región de alcance parietal (RAP), situada en la corteza parietal posterior medial.",
+      "La corteza frontopolar, encargada del agarre fino de precisión.",
+      "La parte anterior del surco intraparietal (SIPa), en la corteza parietal posterior.",
+      "El área motora presuplementaria (pre-ZMS), en la superficie medial del lóbulo frontal."
+    ],
+    "ans": 2,
+    "exp": "En la corriente dorsal, el alcance depende de la RAP (corteza parietal posterior medial), mientras que el agarre (conformación de mano y dedos) depende del surco intraparietal anterior (SIPa). En el estudio de Tunik, Frey y Grafton (2005), interrumpir la SIPa con EMT impide corregir la postura de agarre ante una rotación brusca del objeto.",
+    "id": 22
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Ganglios de la base",
+    "q": "En el bucle cortico-estriado-pálido-talámico-cortical de los ganglios de la base, ¿qué efecto ejerce la dopamina procedente de la sustancia negra sobre el neoestriado (caudado y putamen)?",
+    "opts": [
+      "Ejerce un efecto excitador sobre los receptores D1 (vía directa) y un efecto inhibidor sobre los receptores D2 (vía indirecta), de modo que por ambas vías termina facilitando el movimiento.",
+      "Ejerce un efecto inhibidor sobre los receptores D1 (vía directa) y un efecto excitador sobre los receptores D2 (vía indirecta), bloqueando el movimiento voluntario.",
+      "Actúa únicamente a través de neuronas glutamatérgicas del globo pálido externo (GPe) hacia el tálamo VA/VL.",
+      "Inhibe directamente la vía hiperdirecta en el núcleo subtalámico mediante receptores nicotínicos."
+    ],
+    "ans": 0,
+    "exp": "La dopamina nigroestriada excita las neuronas estriatales con receptores D1 (vía directa) e inhibe las que poseen receptores D2 (vía indirecta). Dado que la vía directa facilita el movimiento y la indirecta lo frena, inhibir el freno (D2) y activar el acelerador (D1) hacen que la dopamina facilite el movimiento por ambas vías.",
+    "id": 23
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Ganglios de la base",
+    "q": "¿Cuál de las siguientes secuencias describe correctamente la vía HIPERDIRECTA de los ganglios de la base y su efecto neto?",
+    "opts": [
+      "Corteza → Estriado (D1) (–) → GPi (–) → Tálamo VA/VL (+) → Corteza; efecto neto excitador (2 inhibiciones).",
+      "Corteza → Estriado (D2) (–) → GPe (–) → NST (+) → GPi (–) → Tálamo VA/VL (+) → Corteza; efecto neto inhibidor (3 inhibiciones).",
+      "Pre-ZMS (+) → Núcleo subtalámico (+) → GPi (–) → Tálamo VA/VL (+) → Corteza motora; inhibición rápida (1 inhibición) que elude el estriado para detener de inmediato un movimiento.",
+      "GPi (–) → Pre-ZMS (+) → Caudado/Putamen (D2) (–) → Tálamo VA/VL (+); efecto neto excitador para iniciar secuencias aprendidas."
+    ],
+    "ans": 2,
+    "exp": "La vía hiperdirecta parte de la pre-ZMS directamente al núcleo subtalámico (+), elude el estriado, excita al GPi (+) y este inhibe al tálamo VA/VL (–). Al tener solo 1 inhibición, su efecto neto es una inhibición rápida para detener inmediatamente una acción ya iniciada.",
+    "id": 24
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Ganglios de la base",
+    "q": "¿Qué conjunto de datos clínicos, fisiopatológicos y terapéuticos corresponde a la enfermedad de Parkinson?",
+    "opts": [
+      "Herencia autosómica dominante (cromosoma 4), degeneración del caudado/putamen hacia el GPe, corea y ausencia de tratamiento curativo.",
+      "Degeneración dopaminérgica de la sustancia negra (vía nigroestriada), pérdida de facilitación D1 y exceso relativo de la vía indirecta, acinesia/bradicinesia, rigidez, temblor en reposo, micrografía; tratada con L-DOPA (que puede inducir discinesias/distonías) y ECP en el núcleo subtalámico.",
+      "Degeneración de las motoneuronas α espinales, hipotonía, temblor intencional y fallo en la prueba dedo-nariz tratada con bomba de baclofeno.",
+      "Destrucción autoinmune de los receptores D2 del estriado que produce movimientos balísticos excesivos y desinhibición talámica."
+    ],
+    "ans": 1,
+    "exp": "El Parkinson se debe a la degeneración dopaminérgica de la sustancia negra (haz nigroestriado), generando acinesia/bradicinesia, rigidez, temblor en reposo, inestabilidad postural, pérdida de hábitos automáticos y micrografía. Se trata con L-DOPA (puede causar discinesias/distonías) o estimulación cerebral profunda (p. ej., en el núcleo subtalámico).",
+    "id": 25
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Ganglios de la base",
+    "q": "En la enfermedad de Huntington, ¿cómo explica la alteración del circuito de los ganglios de la base la aparición de movimientos involuntarios coreiformes?",
+    "opts": [
+      "La pérdida de neuronas dopaminérgicas de la sustancia negra hiperactiva el GPi y suprime al tálamo.",
+      "La degeneración de neuronas glutamatérgicas del núcleo subtalámico impide la activación de la vía directa D1.",
+      "El aumento de neuronas colinérgicas en el tálamo VA/VL inhibe la corteza motora primaria de forma constante.",
+      "La degeneración de neuronas GABAérgicas (y ACh) del caudado y putamen que proyectan al GPe aumenta la actividad del GPe, lo que inhibe al núcleo subtalámico, reduce la actividad del GPi y desinhibe en exceso al tálamo y la corteza."
+    ],
+    "ans": 3,
+    "exp": "La enfermedad de Huntington (autosómica dominante, cromosoma 4, gen de la huntingtina) degenera las neuronas GABAérgicas (y ACh) estriatales que inhiben al GPe. Sin ese freno: ↑GPe → ↓NST → ↓GPi → desinhibición excesiva del tálamo VA/VL y la corteza motora, produciendo corea y movimientos de torsión.",
+    "id": 26
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Cerebelo",
+    "q": "Sobre la organización celular, las aferencias y las eferencias de la corteza cerebelosa, ¿qué afirmación es correcta?",
+    "opts": [
+      "Aunque representa ~10 % de la masa encefálica, contiene cerca de la mitad de las neuronas del encéfalo; recibe fibras trepadoras desde la oliva inferior y fibras musgosas desde los núcleos pontinos, y su salida exclusiva son los axones inhibidores de las células de Purkinje.",
+      "Representa ~50 % de la masa encefálica y su salida cortical hacia los núcleos profundos depende de los axones excitadores de las células granulares.",
+      "Las fibras musgosas nacen en la oliva inferior y proyectan directamente sobre las células de Purkinje, mientras que las fibras trepadoras llegan desde los núcleos pontinos.",
+      "La corteza cerebelosa posee seis capas celulares y sus células de Purkinje proyectan directamente a las motoneuronas α de la médula espinal."
+    ],
+    "ans": 0,
+    "exp": "El cerebelo ocupa ~10 % de la masa pero alberga ~50.000 millones de neuronas (~mitad del encéfalo). Su corteza tiene 3 capas (granular, Purkinje y molecular). Entran fibras trepadoras (oliva inferior → directo a Purkinje) y musgosas (núcleos pontinos → granulares/fibras paralelas → Purkinje); la salida única son los axones inhibidores de Purkinje hacia los núcleos profundos.",
+    "id": 27
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Cerebelo",
+    "q": "¿Qué dos zonas cerebelosas comparten la consecuencia clínica de provocar trastornos de la postura, el equilibrio y la marcha cuando se lesionan?",
+    "opts": [
+      "La zona intermedia (núcleos interpuestos) y la zona lateral (núcleo dentado).",
+      "El lóbulo floculonodular (proyección directa al núcleo vestibular) y el vermis (núcleo fastigial → núcleos vestibulares y formación reticular pontina).",
+      "El vermis (núcleo dentado) y la zona lateral (núcleos interpuestos).",
+      "El lóbulo floculonodular (núcleo rojo) y la zona intermedia (tálamo VA)."
+    ],
+    "ans": 1,
+    "exp": "Tanto el lóbulo floculonodular (aferencia vestibular, proyección directa al núcleo vestibular → vía vestibuloespinal) como el vermis (núcleo fastigial → núcleos vestibulares y formación reticular pontina) controlan el equilibrio, la postura y la marcha.",
+    "id": 28
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Cerebelo",
+    "q": "¿Cuál es la principal diferencia funcional y anatómica entre la zona intermedia y la zona lateral del cerebelo?",
+    "opts": [
+      "La zona intermedia proyecta al núcleo dentado y causa hipotonía; la lateral proyecta al núcleo fastigial y causa rigidez.",
+      "La zona intermedia recibe solo información vestibular y la lateral recibe solo información cutánea medular.",
+      "La zona intermedia proyecta a través de los núcleos interpuestos (rubroespinal/corticoespinal) y su lesión produce rigidez y deterioro de respuestas motoras aprendidas (RC); la lateral proyecta por el núcleo dentado (tálamo VA/VL y núcleo rojo) y se relaciona con la planificación temporal y la coordinación fina.",
+      "Ambas zonas eluden el tálamo y el núcleo rojo para controlar directamente los reflejos posturales vestibulares."
+    ],
+    "ans": 2,
+    "exp": "La zona intermedia actúa vía núcleos interpuestos (interpósito) hacia el núcleo rojo (rubroespinal) y tálamo VL (corticoespinal); su lesión produce rigidez y afecta RC motoras aprendidas (p. ej., condicionamiento palpebral). La zona lateral actúa vía núcleo dentado hacia VA/VL y núcleo rojo.",
+    "id": 29
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Cerebelo",
+    "q": "Respecto a la lesión de la zona lateral del cerebelo y los movimientos balísticos, ¿qué afirmación coincide con los hallazgos de Timmann, Watts y Hore (1999) y Holmes (1939)?",
+    "opts": [
+      "Los movimientos balísticos se corrigen continuamente mediante retroalimentación sensorial del huso muscular durante su ejecución.",
+      "Los pacientes con lesión cerebelosa lateral presentan rigidez postural pura, temblor en reposo y una ventana de liberación de pelota más precisa (11 ms) que los sanos (55 ms).",
+      "La lesión del núcleo dentado impide únicamente los reflejos monosinápticos como el rotuliano, dejando intacta la prueba dedo-nariz.",
+      "La lesión cerebelosa lateral causa hipotonía, ataxia (descomposición del movimiento), temblor intencional y fallo en la prueba dedo-nariz; en lanzamientos balísticos, la ventana temporal de suelta pasa de 11 ms (sanos) a 55 ms (pacientes)."
+    ],
+    "ans": 3,
+    "exp": "Los movimientos balísticos son demasiado rápidos para corregirse por retroalimentación sensorial una vez iniciados; el cerebelo lateral precalcula la temporización de agonistas y antagonistas. Su lesión causa hipotonía, ataxia, temblor intencional, fallo en la prueba dedo-nariz y empeora la ventana de lanzamiento de 11 ms a 55 ms.",
+    "id": 30
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Formación reticular y apraxias",
+    "q": "¿Cómo participa la región locomotora mesencefálica de la formación reticular en la locomoción según Shik y Orlovsky (1976)?",
+    "opts": [
+      "Está situada ventral al colículo inferior y desencadena patrones alternantes de marcha no proyectando directamente a la médula, sino modulando las neuronas de la vía reticuloespinal.",
+      "Se ubica en el bulbo raquídeo dorsal y proyecta monosinápticamente a las motoneuronas α de los dedos.",
+      "Se localiza en el núcleo dentado del cerebelo y sustituye a la corteza motora primaria en los movimientos balísticos.",
+      "Solo interviene en la tos, los estornudos y el vómito, sin relación con la deambulación ni con el tono muscular."
+    ],
+    "ans": 0,
+    "exp": "La formación reticular (bulbo, protuberancia y mesencéfalo) regula tono/sistema γ, respuestas automáticas (respiración, tos, estornudo, vómito) y locomoción. La región locomotora mesencefálica (ventral al colículo inferior) desencadena la marcha modulando las neuronas de la vía reticuloespinal, sin proyectar directamente a la médula.",
+    "id": 31
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Formación reticular y apraxias",
+    "q": "En la evaluación clínica de un paciente con apraxia de extremidades (lesión fronto-parietal izquierda), ¿cuál es el gradiente de dificultad correcto de mayor a menor dificultad y qué aporta el estudio de Pazzaglia et al. (2008)?",
+    "opts": [
+      "Más difícil: uso real del objeto > imitación > pantomima ante orden verbal; los pacientes con lesión parietal son los que no reconocen gestos incorrectos en vídeo.",
+      "Más difícil: imitación > pantomima ante orden verbal > uso real del objeto; la lesión afecta solo a la mano contralateral debido al cruce del cuerpo calloso.",
+      "Más difícil: pantomima ante orden verbal sin objeto > imitación > uso real del objeto; además, la dificultad para reconocer si un gesto en vídeo es correcto o incorrecto se asocia a lesiones de la circunvolución frontal inferior izquierda (no parietales).",
+      "Más difícil: pantomima ante orden verbal > uso real del objeto > imitación; se define por la presencia de parálisis y debilidad motora grave en M1."
+    ],
+    "ans": 2,
+    "exp": "La apraxia ocurre sin parálisis ni debilidad. En la apraxia de extremidades (lesión fronto-parietal izquierda; afecta ambas manos porque el HI codifica el propio cuerpo, Chaminade et al.), el gradiente es: pantomima sin objeto (más difícil) > imitación > uso real del objeto (más fácil). Pazzaglia et al. (2008) mostraron que el déficit para reconocer gestos en vídeo se debe a lesiones frontales inferiores izquierdas, no parietales.",
+    "id": 32
+  },
+  {
+    "tema": "Tema 4",
+    "block": "Formación reticular y apraxias",
+    "q": "¿Qué combinación relaciona correctamente los otros tres tipos principales de apraxia con su lesión típica y su déficit nuclear?",
+    "opts": [
+      "Apraxia constructiva (lóbulo parietal izquierdo: dificultad para el habla); apraxia oral (lóbulo parietal derecho: copia de cubos); agrafia apráxica (cerebelo: micrografía).",
+      "Apraxia constructiva (lóbulo parietal derecho: incapacidad de percibir/imaginar relaciones geométricas y espaciales, p. ej., dibujar o ensamblar bloques); apraxia oral (hemisferio izquierdo: movimientos de los músculos del habla); agrafia apráxica (hemisferio izquierdo: movimientos de la escritura).",
+      "Apraxia constructiva (lóbulo frontal derecho: temblor intencional); apraxia oral (sustancia negra: parálisis facial total); agrafia apráxica (ganglios basales: corea).",
+      "Apraxia constructiva (hemisferio izquierdo: uso de herramientas); apraxia oral (corteza premotora derecha: deambulación); agrafia apráxica (lóbulo occipital: ceguera cortical)."
+    ],
+    "ans": 1,
+    "exp": "Los otros tres tipos de apraxia son: apraxia constructiva (lesión parietal derecha; dificultad para dibujar/copiar cubos, ensamblar bloques o seguir mapas conservando el uso de herramientas), apraxia oral (hemisferio izquierdo; movimientos de los músculos del habla) y agrafia apráxica (hemisferio izquierdo; movimientos implicados en la escritura).",
+    "id": 33
+  }
+];
+    const BLOCKS = ["Todos", "Músculos y unión neuromuscular", "Reflejos medulares", "Vías motoras descendentes", "Corteza cerebral y control motor", "Ganglios de la base", "Cerebelo", "Formación reticular y apraxias"];
+    const EXAM_DURATION = 1800;
+
+    let currentBlock = 'Todos';
+    let reviewMistakesMode = false;
+    let deck = [...QUESTIONS];
+    let idx = 0;
+    let answers = {};
+    let timerRemaining = EXAM_DURATION;
+    let timerInterval = null;
+    let timerStarted = false;
+
+    const elFilters = document.getElementById('filters');
+    const elScore = document.getElementById('score-badge');
+    const elProgress = document.getElementById('progress-bar');
+    const elStage = document.getElementById('stage');
+    const elCounter = document.getElementById('counter');
+    const elBtnPrev = document.getElementById('btn-prev');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnFinish = document.getElementById('btn-finish');
+    const elBtnMistakes = document.getElementById('btn-mistakes');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnReset = document.getElementById('btn-reset');
+    const elBtnTimer = document.getElementById('btn-timer');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      elBtnTimer.className = 'pill';
+      if (timerRemaining <= 0) {
+        elBtnTimer.classList.add('timer-done');
+        elBtnTimer.textContent = '⏱ 00:00 · Tiempo';
+        return;
+      }
+      if (timerInterval !== null) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)}`;
+        return;
+      }
+      if (timerStarted) {
+        elBtnTimer.classList.add(timerRemaining <= 120 ? 'timer-warn' : 'timer-running');
+        elBtnTimer.textContent = `⏱ ${formatTime(timerRemaining)} · Pausa`;
+      } else {
+        elBtnTimer.textContent = `⏱ ${formatTime(EXAM_DURATION)} · Iniciar`;
+      }
+    }
+
+    function pauseTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        updateTimerUI();
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRemaining = EXAM_DURATION;
+      timerStarted = false;
+      updateTimerUI();
+    }
+
+    elBtnTimer.onclick = () => {
+      if (timerRemaining <= 0) return;
+      if (timerInterval !== null) {
+        pauseTimer();
+      } else {
+        timerStarted = true;
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            if (timerRemaining === 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+            }
+            updateTimerUI();
+          }
+        }, 1000);
+        updateTimerUI();
+      }
+    };
+
+    function calcScore(list) {
+      const answered = list.filter(q => answers[q.id] !== undefined);
+      const correct = answered.filter(q => answers[q.id] === q.ans).length;
+      const wrong = answered.length - correct;
+      const unanswered = list.length - answered.length;
+      const net = correct - wrong / 3;
+      const grade = list.length ? Math.max(0, (net / list.length) * 10) : 0;
+      return { answered, correct, wrong, unanswered, net, grade };
+    }
+
+    function getMistakes() {
+      return QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.ans);
+    }
+
+    function updateStats() {
+      const targetList = reviewMistakesMode ? deck : (currentBlock === 'Todos' ? QUESTIONS : QUESTIONS.filter(q => q.block === currentBlock));
+      const { answered, correct, grade } = calcScore(targetList);
+      elScore.textContent = `Aciertos: ${correct}/${answered.length} · Nota: ${grade.toFixed(2)}/10`;
+
+      const mistakes = getMistakes();
+      if (mistakes.length > 0 && !reviewMistakesMode) {
+        elBtnMistakes.style.display = 'inline-block';
+        elBtnMistakes.textContent = `Repasar fallos (${mistakes.length})`;
+      } else {
+        elBtnMistakes.style.display = 'none';
+      }
+    }
+
+    function renderFilters() {
+      elFilters.innerHTML = '';
+      BLOCKS.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b;
+        btn.className = (!reviewMistakesMode && currentBlock === b) ? 'pill active' : 'pill';
+        btn.onclick = () => {
+          reviewMistakesMode = false;
+          currentBlock = b;
+          deck = b === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === b);
+          idx = 0;
+          render();
+        };
+        elFilters.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!deck.length) {
+        elStage.innerHTML = '<div class="q-card">No hay preguntas en esta selección.</div>';
+        return;
+      }
+      const q = deck[idx];
+      const chosen = answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const letters = ['a', 'b', 'c', 'd'];
+
+      elProgress.style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      elCounter.textContent = `${idx + 1} / ${deck.length}`;
+      elBtnPrev.disabled = idx === 0;
+      elBtnNext.textContent = idx === deck.length - 1 ? 'Ver resumen →' : 'Siguiente →';
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      const label = q.tema && q.block !== q.tema ? `${q.tema} · ${q.block}` : q.block;
+      meta.innerHTML = `<span>Bloque: <strong>${label}</strong></span><span>Pregunta #${q.id}</span>`;
+      card.appendChild(meta);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+      card.appendChild(qText);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+        let cls = 'opt-btn';
+        if (isAnswered) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        btn.className = cls;
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'opt-letter';
+        letterSpan.textContent = `${letters[i]})`;
+        const textSpan = document.createElement('span');
+        textSpan.textContent = optText;
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+        btn.onclick = () => {
+          answers[q.id] = i;
+          render();
+        };
+        optsWrap.appendChild(btn);
+      });
+      card.appendChild(optsWrap);
+
+      if (isAnswered) {
+        const ok = chosen === q.ans;
+        const fb = document.createElement('div');
+        fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+        const strong = document.createElement('strong');
+        strong.textContent = ok ? 'Correcta.' : `Incorrecta (era la ${letters[q.ans]}).`;
+        fb.appendChild(strong);
+        fb.appendChild(document.createTextNode(' ' + q.exp));
+        card.appendChild(fb);
+      }
+
+      elStage.innerHTML = '';
+      elStage.appendChild(card);
+    }
+
+    function renderSummary() {
+      pauseTimer();
+      const { answered, correct, wrong, unanswered, net, grade } = calcScore(deck);
+      const mistakesInDeck = answered.filter(q => answers[q.id] !== q.ans);
+      const elapsedSec = EXAM_DURATION - timerRemaining;
+      const elapsedLine = timerStarted
+        ? `<p style="font-size:0.88rem;color:#1b4965;margin-bottom:0.85rem;"><strong>Tiempo empleado:</strong> ${formatTime(elapsedSec)} de 30:00</p>`
+        : '';
+
+      elStage.innerHTML = `
+        <div class="q-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+            <strong style="font-size:1.08rem;">Resultado (${reviewMistakesMode ? 'Repaso de fallos' : currentBlock})</strong>
+            <span class="score-pill" style="font-size:1.05rem;font-weight:600;">Nota: ${grade.toFixed(2)} / 10</span>
+          </div>
+          <p style="font-size:0.93rem;color:#444;margin-bottom:0.45rem;">
+            <strong>Aciertos:</strong> ${correct} (+1) &nbsp;|&nbsp;
+            <strong>Fallos:</strong> ${wrong} (-1/3) &nbsp;|&nbsp;
+            <strong>Sin responder:</strong> ${unanswered} (0)
+          </p>
+          <p style="font-size:0.88rem;color:#666;margin-bottom:${timerStarted ? '0.45rem' : '1rem'};">
+            Puntuación neta: ${net.toFixed(2)} de ${deck.length} preguntas (${correct} − ${wrong}/3). Nota proporcional sobre 10.
+          </p>
+          ${elapsedLine}
+          <div class="pill-group">
+            ${mistakesInDeck.length > 0 ? `<button id="sum-mistakes" type="button" class="btn-warn">Repasar ${mistakesInDeck.length} fallo(s)</button>` : ''}
+            <button id="sum-restart" type="button" class="btn-primary">Volver al inicio</button>
+          </div>
+        </div>
+      `;
+      elCounter.textContent = `Fin (${deck.length})`;
+      elBtnNext.disabled = true;
+
+      const btnSumMistakes = document.getElementById('sum-mistakes');
+      if (btnSumMistakes) {
+        btnSumMistakes.onclick = () => {
+          reviewMistakesMode = true;
+          deck = mistakesInDeck;
+          mistakesInDeck.forEach(q => delete answers[q.id]);
+          idx = 0;
+          elBtnNext.disabled = false;
+          render();
+        };
+      }
+      document.getElementById('sum-restart').onclick = () => {
+        idx = 0;
+        elBtnNext.disabled = false;
+        render();
+      };
+    }
+
+    function render() {
+      elBtnNext.disabled = false;
+      renderFilters();
+      updateStats();
+      renderQuestion();
+    }
+
+    elBtnPrev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    elBtnNext.onclick = () => { if (idx < deck.length - 1) { idx++; render(); } else { renderSummary(); } };
+    elBtnFinish.onclick = () => { renderSummary(); };
+    elBtnMistakes.onclick = () => {
+      const m = getMistakes();
+      if (!m.length) return;
+      reviewMistakesMode = true;
+      deck = [...m];
+      m.forEach(q => delete answers[q.id]);
+      idx = 0;
+      render();
+    };
+    elBtnShuffle.onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    };
+    elBtnReset.onclick = () => {
+      answers = {};
+      reviewMistakesMode = false;
+      deck = currentBlock === 'Todos' ? [...QUESTIONS] : QUESTIONS.filter(q => q.block === currentBlock);
+      idx = 0;
+      resetTimer();
+      render();
+    };
+
+    updateTimerUI();
+    render();
+  </script>
+</body>
+</html>
