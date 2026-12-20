@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const IGNORE_LIST = ['.git', '.github', 'src', 'node_modules', 'build.js', 'README.md', '.DS_Store', 'practica.html', 'practica.js', 'introducción', 'markdown', 'práctica autoobservacion'];
+const IGNORE_LIST = ['.git', '.github', 'src', 'node_modules', 'build.js', 'README.md', '.DS_Store', 'practica.html', 'practica.js', 'introducción', 'markdown', 'práctica autoobservacion', 'trabajo divulgación'];
 const ROOT_DIR = __dirname;
 const SITE_TITLE = "PSICOLOGIA";
 
