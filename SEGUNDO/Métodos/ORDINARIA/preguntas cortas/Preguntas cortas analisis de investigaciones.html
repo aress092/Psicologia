@@ -23,6 +23,10 @@
     .q-text { font-size: 1.08rem; font-weight: 600; line-height: 1.45; margin-bottom: 0.85rem; color: #1a1a1a; }
     .dev-input { width: 100%; min-height: 110px; padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #fcfbfa; font-family: inherit; font-size: 0.95rem; line-height: 1.45; resize: vertical; }
     .dev-input:focus { outline: none; border-color: #1b4965; box-shadow: 0 0 0 3px rgba(27,73,101,0.12); }
+    .case-fields { display: flex; flex-direction: column; gap: 0.7rem; }
+    .field-group { display: flex; flex-direction: column; gap: 0.3rem; }
+    .field-label { font-size: 0.88rem; font-weight: 600; color: #1b4965; }
+    .field-input { min-height: 58px; padding: 0.6rem 0.75rem; }
     .actions-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
     .model-box { margin-top: 0.9rem; padding: 0.9rem 1rem; border-radius: 8px; background: #f0f6fa; border: 1px solid #cfe0ec; font-size: 0.92rem; line-height: 1.5; color: #162636; }
     .model-box ul { margin: 0.45rem 0 0 1.2rem; }
@@ -47,7 +51,7 @@
 
     <header class="quiz-header">
       <h1>Preguntas cortas — Análisis de investigaciones (mini-casos)</h1>
-      <p class="subtitle">10 mini-casos prácticos basados en las diapositivas: diseño, VI/VD, hipótesis, VE, control y validez (sin cálculos)</p>
+      <p class="subtitle">12 mini-casos prácticos basados en las diapositivas con 5 campos de examen: diseño, VI/VD, hipótesis, VE/control y validez interna/externa</p>
     </header>
 
     <div class="toolbar">
@@ -67,7 +71,7 @@
 
     <div class="nav-bar">
       <button id="btn-prev" type="button" class="pill">← Anterior</button>
-      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 10</span>
+      <span id="counter" style="font-size:0.88rem;color:#666;font-family:monospace;">1 / 12</span>
       <div class="pill-group">
         <button id="btn-mistakes" type="button" class="btn-warn" style="display:none;">Repasar pendientes (0)</button>
         <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
@@ -81,117 +85,168 @@
     "id": 1,
     "tema": "Análisis de investigaciones",
     "block": "Experimental",
-    "q": "Caso 1 (Loftus y Burns, 1982): Se asigna aleatoriamente a unos sujetos a ver un vídeo con choque emocional y a otros un vídeo sin choque emocional, midiendo después el recuerdo de lo ocurrido antes mediante cuestionario. Indica diseño, VI, VD, hipótesis y tipo de control.",
-    "model": "Es un diseño experimental entregrupos de grupos aleatorios. VI: choque emocional (vídeo emocional vs. no emocional); VD: recuerdo de lo previo (cuestionario). Hipótesis: el grupo con choque emocional recordará menos que el grupo sin choque. Control de VE de participantes mediante asignación aleatoria.",
+    "q": "Caso 1 (Loftus y Burns, 1982): Se asigna aleatoriamente a unos sujetos a ver un vídeo con choque emocional y a otros un vídeo sin choque emocional, midiendo después el recuerdo de lo ocurrido antes mediante un cuestionario. Analiza los 5 puntos: (1) tipo de diseño y por qué, (2) VI/VD, (3) hipótesis, (4) VE y cómo están controladas o las controlarías, y (5) validez interna y externa.",
+    "model": "1) Diseño: experimental entregrupos de grupos aleatorios, porque el experimentador manipula la VI, asigna al azar a sujetos distintos a cada condición y controla VE. 2) Variables: VI = choque emocional (vídeo emocional vs. no emocional); VD = recuerdo de lo ocurrido antes (puntuación en el cuestionario). 3) Hipótesis: los participantes que vean el vídeo con choque emocional recordarán menos información previa que quienes vean el vídeo sin choque. 4) VE y control: las VE de los participantes se controlan por aleatorización; las situacionales (luz, ruido, instrucciones, duración/claridad del vídeo y cuestionario) mediante constancia, y se podría añadir un evaluador ciego para evitar el efecto Rosenthal. 5) Validez: alta validez interna por manipulación, antecedencia y aleatorización (permite inferencia causal); validez externa más limitada por el contexto artificial de visionado en laboratorio y la generalización a la muestra estudiada.",
     "keys": [
-      "Experimental entregrupos de grupos aleatorios.",
-      "VI: choque emocional; VD: recuerdo; control: aleatorización."
+      "1) Diseño: experimental entregrupos de grupos aleatorios (manipulación + azar).",
+      "2) VI: choque emocional (2 niveles); VD: recuerdo en cuestionario.",
+      "3) Hipótesis: menor recuerdo con choque emocional que sin choque.",
+      "4) VE/control: participantes (aleatorización); situación (constancia); evaluador ciego.",
+      "5) Validez: alta interna (causalidad); externa limitada por artificialidad del laboratorio."
     ]
   },
   {
     "id": 2,
     "tema": "Análisis de investigaciones",
     "block": "Experimental",
-    "q": "Caso 2: Para evaluar un nuevo método de estudio sobre las calificaciones, se mide el CI de los alumnos, se clasifican en alto, medio y bajo, y se asignan al azar dentro de cada nivel al grupo experimental o control. ¿Qué diseño es y cómo controla la VE?",
-    "model": "Es un diseño experimental entregrupos de grupos aleatorios con bloques. VI: método de estudio (nuevo vs. control); VD: calificaciones. La VE potencial (CI) se transforma en variable bloqueada, garantizando que los tres niveles de CI queden igualmente repartidos entre ambos grupos.",
+    "q": "Caso 2: Para evaluar el efecto de un nuevo método de estudio sobre las calificaciones, se mide previamente el CI de los alumnos, se clasifican en alto, medio y bajo, y se asignan al azar dentro de cada nivel al grupo experimental o al grupo control. Analiza los 5 puntos: (1) tipo de diseño y por qué, (2) VI/VD, (3) hipótesis, (4) VE y cómo están controladas o las controlarías, y (5) validez interna y externa.",
+    "model": "1) Diseño: experimental entregrupos de grupos aleatorios con bloques, porque se asignan al azar sujetos distintos a cada condición previa clasificación en bloques según una VE relevante. 2) Variables: VI = método de estudio (nuevo método vs. sin nuevo método/control); VD = calificaciones. 3) Hipótesis: los alumnos que reciban el nuevo método de estudio obtendrán calificaciones más altas que los del grupo control. 4) VE y control: el CI pasa de ser una VE a una variable bloqueada (homogeneización por bloques), el resto de VE de los participantes se equilibran mediante asignación aleatoria dentro de cada bloque, y las situacionales (docente, temario, examen, horario) se controlan por constancia. 5) Validez: alta validez interna (reduce la variabilidad intragrupo y evita que los alumnos con mayor CI se concentren por azar en un grupo); validez externa condicionada a la representatividad de la muestra, del contexto educativo y del temario empleado.",
     "keys": [
-      "Grupos aleatorios con bloques.",
-      "VI: método de estudio; VD: calificaciones; VE CI bloqueada."
+      "1) Diseño: experimental entregrupos de grupos aleatorios con bloques.",
+      "2) VI: método de estudio (nuevo vs. control); VD: calificaciones.",
+      "3) Hipótesis: mayores calificaciones con el nuevo método.",
+      "4) VE/control: CI bloqueado (variable bloqueada), azar intrabloque y constancia situacional.",
+      "5) Validez: alta interna (menos variabilidad/mejor equivalencia); externa depende de la muestra y contexto."
     ]
   },
   {
     "id": 3,
     "tema": "Análisis de investigaciones",
     "block": "Experimental",
-    "q": "Caso 3 (Niveles de procesamiento): Los mismos participantes responden preguntas de rasgos, fonología y semántica sobre palabras en bloques aleatorizados, midiéndose después el reconocimiento. Indica diseño, posibles VE inherentes y técnica de control.",
-    "model": "Es un diseño experimental intrasujeto (medidas repetidas). VI: nivel de procesamiento (rasgos, fonología, semántica); VD: reconocimiento de palabras. Amenazas inherentes: aprendizaje, fatiga, motivación, persistencia y práctica (efecto carry over). Se controla el efecto de práctica mediante aleatorización por bloques (o cuadrado latino).",
+    "q": "Caso 3 (Niveles de procesamiento): Los mismos participantes responden preguntas de rasgos (mayúsculas), fonología (rima) y semántica (significado) sobre distintas palabras presentadas en bloques aleatorizados, midiéndose después el reconocimiento de palabras. Analiza los 5 puntos: (1) tipo de diseño y por qué, (2) VI/VD, (3) hipótesis, (4) VE y cómo están controladas o las controlarías, y (5) validez interna y externa.",
+    "model": "1) Diseño: experimental intrasujeto (de medidas repetidas), porque cada participante pasa por todos los niveles de la VI. 2) Variables: VI = nivel de procesamiento (rasgos, fonología y semántica); VD = reconocimiento de palabras (proporción o número de palabras señaladas). 3) Hipótesis: las palabras procesadas a nivel semántico se reconocerán mejor que las procesadas fonológicamente o por sus rasgos. 4) VE y control: las VE de los participantes quedan controladas automáticamente; las inherentes al diseño (efecto secuencial o carry over: aprendizaje, fatiga, motivación, persistencia y práctica) se controlan con aleatorización por bloques (impide repetir un tipo más de dos veces seguidas y reparte la práctica), pudiendo usarse también cuadrado latino; y las situacionales mediante constancia (lista, instrucciones, tiempo). 5) Validez: alta validez interna (controla diferencias individuales y efecto de práctica si se contrabalancea, aunque conviene vigilar fatiga y motivación); validez externa limitada si la tarea artificial de lista de palabras y la muestra universitaria no representan contextos cotidianos de memoria.",
     "keys": [
-      "Experimental intrasujeto.",
-      "Amenazas: práctica, fatiga, aprendizaje, persistencia, motivación.",
-      "Control: aleatorización por bloques / cuadrado latino."
+      "1) Diseño: experimental intrasujeto / medidas repetidas (mismos sujetos en todos los niveles).",
+      "2) VI: nivel de procesamiento (rasgos, fonología, semántica); VD: reconocimiento de palabras.",
+      "3) Hipótesis: mejor reconocimiento en semántica > fonología > rasgos.",
+      "4) VE/control: participantes (automático); práctica/carry over (aleatorización por bloques o cuadrado latino); situación (constancia).",
+      "5) Validez: alta interna (vigilar fatiga/motivación); externa limitada por artificialidad de la tarea."
     ]
   },
   {
     "id": 4,
     "tema": "Análisis de investigaciones",
     "block": "Experimental",
-    "q": "Caso 4: Se asignan 40 personas al azar a 4 combinaciones de Luz (con/sin) y Ejercicio (con/sin) para medir la mejora en depresión en el test de Beck. Indica diseño, VIs, VD y qué se comprueba primero al analizar resultados.",
-    "model": "Es un diseño factorial 2×2 entregrupos. VIs: exposición a la luz y ejercicio aeróbico (dos niveles cada una); VD: mejora en depresión (Beck). Se analiza mediante ANOVA y lo primero es comprobar si existe interacción (líneas no paralelas) antes de interpretar efectos principales o simples.",
+    "q": "Caso 4: Se asignan 40 personas al azar a las 4 combinaciones de exposición a la luz (con/sin luz) y ejercicio aeróbico (con/sin ejercicio) para medir la mejora en depresión en el test de Beck. Analiza los 5 puntos: (1) tipo de diseño y por qué, (2) VIs/VD, (3) hipótesis, (4) VE y cómo están controladas o las controlarías, y (5) validez interna y externa.",
+    "model": "1) Diseño: experimental factorial 2×2 entregrupos, porque combina dos VIs manipuladas de dos niveles cada una con grupos aleatorios distintos por condición. 2) Variables: VI1 = exposición a la luz (luz vs. sin luz); VI2 = ejercicio aeróbico (ejercicio vs. sin ejercicio); VD = mejora en depresión (puntuación en el test de Beck). 3) Hipótesis: tanto la luz como el ejercicio mejorarán la depresión, esperándose una posible interacción (p. ej., mayor mejora cuando se combinan ambos). 4) VE y control: las VE de los participantes se controlan por aleatorización; las situacionales (sala, duración, evaluación con Beck) mediante constancia; y el efecto Rosenthal o expectativas del participante mediante evaluación ciega o doble ciego cuando sea posible (y al analizar, comprobar primero si hay interacción antes de interpretar efectos principales). 5) Validez: alta validez interna por manipulación y azar (permite evaluar efectos principales, simples e interacción); validez externa limitada por el tamaño muestral (10 por celda) y las condiciones concretas de luz, ejercicio y muestra evaluada.",
     "keys": [
-      "Factorial 2×2 entregrupos.",
-      "VIs: luz y ejercicio; VD: mejora en depresión.",
-      "1º comprobar interacción."
+      "1) Diseño: experimental factorial 2×2 entregrupos.",
+      "2) VI1: exposición a la luz (2 niveles); VI2: ejercicio aeróbico (2 niveles); VD: mejora en depresión (Beck).",
+      "3) Hipótesis: efecto de luz y ejercicio, y posible interacción entre ambas.",
+      "4) VE/control: aleatorización (participantes), constancia (situación) y ciego/doble ciego.",
+      "5) Validez: alta interna; externa condicionada por n pequeño (10/celda) y generalización de tratamiento/muestra."
     ]
   },
   {
     "id": 5,
     "tema": "Análisis de investigaciones",
     "block": "Caso único",
-    "q": "Caso 5: Un niño de 7 años con miedo a dormir solo es registrado durante 1 semana (despertares nocturnos) y luego recibe tratamiento 3 semanas sin retirarlo. Indica diseño, VI, VD y comentario de validez interna y externa.",
-    "model": "Diseño de caso único AB. VI: tratamiento (fase sin vs. con tratamiento); VD: número de despertares por noche. Ventaja: evita retrocesos al no retirar el tratamiento. Validez interna limitada (no descarta historia, maduración, placebo ni reactividad positiva); validez externa restringida a casos similares.",
+    "q": "Caso 5: Los padres de un niño de 7 años con miedo a dormir solo registran durante 1 semana cuántas veces se despierta llorando cada noche; después el psicólogo inicia un tratamiento durante 3 semanas sin retirarlo hasta que deja de despertarse. Analiza los 5 puntos: (1) tipo de diseño y por qué, (2) VI/VD, (3) hipótesis, (4) VE y cómo están controladas o las controlarías, y (5) validez interna y externa.",
+    "model": "1) Diseño: caso único AB, porque estudia a un único sujeto en una fase sin tratamiento (línea de base, A) seguida de una fase con tratamiento (B) sin retirada. 2) Variables: VI = tratamiento psicológico (fase sin tratamiento vs. fase con tratamiento); VD = número de despertares nocturnos llorando. 3) Hipótesis: el número de despertares será menor en la fase con tratamiento (B) que en la línea de base (A). 4) VE y control: el propio niño actúa como su control (controla diferencias individuales); sin embargo, no se controlan historia, maduración, reactividad positiva ni efecto placebo al no retirarse el tratamiento; para mejorar el control podría plantearse un diseño ABAB o de línea de base múltiple (si fuera ético) y asegurar un registro estandarizado y estable de la LB. 5) Validez: validez interna comprometida por las amenazas sin descartar (por ello algunos autores consideran el caso único cuasiexperimental), aunque evita un retroceso clínico; validez externa muy limitada (suele generalizarse solo a niños con el mismo problema).",
     "keys": [
-      "Caso único AB.",
-      "VI: tratamiento; VD: despertares.",
-      "Interna comprometida (sin retirada); externa limitada."
+      "1) Diseño: caso único AB (un sujeto, LB seguida de tratamiento sin retirada).",
+      "2) VI: tratamiento (sin vs. con); VD: número de despertares nocturnos.",
+      "3) Hipótesis: reducción de despertares en la fase B respecto a la fase A.",
+      "4) VE/control: propio sujeto como control, pero sin control de historia/maduración/reactividad positiva (mejoraría con ABAB o LBM).",
+      "5) Validez: interna limitada (evita retroceso pero no descarta alternativas); externa muy restringida."
     ]
   },
   {
     "id": 6,
     "tema": "Análisis de investigaciones",
     "block": "Caso único",
-    "q": "Caso 6: Un paciente con TOC registra rituales de lavado 2 semanas (A), recibe tratamiento 5 sesiones (B), lo abandona 2 semanas y recae (A), y retoma 12 sesiones hasta remitir (B). Indica diseño, ventaja y desventaja.",
-    "model": "Diseño de caso único ABAB. VI: tratamiento (sin vs. con); VD: rituales de lavado de manos. Ventaja: la vuelta a la línea de base mejora la validez interna al disociar el tratamiento de factores personales o placebo. Desventaja: implica un retroceso temporal en la mejoría del paciente.",
+    "q": "Caso 6: Un paciente con TOC registra sus rituales de lavado de manos durante 2 semanas (A), recibe tratamiento 5 sesiones (B), lo abandona 2 semanas y recae (A), y retoma 12 sesiones hasta que remiten los rituales (B). Analiza los 5 puntos: (1) tipo de diseño y por qué, (2) VI/VD, (3) hipótesis, (4) VE y cómo están controladas o las controlarías, y (5) validez interna y externa.",
+    "model": "1) Diseño: caso único ABAB, porque alterna fases sin tratamiento y con tratamiento con retirada y reintroducción sobre un mismo participante. 2) Variables: VI = tratamiento psicológico (fase sin tratamiento vs. fase con tratamiento); VD = número de rituales de lavado de manos. 3) Hipótesis: la frecuencia de lavado disminuirá durante las fases con tratamiento (B) y aumentará al retirarlo (A). 4) VE y control: las diferencias individuales se controlan al ser el mismo sujeto su propio control; la vuelta a la línea de base (segunda fase A) y reintroducción (segunda fase B) ayudan a controlar historia, maduración, reactividad positiva y expectativas/placebo, disociando el efecto real de las vivencias personales; conviene además mantener un registro homogéneo de los rituales. 5) Validez: mayor validez interna que un diseño AB (aunque persiste la posibilidad de interacción sujeto×tratamiento y el problema ético/clínico del retroceso temporal en la mejoría); validez externa limitada por basarse en un único paciente (solo generalizable a casos con el mismo problema).",
     "keys": [
-      "Caso único ABAB.",
-      "Ventaja: vuelta a LB (más validez interna).",
-      "Desventaja: retroceso clínico."
+      "1) Diseño: caso único ABAB (retirada y reintroducción en un sujeto).",
+      "2) VI: tratamiento (sin vs. con); VD: rituales de lavado de manos.",
+      "3) Hipótesis: menos rituales en fases B y repunte en la segunda fase A.",
+      "4) VE/control: propio sujeto + retirada/reintroducción (controla historia, reactividad positiva, placebo).",
+      "5) Validez: mayor interna que AB (pero conlleva retroceso); externa limitada a casos similares."
     ]
   },
   {
     "id": 7,
     "tema": "Análisis de investigaciones",
     "block": "Cuasiexperimental",
-    "q": "Caso 7 (Educación ambiental): Un colegio implanta espacios verdes durante un curso y al final mide referencias naturales en dibujos de sus alumnos comparándolos con otro colegio sin programa. Indica diseño, VI, VD y amenazas.",
-    "model": "Diseño cuasiexperimental post test simple simultáneo (C O1 / discontinua / X O1). VI: programa de educación ambiental (con/sin); VD: referencias a espacios naturales en el dibujo. Amenazas a la validez interna: historia y sesgo de selección (sin pretest ni azar, los colegios pueden diferir previamente).",
+    "q": "Caso 7 (Educación ambiental): Un colegio implanta un programa de espacios verdes en el patio durante un curso y, al final, mide las referencias naturales en los dibujos de niños de 6 a 8 años comparándolos con otro colegio que no participó. Analiza los 5 puntos: (1) tipo de diseño y por qué, (2) VI/VD, (3) hipótesis, (4) VE y cómo están controladas o las controlarías, y (5) validez interna y externa.",
+    "model": "1) Diseño: cuasiexperimental post test simple simultáneo (C O1 / línea discontinua / X O1), porque compara dos grupos intactos distintos sin asignación aleatoria ni medida pre-test, evaluando ambos a la vez al final del programa. 2) Variables: VI = programa de educación ambiental (con programa vs. sin programa); VD = número de referencias a espacios naturales en el dibujo. 3) Hipótesis: los niños del colegio con el programa dibujarán más escenas naturales que los del colegio sin programa. 4) VE y control: al no haber azar ni pre-test no están controladas la selección (los colegios pueden diferir previamente en entorno o alumnado) ni la historia; se mejorarían añadiendo una medida pre-test (grupo control no equivalente), duplicando grupos o usando evaluadores ciegos al codificar los dibujos y constancia en las instrucciones. 5) Validez: baja validez interna por sesgo de selección e historia (no se descartan diferencias previas); buena validez externa respecto a contextos escolares reales, limitada por la falta de representatividad de un solo colegio por condición.",
     "keys": [
-      "Post test simple simultáneo.",
-      "VI: programa; VD: dibujo.",
-      "Amenazas: historia y sesgo de selección."
+      "1) Diseño: cuasiexperimental post test simple simultáneo (C O1 / --- / X O1).",
+      "2) VI: programa EEAA (con vs. sin); VD: referencias a espacios naturales en el dibujo.",
+      "3) Hipótesis: más escenas naturales en el colegio participante.",
+      "4) VE/control: sin azar ni pretest (controlables añadiendo pretest, grupos duplicados y evaluador ciego).",
+      "5) Validez: baja interna (selección, historia); externa favorecida por entorno real pero limitada por 2 colegios."
     ]
   },
   {
     "id": 8,
     "tema": "Análisis de investigaciones",
     "block": "Cuasiexperimental",
-    "q": "Caso 8 (Antitabaco): Se selecciona a 20 voluntarios fumadores, registran cigarrillos diarios, reciben tratamiento 1 mes y vuelven a registrar el consumo. Indica diseño, VI, VD y amenazas a validez interna y externa.",
-    "model": "Diseño cuasiexperimental pre-post test simple (O1 X O2). VI: tratamiento (con/sin); VD: cigarrillos diarios. Amenazas internas: historia, maduración, reactivo de la prueba (autorregistro). Amenaza externa e interna por selección: participantes voluntarios (mayor motivación, menor representatividad).",
+    "q": "Caso 8 (Programa antitabaco): Se selecciona a 20 voluntarios que fuman al menos 15 cigarrillos diarios desde hace 5 años; registran su consumo diario, reciben tratamiento durante 1 mes y vuelven a registrarlo al finalizar. Analiza los 5 puntos: (1) tipo de diseño y por qué, (2) VI/VD, (3) hipótesis, (4) VE y cómo están controladas o las controlarías, y (5) validez interna y externa.",
+    "model": "1) Diseño: cuasiexperimental pre-post test simple con un solo grupo (O1 X O2), porque se mide la VD antes y después de la intervención en el mismo grupo sin grupo de control. 2) Variables: VI = tratamiento antitabaco (con vs. sin tratamiento / antes vs. después); VD = número de cigarrillos consumidos al día. 3) Hipótesis: el consumo diario de cigarrillos será menor después del tratamiento (O2) que antes (O1). 4) VE y control: no están controladas historia, maduración, reactivo de la prueba (el autorregistro puede alterar el consumo) ni el sesgo de selección (voluntarios más motivados); podrían controlarse añadiendo un grupo cuasi control no equivalente (o segundo grupo), aplicando un seguimiento en STI, usando una muestra más representativa o manteniendo un registro más objetivo. 5) Validez: baja validez interna por múltiples amenazas sin descartar (historia, maduración, autorregistro, posible regresión a la media si partían de consumo extremo); validez externa limitada por el sesgo de participantes voluntarios y el tamaño reducido (n = 20).",
     "keys": [
-      "Pre-post test simple (O1 X O2).",
-      "Amenazas: historia, maduración, autorregistro, voluntarios."
+      "1) Diseño: cuasiexperimental pre-post test simple (O1 X O2).",
+      "2) VI: tratamiento antitabaco (antes/sin vs. después/con); VD: cigarrillos/día.",
+      "3) Hipótesis: descenso del consumo tras el mes de tratamiento.",
+      "4) VE/control: historia, maduración, autorregistro y voluntarios sin controlar (añadir grupo cuasi control / STI).",
+      "5) Validez: baja interna; externa limitada por voluntarios y muestra pequeña."
     ]
   },
   {
     "id": 9,
     "tema": "Análisis de investigaciones",
     "block": "Cuasiexperimental",
-    "q": "Caso 9 (Connecticut, 1955): Se evalúan las leyes contra el exceso de velocidad comparando accidentes mortales de 1951 a 1959 con la intervención en 1955–1956. Indica diseño, VI, VD y conclusión sobre validez interna.",
-    "model": "Diseño cuasiexperimental de serie temporal interrumpida (STI) simple. VI: medidas contra exceso de velocidad (con/sin); VD: número de accidentes mortales. Amenazas: historia y variabilidad en las medidas. No demuestra causalidad inequívoca porque hubo descensos equivalentes sin medidas (1951–52, 1953–54 y 1957–58).",
+    "q": "Caso 9 (Connecticut, 1955): Para evaluar unas leyes severas contra el exceso de velocidad promulgadas en 1955, se analizan los accidentes mortales anuales desde 1951 hasta 1959 (intervención entre 1955 y 1956). Analiza los 5 puntos: (1) tipo de diseño y por qué, (2) VI/VD, (3) hipótesis, (4) VE y cómo están controladas o las controlarías, y (5) validez interna y externa.",
+    "model": "1) Diseño: cuasiexperimental de serie temporal interrumpida (STI) simple, porque registra múltiples observaciones antes y después de la intervención (1951–1959) sobre la misma población, superando un pre-post simple. 2) Variables: VI = medidas contra el exceso de velocidad (sin medidas vs. con medidas); VD = número de accidentes mortales. 3) Hipótesis: tras implantar las medidas en 1955 se producirá un descenso en los accidentes mortales respecto a la serie previa. 4) VE y control: las medidas repetidas permiten detectar tendencias previas y fluctuaciones, pero no controlan la historia (p. ej., mejora climática en 1956 o cambios en vehículos) ni la variabilidad de las medidas; para reforzarlo se añadiría un cuasi control en un segundo grupo (otro estado similar sin ley) o una segunda variable no afectada. 5) Validez: mejor validez interna que un pre-post simple (1955–1956), aunque no demuestra causalidad inequívoca porque hubo descensos equivalentes sin medidas (1951–52, 1953–54 y 1957–58); alta validez externa en cuanto a realismo al basarse en datos reales de tráfico.",
     "keys": [
-      "STI simple (1951–1959).",
-      "VI: medidas de velocidad; VD: accidentes mortales.",
-      "Descensos equivalentes previos/posteriores sin medidas."
+      "1) Diseño: cuasiexperimental de serie temporal interrumpida (STI) simple.",
+      "2) VI: medidas contra exceso de velocidad (con vs. sin); VD: número de accidentes mortales.",
+      "3) Hipótesis: descenso de accidentes mortales tras la ley de 1955.",
+      "4) VE/control: tendencia previa detectada por la serie; historia no controlada (añadir 2º estado o 2ª VD).",
+      "5) Validez: interna superior al pre-post pero no inequívoca (caídas similares sin ley); alta validez externa."
     ]
   },
   {
     "id": 10,
     "tema": "Análisis de investigaciones",
     "block": "Ex post facto",
-    "q": "Caso 10: Se selecciona a estudiantes con alta y baja autoestima al inicio del curso y se mide su rendimiento académico al terminar el año. Indica diseño, variables, causalidad y comentario de validez.",
-    "model": "Diseño ex post facto prospectivo (esquema selectivo). Variable predictora/VI (no manipulada): autoestima (alta/baja, ya poseída); VD/criterio: rendimiento académico (por suceder). No permite causalidad estricta por falta de manipulación y azar, pero sí inferencias razonables.",
+    "q": "Caso 10: Se selecciona al inicio del curso a estudiantes que ya presentan alta o baja autoestima y se mide su rendimiento académico al finalizar el año escolar. Analiza los 5 puntos: (1) tipo de diseño y por qué, (2) variable predictora/VI y VD/criterio, (3) hipótesis, (4) VE y cómo están controladas o las controlarías, y (5) validez interna y externa.",
+    "model": "1) Diseño: ex post facto prospectivo (esquema selectivo), porque la VI/predictora no es manipulada por el investigador (ya ha tomado su valor) y se selecciona a los sujetos por poseerla para medir posteriormente una VD que está por suceder. 2) Variables: variable predictora/VI (no manipulada) = autoestima (alta vs. baja); VD/criterio = rendimiento académico al final del curso. 3) Hipótesis: los estudiantes con alta autoestima obtendrán mejor rendimiento académico que los de baja autoestima. 4) VE y control: al no haber manipulación ni asignación aleatoria, no se controlan posibles VE previas asociadas a la autoestima (p. ej., inteligencia, nivel socioeconómico, apoyo familiar); podrían controlarse mediante igualación, bloqueo o ajuste estadístico multivariante, además de estandarizar los instrumentos de medida. 5) Validez: validez interna limitada (no permite establecer causalidad estricta, solo inferencias razonables y prioridad temporal de la predictora sobre el criterio); buena validez externa siempre que la muestra estudiantil sea representativa y el contexto sea natural.",
     "keys": [
-      "Ex post facto prospectivo.",
-      "VI ya ocurrida (autoestima); VD futura (rendimiento).",
-      "No causalidad estricta; inferencias razonables."
+      "1) Diseño: ex post facto prospectivo (VI ya ocurrió, VD por suceder).",
+      "2) Predictora/VI (no manipulada): autoestima (alta vs. baja); VD/criterio: rendimiento académico.",
+      "3) Hipótesis: mayor rendimiento en alta autoestima.",
+      "4) VE/control: sin azar ni manipulación (posibles VE previas: CI, nivel socioeconómico; igualación/ajuste).",
+      "5) Validez: interna limitada (inferencias razonables, no causalidad estricta); buena externa si hay representatividad."
+    ]
+  },
+  {
+    "id": 11,
+    "tema": "Análisis de investigaciones",
+    "block": "Cuasiexperimental",
+    "q": "Caso 11 (Educación compensatoria): Para evitar el fracaso escolar, se asigna a clases de apoyo a todo el alumnado que obtuvo menos de 5 en la asignatura de Métodos el curso pasado, mientras quienes sacaron 5 o más no reciben apoyo; al final del curso actual se comparan las notas de ambos grupos en Análisis. Analiza los 5 puntos: (1) tipo de diseño y por qué, (2) VI/VD, (3) hipótesis, (4) VE y cómo están controladas o las controlarías, y (5) validez interna y externa.",
+    "model": "1) Diseño: cuasiexperimental de discontinuidad en la regresión, porque aunque la asignación no es aleatoria se conoce exactamente la variable cuantitativa pre-tratamiento (notas de Métodos) y el punto de corte (< 5 vs. ≥ 5) que determina la asignación a los grupos. 2) Variables: VI = clases de apoyo (con apoyo vs. sin apoyo); VD = notas del curso actual en Análisis (siendo la nota previa en Métodos la variable de asignación). 3) Hipótesis: si las clases de apoyo son eficaces, provocarán una ruptura o discontinuidad en la tendencia lineal positiva entre las notas de Métodos y las de Análisis en torno al punto de corte (5). 4) VE y control: el conocimiento exacto de la regla de selección controla en gran medida el sesgo de selección oculto; se analiza con regresión lineal para no confundir la tendencia previa con el efecto del tratamiento, y conviene mantener constantes la evaluación, el profesorado y los criterios de calificación en Análisis, vigilando la atrición y la posible regresión a la media en extremos. 5) Validez: mejor validez interna que otros diseños cuasiexperimentales gracias al proceso de asignación conocido; validez externa vinculada sobre todo a contextos reales de educación compensatoria (Trochim, 1984).",
+    "keys": [
+      "1) Diseño: cuasiexperimental de discontinuidad en la regresión (punto de corte conocido: <5 vs. ≥5).",
+      "2) VI: clases de apoyo (con vs. sin); VD: notas en Análisis (asignación: nota en Métodos).",
+      "3) Hipótesis: ruptura/discontinuidad en la tendencia lineal en el punto de corte.",
+      "4) VE/control: selección conocida y modelada por regresión lineal; constancia en evaluación; vigilar atrición.",
+      "5) Validez: mejor interna que otros cuasiexperimentos; externa propia de educación compensatoria."
+    ]
+  },
+  {
+    "id": 12,
+    "tema": "Análisis de investigaciones",
+    "block": "Descriptivo",
+    "q": "Caso 12 (Lepper, Greene y Nisbett, 1973): En el aula se mide la motivación intrínseca inicial por dibujar (proporción de tiempo en la tarea), se bloquea a los alumnos según ese nivel y se asignan al azar a tres condiciones (sin premio, premio inesperado tras dibujar o premio prometido antes de dibujar), observando después la proporción de tiempo dibujando mediante espejos unidireccionales. Analiza los 5 puntos: (1) tipo de diseño y por qué, (2) VI/VD, (3) hipótesis, (4) VE y cómo están controladas o las controlarías, y (5) validez interna y externa.",
+    "model": "1) Diseño: experimento de campo (dentro de los diseños descriptivos con mayor estructuración), porque tiene lugar en el contexto natural del aula, parte de una teoría tentativa y establece distintas situaciones manipuladas (con bloqueo previo y azar). 2) Variables: VI = expectativa/recompensa (sin premio, premio inesperado y premio prometido/esperado); VD = motivación intrínseca (proporción de tiempo dedicado a dibujar respecto al tiempo total en el aula). 3) Hipótesis: ofrecer una recompensa prometida por una tarea que antes se realizaba gustosamente disminuirá la persistencia/motivación intrínseca en comparación con no ofrecer premio o darlo de forma inesperada. 4) VE y control: las VE individuales se controlan bloqueando la motivación intrínseca previa y asignando al azar a las tres condiciones; la reactividad se reduce observando tras espejos unidireccionales (pasando desapercibido); y el sesgo del observador se controla manteniéndolo ciego a los objetivos. 5) Validez: buena validez interna por manipulación, bloqueo, azar y control de reactividad/sesgo; elevada validez externa (realismo) al ejecutarse en aulas naturales, aunque limitada a la edad, tarea y tipo de recompensa estudiados.",
+    "keys": [
+      "1) Diseño: experimento de campo (contexto natural, teoría tentativa, mayor estructuración).",
+      "2) VI: recompensa (sin premio, inesperado, prometido); VD: motivación intrínseca (% tiempo dibujando).",
+      "3) Hipótesis: menor motivación intrínseca en el grupo con premio prometido.",
+      "4) VE/control: bloqueo motivación previa + azar; espejos unidireccionales (reactividad); observador ciego (sesgo).",
+      "5) Validez: buena interna y alta externa por desarrollarse en el aula natural."
     ]
   }
 ];
@@ -280,12 +335,32 @@
       qText.textContent = q.q;
       card.appendChild(qText);
 
-      const ta = document.createElement('textarea');
-      ta.className = 'dev-input';
-      ta.placeholder = 'Escribe aquí tu respuesta (2–4 líneas) antes de comprobar...';
-      ta.value = drafts[q.id] || '';
-      ta.oninput = (e) => { drafts[q.id] = e.target.value; };
-      card.appendChild(ta);
+      const CASE_FIELDS = [
+        ['diseno', '1. Tipo de diseño y por qué', 'Indica el esquema/diseño exacto y justifica por qué...'],
+        ['variables', '2. VI / predictora y VD / criterio', 'Especifica VI o variable predictora (y sus niveles) y VD o criterio...'],
+        ['hipotesis', '3. Hipótesis', 'Formula la hipótesis esperada...'],
+        ['ve', '4. Variables extrañas y cómo controlarlas', 'Señala las VE (cómo están controladas o cómo las controlarías)...'],
+        ['validez', '5. Comentario de validez interna y externa', 'Valora la validez interna y la validez externa del estudio...'],
+      ];
+      const fieldsWrap = document.createElement('div');
+      fieldsWrap.className = 'case-fields';
+      if (!drafts[q.id] || typeof drafts[q.id] !== 'object') drafts[q.id] = {};
+      CASE_FIELDS.forEach(([key, labelText, placeholder]) => {
+        const grp = document.createElement('div');
+        grp.className = 'field-group';
+        const lbl = document.createElement('label');
+        lbl.className = 'field-label';
+        lbl.textContent = labelText;
+        const ta = document.createElement('textarea');
+        ta.className = 'dev-input field-input';
+        ta.placeholder = placeholder;
+        ta.value = drafts[q.id][key] || '';
+        ta.oninput = (e) => { drafts[q.id][key] = e.target.value; };
+        grp.appendChild(lbl);
+        grp.appendChild(ta);
+        fieldsWrap.appendChild(grp);
+      });
+      card.appendChild(fieldsWrap);
 
       const actRow = document.createElement('div');
       actRow.className = 'actions-row';
@@ -304,7 +379,7 @@
         const box = document.createElement('div');
         box.className = 'model-box';
         const keysHtml = q.keys.map(k => `<li>${k}</li>`).join('');
-        box.innerHTML = `<strong>Respuesta modelo (2–4 líneas):</strong><p style="margin-top:0.35rem;">${q.model}</p><strong style="display:block;margin-top:0.6rem;">Puntos clave de examen:</strong><ul>${keysHtml}</ul>`;
+        box.innerHTML = `<strong>Respuesta modelo (5 puntos de examen):</strong><p style="margin-top:0.35rem;">${q.model}</p><strong style="display:block;margin-top:0.6rem;">Puntos clave de examen:</strong><ul>${keysHtml}</ul>`;
         card.appendChild(box);
 
         const evalRow = document.createElement('div');
